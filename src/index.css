@@ -3328,3 +3328,18 @@ input[type="range"].neuron-range:disabled { cursor: not-allowed; opacity: 0.5; }
 .lu-hub .hub-steps { width: 100%; max-width: 420px; border-top: 1px solid var(--hub-sep); }
 /* The NEW mark on the Character pill: accent on a faint accent ground. */
 .lu-new-mark { font-size: 7px; font-weight: 600; letter-spacing: 0.06em; line-height: 1.4; }
+
+/* Fork: chat text must always be selectable and copyable (messages, code, inputs). */
+.markdown-content,
+.markdown-content *,
+main,
+main p,
+main li,
+main pre,
+main code,
+textarea,
+input[type="text"],
+input[type="search"] {
+  -webkit-user-select: text;
+  user-select: text;
+}
