@@ -203,7 +203,9 @@ export class MCPHttpClient {
     this.protocolVersion = null
     this.stateless = false
     this.prefetchedTools = null
-    let version: string = LATEST_PROTOCOL_VERSION
+    // Fork: open with 2025-11-25. GitHub's hosted server accepts 2026-07-28 in
+    // `initialize` but then answers 400 to the follow-ups, so the handshake never settles.
+    let version: string = FALLBACK_PROTOCOL_VERSION
     const tried = new Set<string>()
     let triedStateless = false
     for (;;) {

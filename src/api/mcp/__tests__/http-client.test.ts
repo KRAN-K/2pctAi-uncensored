@@ -83,7 +83,7 @@ describe('Streamable HTTP: JSON answers and the session', () => {
     expect(client.getProtocolVersion()).toBe('2025-11-25')
 
     const init = server.seen.find((s) => rpcOf(s) === 'initialize')!
-    expect((init.body!.params as { protocolVersion: string }).protocolVersion).toBe(LATEST_PROTOCOL_VERSION)
+    expect((init.body!.params as { protocolVersion: string }).protocolVersion).toBe(FALLBACK_PROTOCOL_VERSION)
     expect(init.headers['Mcp-Session-Id']).toBeUndefined()
     expect(init.headers.Accept).toBe('application/json, text/event-stream')
 
@@ -226,7 +226,7 @@ describe('protocol version negotiation', () => {
     await client.connect()
     expect(client.getProtocolVersion()).toBe('2025-06-18')
     const asked = server.seen.filter((s) => rpcOf(s) === 'initialize').map((s) => (s.body!.params as { protocolVersion: string }).protocolVersion)
-    expect(asked).toEqual([LATEST_PROTOCOL_VERSION, '2025-06-18'])
+    expect(asked).toEqual([FALLBACK_PROTOCOL_VERSION, '2025-06-18'])
   })
 
   it('a stateless server that refuses initialize is asked for its tools directly', async () => {
