@@ -52,7 +52,7 @@
  * `public/` und werden von Vite unveraendert kopiert, nie gebuendelt — im JS
  * steht in beiden Faellen nur der Pfad als String. Gemessen wurde ein
  * Unterschied von DREI Byte im Boot-Chunk, und die drei Byte sind die Laenge
- * des kuerzeren Pfads. Das SVG ist mit 11.179 Byte sogar groesser als das PNG
+ * des kuerzeren Pfads. Das SVG (jetzt das 2%Ai-Zeichen) ist mit 2.012 Byte kleiner als das PNG
  * mit 3.219 Byte. Der Gewinn ist die Rasterung, sonst nichts. Wer diese
  * Begruendung eines Tages zu „spart Platz" verkuerzt, faellt in
  * `src/components/layout/__tests__/das-zeichen-ist-vektor.test.ts` durch.

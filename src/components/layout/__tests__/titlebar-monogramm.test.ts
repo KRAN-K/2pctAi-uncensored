@@ -111,13 +111,13 @@ describe('die Begruendung stimmt noch — nachgerechnet, nicht abgeschrieben', (
     expect(svg).toMatch(/<svg[^>]*viewBox="0 0 1024\.?\d* 1024\.?\d*"/)
   })
 
-  it('die SVG-Datei ist GROESSER als das PNG — das ist kein Platzgewinn', () => {
+  it('die SVG-Datei ist kleiner als das PNG — der Boot-Chunk spart trotzdem nichts', () => {
     // Die unbequeme Haelfte der Begruendung. Faellt dieser Test, weil das
     // SVG kleiner geworden ist, gehoert der Kommentar in Titlebar.tsx
     // angepasst — nicht dieser Test gestrichen.
     const svg = statSync(resolve(PUBLIC, 'LU-monogram.svg')).size
     const png = statSync(resolve(PUBLIC, 'LU-monogram-bw.png')).size
-    expect(svg).toBeGreaterThan(png)
+    expect(svg).toBeLessThan(png)
   })
 
   it('der Kommentar sagt ausdruecklich, dass der Boot-Chunk davon nichts hat', () => {

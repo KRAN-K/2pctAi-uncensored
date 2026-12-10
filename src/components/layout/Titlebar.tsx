@@ -24,7 +24,7 @@ import { MONOGRAM, MONOGRAM_INVERT } from './brand'
  * Was das NICHT tut: den Boot-Chunk verkleinern. Beide Dateien liegen in
  * `public/` und werden von Vite unveraendert kopiert, nie gebuendelt — im
  * JS-Bundle steht in beiden Faellen nur der Pfad als String. Die Datei
- * selbst ist sogar groesser (11.179 statt 3.219 Byte), dafuer bereits vom
+ * selbst ist jetzt kleiner (2.012 statt 3.219 Byte), dafuer bereits vom
  * Splash in `index.html` geladen und damit beim ersten React-Frame im Cache.
  * Der messbare Gewinn ist die Rasterung, nicht das Gewicht.
  *

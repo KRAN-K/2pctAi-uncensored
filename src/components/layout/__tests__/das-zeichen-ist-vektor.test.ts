@@ -127,10 +127,10 @@ describe('die Begruendung stimmt — nachgerechnet, nicht abgeschrieben', () => 
     expect(svg).toMatch(/<svg[^>]*viewBox="0 0 1024\.?\d* 1024\.?\d*"/)
   })
 
-  it('die SVG-Datei ist GROESSER als das PNG — das ist KEIN Platzgewinn', () => {
+  it('die SVG-Datei ist jetzt kleiner als das alte PNG — gespart wird im Boot-Chunk trotzdem nichts', () => {
     const svg = statSync(resolve(PUBLIC, 'LU-monogram.svg')).size
     const png = statSync(resolve(PUBLIC, 'LU-monogram-bw.png')).size
-    expect(svg).toBeGreaterThan(png)
+    expect(svg).toBeLessThan(png)
     // Und die Datei sagt das auch, mit den echten Zahlen.
     expect(BRAND).toContain(`${svg.toLocaleString('de-DE')} Byte`)
     expect(BRAND).toContain(`${png.toLocaleString('de-DE')} Byte`)
