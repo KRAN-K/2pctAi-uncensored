@@ -1,0 +1,14 @@
+# 2%Ai AI server for a Raspberry Pi 5 (16 GB).
+# Models live on the big drive mounted at /srv/data/models.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    restart: always
+    ports:
+      - "11434:11434"
+    volumes:
+      - /srv/data/models:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 24h
+      OLLAMA_MAX_LOADED_MODELS: "1"
