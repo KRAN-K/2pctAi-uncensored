@@ -923,7 +923,7 @@ export const SETTINGS_STRINGS = {
   about: {
     title: 'About LU',
     get name() {
-      return marketed('Locally Uncensored', 'LU')
+      return marketed('2%Ai Uncensored', '2%Ai Uncensored')
     },
     tagline: 'Private AI on your phone.',
     version: 'Version',
@@ -958,7 +958,7 @@ export const SETTINGS_STRINGS = {
     title: 'Licenses',
     intro: 'LU is built on open source software. Thank you to everyone who made these.',
     get own() {
-      return marketed('Locally Uncensored', 'LU')
+      return marketed('2%Ai Uncensored', '2%Ai Uncensored')
     },
     ownLicense: 'GNU Affero General Public License, version 3',
     full: 'Read the full license texts',

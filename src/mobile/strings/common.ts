@@ -10,7 +10,7 @@ import { marketed } from '../policy/gates'
 
 export const COMMON = {
   get appName() {
-    return marketed('Locally Uncensored', 'LU')
+    return marketed('2%Ai Uncensored', '2%Ai Uncensored')
   },
   /** What a screen reader says for the mark where it stands without a heading (ui/Icon.tsx, Monogram). The same in every package. */
   markName: 'LU',
