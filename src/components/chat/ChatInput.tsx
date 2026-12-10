@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect, useLayoutEffect, useCallback, type ReactNode } from 'react'
+import { QuickRepliesBar } from './QuickRepliesBar'
 import { usePopoverPlatz } from '../../hooks/usePopoverPlatz'
 import { SamplingControls } from './SamplingControls'
 import { Send, Square, Paperclip, X, Brain, Gauge, Terminal, Film, Music, AtSign, FileText, Folder, Lock } from 'lucide-react'
@@ -691,6 +692,22 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
     setMentionShut(null)
   }
 
+  // A quick reply (the bar above the field). Insert puts it in the field after
+  // what is already there. Send sends it as its own message and leaves a draft
+  // in the field as it was; with a picture, file or clip waiting it only
+  // inserts, so a click on "Keep going" never carries an attachment off.
+  const applyQuickReply = (text: string, send: boolean) => {
+    const waiting = images.length > 0 || files.length > 0 || media.length > 0
+    if (send && !waiting) {
+      const draft = input
+      handleSend(text)
+      if (draft) setInput(draft)
+      return
+    }
+    setInput((v) => (v.trim() ? `${v.replace(/\s+$/, '')} ${text}` : text))
+    textareaRef.current?.focus()
+  }
+
   // Update the input + the slash-command typeahead together. The menu shows
   // what the SURFACE can actually carry out: everything in Agent and Coding,
   // and in plain chat only the commands marked for it (today: /compact).
@@ -1055,6 +1072,8 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
         {/* The standing goal sits above everything else in the composer, so an
             instruction that steers every turn is never invisible. */}
         {composerAbove}
+
+        <QuickRepliesBar onUse={applyQuickReply} disabled={disabled} />
 
         {/* CA U2: what the user wrote during the run, until the run reads it. */}
         {steerQueue && steerQueue.length > 0 && (
