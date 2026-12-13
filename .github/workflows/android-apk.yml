@@ -5,6 +5,11 @@ name: Android APK (debug, installable)
 # hand: Actions -> "Android APK (debug, installable)" -> Run workflow.
 on:
   workflow_dispatch:
+  # Also runs when this file itself changes on my-build (GitHub only lists a
+  # manual workflow once it is on the default branch).
+  push:
+    branches: [my-build]
+    paths: ['.github/workflows/android-apk.yml']
 
 permissions:
   contents: read
