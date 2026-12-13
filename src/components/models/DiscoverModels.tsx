@@ -61,6 +61,7 @@ import { useHfLinkStore } from '../../stores/hfLinkStore'
 import { HfLinkDialog } from './HfLinkDialog'
 import type { ModelCategory } from '../../types/models'
 import { log } from '../../lib/logger'
+import { FitsThisPc } from './FitsThisPc'
 import { groupModels, pickDefaultVariant, computeFit, modelFootprintGb } from './ModelTiles'
 import { modelSkin } from './skin'
 import { ICON_SM } from '../ui/icon-size'
@@ -1390,6 +1391,19 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
             <X size={ICON_SM} />
           </button>
         </div>
+      )}
+
+      {/* 2%Ai: what runs on THIS computer, from the memory read just now. */}
+      {isText && !search.trim() && (
+        <FitsThisPc
+          models={[...uncensoredModels, ...mainstreamModels]}
+          budgetGb={chatFitGb}
+          gpuGb={systemVRAM}
+          ramGb={ramGb}
+          isInstalled={isModelFullyInstalled}
+          onGet={(m) => { void handleTextDownload(m) }}
+          targetOf={getTargetOf}
+        />
       )}
 
       {/* Image / Video bundles */}

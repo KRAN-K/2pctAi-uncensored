@@ -144,9 +144,10 @@ describe('D-S26 · was das Raster wirklich kostet', () => {
     // 57 -> 58: LFM3 Audio 2B als GGUF, seit die LU Engine damit hoert und spricht.
     // 58 -> 59: Inkling 2 Mini ueber Ollama (3.1.3).
     // 59 -> 60: dieselbe Familie als GGUF, 23 Stufen auf einer Kachel.
+    // 61 -> 62 am 13.12.2026: DeepSeek R1 0528 Qwen3 8B (eine Kachel, api/discover.ts).
     // 60 -> 61 am 07.12.2026 (3.1.6): Qwen 4 35B-A3B als GGUF, 22 Stufen auf
     // einer Kachel (api/qwen4-catalog.ts).
-    expect(messeReiter(getMainstreamTextModels()).kacheln).toBe(61)
+    expect(messeReiter(getMainstreamTextModels()).kacheln).toBe(62)
     //
     // 56 -> 57 am 05.09.2026, vierte Bewegung. Der Inhaber: „orcarouter ist ein
     // muss." Die sechs Qwen-3.8-27B-Uncensored-Quants zeigen jetzt auf
