@@ -290,7 +290,8 @@ describe('die Abschnitte, die dieser Test liest, existieren ueberhaupt', () => {
     }
   })
 
-  it('findet zusammen genau die vierzehn Controls der Leiste', () => {
+  it('findet zusammen genau die fuenfzehn Controls der Leiste', () => {
+    // 2%Ai: dazu der Check-in-Knopf (Zustandsknopf wie Think, nur im Agentenlauf).
     // Paperclip · Think · Effort · Effort ausgegraut (issue 176) · Stop · Send (ChatInput) · Mikrofon nicht
     // verfuegbar · Mikrofon transkribiert · Mikrofon bereit/aufnehmend
     // (VoiceButton) · Docs (DocsButton) · Tools (ChatView) · Plugins-Icon ·
@@ -299,7 +300,7 @@ describe('die Abschnitte, die dieser Test liest, existieren ueberhaupt', () => {
     // composerActions. Aendert sich die Zahl, ist ein Control
     // dazugekommen oder verschwunden — beides gehoert angesehen.
     const all = REGIONS.flatMap(([, region]) => controlClassNames(region))
-    expect(all).toHaveLength(14)
+    expect(all).toHaveLength(15)
   })
 
   it('das Mikrofon steckt wirklich in dieser Leiste, nicht irgendwo sonst', () => {

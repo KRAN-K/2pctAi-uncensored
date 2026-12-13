@@ -2,7 +2,9 @@ import { useState, useRef, useEffect, useLayoutEffect, useCallback, type ReactNo
 import { QuickRepliesBar } from './QuickRepliesBar'
 import { usePopoverPlatz } from '../../hooks/usePopoverPlatz'
 import { SamplingControls } from './SamplingControls'
-import { Send, Square, Paperclip, X, Brain, Gauge, Terminal, Film, Music, AtSign, FileText, Folder, Lock } from 'lucide-react'
+import { Send, Square, Paperclip, X, Brain, Gauge, MessageCircleQuestion, Terminal, Film, Music, AtSign, FileText, Folder, Lock } from 'lucide-react'
+import { CHECK_IN_TEXT, checkInLabel, nextCheckIn, shouldCheckIn } from '../../lib/check-in'
+import { useCheckInStore } from '../../stores/checkInStore'
 import { matchAgentCommands, type AgentCommand, type CommandScope } from '../../lib/agent-commands'
 import { VoiceButton, type VoiceButtonHandle } from './VoiceButton'
 import { MicLevelTrace } from '../voice/MicLevelTrace'
@@ -644,6 +646,25 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
   const sendLockRef = useRef<SendLock>({ at: 0, message: '' })
   // `field` is the field as it reads after a dictation Enter ended: the words
   // were written with setInput a moment ago and this render has not seen them.
+  // Auto check-in: during an agent run, ask "how's it going?" every N seconds.
+  const checkInSeconds = useCheckInStore((s) => s.seconds)
+  const setCheckInSeconds = useCheckInStore((s) => s.setSeconds)
+  const queuedSteers = steerQueue?.length ?? 0
+  const canSteerRun = !!onSteer
+  const onSteerRef = useRef(onSteer)
+  onSteerRef.current = onSteer
+  const queuedRef = useRef(queuedSteers)
+  queuedRef.current = queuedSteers
+  useEffect(() => {
+    if (checkInSeconds <= 0 || !isGenerating || !canSteerRun) return
+    const timer = setInterval(() => {
+      if (shouldCheckIn({ seconds: checkInSeconds, isGenerating: true, canSteer: !!onSteerRef.current, queued: queuedRef.current })) {
+        onSteerRef.current?.(CHECK_IN_TEXT)
+      }
+    }, checkInSeconds * 1000)
+    return () => clearInterval(timer)
+  }, [checkInSeconds, isGenerating, canSteerRun, onSteer])
+
   const handleSend = (field: string = input) => {
     // Enter ends the last word as a space would, so an emoticon there turns.
     const trimmed = (emojiOn ? turnOnSend(field) : field).trim()
@@ -1336,6 +1357,24 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             {/* In a narrow composer the icon and the tooltip carry it. */}
             <span className="@max-[30rem]:hidden">Think</span>
           </button>
+
+          {/* Auto check-in: press to cycle off / 30 s / 60 s / 2 min. Green when on,
+              red with a line through it when off, like Think. Works while an agent
+              runs a task (it goes through the same path as a message typed mid-run). */}
+          {onSteer && (
+            <button
+              type="button"
+              onClick={() => setCheckInSeconds(nextCheckIn(checkInSeconds))}
+              className={`lu-control ${checkInSeconds > 0 ? '!text-emerald-400 !border-emerald-500/40' : '!text-red-400 !border-red-500/40 line-through'}`}
+              data-testid="check-in-toggle"
+              data-check-in={checkInSeconds}
+              title={`${checkInLabel(checkInSeconds)}. Press to change: while the agent works, the app asks how it is going.`}
+              aria-label={checkInLabel(checkInSeconds)}
+            >
+              <MessageCircleQuestion size={11} />
+              <span className="@max-[30rem]:hidden">{checkInSeconds > 0 ? `${checkInSeconds >= 120 ? '2m' : `${checkInSeconds}s`}` : 'Check-in'}</span>
+            </button>
+          )}
 
           {/* Reasoning effort. Same shape and size as the Think button beside
               it, because it is the same kind of statement about the same
