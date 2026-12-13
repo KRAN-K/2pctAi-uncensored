@@ -31,3 +31,11 @@ Pi's web server, pointing at `http://<16GB-pi>:8650`. Never publish Ollama
 
     pip install fastapi uvicorn google-auth requests pytest httpx
     python3 -m pytest -q tests
+
+## Home AI gateway and free search (same sign-in)
+
+- `GET /v1/ai/models`, `POST /v1/ai/chat/completions` (OpenAI shape, streams):
+  the Pi's Ollama, only for approved Google accounts. Ollama stays private.
+- `GET /v1/search?q=...&n=5`: DuckDuckGo results, no key, no account.
+- Set `OLLAMA_URL` (default `http://host.docker.internal:11434`) in `.env`.
+- Every request carries `Authorization: Bearer <Google ID token>`.

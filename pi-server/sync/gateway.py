@@ -1,0 +1,104 @@
+"""Home AI gateway: the 16 GB Pi's AI and free web search for approved Google
+accounts, behind the same sign-in as sync.
+
+  GET  /v1/ai/models            -> Ollama's model list (OpenAI shape)
+  POST /v1/ai/chat/completions  -> Ollama's OpenAI-compatible chat, streamed
+  GET  /v1/search?q=...         -> DuckDuckGo results (no key, no account)
+
+Ollama itself stays private on the Pi (it has no login). Only this gateway,
+which checks the Google token and the approved-email list, is published.
+"""
+import os
+from typing import AsyncIterator, Callable, Optional
+
+import httpx
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.responses import JSONResponse, StreamingResponse
+
+from auth import User, verify_token
+
+router = APIRouter()
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434").rstrip("/")
+DEFAULT_MODEL = os.environ.get("AI_DEFAULT_MODEL", "huihui_ai/qwen3-abliterated:4b")
+MAX_BODY = 2 * 1024 * 1024
+MAX_SEARCH_RESULTS = 10
+
+# Tests replace these.
+_client_factory: Callable[[], httpx.AsyncClient] = lambda: httpx.AsyncClient(timeout=httpx.Timeout(600, connect=10))
+_search_fn: Optional[Callable[[str, int], list]] = None
+
+
+def _search(q: str, n: int) -> list:
+    if _search_fn is not None:
+        return _search_fn(q, n)
+    from ddgs import DDGS
+
+    return list(DDGS().text(q, max_results=n))
+
+
+@router.get("/v1/ai/models")
+async def models(user: User = Depends(verify_token)):
+    async with _client_factory() as c:
+        try:
+            r = await c.get(f"{OLLAMA_URL}/v1/models")
+        except httpx.HTTPError:
+            raise HTTPException(502, "the AI on the Pi is not answering")
+    return JSONResponse(r.json(), status_code=r.status_code)
+
+
+@router.post("/v1/ai/chat/completions")
+async def chat(request: Request, user: User = Depends(verify_token)):
+    raw = await request.body()
+    if len(raw) > MAX_BODY:
+        raise HTTPException(413, "request too big")
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "bad JSON")
+    if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
+        raise HTTPException(400, "messages required")
+    body.setdefault("model", DEFAULT_MODEL)
+    # Ollama's pull/delete and everything else is not exposed: this route only chats.
+    stream = bool(body.get("stream"))
+    client = _client_factory()
+
+    if not stream:
+        try:
+            r = await client.post(f"{OLLAMA_URL}/v1/chat/completions", json=body)
+        except httpx.HTTPError:
+            raise HTTPException(502, "the AI on the Pi is not answering")
+        finally:
+            await client.aclose()
+        return JSONResponse(r.json(), status_code=r.status_code)
+
+    req = client.build_request("POST", f"{OLLAMA_URL}/v1/chat/completions", json=body)
+    try:
+        upstream = await client.send(req, stream=True)
+    except httpx.HTTPError:
+        await client.aclose()
+        raise HTTPException(502, "the AI on the Pi is not answering")
+
+    async def pipe() -> AsyncIterator[bytes]:
+        try:
+            async for chunk in upstream.aiter_raw():
+                yield chunk
+        finally:
+            await upstream.aclose()
+            await client.aclose()
+
+    return StreamingResponse(pipe(), status_code=upstream.status_code,
+                             media_type=upstream.headers.get("content-type", "text/event-stream"))
+
+
+@router.get("/v1/search")
+def search(q: str = Query(min_length=1, max_length=300), n: int = Query(5, ge=1, le=MAX_SEARCH_RESULTS),
+           user: User = Depends(verify_token)):
+    try:
+        found = _search(q, n)
+    except Exception:
+        raise HTTPException(502, "search is not available right now")
+    return {"query": q, "results": [
+        {"title": str(r.get("title", "")), "url": str(r.get("href") or r.get("url", "")), "snippet": str(r.get("body", ""))}
+        for r in found
+    ]}
