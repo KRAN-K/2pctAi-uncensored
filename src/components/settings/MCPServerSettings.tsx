@@ -6,6 +6,7 @@ import { toolRegistry } from '../../api/mcp'
 import { isHttpServer, type MCPServerConfig, type MCPToolDefinition, type MCPTransport, type ToolArgs } from '../../api/mcp/types'
 import { deleteMcpAuth, hasMcpAuth, loadMcpAuth, parseHeaderLines, saveMcpAuth } from '../../lib/mcp-secrets'
 import { joinArgs, parseArgs } from '../../lib/mcp-args'
+import { NEEDS_LABEL, PLUGIN_CATALOG, type CatalogPlugin } from '../../lib/mcp-catalog'
 import { HINWEIS_TEXT } from '../../lib/hinweis'
 import { forgetMcpSandboxExempt, mcpRoute, setMcpSandboxExempt, staleRouteNote, type McpRouteInfo } from '../../api/mcp/stdio-sandbox'
 // Beide Clients werden unten bewusst dynamisch geladen, damit der Tauri-Import
@@ -158,6 +159,7 @@ export function MCPServerSettings() {
   const [formHeaders, setFormHeaders] = useState('')
   const [forgetAuth, setForgetAuth] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
+  const [pluginNote, setPluginNote] = useState('')
 
   const closeForm = () => {
     setFormName('')
@@ -169,7 +171,19 @@ export function MCPServerSettings() {
     setFormHeaders('')
     setForgetAuth(false)
     setEditingId(null)
+    setPluginNote('')
     setShowAddForm(false)
+  }
+
+  /** Fill the form from a catalog plugin. Nothing runs until Save and Connect. */
+  const pickPlugin = (p: CatalogPlugin) => {
+    setFormName(p.name)
+    setFormTransport(p.transport)
+    setFormUrl(p.url ?? '')
+    setFormCommand(p.command ?? '')
+    setFormArgs(p.args ?? '')
+    setFormToken('')
+    setPluginNote(p.note ?? '')
   }
 
   /**
@@ -493,6 +507,25 @@ export function MCPServerSettings() {
       {/* Add Server Form */}
       {showAddForm ? (
         <div className="space-y-2 p-3 rounded-lg border border-white/10 bg-white/[0.02]">
+          {!editingId && (
+            <select
+              aria-label="Start from a plugin"
+              value=""
+              onChange={(e) => {
+                const p = PLUGIN_CATALOG.find((x) => x.id === e.target.value)
+                if (p) pickPlugin(p)
+              }}
+              className={inputClass}
+            >
+              <option value="">Start from a plugin…</option>
+              {PLUGIN_CATALOG.map((p) => (
+                <option key={p.id} value={p.id}>
+                  {p.name} ({p.needs ? NEEDS_LABEL[p.needs] : 'no setup'}): {p.blurb}
+                </option>
+              ))}
+            </select>
+          )}
+          {pluginNote && <p className="text-[0.6rem] text-gray-400 px-1">{pluginNote}</p>}
           <div className="flex gap-1" role="radiogroup" aria-label="How LU reaches the server">
             {([['stdio', 'Local command'], ['http', 'URL']] as const).map(([value, label]) => (
               <button
