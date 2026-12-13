@@ -28,7 +28,7 @@ export const PLUGIN_CATALOG: CatalogPlugin[] = [
     id: 'github', name: 'GitHub', transport: 'http', needs: 'token',
     blurb: 'Repos, files, issues, pull requests, code search.',
     url: 'https://api.githubcopilot.com/mcp/',
-    note: 'Paste a GitHub fine-grained token in the Token box. Ask for repos by name.',
+    note: 'Paste a GitHub fine-grained token in the Token box. To let it make changes, give the token only the repos you choose, with Contents: Read and write, Pull requests: Read and write, Issues: Read and write. Read-only access to a repo means it can look but not change. Every change still asks you first. Ask for repos by name.',
   },
   {
     id: 'gmail', name: 'Gmail', transport: 'stdio', needs: 'google-login',
