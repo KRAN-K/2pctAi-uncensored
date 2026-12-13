@@ -1314,7 +1314,16 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
             }}
             disabled={!canThink && !thinkLockedOn}
             aria-pressed={(thinkingEnabled && canThink) || thinkLockedOn}
-            className="lu-control"
+            // 2%Ai: on is green, off is red with a line through the word, so
+            // the state reads at a glance. A model that cannot think stays neutral.
+            className={`lu-control ${
+              thinkingIsOn
+                ? '!text-emerald-400 !border-emerald-500/40'
+                : canThink
+                  ? '!text-red-400 !border-red-500/40 line-through'
+                  : ''
+            }`}
+            data-think-state={thinkingIsOn ? 'on' : canThink ? 'off' : 'unavailable'}
             title={
               thinkLockedOn
                 ? 'Thinking is always on for this model'
