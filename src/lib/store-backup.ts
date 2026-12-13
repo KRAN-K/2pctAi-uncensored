@@ -31,6 +31,8 @@ import { isMobile } from './device-kind'
 export const STORE_KEYS = [
   'chat-conversations', 'chat-settings', 'chat-models', 'lu-providers',
   'create-store', 'locally-uncensored-codex',
+  // 2%Ai fork: sidebar projects (stores/projectStore.ts) and quick replies.
+  'locally-uncensored-projects', 'locally-uncensored-quick-replies',
   'locally-uncensored-permissions', 'locally-uncensored-mcp-servers',
   // CA K4: the commands the user allowed per folder (stores/commandRulesStore).
   'locally-uncensored-command-rules',

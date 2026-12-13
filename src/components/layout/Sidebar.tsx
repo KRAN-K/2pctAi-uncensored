@@ -17,6 +17,9 @@ import { CHAT_BASE_SYSTEM_PROMPT } from '../../lib/system-prompt'
 import { backendCall, isTauri } from '../../api/backend'
 import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { openNewCodeSession } from '../../lib/code-session'
+import { SidebarProjects } from './SidebarProjects'
+import { useProjectStore } from '../../stores/projectStore'
+import { newChatInProject, moveChatToProject } from '../../lib/projects'
 import {
   conversationMatches, sameSidebarRows, toSidebarRow, type SidebarRow,
 } from './sidebar-rows'
@@ -68,6 +71,8 @@ export function Sidebar() {
   const getActivePersona = useSettingsStore((s) => s.getActivePersona)
   const personasEnabled = useSettingsStore((s) => s.settings.personasEnabled)
   const chatMode = useCodexStore((s) => s.chatMode)
+  const selectedProjectId = useProjectStore((s) => s.selectedProjectId)
+  const projects = useProjectStore((s) => s.projects)
   const setChatMode = useCodexStore((s) => s.setChatMode)
   const remoteEnabled = useRemoteStore((s) => s.enabled)
   const passcode = useRemoteStore((s) => s.passcode)
@@ -160,8 +165,8 @@ export function Sidebar() {
 
   // Filter conversations by current mode
   const modeConversations = useMemo(
-    () => rows.filter((r) => r.mode === chatMode),
-    [rows, chatMode],
+    () => rows.filter((r) => r.mode === chatMode && (!selectedProjectId || r.projectId === selectedProjectId)),
+    [rows, chatMode, selectedProjectId],
   )
 
   // The corpus scan used to run inside the render body against the RAW query,
@@ -220,6 +225,12 @@ export function Sidebar() {
     // systemPrompt (so toggling personaEnabled later "just works"
     // without re-reading global state), but useChat / useAgentChat
     // only apply it when personaEnabled === true.
+    const openProject = selectedProjectId ? projects.find((p) => p.id === selectedProjectId) : undefined
+    if (openProject) {
+      newChatInProject(openProject, activeModel)
+      setView('chat')
+      return
+    }
     if (chatMode === 'codex') {
       openNewCodeSession(activeModel)
       setView('chat')
@@ -952,6 +963,8 @@ export function Sidebar() {
             </div>
           )}
 
+          {!isRemoteMode && <SidebarProjects />}
+
           {/* Search */}
           <div className="px-2.5 pb-1.25">
             <div className="relative">
@@ -1420,6 +1433,31 @@ export function Sidebar() {
                 <Copy size={15} />
                 <span>Duplicate chat</span>
               </button>
+            )}
+            {!isRemoteMode && projects.length > 0 && (
+              <div role="group" aria-label="Move to project" className="border-t border-gray-200 dark:border-white/[0.06] mt-1.25 pt-1.25">
+                {projects
+                  .filter((p) => p.id !== rows.find((r) => r.id === rowMenu.id)?.projectId)
+                  .map((p) => (
+                    <button
+                      key={p.id}
+                      role="menuitem"
+                      onClick={() => { moveChatToProject(rowMenu.id, p); setRowMenu(null) }}
+                      className="w-full flex items-center gap-2.5 px-3.75 py-[7.5px] text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.06]"
+                    >
+                      <span className="truncate">Move to {p.name}</span>
+                    </button>
+                  ))}
+                {rows.find((r) => r.id === rowMenu.id)?.projectId && (
+                  <button
+                    role="menuitem"
+                    onClick={() => { moveChatToProject(rowMenu.id, null); setRowMenu(null) }}
+                    className="w-full flex items-center gap-2.5 px-3.75 py-[7.5px] text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/[0.06]"
+                  >
+                    <span>Remove from project</span>
+                  </button>
+                )}
+              </div>
             )}
             <button
               role="menuitem"

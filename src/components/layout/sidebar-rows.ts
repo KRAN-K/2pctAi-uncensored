@@ -22,10 +22,12 @@ export interface SidebarRow {
   date: string
   /** Shared with the paired phone ("Continue on phone"). */
   shared: boolean
+  /** The sidebar project (stores/projectStore.ts), if any. */
+  projectId?: string
 }
 
 export function toSidebarRow(c: Conversation): SidebarRow {
-  return { id: c.id, title: c.title, mode: conversationMode(c), date: formatDate(c.updatedAt), shared: !!c.remoteShared }
+  return { id: c.id, title: c.title, mode: conversationMode(c), date: formatDate(c.updatedAt), shared: !!c.remoteShared, projectId: c.projectId }
 }
 
 /** Field-wise equality over two projections. The store selector returns the
@@ -34,7 +36,7 @@ export function sameSidebarRows(a: readonly SidebarRow[], b: readonly SidebarRow
   if (a.length !== b.length) return false
   for (let i = 0; i < a.length; i++) {
     const x = a[i], y = b[i]
-    if (x.id !== y.id || x.title !== y.title || x.mode !== y.mode || x.date !== y.date || x.shared !== y.shared) return false
+    if (x.id !== y.id || x.title !== y.title || x.mode !== y.mode || x.date !== y.date || x.shared !== y.shared || x.projectId !== y.projectId) return false
   }
   return true
 }

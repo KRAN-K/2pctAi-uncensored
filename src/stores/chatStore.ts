@@ -231,6 +231,11 @@ interface ChatState {
   selectGreeting: (conversationId: string, messageId: string, index: number) => void
   deleteConversation: (id: string) => void
   renameConversation: (id: string, title: string) => void
+  /** Put a chat into a sidebar project, or take it out (undefined). */
+  setConversationProject: (id: string, projectId?: string) => void
+  /** Move every chat of a project to another mode (lu <-> codex). Used when
+   *  the project is switched between normal and code base. */
+  setProjectChatsMode: (projectId: string, mode: 'lu' | 'codex') => void
   /** "Continue on phone" on or off for one chat (CHATS-V1.md). */
   setRemoteShared: (id: string, shared: boolean) => void
   /** Mark a message as written on the phone. */
@@ -611,6 +616,22 @@ export const useChatStore = create<ChatState>()(
         set((state) => ({
           conversations: state.conversations.map((c) =>
             c.id === id ? { ...c, title, updatedAt: Date.now() } : c
+          ),
+        })),
+
+      setConversationProject: (id, projectId) =>
+        set((state) => ({
+          conversations: state.conversations.map((c) => {
+            if (c.id !== id) return c
+            const { projectId: _, ...rest } = c
+            return projectId ? { ...rest, projectId } : rest
+          }),
+        })),
+
+      setProjectChatsMode: (projectId, mode) =>
+        set((state) => ({
+          conversations: state.conversations.map((c) =>
+            c.projectId === projectId && c.mode !== 'remote' ? { ...c, mode } : c
           ),
         })),
 
