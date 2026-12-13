@@ -20,3 +20,11 @@ describe('check-in', () => {
     expect(shouldCheckIn({ ...on, queued: 1 })).toBe(false)
   })
 })
+
+import { CHECK_IN_TEXT, KEEP_INFORMED_TEXT } from '../check-in'
+describe('texts', () => {
+  it('ask for what the user needs to know', () => {
+    expect(CHECK_IN_TEXT).toMatch(/finished.*doing now.*next.*problem/)
+    expect(KEEP_INFORMED_TEXT).toMatch(/after each major step/)
+  })
+})

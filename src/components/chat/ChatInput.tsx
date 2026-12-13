@@ -3,7 +3,7 @@ import { QuickRepliesBar } from './QuickRepliesBar'
 import { usePopoverPlatz } from '../../hooks/usePopoverPlatz'
 import { SamplingControls } from './SamplingControls'
 import { Send, Square, Paperclip, X, Brain, Gauge, MessageCircleQuestion, Terminal, Film, Music, AtSign, FileText, Folder, Lock } from 'lucide-react'
-import { CHECK_IN_TEXT, checkInLabel, nextCheckIn, shouldCheckIn } from '../../lib/check-in'
+import { CHECK_IN_TEXT, KEEP_INFORMED_TEXT, checkInLabel, nextCheckIn, shouldCheckIn } from '../../lib/check-in'
 import { useCheckInStore } from '../../stores/checkInStore'
 import { matchAgentCommands, type AgentCommand, type CommandScope } from '../../lib/agent-commands'
 import { VoiceButton, type VoiceButtonHandle } from './VoiceButton'
@@ -657,13 +657,15 @@ export function ChatInput({ onSend, onStop, isGenerating, waitingForLocalLane, p
   queuedRef.current = queuedSteers
   useEffect(() => {
     if (checkInSeconds <= 0 || !isGenerating || !canSteerRun) return
+    // Once per run: ask the agent to keep the user informed on its own.
+    onSteerRef.current?.(KEEP_INFORMED_TEXT)
     const timer = setInterval(() => {
       if (shouldCheckIn({ seconds: checkInSeconds, isGenerating: true, canSteer: !!onSteerRef.current, queued: queuedRef.current })) {
         onSteerRef.current?.(CHECK_IN_TEXT)
       }
     }, checkInSeconds * 1000)
     return () => clearInterval(timer)
-  }, [checkInSeconds, isGenerating, canSteerRun, onSteer])
+  }, [checkInSeconds, isGenerating, canSteerRun])
 
   const handleSend = (field: string = input) => {
     // Enter ends the last word as a space would, so an emoticon there turns.

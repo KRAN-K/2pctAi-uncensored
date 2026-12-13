@@ -6,7 +6,13 @@
 export const CHECK_IN_CHOICES = [0, 30, 60, 120] as const
 export type CheckInSeconds = (typeof CHECK_IN_CHOICES)[number]
 
-export const CHECK_IN_TEXT = "Quick check-in: how's it going? Answer in one short line, then keep working."
+export const CHECK_IN_TEXT =
+  "Quick check-in: how's it going? In at most three short lines say what you finished, what you are doing now, what comes next, and any problem or question for me. Then keep working."
+
+/** Sent once when a run starts with check-ins on: the agent keeps the user
+ *  informed on its own between the timed check-ins. */
+export const KEEP_INFORMED_TEXT =
+  "Keep me informed while you work on this: after each major step, post a one-line update (what you did, what is next). Tell me right away about any problem, anything you changed, and anything you need from me. Keep going without waiting for a reply unless you are blocked."
 
 /** The next choice when the button is pressed: off, 30 s, 60 s, 2 min, off... */
 export function nextCheckIn(current: number): CheckInSeconds {
