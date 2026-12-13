@@ -1,0 +1,16 @@
+# 2%Ai sync server. Data goes on the big drive: /srv/data/sync.
+# Start: cp .env.example .env, fill it in, then: sudo docker compose up -d --build
+services:
+  sync:
+    build: .
+    container_name: sync
+    restart: always
+    ports:
+      - "8650:8650"
+    env_file: .env
+    environment:
+      SYNC_DB: /data/sync.db
+      ALLOWED_EMAILS_FILE: /config/allowed_emails.txt
+    volumes:
+      - /srv/data/sync:/data
+      - ./allowed_emails.txt:/config/allowed_emails.txt:ro

@@ -1,0 +1,33 @@
+# 2%Ai sync server
+
+Keeps chats, projects and a few settings the same on the desktop app, the
+website chat and the Android app, per Google account. Runs on the 16 GB Pi.
+
+- Sign-in: each app sends a Google ID token; the server checks it, checks the
+  client ID, and checks the email is in `allowed_emails.txt` (edit the file to
+  add family, no restart).
+- Data: SQLite at `/srv/data/sync/sync.db`, separate per Google account.
+- Merge: per item the newest edit wins; deletes leave a marker so other
+  devices delete too.
+- Secrets never sync: the apps send only a fixed list of settings, and the
+  server refuses any item with a key name like token/secret/password/apiKey.
+
+## Run
+
+    cd pi-server/sync
+    cp .env.example .env                        # put the Google client IDs in
+    cp allowed_emails.example.txt allowed_emails.txt   # your and family emails
+    sudo mkdir -p /srv/data/sync && sudo chown 10001 /srv/data/sync
+    sudo docker compose up -d --build
+    curl http://localhost:8650/healthz
+
+## Reaching it from outside
+
+Publish only `/v1/*` (for example as `https://2pct.app/sync/`) from the 8 GB
+Pi's web server, pointing at `http://<16GB-pi>:8650`. Never publish Ollama
+(port 11434): it has no login.
+
+## Tests
+
+    pip install fastapi uvicorn google-auth requests pytest httpx
+    python3 -m pytest -q tests

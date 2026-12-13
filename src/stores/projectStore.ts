@@ -24,6 +24,8 @@ export interface Project {
   folder: string
   pinned: boolean
   createdAt: number
+  /** Last edit. Sync uses it: the newest edit of a project wins. */
+  updatedAt: number
 }
 
 interface ProjectState {
@@ -37,6 +39,9 @@ interface ProjectState {
   setKind: (id: string, kind: ProjectKind) => void
   setFolder: (id: string, folder: string) => void
   selectProject: (id: string | null) => void
+  /** Sync: take these projects as they are (insert or replace by id), and
+   *  drop the ids in `removeIds`. Does not touch updatedAt. */
+  applyRemote: (upserts: Project[], removeIds: string[]) => void
 }
 
 function newId(): string {
@@ -61,7 +66,7 @@ export const useProjectStore = create<ProjectState>()(
         const id = newId()
         const clean = name.trim() || 'New project'
         set((s) => ({
-          projects: [...s.projects, { id, name: clean, kind, folder, pinned: false, createdAt: Date.now() }],
+          projects: [...s.projects, { id, name: clean, kind, folder, pinned: false, createdAt: Date.now(), updatedAt: Date.now() }],
         }))
         return id
       },
@@ -69,7 +74,7 @@ export const useProjectStore = create<ProjectState>()(
       renameProject: (id, name) => {
         const clean = name.trim()
         if (!clean) return
-        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, name: clean } : p)) }))
+        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, name: clean, updatedAt: Date.now() } : p)) }))
       },
 
       deleteProject: (id) =>
@@ -79,21 +84,37 @@ export const useProjectStore = create<ProjectState>()(
         })),
 
       togglePin: (id) =>
-        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, pinned: !p.pinned } : p)) })),
+        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, pinned: !p.pinned, updatedAt: Date.now() } : p)) })),
 
       setKind: (id, kind) =>
-        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, kind } : p)) })),
+        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, kind, updatedAt: Date.now() } : p)) })),
 
       setFolder: (id, folder) =>
-        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, folder } : p)) })),
+        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, folder, updatedAt: Date.now() } : p)) })),
 
       selectProject: (id) => set({ selectedProjectId: id }),
+
+      applyRemote: (upserts, removeIds) =>
+        set((s) => {
+          const byId = new Map(s.projects.map((p) => [p.id, p]))
+          for (const p of upserts) byId.set(p.id, p)
+          for (const id of removeIds) byId.delete(id)
+          return {
+            projects: [...byId.values()],
+            selectedProjectId: s.selectedProjectId && byId.has(s.selectedProjectId) ? s.selectedProjectId : null,
+          }
+        }),
     }),
     {
       name: 'locally-uncensored-projects',
       storage: safeJSONStorage(),
       // The selection is not saved: a restart opens on all chats.
       partialize: (s) => ({ projects: s.projects }),
+      // Projects saved before updatedAt existed take their creation time.
+      merge: (persisted, current) => {
+        const saved = (persisted as { projects?: Project[] } | undefined)?.projects ?? []
+        return { ...current, projects: saved.map((p) => ({ ...p, updatedAt: p.updatedAt ?? p.createdAt })) }
+      },
     },
   ),
 )
