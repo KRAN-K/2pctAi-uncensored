@@ -7,6 +7,9 @@ import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest'
 // localStorage, stub navigator for the platform, then fresh-import the store
 // and assert the hydrated appMode — same approach as createStore-migrate.test.
 
+// These tests are about the upstream migration, which has no fork switch.
+vi.mock('../../lib/fork', () => ({ NO_PAID_CLOUD: false }))
+
 const backing = new Map<string, string>()
 const localStorageShim = {
   getItem: (k: string) => backing.get(k) ?? null,

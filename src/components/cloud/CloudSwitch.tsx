@@ -16,8 +16,14 @@ import { reportCloudSwitch } from '../../api/funnel'
 import { cloudPitchLines } from '../../lib/cloud-pitch'
 import { cn } from '../create/ui/cn'
 import { MONOGRAM, MONOGRAM_INVERT } from '../layout/brand'
+import { NO_PAID_CLOUD } from '../../lib/fork'
 
+/** The fork has no paid Cloud (lib/fork.ts): nothing is drawn. */
 export function CloudSwitch() {
+  return NO_PAID_CLOUD ? null : <CloudSwitchInner />
+}
+
+function CloudSwitchInner() {
   const appMode = useSettingsStore((s) => s.settings.appMode)
   const updateSettings = useSettingsStore((s) => s.updateSettings)
   const setCloudGateOpen = useUIStore((s) => s.setCloudGateOpen)

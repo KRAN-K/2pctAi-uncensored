@@ -11,6 +11,7 @@ import { normalizeGpuRoles } from '../lib/gpu-roles'
 import { storedTemperature } from '../lib/sampling'
 // From the leaf, not api/backend: that one imports this store (madge).
 import { isMacOS } from '../lib/device-kind'
+import { NO_PAID_CLOUD } from '../lib/fork'
 
 // v5 (Feature EE v2.5.0): added settings.exclusiveVramMode. The migrate below
 // already merges { ...DEFAULT_SETTINGS, ...persisted.settings }, so bumping the
@@ -190,6 +191,11 @@ export const useSettingsStore = create<SettingsState>()(
       // install gets.
       onRehydrateStorage: () => (state) => {
         if (!state?.settings) return
+        // 2%Ai fork: no paid Cloud (lib/fork.ts). Hints off, Cloud mode off.
+        if (NO_PAID_CLOUD) {
+          state.settings.cloudTeasersEnabled = false
+          state.settings.appMode = 'local'
+        }
         if (!isEffortLevel(String(state.settings.reasoningEffort))) {
           state.settings.reasoningEffort = DEFAULT_SETTINGS.reasoningEffort
         }

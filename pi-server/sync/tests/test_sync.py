@@ -104,7 +104,7 @@ def real_auth(monkeypatch, tmp_path):
     app_module.app.dependency_overrides.clear()
     monkeypatch.setenv("GOOGLE_CLIENT_IDS", "web-id,desktop-id")
     allow = tmp_path / "allowed.txt"
-    allow.write_text("# family\nDoug@Example.com\n")
+    allow.write_text("# family\nDOUG@example.com\n")
     monkeypatch.setenv("ALLOWED_EMAILS_FILE", str(allow))
     monkeypatch.setenv("ALLOWED_EMAILS", "")
     auth._allow_cache.update(mtime=None, emails=set())
@@ -134,7 +134,7 @@ def test_approved_account_gets_in(real_auth, monkeypatch, tmp_path):
 
 
 def test_unlisted_account_is_403(real_auth, monkeypatch, tmp_path):
-    assert call(monkeypatch, tmp_path, claims(email="stranger@gmail.com")).status_code == 403
+    assert call(monkeypatch, tmp_path, claims(email="stranger@example.com")).status_code == 403
 
 
 def test_unverified_email_is_403(real_auth, monkeypatch, tmp_path):
@@ -151,12 +151,12 @@ def test_expired_and_wrong_issuer_are_401(real_auth, monkeypatch, tmp_path):
 
 
 def test_new_email_in_the_file_works_without_restart(real_auth, monkeypatch, tmp_path):
-    assert call(monkeypatch, tmp_path, claims(email="wife@gmail.com")).status_code == 403
+    assert call(monkeypatch, tmp_path, claims(email="wife@example.com")).status_code == 403
     time.sleep(0.01)
-    real_auth.write_text("doug@example.com\nwife@gmail.com\n")
+    real_auth.write_text("doug@example.com\nwife@example.com\n")
     import os
     os.utime(real_auth, (time.time() + 5, time.time() + 5))
-    assert call(monkeypatch, tmp_path, claims(email="wife@gmail.com")).status_code == 200
+    assert call(monkeypatch, tmp_path, claims(email="wife@example.com")).status_code == 200
 
 
 def test_server_without_client_ids_says_503(monkeypatch, tmp_path):
