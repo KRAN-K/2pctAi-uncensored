@@ -18,6 +18,7 @@ import { backendCall, isTauri } from '../../api/backend'
 import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { openNewCodeSession } from '../../lib/code-session'
 import { SidebarProjects } from './SidebarProjects'
+import { SidebarTip } from './SidebarTip'
 import { useProjectStore } from '../../stores/projectStore'
 import { newChatInProject, moveChatToProject } from '../../lib/projects'
 import {
@@ -964,6 +965,7 @@ export function Sidebar() {
           )}
 
           {!isRemoteMode && <SidebarProjects />}
+          {!isRemoteMode && <SidebarTip />}
 
           {/* Search */}
           <div className="px-2.5 pb-1.25">
