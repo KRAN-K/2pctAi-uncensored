@@ -1,6 +1,7 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Search, Trash2, Edit3, Check, X, MessageSquare, Code, Radio, Copy, RefreshCw, Square, Wifi, Globe, QrCode, PanelLeftOpen, PanelLeftClose, Smartphone } from 'lucide-react'
+import { useSearchPanesStore } from '../../stores/searchPanesStore'
 import { useChatStore } from '../../stores/chatStore'
 import { HowItWorks } from '../ui/HowItWorks'
 import { HOWTO } from '../../lib/howto'
@@ -19,6 +20,7 @@ import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { openNewCodeSession } from '../../lib/code-session'
 import { SidebarProjects } from './SidebarProjects'
 import { SidebarTip } from './SidebarTip'
+import { SidebarToolbox } from './SidebarToolbox'
 import { useProjectStore } from '../../stores/projectStore'
 import { newChatInProject, moveChatToProject } from '../../lib/projects'
 import {
@@ -965,6 +967,7 @@ export function Sidebar() {
           )}
 
           {!isRemoteMode && <SidebarProjects />}
+          {!isRemoteMode && <SidebarToolbox />}
           {!isRemoteMode && <SidebarTip />}
 
           {/* Search */}
@@ -1080,6 +1083,15 @@ export function Sidebar() {
                       onClick={() => {
                         setActiveConversation(conv.id)
                         setView('chat')
+                      }}
+                      // With words in the search box a click opens the chat in its
+                      // own window on the right, words painted, instead of leaving
+                      // the page you are on. Capture runs first and stops the
+                      // normal open.
+                      onClickCapture={(e) => {
+                        if (!needle) return
+                        e.stopPropagation()
+                        useSearchPanesStore.getState().open(conv.id, search)
                       }}
                       className="flex items-center gap-[7.5px] min-w-0 w-full text-left cursor-pointer"
                     >

@@ -7,6 +7,7 @@ import { CloudOutageBanner } from './CloudOutageBanner'
 import { RemoteCreateBar } from './RemoteCreateBar'
 import { StorageQuotaToast } from './StorageQuotaToast'
 import { Sidebar } from './Sidebar'
+import { SearchPanes } from '../search/SearchPanes'
 import { ChatView } from '../chat/ChatView'
 import { BackendSelector } from '../onboarding/BackendSelector'
 import { ErrorBoundary } from '../ui/ErrorBoundary'
@@ -1219,6 +1220,7 @@ export function AppShell() {
             {currentView === 'create' && <LazyView load={loadCreateExperimental} fallback={<CreateSkeleton />} />}
             {currentView === 'voice' && <LazyView load={loadVoiceView} fallback={<VoiceSkeleton />} />}
           </main>
+          <SearchPanes />
         </div>
       </div>
 
