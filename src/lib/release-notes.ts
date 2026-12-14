@@ -1059,11 +1059,11 @@ const NOTE_316: ReleaseNote = {
   ],
 }
 
-// 3.1.7 (2%Ai build). Wer von 3.1.6 kommt, sieht vorn die neuen Zeilen,
+// 3.1.8 (2%Ai build). Wer von 3.1.6 kommt, sieht vorn die neuen Zeilen,
 // darunter das Blatt von 3.1.6.
-const NOTE_317: ReleaseNote = {
+const NOTE_318: ReleaseNote = {
   ...NOTE_316,
-  version: '3.1.7',
+  version: '3.1.8',
   headline: 'Search opens chats in their own windows, there is a Toolbox, and updates come from the new release key.',
   lines: [
     {
@@ -1087,7 +1087,7 @@ const NOTE_317: ReleaseNote = {
 }
 
 export const RELEASE_NOTES: ReleaseNote[] = [
-  NOTE_317,
+  NOTE_318,
   NOTE_316,
   NOTE_315,
   NOTE_314,

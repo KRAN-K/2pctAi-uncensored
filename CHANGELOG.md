@@ -2,7 +2,7 @@
 
 All notable changes to Locally Uncensored are documented here.
 
-## [3.1.7] - 2026-12-14
+## [3.1.8] - 2026-12-14
 
 First release of the 2%Ai build, signed with its own update key.
 
