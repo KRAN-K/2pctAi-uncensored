@@ -66,10 +66,18 @@ jobs:
       - name: Collect
         run: |
           mkdir out
-          cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk out/2pctAi-debug.apk
+          cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk out/unsigned-input.apk
+          # Sign by hand with the kept debug key, so every build carries the
+          # same signature no matter what Gradle did on its own.
+          APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
+          "$APKSIGNER" sign --ks ~/.android/debug.keystore --ks-pass pass:android \
+            --key-pass pass:android --ks-key-alias androiddebugkey \
+            --out out/2pctAi-debug.apk out/unsigned-input.apk
+          "$APKSIGNER" verify --print-certs out/2pctAi-debug.apk | grep -i "SHA-256" | head -1
+          rm out/unsigned-input.apk
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
           name: 2pctAi-android-apk
           path: out/2pctAi-debug.apk
-# build 1797213473
+# build 1797215054
