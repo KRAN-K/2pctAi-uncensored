@@ -49,7 +49,7 @@ jobs:
         # It is a debug key only; it is not a release/store key.
         run: |
           mkdir -p ~/.android
-          cp .github/android-debug.keystore ~/.android/debug.keystore
+          cp .github/android-debug.jks ~/.android/debug.keystore
       - run: npm ci
       - name: Build the APK
         env:
@@ -64,4 +64,4 @@ jobs:
         with:
           name: 2pctAi-android-apk
           path: out/2pctAi-debug.apk
-# build 1797213354
+# build 1797213426
