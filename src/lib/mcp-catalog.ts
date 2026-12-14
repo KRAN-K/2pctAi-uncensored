@@ -31,6 +31,12 @@ export const PLUGIN_CATALOG: CatalogPlugin[] = [
     note: 'Paste a GitHub fine-grained token in the Token box. To let it make changes, give the token only the repos you choose, with Contents: Read and write, Pull requests: Read and write, Issues: Read and write. Read-only access to a repo means it can look but not change. Every change still asks you first. Ask for repos by name.',
   },
   {
+    id: 'apktool-studio', name: 'Apktool Studio', transport: 'http', needs: 'token',
+    blurb: 'Lets the chat list your APK projects, search and read files, find usages, edit, checkpoint and rebuild.',
+    url: 'https://your-studio-address/mcp',
+    note: 'Replace the address with your own Studio address and keep /mcp at the end (for example https://your-pi.example.ts.net:8443/mcp). Paste your Studio token in the Token box. The tool\'s own code lives in your apktool-studio repo on GitHub: ask the chat to change it there, then to run studio_update_tool. Every call still asks first.',
+  },
+  {
     id: 'gmail', name: 'Gmail', transport: 'stdio', needs: 'google-login',
     blurb: 'Search, read, draft and send mail, and manage labels.',
     command: 'npx', args: '-y @gongrzhe/server-gmail-autoauth-mcp',
