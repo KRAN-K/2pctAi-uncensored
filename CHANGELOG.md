@@ -2,6 +2,22 @@
 
 All notable changes to Locally Uncensored are documented here.
 
+## [3.1.7] - 2026-12-14
+
+First release of the 2%Ai build, signed with its own update key.
+
+### Added
+- **Search opens chats in their own window.** Words are marked, Next and
+  Previous jump between them, up to three windows at once.
+- **A Toolbox in the sidebar** with Apktool Studio, "Add a tool", and
+  Check for updates and Update Studio buttons.
+- **Apktool Studio as chat tools** through the plugin list (MCP).
+- **Android update check.** Settings, Updates, Check for Android update,
+  then one tap installs the newest build over the old one.
+
+### Changed
+- Updates are checked against the signing key of this fork.
+
 ## [3.1.6] - 2026-12-08
 
 A fix release on top of 3.1.5. LU Cloud keeps its open models: seventeen

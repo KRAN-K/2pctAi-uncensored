@@ -1059,7 +1059,35 @@ const NOTE_316: ReleaseNote = {
   ],
 }
 
+// 3.1.7 (2%Ai build). Wer von 3.1.6 kommt, sieht vorn die neuen Zeilen,
+// darunter das Blatt von 3.1.6.
+const NOTE_317: ReleaseNote = {
+  ...NOTE_316,
+  version: '3.1.7',
+  headline: 'Search opens chats in their own windows, there is a Toolbox, and updates come from the new release key.',
+  lines: [
+    {
+      title: 'Search results open in their own window.',
+      detail: 'Click a result in the sidebar search and the chat opens on the right with your words marked. Next and Previous jump between them. Search again for another word and a second window opens beside it. Up to three at once, each closes on its own.',
+    },
+    {
+      title: 'A Toolbox in the sidebar.',
+      detail: 'Open your own tools from one place. Apktool Studio is the first one, and "Add a tool" takes any address. Studio also works as chat tools through its plugin, and the Toolbox has a Check for updates and an Update Studio button for it.',
+    },
+    {
+      title: 'Updates are signed with your own key.',
+      detail: 'This release is the first signed with the key you made yourself, so the app can check and install later releases from your GitHub with one click.',
+    },
+    {
+      title: 'The Android app checks for its own updates.',
+      detail: 'Settings, Updates, Check for Android update. When a newer build is on GitHub, one tap downloads it and Android installs it over the old one. Your chats stay.',
+    },
+    ...NOTE_316.lines,
+  ],
+}
+
 export const RELEASE_NOTES: ReleaseNote[] = [
+  NOTE_317,
   NOTE_316,
   NOTE_315,
   NOTE_314,
