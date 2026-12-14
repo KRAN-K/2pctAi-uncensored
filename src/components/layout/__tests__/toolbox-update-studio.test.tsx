@@ -46,4 +46,28 @@ describe('Update Studio button', () => {
     fireEvent.click(screen.getByText('Update Studio'))
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/offline/))
   })
+
+  it('checks GitHub without updating, and marks Update when something is new', async () => {
+    getAll.mockReturnValue([{ name: 'studio_check_update' }, { name: 'studio_update_tool' }])
+    execute.mockResolvedValue('UPDATE AVAILABLE: 1 new change(s) on GitHub (Studio is on abc).\n- Shorter file lists')
+    openBox()
+    fireEvent.click(screen.getByText('Check for updates'))
+    await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/UPDATE AVAILABLE/))
+    expect(execute).toHaveBeenCalledWith('studio_check_update', {}, 0)
+    expect(execute).not.toHaveBeenCalledWith('studio_update_tool', {}, 0)
+    expect(screen.getByText('Update Studio').closest('button')!.className).toMatch(/emerald/)
+  })
+  it('tells an old Studio to update once before it can check', () => {
+    getAll.mockReturnValue([{ name: 'studio_update_tool' }])
+    openBox()
+    fireEvent.click(screen.getByText('Check for updates'))
+    expect(screen.getByRole('status').textContent).toMatch(/too old to check/)
+    expect(execute).not.toHaveBeenCalled()
+  })
+  it('says to connect Studio when checking with nothing connected', () => {
+    getAll.mockReturnValue([])
+    openBox()
+    fireEvent.click(screen.getByText('Check for updates'))
+    expect(screen.getByRole('status').textContent).toMatch(/Connect Apktool Studio first/)
+  })
 })
