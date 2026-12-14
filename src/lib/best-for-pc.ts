@@ -50,5 +50,5 @@ export function bestForPc(models: DiscoverModel[], budgetGb: number | null | und
   return [...bestPerFamily.values()]
     .sort((a, b) => b.s - a.s)
     .slice(0, n)
-    .map(({ model, size }) => ({ model, size, why: why(model) }))
+    .map(({ model, size }) => ({ model, sizeGB: size, why: why(model) }))
 }

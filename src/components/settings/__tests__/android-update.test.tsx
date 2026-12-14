@@ -4,7 +4,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, waitFor } from '@testing-library/react'
 
-const openExternal = vi.fn(async () => {})
+const openExternal = vi.fn(async (_url: string) => {})
 vi.mock('../../../api/backend', () => ({ openExternal: (u: string) => openExternal(u) }))
 vi.stubEnv('VITE_LU_BUILD_ID', 'aaaaaaa1111')
 

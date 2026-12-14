@@ -351,7 +351,9 @@ fn menu_bar_template_rgba(rgba: &[u8]) -> Vec<u8> {
     const PLATE_FLOOR: u32 = 48;
     let mut out = Vec::with_capacity(rgba.len());
     for px in rgba.as_chunks::<4>().0 {
-        let brightness = (px[0] as u32 + px[1] as u32 + px[2] as u32) / 3;
+        // The strongest colour channel, not the mean: the 2%Ai logo is red on a
+        // dark plate, and a red averages out to a dim grey that would vanish.
+        let brightness = px[0].max(px[1]).max(px[2]) as u32;
         let alpha = if brightness < PLATE_FLOOR { 0 } else { px[3] as u32 * brightness / 255 };
         out.extend_from_slice(&[0, 0, 0, alpha as u8]);
     }

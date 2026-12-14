@@ -4,7 +4,7 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 
-const openExternal = vi.fn(async () => {})
+const openExternal = vi.fn(async (_url: string) => {})
 vi.mock('../../../api/backend', () => ({ openExternal: (u: string) => openExternal(u) }))
 
 import { SidebarToolbox } from '../SidebarToolbox'

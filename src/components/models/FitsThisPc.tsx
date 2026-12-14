@@ -37,7 +37,7 @@ export function FitsThisPc({ models, budgetGb, gpuGb, ramGb, isInstalled, onGet,
         </span>
       </div>
       <ul className="space-y-1">
-        {picks.map(({ model, size, why }) => {
+        {picks.map(({ model, sizeGB: size, why }) => {
           const have = isInstalled(model)
           return (
             <li key={model.name} className="flex items-center gap-2 t-micro">
