@@ -17,7 +17,7 @@ export const BUILT_IN_TOOLS: BuiltInTool[] = [
     id: 'apktool-studio',
     name: 'Apktool Studio',
     about: 'Decode an APK, edit its files with search and find-usages, rebuild and sign it. Runs on your Pi.',
-    example: 'https://your-pi.example.ts.net:8443/studio',
+    example: 'https://your-pi:8443/studio',
   },
 ]
 

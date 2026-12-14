@@ -12,7 +12,7 @@ describe('toolbox addresses', () => {
   it('ships Apktool Studio without an address baked in', () => {
     const t = BUILT_IN_TOOLS.find((x) => x.id === 'apktool-studio')
     expect(t).toBeTruthy()
-    expect(t!.example).toContain('example')
+    expect(t!.example).toContain('your-pi')
     expect(JSON.stringify(BUILT_IN_TOOLS)).not.toMatch(/tail[0-9a-f]+\.ts\.net/)
   })
 })
