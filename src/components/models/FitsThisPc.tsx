@@ -1,6 +1,7 @@
 import { Cpu, Download, Check } from 'lucide-react'
 import type { DiscoverModel } from '../../api/model-bundles'
 import { bestForPc } from '../../lib/best-for-pc'
+import { modelDisplayLabel } from '../../lib/model-label'
 
 interface Props {
   /** Every text model the page offers on this platform. */
@@ -28,7 +29,7 @@ export function FitsThisPc({ models, budgetGb, gpuGb, ramGb, isInstalled, onGet,
     >
       <div className="flex items-center gap-2">
         <Cpu size={13} className="text-blue-400" aria-hidden />
-        <h3 className="text-[0.75rem] font-medium text-gray-200">Fits this PC</h3>
+        <h3 className="t-control font-medium text-gray-200">Fits this PC</h3>
         <span className="t-micro text-gray-500">
           {gpuGb ? `${Math.round(gpuGb)} GB graphics` : 'no graphics card found'}
           {ramGb ? ` · ${Math.round(ramGb)} GB RAM` : ''}
@@ -39,9 +40,9 @@ export function FitsThisPc({ models, budgetGb, gpuGb, ramGb, isInstalled, onGet,
         {picks.map(({ model, size, why }) => {
           const have = isInstalled(model)
           return (
-            <li key={model.name} className="flex items-center gap-2 text-[0.65rem]">
+            <li key={model.name} className="flex items-center gap-2 t-micro">
               <span className="flex-1 min-w-0">
-                <span className="text-gray-200">{model.name}</span>
+                <span className="text-gray-200">{modelDisplayLabel(models, model.name)}</span>
                 <span className="text-gray-500"> · {size.toFixed(1)} GB · {why}</span>
               </span>
               {have ? (

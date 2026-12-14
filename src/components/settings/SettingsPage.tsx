@@ -76,6 +76,8 @@ import { useReleaseNotesStore } from '../../stores/releaseNotesStore'
 import { releaseNoteFor } from '../../lib/release-notes'
 import { timeAgo } from '../../lib/time-ago'
 import { backendCall, isTauri, isMacOS, isWindows, openExternal } from '../../api/backend'
+import { isAndroid } from '../../lib/device-kind'
+import { AndroidUpdate } from './AndroidUpdate'
 import { comfyPathPlaceholder } from '../../lib/comfy-path-placeholder'
 import { troubleshootHinweis, type TroubleshootHinweis } from './troubleshoot-message'
 import { isMlxImageHost } from '../../api/mlx-image'
@@ -2964,6 +2966,8 @@ export function UpdateSection() {
             className="mt-0.5 accent-emerald-500"
           />
         </label>
+
+        {isAndroid() && <AndroidUpdate />}
 
         {/* Manual check */}
         <button

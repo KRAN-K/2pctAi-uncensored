@@ -12,7 +12,7 @@ on:
     paths: ['.github/workflows/android-apk.yml']
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   apk:
@@ -62,6 +62,7 @@ jobs:
       - name: Build the APK
         env:
           VITE_LU_BUILD_TARGET: mobile
+          VITE_LU_BUILD_ID: ${{ github.sha }}
         run: npx tauri android build --apk --ci --debug --target aarch64
       - name: Collect
         run: |
@@ -80,4 +81,14 @@ jobs:
         with:
           name: 2pctAi-android-apk
           path: out/2pctAi-debug.apk
+      - name: Publish as the rolling android-latest release
+        # The app's "Check for Android update" reads this release.
+        if: github.ref == 'refs/heads/my-build'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view android-latest >/dev/null 2>&1 || \
+            gh release create android-latest --prerelease --title "Android latest" --notes "build: ${GITHUB_SHA}"
+          gh release upload android-latest out/2pctAi-debug.apk --clobber
+          gh release edit android-latest --prerelease --notes "build: ${GITHUB_SHA}"
 # build 1797215054

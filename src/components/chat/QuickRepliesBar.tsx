@@ -119,7 +119,7 @@ function QuickRepliesManager({ onClose }: { onClose: () => void }) {
       data-testid="quick-replies-manager"
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
-      <div className="max-h-[85vh] w-full max-w-2xl overflow-auto rounded-xl border border-gray-200 bg-white p-4 shadow-xl dark:border-white/15 dark:bg-[#1c1c1f]">
+      <div className="max-h-[85vh] w-full max-w-2xl overflow-auto rounded-xl lu-elevated p-4">
         <div className="mb-3 flex items-center justify-between">
           <h2 className="font-semibold text-gray-900 dark:text-gray-100">Quick replies</h2>
           <button type="button" className={CHIP} aria-label="Close" onClick={onClose}><X size={14} aria-hidden /></button>

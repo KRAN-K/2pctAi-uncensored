@@ -39,12 +39,12 @@ export function SearchPane({ pane }: { pane: Pane }) {
     >
       <header className="flex items-center gap-2 px-3 py-2 border-b border-black/10 dark:border-white/10">
         <div className="min-w-0 flex-1">
-          <p className="truncate text-[13px] font-medium text-gray-800 dark:text-gray-100">{conv?.title ?? 'Chat was deleted'}</p>
-          <p className="truncate text-[11px] text-gray-500">
+          <p className="truncate t-control font-medium text-gray-800 dark:text-gray-100">{conv?.title ?? 'Chat was deleted'}</p>
+          <p className="truncate t-micro text-gray-500">
             Searching: <span className="text-sky-500">{pane.term}</span>
           </p>
         </div>
-        <span data-testid="search-pane-count" className="text-[11px] tabular-nums text-gray-500 shrink-0">
+        <span data-testid="search-pane-count" className="t-micro tabular-nums text-gray-500 shrink-0">
           {total === 0 ? '0 found' : `${shown + 1} of ${total}`}
         </span>
         <button
@@ -80,8 +80,8 @@ export function SearchPane({ pane }: { pane: Pane }) {
       <div ref={bodyRef} className="flex-1 overflow-y-auto px-3 py-2 space-y-3">
         {rows.map((r) => (
           <div key={r.id}>
-            <p className="text-[10px] uppercase tracking-wide text-gray-500 mb-0.5">{r.role === 'user' ? 'You' : r.role}</p>
-            <p className="whitespace-pre-wrap break-words text-[13px] text-gray-800 dark:text-gray-200">
+            <p className="t-micro uppercase tracking-wide text-gray-500 mb-0.5">{r.role === 'user' ? 'You' : r.role}</p>
+            <p className="whitespace-pre-wrap break-words t-control text-gray-800 dark:text-gray-200">
               {r.pieces.map((p, i) =>
                 p.hit === undefined ? (
                   <span key={i}>{p.text}</span>
@@ -99,7 +99,7 @@ export function SearchPane({ pane }: { pane: Pane }) {
             </p>
           </div>
         ))}
-        {!conv && <p className="text-[13px] text-gray-500">This chat is gone. Close this window.</p>}
+        {!conv && <p className="t-control text-gray-500">This chat is gone. Close this window.</p>}
       </div>
     </section>
   )

@@ -45,12 +45,12 @@ export function SidebarProjects() {
   return (
     <div className="px-2.5 pb-1.25" aria-label="Projects">
       <div className="flex items-center justify-between px-1.25 pb-1.25">
-        <span className="text-[10px] font-medium tracking-wide uppercase text-gray-500">Projects</span>
+        <span className="t-micro font-medium tracking-wide uppercase text-gray-500">Projects</span>
         <button
           onClick={() => { setAdding(true); setName('') }}
           title="New project"
           aria-label="New project"
-          className="p-1.25 rounded-[5px] text-gray-500 hover:text-gray-300 hover:bg-white/5"
+          className="p-1.25 rounded-md text-gray-500 hover:text-gray-300 hover:bg-white/5"
         >
           <Plus size={12} />
         </button>
@@ -64,7 +64,7 @@ export function SidebarProjects() {
             placeholder="Project name"
             onChange={(e) => setName(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') finishAdd(); if (e.key === 'Escape') { setAdding(false); setName('') } }}
-            className="flex-1 min-w-0 bg-white/5 rounded-[5px] px-1.25 py-[2.5px] text-[13px] text-white focus:outline-none"
+            className="flex-1 min-w-0 bg-white/5 rounded-md px-1.25 py-[2.5px] t-control text-white focus:outline-none"
           />
           <button onClick={finishAdd} aria-label="Create project" className="text-green-400"><Check size={14} /></button>
           <button onClick={() => { setAdding(false); setName('') }} aria-label="Cancel" className="text-gray-500"><X size={14} /></button>
@@ -74,7 +74,7 @@ export function SidebarProjects() {
       {selectedId && (
         <button
           onClick={() => openProject(null)}
-          className="w-full text-left px-2.5 py-[5px] rounded-[5px] text-[12px] text-gray-500 hover:text-gray-300 hover:bg-white/5"
+          className="w-full text-left px-2.5 py-[5px] rounded-md t-micro text-gray-500 hover:text-gray-300 hover:bg-white/5"
         >
           Show all chats
         </button>
@@ -93,31 +93,31 @@ export function SidebarProjects() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     onKeyDown={(e) => { if (e.key === 'Enter') finishRename(p); if (e.key === 'Escape') setEditingId(null) }}
-                    className="flex-1 min-w-0 bg-white/5 rounded-[5px] px-1.25 py-[2.5px] text-[13px] text-white focus:outline-none"
+                    className="flex-1 min-w-0 bg-white/5 rounded-md px-1.25 py-[2.5px] t-control text-white focus:outline-none"
                   />
                   <button onClick={() => finishRename(p)} aria-label="Save name" className="text-green-400"><Check size={14} /></button>
                   <button onClick={() => setEditingId(null)} aria-label="Cancel" className="text-gray-500"><X size={14} /></button>
                 </div>
               ) : (
                 <div
-                  className={`flex items-center gap-1.25 rounded-[5px] pr-1.25 ${active ? 'bg-gray-200 dark:bg-white/10' : 'hover:bg-gray-100 dark:hover:bg-white/5'}`}
+                  className={`flex items-center gap-1.25 rounded-md pr-1.25 ${active ? 'bg-gray-200 dark:bg-white/10' : 'hover:bg-gray-100 dark:hover:bg-white/5'}`}
                 >
                   <button
                     onClick={() => openProject(p)}
                     aria-pressed={active}
                     title={p.kind === 'codebase' ? `${p.name} (code base)` : p.name}
-                    className="flex items-center gap-[7.5px] flex-1 min-w-0 px-2.5 py-[6px] text-left text-[13px] text-gray-700 dark:text-gray-300"
+                    className="flex items-center gap-[7.5px] flex-1 min-w-0 px-2.5 py-[6px] text-left t-control text-gray-700 dark:text-gray-300"
                   >
                     <Icon size={13} className="shrink-0 text-gray-500" />
                     <span className="truncate flex-1 min-w-0">{p.name}</span>
-                    <span className="text-[10px] text-gray-600 shrink-0">{countOf(p.id)}</span>
+                    <span className="t-micro text-gray-600 shrink-0">{countOf(p.id)}</span>
                   </button>
                   <button
                     onClick={() => togglePin(p.id)}
                     title={p.pinned ? 'Unpin project' : 'Pin project'}
                     aria-label={p.pinned ? `Unpin ${p.name}` : `Pin ${p.name}`}
                     aria-pressed={p.pinned}
-                    className={`p-1.25 rounded-[5px] ${p.pinned ? 'text-blue-400' : 'text-gray-600 opacity-0 group-hover:opacity-100 focus:opacity-100'} hover:text-blue-300`}
+                    className={`p-1.25 rounded-md ${p.pinned ? 'text-blue-400' : 'text-gray-600 opacity-0 group-hover:opacity-100 focus:opacity-100'} hover:text-blue-300`}
                   >
                     {p.pinned ? <Pin size={12} /> : <PinOff size={12} />}
                   </button>
@@ -126,7 +126,7 @@ export function SidebarProjects() {
                     title="Project actions"
                     aria-label={`Actions for ${p.name}`}
                     aria-expanded={menuId === p.id}
-                    className="p-1.25 rounded-[5px] text-gray-600 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-gray-300 text-[13px] leading-none"
+                    className="p-1.25 rounded-md text-gray-600 opacity-0 group-hover:opacity-100 focus:opacity-100 hover:text-gray-300 t-control leading-none"
                   >
                     ⋯
                   </button>
@@ -134,7 +134,7 @@ export function SidebarProjects() {
               )}
 
               {menuId === p.id && (
-                <div role="menu" aria-label={`Actions for ${p.name}`} className="ml-2.5 my-1 py-1.25 rounded-[8px] lu-elevated text-[13px]">
+                <div role="menu" aria-label={`Actions for ${p.name}`} className="ml-2.5 my-1 py-1.25 rounded-[8px] lu-elevated t-control">
                   <button
                     role="menuitem"
                     onClick={() => { switchProjectKind(p, p.kind === 'codebase' ? 'normal' : 'codebase'); setMenuId(null) }}

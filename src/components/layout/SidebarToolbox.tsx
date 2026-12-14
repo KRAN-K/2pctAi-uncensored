@@ -97,9 +97,9 @@ export function SidebarToolbox() {
     }
   }
 
-  const row = 'flex items-center gap-1.5 px-1.5 py-1 rounded-[5px] text-[12px] text-gray-400'
+  const row = 'flex items-center gap-1.5 px-1.5 py-1 rounded-md t-micro text-gray-400'
   const icon = 'p-1 rounded text-gray-500 hover:text-gray-200 hover:bg-white/5'
-  const input = 'w-full bg-transparent border border-white/10 rounded px-1.5 py-1 text-[12px] text-gray-200 outline-none focus:border-white/30'
+  const input = 'w-full bg-transparent border border-white/10 rounded px-1.5 py-1 t-micro text-gray-200 outline-none focus:border-white/30'
 
   return (
     <div className="px-2.5 pb-1.25" aria-label="Toolbox">
@@ -107,7 +107,7 @@ export function SidebarToolbox() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center gap-1 px-1.25 pb-1.25 text-[10px] font-medium tracking-wide uppercase text-gray-500 hover:text-gray-300"
+        className="flex w-full items-center gap-1 px-1.25 pb-1.25 t-micro font-medium tracking-wide uppercase text-gray-500 hover:text-gray-300"
       >
         {open ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
         <Wrench size={11} />
@@ -147,7 +147,7 @@ export function SidebarToolbox() {
                         type="button"
                         onClick={() => { void checkStudio() }}
                         aria-busy={updating}
-                        className="flex items-center gap-1.5 text-[11px] text-gray-400 hover:text-gray-100"
+                        className="flex items-center gap-1.5 t-micro text-gray-400 hover:text-gray-100"
                       >
                         <Search size={11} /> Check for updates
                       </button>
@@ -155,12 +155,12 @@ export function SidebarToolbox() {
                         type="button"
                         onClick={() => { void updateStudio() }}
                         aria-busy={updating}
-                        className={`flex items-center gap-1.5 text-[11px] hover:text-gray-100 ${hasUpdate ? 'text-emerald-400' : 'text-gray-400'}`}
+                        className={`flex items-center gap-1.5 t-micro hover:text-gray-100 ${hasUpdate ? 'text-emerald-400' : 'text-gray-400'}`}
                       >
                         <RefreshCw size={11} className={updating ? 'animate-spin' : ''} /> Update Studio
                       </button>
                     </div>
-                    {updateNote && <p role="status" className="mt-0.5 text-[11px] text-gray-500 break-words">{updateNote}</p>}
+                    {updateNote && <p role="status" className="mt-0.5 t-micro text-gray-500 break-words">{updateNote}</p>}
                   </div>
                 )}
                 {editing === t.id && (
@@ -174,8 +174,8 @@ export function SidebarToolbox() {
                       onKeyDown={(e) => { if (e.key === 'Enter') saveBuiltIn(t.id); if (e.key === 'Escape') setEditing(null) }}
                       className={input}
                     />
-                    {bad && <p className="text-[11px] text-red-400">That is not a web address (https://…).</p>}
-                    <div className="flex gap-2 text-[11px]">
+                    {bad && <p className="t-micro text-red-400">That is not a web address (https://…).</p>}
+                    <div className="flex gap-2 t-micro">
                       <button type="button" onClick={() => saveBuiltIn(t.id)} className="text-emerald-400">Save</button>
                       <button type="button" onClick={() => setEditing(null)} className="text-gray-500">Cancel</button>
                     </div>
@@ -207,8 +207,8 @@ export function SidebarToolbox() {
                 onKeyDown={(e) => { if (e.key === 'Enter') saveCustom() }}
                 className={input}
               />
-              {bad && <p className="text-[11px] text-red-400">Needs a name and a web address (https://…).</p>}
-              <div className="flex gap-2 text-[11px]">
+              {bad && <p className="t-micro text-red-400">Needs a name and a web address (https://…).</p>}
+              <div className="flex gap-2 t-micro">
                 <button type="button" onClick={saveCustom} className="text-emerald-400">Add</button>
                 <button type="button" onClick={() => { setAdding(false); setBad(false) }} className="text-gray-500">Cancel</button>
               </div>
