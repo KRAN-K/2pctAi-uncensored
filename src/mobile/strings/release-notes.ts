@@ -99,6 +99,12 @@ const ITEMS_315: readonly NoteItem[] = [
 ]
 
 export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
+  // 3.1.8 (2%Ai build): the phone gets Settings, Updates, Check for Android
+  // update; the 3.1.5 page stays for whoever skipped it.
+  note('3.1.8', 'The Android app can check for its own updates.', [
+    'Settings, Updates, Check for Android update. When a newer build is on GitHub, one tap downloads it and Android installs it over the old one. Your chats stay.',
+    ...ITEMS_315,
+  ]),
   // 3.1.6 (fix release): nothing in it reaches the phone. The phone package
   // still carries 3.1.6, so the 3.1.5 page stays for whoever skipped it.
   note('3.1.6', 'Pick the LoRAs of your computer in Create.', ITEMS_315),

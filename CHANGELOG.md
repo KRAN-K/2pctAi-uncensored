@@ -4,7 +4,9 @@ All notable changes to Locally Uncensored are documented here.
 
 ## [3.1.8] - 2026-12-14
 
-First release of the 2%Ai build, signed with its own update key.
+First release of the 2%Ai build, signed with its own update key. LU Cloud
+keeps its open models: seventeen video models and eight image models in the
+cloud catalogue.
 
 ### Added
 - **Search opens chats in their own window.** Words are marked, Next and

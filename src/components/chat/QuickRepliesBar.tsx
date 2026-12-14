@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { Settings, ChevronDown, ChevronUp, Send, Plus, Trash2, ArrowUp, ArrowDown, X, Zap } from 'lucide-react'
 import { useQuickRepliesStore } from '../../stores/quickRepliesStore'
 import { exportQuickReplies, parseQuickRepliesJson, MAX_QUICK_REPLIES } from '../../lib/quick-replies'
@@ -99,6 +100,7 @@ function QuickRepliesManager({ onClose }: { onClose: () => void }) {
   const [json, setJson] = useState('')
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null)
   const fileRef = useRef<HTMLInputElement>(null)
+  useDismissOnEscape(true, onClose)
 
   const applyJson = (text: string) => {
     try {

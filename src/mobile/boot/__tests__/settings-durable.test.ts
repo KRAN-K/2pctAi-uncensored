@@ -119,6 +119,9 @@ describe('which keys are kept', () => {
       'LU-create-orders': 'the orders of Create in chat, which is locked on the phone until it has the order card',
       'lu-mobile-switched-under-answer': 'a note per answer; lost, the chat says "interrupted" instead of "you switched models"',
       'lu-mobile-settings-stamp': 'the stamp of this copy itself; in the native backup it dates the settings there (L5)',
+      'locally-uncensored-projects': 'desktop only: the Projects block of the desktop sidebar, which the phone does not have',
+      'locally-uncensored-quick-replies': 'desktop only: the quick replies bar above the desktop prompt, which the phone does not have',
+      'locally-uncensored-toolbox': 'desktop only: the sidebar Toolbox addresses, which the phone does not have',
       'lu-chats-deleted': 'chats deleted on purpose (C46); lost, the restore hint offers them once and Not now keeps it away',
       'lu-chat-rescue-hint-dismissed': 'the chats the restore hint was dismissed for (A26); lost, the hint shows once more and Not now keeps it away',
     }
