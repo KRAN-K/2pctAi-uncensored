@@ -42,6 +42,14 @@ jobs:
           echo "NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_ROOT=$ANDROID_HOME/ndk/$NDK_VERSION" >> "$GITHUB_ENV"
+      - name: Sign with the same debug key every time
+        # A fresh runner makes a NEW debug key on each build, and Android
+        # refuses to update an app signed with a different key (you had to
+        # uninstall first). This one fixed debug key keeps updates working.
+        # It is a debug key only; it is not a release/store key.
+        run: |
+          mkdir -p ~/.android
+          cp .github/android-debug.keystore ~/.android/debug.keystore
       - run: npm ci
       - name: Build the APK
         env:
@@ -56,4 +64,4 @@ jobs:
         with:
           name: 2pctAi-android-apk
           path: out/2pctAi-debug.apk
-# build 1797202421
+# build 1797213354
