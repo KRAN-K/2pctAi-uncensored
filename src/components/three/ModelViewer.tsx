@@ -35,7 +35,7 @@ export const VIEWER_TEXT = {
   saveFailed: 'This format could not be made from this model. The GLB download still works.',
   // Only a server that says the file is gone may say "expired" (C3D 3.1.4).
   gone: 'This model is no longer stored. It may have expired.',
-  signedOut: 'Sign in to LU Cloud again to open this model.',
+  signedOut: 'Sign in to 2%Ai Cloud again to open this model.',
   unreachable: 'The model could not be fetched right now.',
   tryAgain: 'Try again',
   showFailed: 'This model could not be shown. You can still download it.',

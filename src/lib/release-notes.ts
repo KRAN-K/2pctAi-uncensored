@@ -1086,7 +1086,26 @@ const NOTE_319: ReleaseNote = {
   ],
 }
 
+// 3.1.12: the update button and the name.
+const NOTE_3112: ReleaseNote = {
+  ...NOTE_319,
+  version: '3.1.12',
+  headline: 'A Check for updates button at the top, and the app says 2%Ai on its main screens.',
+  lines: [
+    {
+      title: 'Check for updates, at the top next to Settings.',
+      detail: 'It shows the version you have. Red letters mean you are up to date, green letters mean a newer release is waiting. A click checks right now.',
+    },
+    {
+      title: 'The main screens call the app 2%Ai.',
+      detail: 'Texts that said LU now say 2%Ai, for example the line on an empty chat.',
+    },
+    ...NOTE_319.lines,
+  ],
+}
+
 export const RELEASE_NOTES: ReleaseNote[] = [
+  NOTE_3112,
   NOTE_319,
   NOTE_316,
   NOTE_315,

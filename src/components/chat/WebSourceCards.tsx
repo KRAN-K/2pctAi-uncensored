@@ -77,10 +77,10 @@ export function WebUrlAsk({ req }: { req: WebUrlRequest }) {
  *  comes from Rust's look at the element, never from the model's words. */
 function BrowserActionAsk({ req, answer }: { req: WebUrlRequest; answer: (id: string, allow: boolean) => void }) {
   return (
-    <div role="group" aria-label="Allow an action in the LU browser" data-testid="browser-act-ask" className={`${box} px-3 py-2.5`}>
+    <div role="group" aria-label="Allow an action in the 2%Ai browser" data-testid="browser-act-ask" className={`${box} px-3 py-2.5`}>
       <div className="flex items-center gap-1.5">
         <AppWindow size={13} className="shrink-0 text-gray-500 dark:text-gray-400" />
-        <p className="t-body font-medium text-gray-900 dark:text-gray-100">Do this in the LU browser?</p>
+        <p className="t-body font-medium text-gray-900 dark:text-gray-100">Do this in the 2%Ai browser?</p>
       </div>
       <p className="mt-1 t-body break-words text-gray-900 dark:text-gray-100" data-testid="browser-act-ask-what">{req.url}</p>
       {req.host && <p className="mt-0.5 t-micro text-gray-600 dark:text-gray-400">on {req.host}</p>}

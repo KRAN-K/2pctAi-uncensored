@@ -80,7 +80,7 @@ describe('every speaker gets its own model loaded', () => {
 describe('the composer hint tells the truth about local line-ups', () => {
   it('names the reload when two or more speakers share the engine', () => {
     expect(groupCostHintText(2, 2)).toBe(
-      '1 round = 2 answers = 2x the cost, and the LU Engine reloads between local speakers',
+      '1 round = 2 answers = 2x the cost, and the 2%Ai Engine reloads between local speakers',
     )
   })
 

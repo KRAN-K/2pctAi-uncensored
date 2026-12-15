@@ -168,7 +168,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
     if (useBuiltinPath) {
       destDir = await luEngineDownloadDir()
       if (!destDir) {
-        setDownloadError('Could not create the LU Engine model folder. Check app permissions and retry.')
+        setDownloadError('Could not create the 2%Ai Engine model folder. Check app permissions and retry.')
         return
       }
     } else if (!useOllamaPath) {
@@ -271,10 +271,10 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
           // together here, and the downloaded model is the one the chat uses.
           try {
             const found = await activateBuiltinModel(builtinModelNameFromPath(model.filename))
-            if (!found) setDownloadError(`Model downloaded, but the LU Engine did not find ${model.filename} in its model folder.`)
+            if (!found) setDownloadError(`Model downloaded, but the 2%Ai Engine did not find ${model.filename} in its model folder.`)
             else { setActiveModel(bundledPickerIdForFile(model.filename)); builtinPulledThisRun.push(name) }
           } catch (e) {
-            setDownloadError(`Model downloaded, but the LU Engine failed to start: ${e instanceof Error ? e.message : String(e)}`)
+            setDownloadError(`Model downloaded, but the 2%Ai Engine failed to start: ${e instanceof Error ? e.message : String(e)}`)
           }
         } else {
           // LM Studio etc.: nest under <user>/<repo>/ so the scanner finds
@@ -509,7 +509,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
         </h2>
         <p className={`text-[0.7rem] ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
           {hatEigeneModelle
-            ? 'Choose the model LU should open with. You can switch anytime from the picker next to the message box.'
+            ? 'Choose the model 2%Ai should open with. You can switch anytime from the picker next to the message box.'
             : 'One small model to get you running. You can browse and install more from the Models tab once you\'re in.'}
         </p>
       </div>

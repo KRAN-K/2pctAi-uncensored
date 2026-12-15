@@ -134,7 +134,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
               await backendCall('set_comfyui_path', { path: only.path })
             } catch (e) {
               comfyDo({ type: 'warn', error: withDetail(
-                `LU found ComfyUI at ${only.path} but could not save that location. Starting it may not work; set the path by hand below.`,
+                `2%Ai found ComfyUI at ${only.path} but could not save that location. Starting it may not work; set the path by hand below.`,
                 e,
               ) })
             }
@@ -194,7 +194,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
       await backendCall('set_comfyui_path', { path: choice.path })
     } catch (e) {
       comfyDo({ type: 'warn', error: withDetail(
-        `Could not switch ComfyUI to ${choice.path}. LU will keep using the location it had — try the pick again, or enter the path by hand below.`,
+        `Could not switch ComfyUI to ${choice.path}. 2%Ai will keep using the location it had — try the pick again, or enter the path by hand below.`,
         e,
       ) })
       return
@@ -345,7 +345,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
       )}
 
       {/* Bug #3: multi-install picker. When the scan found more than
-          one ComfyUI directory, LU asks the user explicitly rather
+          one ComfyUI directory, 2%Ai asks the user explicitly rather
           than guessing. Each option shows whether it's complete and
           whether it ships its own python_embeded — both matter for
           start_comfyui's launcher decision. */}
@@ -361,7 +361,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
               Multiple ComfyUI installs detected
             </p>
             <Hinweis>
-              Pick the one you want LU to use. We'll remember your choice, and you can change it later in Settings → ComfyUI.
+              Pick the one you want 2%Ai to use. We'll remember your choice, and you can change it later in Settings → ComfyUI.
             </Hinweis>
           </div>
           <div className="space-y-1.5 max-h-44 overflow-y-auto">
@@ -583,7 +583,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
                     await backendCall('cancel_comfyui_install')
                   } catch (e) {
                     comfyDo({ type: 'warn', error: withDetail(
-                      'The install could not be cancelled and is still running. Try Cancel once more; if it keeps going, closing LU stops the download.',
+                      'The install could not be cancelled and is still running. Try Cancel once more; if it keeps going, closing 2%Ai stops the download.',
                       e,
                     ) })
                   }

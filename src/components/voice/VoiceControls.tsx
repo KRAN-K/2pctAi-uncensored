@@ -19,7 +19,7 @@ import type { VoiceWorkScope } from '../../lib/voice/work-scope'
 import type { AgentWorkspace } from '../../types/agent-workspace'
 
 /** The honest reason the middle choice cannot be picked. */
-export const SANDBOX_REASON = 'Not available yet. LU cannot run commands in an isolated environment, so it does not offer one.'
+export const SANDBOX_REASON = 'Not available yet. 2%Ai cannot run commands in an isolated environment, so it does not offer one.'
 
 function folderName(path: string | undefined): string {
   if (!path) return 'folder'
@@ -275,14 +275,14 @@ export function VoiceControls({ onOpenSettings }: Props) {
           <ul className="list-disc pl-5 space-y-1">
             <li>Files can be read and changed in any folder you can open yourself. System folders and the folders that hold keys and passwords stay closed.</li>
             <li>Commands run in any folder, with the permissions you set under Agent Permissions.</li>
-            <li>The screen can be used: LU looks at it, clicks and types. Computer control is switched on for this. <BetaMark feature="computer-control" /></li>
+            <li>The screen can be used: 2%Ai looks at it, clicks and types. Computer control is switched on for this. <BetaMark feature="computer-control" /></li>
           </ul>
           <p>
-            What protects you stays as it is: LU asks before it uses an app for the first time, asks before anything that sends,
+            What protects you stays as it is: 2%Ai asks before it uses an app for the first time, asks before anything that sends,
             buys or deletes, never types into a password field, keeps away from the blocked apps, and Stop ends everything at once.
           </p>
           <p className="t-micro text-gray-500 dark:text-gray-400">
-            Your system asks once more in a window of its own when a voice session first takes this level after LU was started.
+            Your system asks once more in a window of its own when a voice session first takes this level after 2%Ai was started.
           </p>
         </div>
         <ModalActions>

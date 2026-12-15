@@ -17,7 +17,7 @@ const btnNo = 'flex items-center gap-1 px-2.5 py-1 rounded t-micro font-medium t
 const LIGHT_LABEL: Record<Light, string> = { green: 'Green', yellow: 'Review', red: 'Red' }
 const LIGHT_DOT: Record<Light, string> = { green: 'bg-emerald-500', yellow: 'border-2 border-gray-500 dark:border-gray-400', red: 'bg-red-500' }
 const CLS_LABEL: Record<NodeClass, string> = {
-  core: 'ComfyUI core', installed: 'already installed', 'lu-pack': 'LU installs (pinned list)',
+  core: 'ComfyUI core', installed: 'already installed', 'lu-pack': '2%Ai installs (pinned list)',
   registry: 'you install yourself', unknown: 'unknown', api: 'online API', danger: 'risky',
 }
 
@@ -48,13 +48,13 @@ export function WorkflowReportView({ report }: { report: InspectReport }) {
           <ul className="mt-0.5 space-y-0.5" data-testid="workflow-card-packs">
             {report.installPacks.map((p) => (
               <li key={p.key} className="flex items-center gap-1"><Puzzle size={11} className="shrink-0 text-gray-500 dark:text-gray-400" />
-                Installs {p.name} from LU's list{p.commit ? `, commit ${p.commit.slice(0, 8)}` : ''}. Runs its own code in ComfyUI.
+                Installs {p.name} from 2%Ai's list{p.commit ? `, commit ${p.commit.slice(0, 8)}` : ''}. Runs its own code in ComfyUI.
               </li>
             ))}
           </ul>
         )}
         {report.userPacks.length > 0 && (
-          <p className="mt-0.5 text-gray-600 dark:text-gray-400">Not installed by LU: {report.userPacks.map((p) => p.pack).join(', ')}. Install them yourself in Settings, ComfyUI node packs.</p>
+          <p className="mt-0.5 text-gray-600 dark:text-gray-400">Not installed by 2%Ai: {report.userPacks.map((p) => p.pack).join(', ')}. Install them yourself in Settings, ComfyUI node packs.</p>
         )}
       </Section>
       {report.models.length > 0 && (

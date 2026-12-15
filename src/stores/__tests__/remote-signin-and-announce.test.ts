@@ -125,8 +125,8 @@ describe('Sign this phone in', () => {
   })
 
   it('the question names the account', () => {
-    expect(signinQuestion('name@example.com')).toBe('Sign this phone in to your LU account (name@example.com)?')
-    expect(signinQuestion(undefined)).toBe('Sign this phone in to your LU account (your account)?')
+    expect(signinQuestion('name@example.com')).toBe('Sign this phone in to your 2%Ai account (name@example.com)?')
+    expect(signinQuestion(undefined)).toBe('Sign this phone in to your 2%Ai account (your account)?')
   })
 
   it('a question from the desktop is read field by field', () => {

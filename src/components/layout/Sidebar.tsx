@@ -883,7 +883,7 @@ export function Sidebar() {
                 </button>
                 {showAppQr && (
                   <p className="t-micro text-gray-500 text-center leading-snug">
-                    Scan with the LU app. You confirm the phone here.
+                    Scan with the 2%Ai app. You confirm the phone here.
                   </p>
                 )}
                 </>
@@ -1289,7 +1289,7 @@ export function Sidebar() {
                 conv was deleted in handleDispatch's catch block and the
                 user was left looking at the Dispatch button as if nothing
                 happened. Surface the actual reason here so the next click
-                is informed (close other LU instance, change network,
+                is informed (close other 2%Ai instance, change network,
                 etc.). Only renders when no chat is dispatched, otherwise
                 ChatView's "Server stopped" banner owns this. */}
             {isRemoteMode && remoteError && !dispatchedConversationId && (
@@ -1591,7 +1591,7 @@ export function Sidebar() {
             <p className="text-[12px] text-gray-500 text-center">
               {appOnlyHint && <span className="block mb-1.25">{appOnlyHint}</span>}
               {showAppQr
-                ? 'Scan the QR with the LU app, then allow the phone here. At home the app can also pair with the 6-digit code.'
+                ? 'Scan the QR with the 2%Ai app, then allow the phone here. At home the app can also pair with the 6-digit code.'
                 : 'Scan the QR or enter the 6-digit code on your phone.'}
             </p>
           </motion.div>

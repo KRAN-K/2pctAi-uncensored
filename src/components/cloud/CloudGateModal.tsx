@@ -229,7 +229,7 @@ function CloudHero({ subtitle }: { subtitle?: string }) {
         className={`${MONOGRAM_INVERT} opacity-90 select-none`}
         draggable={false}
       />
-      <h2 className="text-xl font-semibold text-gray-900 dark:text-white">LU Cloud</h2>
+      <h2 className="text-xl font-semibold text-gray-900 dark:text-white">2%Ai Cloud</h2>
       {subtitle && (
         <p className="text-[12px] leading-relaxed text-gray-600 dark:text-gray-400 max-w-xs">{subtitle}</p>
       )}
@@ -338,7 +338,7 @@ export function CloudGateModal() {
   const signedOut = status === 'signed-out' || !user
 
   return (
-    <Modal open={open} onClose={close} title="LU Cloud" hideHeader>
+    <Modal open={open} onClose={close} title="2%Ai Cloud" hideHeader>
       {signedOut ? (
         step === 'sales' ? (
           <CloudSalesPanel onSignIn={() => setStep('login')} />
@@ -379,7 +379,7 @@ export function CloudGateModal() {
             <div className="space-y-3 max-w-xs mx-auto">
               <p className="text-[0.72rem] text-center text-gray-600 dark:text-gray-400">
                 You're signed in as <span className="text-gray-900 dark:text-gray-100">{user.email ?? user.id}</span>,
-                but this account has no active plan yet. LU Cloud runs on a subscription or on a credit pack.
+                but this account has no active plan yet. 2%Ai Cloud runs on a subscription or on a credit pack.
               </p>
               <BuyChoice onPick={(order) => openGateCheckout(order, 'app-gate-plans', 'gate-plans', from)} />
               <PlanGrid />

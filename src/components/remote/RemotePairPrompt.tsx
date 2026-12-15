@@ -89,7 +89,7 @@ export function RemotePairPrompt() {
     <Modal open onClose={() => void decide(current.requestId, false)} title="Pair a phone">
       <div className="space-y-2">
         <p className="t-body text-gray-700 dark:text-gray-200">
-          Allow '<bdi>{name}</bdi>' to use LU on this computer?
+          Allow '<bdi>{name}</bdi>' to use 2%Ai on this computer?
         </p>
         {current.fingerprint && (
           <p className="t-micro text-gray-500">

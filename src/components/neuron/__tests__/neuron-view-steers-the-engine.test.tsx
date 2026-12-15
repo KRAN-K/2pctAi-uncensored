@@ -166,7 +166,7 @@ describe('Neuron tweaker view', () => {
     disk.models = [NOMIC]
     useModelStore.setState({ activeModel: 'ollama::llama3:8b' })
     render(createElement(NeuronView))
-    expect((await screen.findByTestId('neuron-empty')).textContent).toMatch(/No chat model for the LU Engine yet/)
+    expect((await screen.findByTestId('neuron-empty')).textContent).toMatch(/No chat model for the 2%Ai Engine yet/)
     expect(screen.getByTestId('neuron-no-chat-model').textContent).toMatch(/embedding model/)
     // Why the Ollama model the user has is not offered, in one sentence.
     expect(screen.getByTestId('neuron-other-apps').textContent).toMatch(/Ollama or LM Studio .* take no control vectors/)
@@ -186,7 +186,7 @@ describe('Neuron tweaker view', () => {
     expect(box.className).toMatch(/\bitems-center\b/)
   })
 
-  it('its download button opens Discover on the chat lane with the LU Engine as target', async () => {
+  it('its download button opens Discover on the chat lane with the 2%Ai Engine as target', async () => {
     disk.models = []
     useModelStore.setState({ activeModel: 'llama3:8b', categoryFilter: 'image' })
     useUIStore.setState({ currentView: 'neuron', discoverTarget: null })
@@ -202,7 +202,7 @@ describe('Neuron tweaker view', () => {
   // David, 30.10.2026: how to bring a GGUF file in, in three short steps,
   // with the button that opens exactly that dialog. The lines are the
   // how-to's (lib/howto.ts 'gguf-file'), so Help says the same.
-  it('says in three steps how a GGUF file becomes an LU Engine model, next to its button', async () => {
+  it('says in three steps how a GGUF file becomes a 2%Ai Engine model, next to its button', async () => {
     disk.models = []
     render(createElement(NeuronView))
     const box = await screen.findByTestId('neuron-gguf-steps')

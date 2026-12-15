@@ -9,7 +9,7 @@ import { useArmedAfter } from './RemotePairPrompt'
 /** The question text. Pure + exported for tests. */
 export function signinQuestion(account: string | null | undefined): string {
   const who = account && account.trim() ? account.trim() : 'your account'
-  return `Sign this phone in to your LU account (${who})?`
+  return `Sign this phone in to your 2%Ai account (${who})?`
 }
 
 /**

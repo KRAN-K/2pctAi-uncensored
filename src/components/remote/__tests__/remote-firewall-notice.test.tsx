@@ -44,7 +44,7 @@ describe('the firewall line in the Remote panel', () => {
     expect(state.calls).not.toContain('remote_firewall_allow')
   })
 
-  it('says what is wrong, allows LU only on the click, and offers the internet link', async () => {
+  it('says what is wrong, allows 2%Ai only on the click, and offers the internet link', async () => {
     state.status = { checked: true, blocked: true, reason: 'blocked', profile: 'public' }
     state.after = { checked: true, blocked: false, reason: null, profile: 'public' }
     render(<RemoteFirewallNotice />)
@@ -52,7 +52,7 @@ describe('the firewall line in the Remote panel', () => {
     expect(screen.getByText(PUBLIC_NETWORK_TEXT)).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Use the internet link instead' })).toBeTruthy()
     expect(state.calls).not.toContain('remote_firewall_allow')
-    fireEvent.click(screen.getByRole('button', { name: 'Allow LU' }))
+    fireEvent.click(screen.getByRole('button', { name: 'Allow 2%Ai' }))
     await waitFor(() => expect(screen.queryByText(FIREWALL_TEXT)).toBeNull())
     expect(state.calls.filter((c) => c === 'remote_firewall_allow')).toHaveLength(1)
   })

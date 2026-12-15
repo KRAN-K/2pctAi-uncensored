@@ -451,7 +451,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
                   </button>
                 ))}
                 <div className="px-2 pt-0.5 t-micro text-gray-400 leading-snug max-w-[220px]">
-                  {`Now ${formatContextWindow(ctx.modelWindow ?? 0)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? 'guess']}. This API does not report the model's context window, so LU cannot check it. Pick the window its documentation names. Saved for this model.`}
+                  {`Now ${formatContextWindow(ctx.modelWindow ?? 0)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? 'guess']}. This API does not report the model's context window, so 2%Ai cannot check it. Pick the window its documentation names. Saved for this model.`}
                 </div>
               </div>
             )}
@@ -470,7 +470,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
                 : cloud
                 ? `How much of the chat each message sends. Saved for this model.${ctx.modelWindow && !ctx.modelWindowSettable ? ` Model window ${formatContextWindow(ctx.modelWindow)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? ctx.source]}.` : ''}`
                 : unknownMax
-                ? "This server did not report the model's context length, so LU cannot check these sizes. Pick the size the server runs with. Reloads the model on change."
+                ? "This server did not report the model's context length, so 2%Ai cannot check these sizes. Pick the size the server runs with. Reloads the model on change."
                 : ctx.provider !== 'custom'
                 ? 'Reloads the model on change.'
                 : (ctx.clampedFrom ?? 0) > 0

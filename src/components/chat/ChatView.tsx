@@ -454,7 +454,7 @@ export function ChatView() {
                     height={56}
                     className={`${MONOGRAM_INVERT} opacity-90`}
                   />
-                  <h1 className="t-display text-gray-900 dark:text-gray-100">Ask LU anything</h1>
+                  <h1 className="t-display text-gray-900 dark:text-gray-100">Ask 2%Ai anything</h1>
                   <p className="t-body text-gray-500 max-w-[40ch]">{landing.subline}</p>
                   {noChatsYet && <HandbookLink />}
                   {landing.note && (
@@ -593,7 +593,7 @@ export function ChatView() {
                           height={56}
                           className={`${MONOGRAM_INVERT} opacity-90`}
                         />
-                        <h1 className="t-display text-gray-900 dark:text-gray-100">Ask LU anything</h1>
+                        <h1 className="t-display text-gray-900 dark:text-gray-100">Ask 2%Ai anything</h1>
                         <p className="t-body text-gray-500 max-w-[40ch]">{landing.subline}</p>
                         {noChatsYet && <HandbookLink />}
                         {landing.note && (
@@ -1005,7 +1005,7 @@ function HandbookLink() {
       data-testid="chat-handbook"
       className="t-control text-gray-500 hover:text-gray-700 dark:hover:text-gray-300 underline underline-offset-2 transition-colors"
     >
-      New here? The handbook explains LU step by step
+      New here? The handbook explains 2%Ai step by step
     </button>
   )
 }

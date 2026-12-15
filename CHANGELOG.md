@@ -2,6 +2,19 @@
 
 All notable changes to Locally Uncensored are documented here.
 
+## [3.1.12] - 2026-12-15
+
+LU Cloud keeps its open models: seventeen video models and eight image
+models in the cloud catalogue.
+
+### Added
+- **Check for updates at the top**, next to Settings, with the version in the
+  button. Red letters when you are up to date, green when a newer release is
+  waiting. A click checks right now.
+
+### Changed
+- Texts that said LU now say 2%Ai on the main screens.
+
 ## [3.1.11] - 2026-12-15
 
 First release of the 2%Ai build, signed with its own update key. LU Cloud

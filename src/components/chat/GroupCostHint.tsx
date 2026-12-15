@@ -30,7 +30,7 @@ export function groupCostHintText(models: number, builtinSpeakers = 0, unavailab
   const answers = models === 1 ? '1 answer' : `${models} answers`
   const base = `1 round = ${answers} = ${models}x the cost`
   const withReload = builtinSpeakers >= 2
-    ? `${base}, and the LU Engine reloads between local speakers`
+    ? `${base}, and the 2%Ai Engine reloads between local speakers`
     : base
   // GH #165: a member whose model left the list does not answer, so it is not
   // in the count; saying that it sits out keeps the line from contradicting

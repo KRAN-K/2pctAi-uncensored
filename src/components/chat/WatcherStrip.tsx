@@ -123,7 +123,7 @@ export function WatcherStrip() {
               <span className="w-1.5 h-1.5 shrink-0" />
               <span className="w-24 shrink-0 tabular-nums">{h.was_next ? whenText(h.was_next, now) : '—'}</span>
               <span className="min-w-0 truncate">{h.name}</span>
-              <span className="flex-1 min-w-0 truncate">ended when LU quit, not caught up</span>
+              <span className="flex-1 min-w-0 truncate">ended when 2%Ai quit, not caught up</span>
               <button type="button" className={act} title="Dismiss" aria-label={`Dismiss the note about ${h.name}`} onClick={() => call('watchers_dismiss_hint', { id: h.id })}>
                 <X size={11} />
               </button>

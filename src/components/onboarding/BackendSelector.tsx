@@ -120,7 +120,7 @@ export function BackendSelector({ open, backends, onClose }: Props) {
             engine already works out of the box and stays active if skipped. */}
         {builtinActive && (
           <p className="text-[0.65rem] text-gray-500 leading-relaxed">
-            You're already set up with the LU Engine. Switching is optional.
+            You're already set up with the 2%Ai Engine. Switching is optional.
           </p>
         )}
 
@@ -169,7 +169,7 @@ export function BackendSelector({ open, backends, onClose }: Props) {
 
         <ModalActions>
           <ModalButton variant="quiet" onClick={dismiss}>
-            {builtinActive ? 'Keep LU Engine' : 'Skip'}
+            {builtinActive ? 'Keep 2%Ai Engine' : 'Skip'}
           </ModalButton>
           {backends.length > 1 && (
             <ModalButton variant="quiet" onClick={handleAddAll}>

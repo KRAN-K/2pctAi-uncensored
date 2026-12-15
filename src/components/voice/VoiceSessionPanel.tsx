@@ -44,7 +44,7 @@ const sideCls = `shrink-0 flex items-center justify-center w-10 h-10 rounded-ful
 function errorHelp(error: VoiceError): string | null {
   switch (error.kind) {
     case 'microphone-denied':
-      if (isMacOS()) return 'Open System Settings, Privacy & Security, Microphone, and switch it on for LU. Then start again.'
+      if (isMacOS()) return 'Open System Settings, Privacy & Security, Microphone, and switch it on for 2%Ai. Then start again.'
       if (isWindows()) return 'Open Settings, Privacy & security, Microphone, and let desktop apps use the microphone. Then start again.'
       // GitHub #162: Linux has no microphone switch per app, and pointing at
       // one sent the reporter looking for a setting that does not exist. LU

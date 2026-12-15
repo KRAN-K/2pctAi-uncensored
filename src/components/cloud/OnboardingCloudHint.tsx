@@ -59,7 +59,7 @@ export function OnboardingCloudHint() {
           }}
           className="inline font-medium text-lu-cloud dark:text-lu-cloud-lift hover:underline underline-offset-2"
         >
-          Run it in LU Cloud instead
+          Run it in 2%Ai Cloud instead
         </button>
       </span>
     </p>

@@ -172,7 +172,7 @@ function ChatLookPanel({ onClose }: { onClose: () => void }) {
         <div className="flex items-center justify-between px-3 py-2 border-b border-gray-100 dark:border-white/[0.06] shrink-0">
           <span className="flex items-center gap-1.5 t-small font-semibold text-gray-800 dark:text-gray-100"><Palette size={13} className="text-purple-500" /> Chat look</span>
           <span className="flex items-center gap-1">
-            <button type="button" onClick={() => { resetLook(); setNote('Back to the LU default look.') }} className={BTN} title="Back to the LU default look"><RotateCcw size={10} /> Reset</button>
+            <button type="button" onClick={() => { resetLook(); setNote('Back to the 2%Ai default look.') }} className={BTN} title="Back to the 2%Ai default look"><RotateCcw size={10} /> Reset</button>
             <button type="button" onClick={onClose} className="p-1 rounded text-gray-500 hover:bg-gray-100 dark:hover:bg-white/10" aria-label="Close"><X size={13} /></button>
           </span>
         </div>
@@ -255,7 +255,7 @@ function ChatLookPanel({ onClose }: { onClose: () => void }) {
             </div>
             <div className={ROW}>
               <span className={TEXT}>Layout</span>
-              <Segmented<ChatLayout> label="Chat layout" value={look.layout} onChange={set('layout')} options={[{ id: 'default', label: 'LU' }, { id: 'bubbles', label: 'Bubbles' }, { id: 'document', label: 'Document' }]} />
+              <Segmented<ChatLayout> label="Chat layout" value={look.layout} onChange={set('layout')} options={[{ id: 'default', label: '2%Ai' }, { id: 'bubbles', label: 'Bubbles' }, { id: 'document', label: 'Document' }]} />
             </div>
           </Section>
 

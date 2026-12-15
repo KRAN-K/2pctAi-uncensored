@@ -192,7 +192,7 @@ function GateBuyWindow({ model, category, offers, onBack }: {
       <div className="text-center space-y-0.5">
         <p className="t-control font-semibold text-gray-900 dark:text-white truncate" title={model.id}>{model.label}</p>
         <p className="t-micro text-gray-500 dark:text-gray-400">
-          {big ? tooBigLine(isMacOS()) : 'Runs in LU Cloud'}. Pick a way in:
+          {big ? tooBigLine(isMacOS()) : 'Runs in 2%Ai Cloud'}. Pick a way in:
         </p>
       </div>
       {ways.map(({ way, title, button }) => {
@@ -210,7 +210,7 @@ function GateBuyWindow({ model, category, offers, onBack }: {
         )
       })}
       <p className="t-micro text-center text-gray-400 dark:text-gray-500">
-        Opens in your browser. Once you are signed in here, LU opens on this model.
+        Opens in your browser. Once you are signed in here, 2%Ai opens on this model.
       </p>
       <button
         type="button"

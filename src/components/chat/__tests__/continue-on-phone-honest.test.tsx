@@ -28,7 +28,7 @@ describe('Continue on phone says which phone shows a shared chat', () => {
   it('the list of shared chats says it once, with what reaches the phone until then', () => {
     render(<SharedChatsSettings />)
     const note = screen.getByTestId('shared-chats-phone-note')
-    expect(note.textContent).toMatch(/LU phone app \(3\.0\.10 or newer\)/)
+    expect(note.textContent).toMatch(/2%Ai phone app \(3\.0\.10 or newer\)/)
     expect(note.textContent).toMatch(/browser remote does not show them/)
     expect(note.textContent).toMatch(/does not go back to the phone/)
   })

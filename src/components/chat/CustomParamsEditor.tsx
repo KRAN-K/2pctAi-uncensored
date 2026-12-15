@@ -11,7 +11,7 @@ export const CUSTOM_PARAMS_LABEL = 'Custom parameters'
 /** Where the rows go, said once under the list. */
 export const CUSTOM_PARAMS_HINT =
   'Sent as typed: top level for OpenAI compatible servers, inside "options" for Ollama. '
-  + 'Not sent to Anthropic or LU Cloud.'
+  + 'Not sent to Anthropic or 2%Ai Cloud.'
 
 const PLACEHOLDER: Record<CustomParamType, string> = {
   string: 'text',

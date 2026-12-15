@@ -43,7 +43,7 @@ import { useOriginalOffer } from '../../hooks/useOriginalOffer'
 
 const APPLY_DELAY_MS = 700
 
-const NO_CHAT_MODEL = 'Neurons works on chat models the LU Engine runs. Download one, or use a GGUF file you already have. An embedding model (the one Document Chat uses) cannot be tweaked.'
+const NO_CHAT_MODEL = 'Neurons works on chat models the 2%Ai Engine runs. Download one, or use a GGUF file you already have. An embedding model (the one Document Chat uses) cannot be tweaked.'
 const GGUF_STEPS = HOWTO['gguf-file'].films[0].steps
 /** Why a model the user already has in Ollama or LM Studio is not offered. */
 const OTHER_APPS = 'Models in Ollama or LM Studio do not show up here: those programs take no control vectors, so the sliders cannot reach them.'
@@ -400,10 +400,10 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
                   {job && job.status !== 'idle' && <JobPanel job={job} onStop={() => { setQueue([]); void neuronCancel().then(poll) }} onDismiss={() => void neuronDismiss().then(poll)} onGetOriginal={getOriginal} original={original} />}
                   {queue.length > 0 && <p className={`t-micro ${HINWEIS_TEXT.ruhig} mb-3`} data-testid="neuron-queue">{queue.length} more to prepare from the recipe, one after the other.</p>}
                   {info && !info.generator && (
-                    <Hinweis className="mb-3">This install is missing its vector tool, so ready-made and own sliders cannot be computed. Reinstall LU to bring it back. Feature sliders still work where the model has one.</Hinweis>
+                    <Hinweis className="mb-3">This install is missing its vector tool, so ready-made and own sliders cannot be computed. Reinstall 2%Ai to bring it back. Feature sliders still work where the model has one.</Hinweis>
                   )}
 
-                  <SectionHead title="Ready-made" hint="Five common traits. The first time, LU prepares each one for your model." />
+                  <SectionHead title="Ready-made" hint="Five common traits. The first time, 2%Ai prepares each one for your model." />
                   <div className="grid grid-cols-1 gap-2" data-testid="neuron-presets">
                     {presetRows.map(({ p, v }) => (
                       <SliderRow
@@ -482,7 +482,7 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
                 {addWay === 'own' && (
                   <>
                     <WayIntro icon={<Sparkles size={16} />} title="Your own slider, from examples">
-                      Write a few lines in the style you want more of, and a few you want less of. LU turns the difference into a slider (a control vector).
+                      Write a few lines in the style you want more of, and a few you want less of. 2%Ai turns the difference into a slider (a control vector).
                     </WayIntro>
                     <OwnSliderForm startOpen disabled={running || !info?.generator || !modelPath} onCompute={(name, more, less) => { void startJob(() => neuronBuildOwn(modelPath, name, more, less)); setPopup(null) }} />
                   </>
@@ -541,7 +541,7 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
 
           {popup === 'share' && (
             <Popup title="Keep and share" onClose={() => setPopup(null)} testId="neuron-popup-share">
-              <p className={`t-body ${HINWEIS_TEXT.ruhig} mb-3`}>Your sliders stay for this model, also after a restart of LU. Every chat on this model uses them.</p>
+              <p className={`t-body ${HINWEIS_TEXT.ruhig} mb-3`}>Your sliders stay for this model, also after a restart of 2%Ai. Every chat on this model uses them.</p>
               {persona && modelKey && (
                 <div className="flex flex-wrap items-center gap-2 mb-4 t-body" role="radiogroup" aria-label="Save sliders for">
                   <span className="text-gray-200 font-medium mr-1">Save for</span>
@@ -558,9 +558,9 @@ export function NeuronPanel({ chrome = {} }: { chrome?: WindowChrome }) {
           {popup === 'limits' && (
             <Popup title="What this can and cannot do" onClose={() => setPopup(null)} testId="neuron-limits">
               <ul className={`t-body ${HINWEIS_TEXT.ruhig} list-disc pl-4 space-y-1.5`}>
-                <li>Works with models in the LU Engine (llama.cpp control vectors), in {WHERE_IT_ACTS}. Tools keep working: the sliders act inside the model, not on the tools.</li>
+                <li>Works with models in the 2%Ai Engine (llama.cpp control vectors), in {WHERE_IT_ACTS}. Tools keep working: the sliders act inside the model, not on the tools.</li>
                 <li>Ollama, LM Studio and cloud models take no control vectors, so the sliders cannot reach them.</li>
-                <li>Each slider is computed for this model the first time: LU reads short example pairs through the model and measures how far it can push before answers break. Seconds for small models, a few minutes for large ones. The chat pauses meanwhile.</li>
+                <li>Each slider is computed for this model the first time: 2%Ai reads short example pairs through the model and measures how far it can push before answers break. Seconds for small models, a few minutes for large ones. The chat pauses meanwhile.</li>
                 <li>±1 is just under where the measured answer started to break. Strong settings or many sliders at once can still make text repeat or wander.</li>
                 <li>A change restarts the engine with the new sliders (a few seconds). Turning Neurons off under Plugins restarts it without them.</li>
                 <li>Features exist only for models with an official sparse autoencoder: {FEATURE_MODELS} (Gemma Scope 2, CC-BY-4.0).</li>
@@ -721,12 +721,12 @@ function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
     <div className="flex-1 min-h-0 overflow-y-auto scrollbar-thin px-5 py-6">
       <div className="flex flex-col items-center text-center gap-3" data-testid="neuron-empty">
         <Sliders size={26} className="text-gray-400 dark:text-gray-500" aria-hidden />
-        <h3 className="t-title text-gray-900 dark:text-white">No chat model for the LU Engine yet</h3>
+        <h3 className="t-title text-gray-900 dark:text-white">No chat model for the 2%Ai Engine yet</h3>
         <p className="t-body text-gray-300" data-testid="neuron-no-chat-model">{NO_CHAT_MODEL}</p>
         <p className={`t-body ${HINWEIS_TEXT.ruhig}`} data-testid="neuron-other-apps">{OTHER_APPS}</p>
         <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
           <button className="lu-tonal" onClick={onDownload} data-testid="neuron-get-model">
-            <Download size={ICON_SM} /> Get a model for the LU Engine
+            <Download size={ICON_SM} /> Get a model for the 2%Ai Engine
           </button>
           <button className="lu-control" onClick={onIntro} data-testid="neuron-intro-open">
             <CircleHelp size={ICON_SM} /> How Neurons works
@@ -739,7 +739,7 @@ function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
           <ol className="t-body text-gray-300 space-y-1 list-decimal pl-5">
             {GGUF_STEPS.map((s) => <li key={s.from}>{s.text}</li>)}
           </ol>
-          <button className="lu-control mt-2.5" onClick={onAddFile} data-testid="neuron-add-gguf" title="Use a GGUF file from your drive as a chat model on the LU Engine">
+          <button className="lu-control mt-2.5" onClick={onAddFile} data-testid="neuron-add-gguf" title="Use a GGUF file from your drive as a chat model on the 2%Ai Engine">
             <FilePlus size={ICON_SM} /> GGUF file
           </button>
         </div>

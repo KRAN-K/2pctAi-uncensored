@@ -50,13 +50,13 @@ afterEach(() => cleanup())
 
 describe('the sentence that says where a tool runs', () => {
   it('on a Mac: this Mac, and memory instead of VRAM', () => {
-    expect(teaserWhereLine(true, true)).toBe('Runs on this Mac with downloaded models, or on LU Cloud where datacenter GPUs do the heavy lifting.')
-    expect(teaserWhereLine(false, true)).toBe('Runs on LU Cloud, where datacenter GPUs do the heavy lifting and memory is not the limit.')
+    expect(teaserWhereLine(true, true)).toBe('Runs on this Mac with downloaded models, or on 2%Ai Cloud where datacenter GPUs do the heavy lifting.')
+    expect(teaserWhereLine(false, true)).toBe('Runs on 2%Ai Cloud, where datacenter GPUs do the heavy lifting and memory is not the limit.')
   })
 
   it('WINDOWS CONTROL: both sentences as they were', () => {
-    expect(teaserWhereLine(true, false)).toBe('Runs on your PC with downloaded models, or on LU Cloud where datacenter GPUs do the heavy lifting.')
-    expect(teaserWhereLine(false, false)).toBe('Runs on LU Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit.')
+    expect(teaserWhereLine(true, false)).toBe('Runs on your PC with downloaded models, or on 2%Ai Cloud where datacenter GPUs do the heavy lifting.')
+    expect(teaserWhereLine(false, false)).toBe('Runs on 2%Ai Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit.')
   })
 })
 
@@ -105,7 +105,7 @@ describe('WINDOWS CONTROL', () => {
     expect(text).toContain('Your GPU has 12 GB. ')
     expect(text).not.toContain('This Mac')
     expect(screen.getByTestId('cloud-teaser-where').textContent).toMatch(
-      /^Your GPU has 12 GB\. (Runs on your PC with downloaded models, or on LU Cloud where datacenter GPUs do the heavy lifting\.|Runs on LU Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit\.)$/,
+      /^Your GPU has 12 GB\. (Runs on your PC with downloaded models, or on 2%Ai Cloud where datacenter GPUs do the heavy lifting\.|Runs on 2%Ai Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit\.)$/,
     )
     fireEvent.click(screen.getByTestId('buy-sub'))
     expect(String(openExternal.mock.calls[0][0])).toContain('src=gpu12')

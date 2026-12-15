@@ -13,10 +13,10 @@ import { NEURONS_HINT_LABEL, useNeuronsHint } from '../../lib/neurons-hint'
 import { HintDot, PluginRow } from './PluginRow'
 
 /** Why the switch is grey in Cloud mode. */
-export const NEURONS_CLOUD_REASON = 'Cloud models take no sliders. Neurons steers models the LU Engine runs on this computer.'
+export const NEURONS_CLOUD_REASON = 'Cloud models take no sliders. Neurons steers models the 2%Ai Engine runs on this computer.'
 
 /** The line under the switch while Neurons is on. */
-export const NEURONS_ON_LINE = 'Your sliders steer the LU Engine model in Chat, Code and Agent. Tools work as before.'
+export const NEURONS_ON_LINE = 'Your sliders steer the 2%Ai Engine model in Chat, Code and Agent. Tools work as before.'
 
 export function NeuronPluginRow({ onOpenWindow, hint = false }: { onOpenWindow?: () => void; hint?: boolean }) {
   const enabled = useSettingsStore((s) => s.settings.neuronsPluginEnabled === true)

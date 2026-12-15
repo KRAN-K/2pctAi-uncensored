@@ -50,7 +50,7 @@ face('running', 'Running', 'Preparing to run', 'run a command', [
 ])
 face('searching', 'Searching', 'Preparing to search', 'use the web', ['web_search', 'web_fetch', 'web_research', 'browser_open', 'browser_snapshot', 'browser_scroll', 'browser_click_link', 'browser_screenshot', 'browser_back'])
 // C53: acting in the LU browser is work on a page, like computer control.
-face('looking', 'Working in the browser', 'Preparing to work in the browser', 'work in the LU browser', ['browser_click', 'browser_type', 'browser_select', 'browser_submit'])
+face('looking', 'Working in the browser', 'Preparing to work in the browser', 'work in the 2%Ai browser', ['browser_click', 'browser_type', 'browser_select', 'browser_submit'])
 face('looking', 'Looking', 'Preparing to look', 'look at the screen', ['screenshot'])
 // Computer control clicks and types as well as looks. The mark keeps the
 // viewfinder; the word says that the work happens on the screen.

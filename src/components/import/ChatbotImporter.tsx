@@ -285,7 +285,7 @@ export function ChatbotImporter() {
                     <span className="shrink-0 t-micro text-blue-400">Updated since last import</span>
                   )}
                   {state === 'continued' && (
-                    <span className="shrink-0 t-micro text-blue-400">Continued in LU, imports as a separate chat</span>
+                    <span className="shrink-0 t-micro text-blue-400">Continued in 2%Ai, imports as a separate chat</span>
                   )}
                 </label>
               )

@@ -84,7 +84,7 @@ function CloudSwitchInner() {
       aria-label="Cloud"
       data-armed={armed ? 'true' : undefined}
       title={on
-        ? "Cloud mode is on. Chat, image and video run on LU's hosted GPUs. Click to go back to Local."
+        ? "Cloud mode is on. Chat, image and video run on 2%Ai's hosted GPUs. Click to go back to Local."
         : armed
           ? 'Click again to move the whole app to Cloud. Answers are then billed to your lu-labs.ai credits.'
           // Der Schalter sagte nur, WAS er tut. Jetzt sagt er auch, wofuer.

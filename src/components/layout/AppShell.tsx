@@ -584,7 +584,7 @@ export function AppShell() {
           // front of the chats that DID survive.
           setRestoreError(
             withDetail(
-              'Your chats and settings could not be restored after the update. Nothing was deleted — the backup is still in the app data folder. Close LU and reopen it to try again; if it stays empty, keep that folder before reinstalling.',
+              'Your chats and settings could not be restored after the update. Nothing was deleted — the backup is still in the app data folder. Close 2%Ai and reopen it to try again; if it stays empty, keep that folder before reinstalling.',
               e,
             ),
           )

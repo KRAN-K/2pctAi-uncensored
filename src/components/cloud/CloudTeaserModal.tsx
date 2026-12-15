@@ -79,10 +79,10 @@ const INTENT_COPY: Record<Extract<CloudTeaserTarget, { surface: 'intent' }>['int
 export function teaserWhereLine(hasLocalLane: boolean, sharedMemory: boolean): string {
   if (hasLocalLane) {
     return sharedMemory
-      ? 'Runs on this Mac with downloaded models, or on LU Cloud where datacenter GPUs do the heavy lifting.'
-      : 'Runs on your PC with downloaded models, or on LU Cloud where datacenter GPUs do the heavy lifting.'
+      ? 'Runs on this Mac with downloaded models, or on 2%Ai Cloud where datacenter GPUs do the heavy lifting.'
+      : 'Runs on your PC with downloaded models, or on 2%Ai Cloud where datacenter GPUs do the heavy lifting.'
   }
-  return sharedMemoryWording('Runs on LU Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit.', sharedMemory)
+  return sharedMemoryWording('Runs on 2%Ai Cloud, where datacenter GPUs do the heavy lifting and VRAM is not the limit.', sharedMemory)
 }
 
 export function CloudTeaserModal() {
@@ -207,7 +207,7 @@ export function CloudTeaserModal() {
                 {!hubSheet && <Cloud size={14} className="text-violet-600 dark:text-violet-300" />}
                 <h3 className="text-[0.85rem] font-semibold text-white">{copy.title}</h3>
                 <span className="ml-auto text-[0.55rem] font-medium uppercase tracking-widest text-violet-300/80">
-                  LU Cloud
+                  2%Ai Cloud
                 </span>
               </div>
               <p className="text-[0.7rem] leading-relaxed text-gray-400">{sharedMemoryWording(copy.line, sharedMemory)}</p>
@@ -273,7 +273,7 @@ function LogoStage() {
     <div className="absolute inset-0 flex items-center justify-center" data-testid="cloud-teaser-logo">
       <motion.img
         src={MONOGRAM}
-        alt="LU"
+        alt="2%Ai"
         className={`h-14 w-14 ${MONOGRAM_INVERT}`}
         animate={{ opacity: [0.72, 1, 0.72], scale: [0.98, 1.02, 0.98] }}
         transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}

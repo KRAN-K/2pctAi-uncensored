@@ -206,7 +206,7 @@ export function AccountPanel() {
     return (
       <form onSubmit={submit} className="space-y-2">
         <p className="text-[0.7rem] text-gray-600 dark:text-gray-400">
-          Sign in to render images, video and chat on LU's cloud GPUs. Local features never need an account.
+          Sign in to render images, video and chat on 2%Ai's cloud GPUs. Local features never need an account.
         </p>
         <input
           type="email"

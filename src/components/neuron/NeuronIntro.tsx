@@ -231,7 +231,7 @@ export const INTRO_CARDS: Card[] = [
   },
   {
     title: 'Share your mix as coordinates',
-    text: 'Copy your sliders as one short line or a link. Paste lines from others under Coordinates. LU reads only numbers and example sentences from them, never files or commands.',
+    text: 'Copy your sliders as one short line or a link. Paste lines from others under Coordinates. 2%Ai reads only numbers and example sentences from them, never files or commands.',
     art: ArtShare,
   },
 ]

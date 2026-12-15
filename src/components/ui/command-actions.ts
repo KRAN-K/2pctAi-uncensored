@@ -163,7 +163,7 @@ export function buildCommands(ctx: CommandContext): Command[] {
 
   out.push(withKeys('show-shortcuts', 'Keyboard shortcuts', GROUP_APP))
   if (ctx.quit) {
-    out.push({ id: 'quit', label: 'Quit LU', group: GROUP_APP, run: ctx.quit, hiddenUntilSearched: true })
+    out.push({ id: 'quit', label: 'Quit 2%Ai', group: GROUP_APP, run: ctx.quit, hiddenUntilSearched: true })
   }
 
   return out

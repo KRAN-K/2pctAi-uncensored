@@ -26,7 +26,7 @@ export function RemoteEntry() {
     <div data-testid="remote-entry" className="flex-1 flex flex-col items-center justify-center min-h-0 px-3 pb-4">
       <div className="w-full max-w-[var(--lu-measure)] flex flex-col items-center text-center gap-2">
         <Radio size={20} className="text-gray-400" />
-        <h1 className="t-display text-gray-900 dark:text-gray-100">Use LU from your phone</h1>
+        <h1 className="t-display text-gray-900 dark:text-gray-100">Use 2%Ai from your phone</h1>
         <p className="t-body text-gray-500 max-w-[44ch]">
           Your chats keep running on this computer. Start Remote, then scan the QR code with your phone.
         </p>

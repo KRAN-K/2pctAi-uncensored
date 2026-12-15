@@ -698,7 +698,7 @@ function HowItWorks() {
     {
       title: 'Missing nodes',
       body: (
-        <>When ComfyUI does not know a node of the workflow, LU names it. For a pack LU knows it
+        <>When ComfyUI does not know a node of the workflow, 2%Ai names it. For a pack 2%Ai knows it
         offers the install right there. For any other, paste the pack&apos;s Git link under
         Settings, ComfyUI node packs. Restart ComfyUI afterwards and import again.</>
       ),

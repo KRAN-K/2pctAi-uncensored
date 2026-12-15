@@ -65,7 +65,7 @@ export function HtmlPreviewPanel({ code, language, variant, onClose, onExpand }:
       {askingNetwork && (
         <div className="flex flex-wrap items-center gap-2 px-3 py-2 t-control whitespace-normal text-gray-600 dark:text-gray-300 bg-gray-50 dark:bg-white/[0.04] border-b border-gray-200 dark:border-white/10" data-testid="html-preview-network-ask">
           <span className="flex-1 min-w-[12rem] break-words">
-            Let this page load from the internet? It can then fetch scripts and pictures over https and send what it contains to any website. Your computer, LU and local servers stay closed to it.
+            Let this page load from the internet? It can then fetch scripts and pictures over https and send what it contains to any website. Your computer, 2%Ai and local servers stay closed to it.
           </span>
           <button className="px-2 py-0.5 rounded-md border border-gray-300 dark:border-white/15 hover:bg-gray-100 dark:hover:bg-white/10" onClick={() => { setAllowNetwork(true); setAskingNetwork(false) }}>
             Allow for this page

@@ -222,7 +222,7 @@ export function CoordinatesPanel({ presets, modelNames, states, onUse, disabled 
   return (
     <div className="space-y-3" data-testid="neuron-coords">
       <label className="block t-body text-gray-200">
-        <span className="block mb-1 font-medium">Paste coordinates or an LU link</span>
+        <span className="block mb-1 font-medium">Paste coordinates or a 2%Ai link</span>
         <textarea
           rows={3}
           value={text}
@@ -293,9 +293,9 @@ export function CoordinatesPanel({ presets, modelNames, states, onUse, disabled 
         <summary className={`t-micro ${HINWEIS_TEXT.ruhig} cursor-pointer`}>How coordinates are written</summary>
         <ul className={`t-micro ${HINWEIS_TEXT.ruhig} mt-1.5 space-y-1 list-disc pl-4`}>
           <li><span className="t-mono">L13N7956-1.0</span>: layer 13, MLP neuron 7956, pushed down by 1 (the form shared on neuronary.org and neuron-explorer since October 2026; <span className="t-mono">13:7956:-1.0</span> and <span className="t-mono">L13 N7956 −1.0</span> mean the same). Valid only for the exact model it was found on.</li>
-          <li><span className="t-mono">@cheerful+0.5</span>: one of LU’s ready-made sliders. Works on any model, because LU computes it for yours.</li>
+          <li><span className="t-mono">@cheerful+0.5</span>: one of 2%Ai’s ready-made sliders. Works on any model, because 2%Ai computes it for yours.</li>
           <li><span className="t-mono">F11690+0.8</span>: feature 11690 of the model’s sparse autoencoder (Gemma Scope 2).</li>
-          <li>An LU link also carries your own sliders as their example lines. LU reads only numbers and example sentences from a recipe, never files, addresses or commands.</li>
+          <li>An 2%Ai link also carries your own sliders as their example lines. 2%Ai reads only numbers and example sentences from a recipe, never files, addresses or commands.</li>
         </ul>
       </details>
     </div>

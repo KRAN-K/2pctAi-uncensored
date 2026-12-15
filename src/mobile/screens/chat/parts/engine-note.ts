@@ -22,14 +22,14 @@ export const PHONE_WAY = 'Open Models, delete this model there and download it a
  * on Android, package 9: the box ended in the middle of the second sentence).
  * The name is said once, the guesses go.
  */
-const FILE_MISSING = /^Couldn't start the LU Engine with "[^"]*": The model file "([^"]*)" is not on this device\. It may have been deleted, or the download did not finish\. Open Models and download it again(?:, then pick it in the chat)?\.?$/
+const FILE_MISSING = /^Couldn't start the 2%Ai Engine with "[^"]*": The model file "([^"]*)" is not on this device\. It may have been deleted, or the download did not finish\. Open Models and download it again(?:, then pick it in the chat)?\.?$/
 
 /**
  * The start of a file the engine cannot find, as the native side words it: "Model file not found: <path>". The path
  * runs to the end of the text and may hold spaces (the folder of the app does). The phone shows the name only
  * (short check of package 10, iOS, F2).
  */
-const FILE_MISSING_RAW = /(?:Couldn't start the LU Engine with "([^"]*)": )?(?:Embedding model|Model) file not found: (.+)$/s
+const FILE_MISSING_RAW = /(?:Couldn't start the 2%Ai Engine with "([^"]*)": )?(?:Embedding model|Model) file not found: (.+)$/s
 const FILE_MISSING_RAW_ALONE = new RegExp(`^${FILE_MISSING_RAW.source}`, 's')
 const FILE_MISSING_PHONE = 'is not on this device. Open Models and download it again.'
 

@@ -48,7 +48,7 @@ export function SettingChangeAsk({ req }: { req: SettingChangeRequest }) {
     ? req.action.title
     : items ? (items.length === 1 ? 'Change this setting?' : `Change these ${items.length} settings?`) : 'Change this setting?'
   return (
-    <div role="group" aria-label={req.action ? 'Confirm an action of LU' : 'Change an app setting'} data-testid="setting-change-ask"
+    <div role="group" aria-label={req.action ? 'Confirm an action of 2%Ai' : 'Change an app setting'} data-testid="setting-change-ask"
       data-risk={strong ? 'strong' : 'card'} className={strong ? boxStrong : box}>
       <p data-testid="setting-change-title" className="t-body font-medium text-gray-900 dark:text-gray-100">{req.action ? `${title}?` : title}</p>
       {req.action && req.action.details.length > 0 && (

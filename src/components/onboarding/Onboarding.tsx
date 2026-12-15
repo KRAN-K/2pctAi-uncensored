@@ -143,7 +143,7 @@ export function Onboarding() {
     try {
       await backendCall('set_onboarding_done')
     } catch (e) {
-      setHandover({ phase: 'failed', error: `LU could not save that setup is complete: ${e instanceof Error ? e.message : String(e)}` })
+      setHandover({ phase: 'failed', error: `2%Ai could not save that setup is complete: ${e instanceof Error ? e.message : String(e)}` })
     }
   }
 
@@ -289,10 +289,10 @@ export function Onboarding() {
                   neu   1.5 × 16px × --ui-scale 1,15 = 27,6 gerenderte px
                 Zeilenhoehe 1,21 → 33,4px (Soll 34). Eine px-Angabe waere im
                 neuen Regime durch `zoom` auf 32,2px gelaufen.
-                Der Zusatz „by LU Labs" bleibt eine Stufe kleiner, damit die
+                Der Zusatz „by 2%Ai Labs" bleibt eine Stufe kleiner, damit die
                 Groesse dem Namen gehoert und nicht der ganzen Zeile. */}
             <h1 className="text-[1.5rem] leading-[1.21] font-semibold tracking-tight">
-              LU <span className="text-[12px] font-normal opacity-60 align-middle">by LU Labs</span>
+              2%Ai <span className="text-[12px] font-normal opacity-60 align-middle">by 2%Ai Labs</span>
             </h1>
             <p className={`text-[12px] leading-relaxed ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
               Private, local AI chat that works right away. No extra software to install. Your chats stay on your machine.
@@ -395,7 +395,7 @@ export function Onboarding() {
               {pulledModels.length > 0
                 ? `${pulledModels.length} model${pulledModels.length > 1 ? 's' : ''} installed. You're ready to go.`
                 : selectedBackend === BUILTIN_BACKEND_ID
-                ? 'The LU Engine is ready. Install a model anytime from the Models tab.'
+                ? 'The 2%Ai Engine is ready. Install a model anytime from the Models tab.'
                 : detectedBackends.length > 0
                 ? `Connected to ${detectedBackends.find(b => b.id === selectedBackend)?.name || detectedBackends[0].name}. You're ready to go.`
                 : 'You can configure backends and install models anytime from Settings and the Models tab.'}

@@ -81,7 +81,7 @@ export interface ComputerToolState {
 }
 
 export const TOOL_REASON = {
-  noModel: (what: string) => `Your computer has no model for ${what}. Add one in LU on your computer.`,
+  noModel: (what: string) => `Your computer has no model for ${what}. Add one in 2%Ai on your computer.`,
   noCharacter: 'Your computer has no trained character. Train one in Create on your computer.',
 } as const
 

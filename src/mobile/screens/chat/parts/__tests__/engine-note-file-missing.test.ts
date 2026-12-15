@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest'
 import { phoneEngineNote, phoneModelName, shortEngineNote, FILE_MISSING_SHORT } from '../engine-note'
 import { phoneReason } from '../../../models/parts/download-state'
 
-const LONG = 'Couldn\'t start the LU Engine with "Qwen3-0.6B-Q4_K_M": The model file "Qwen3-0.6B-Q4_K_M" is not on this device. It may have been deleted, or the download did not finish. Open Models and download it again, then pick it in the chat.'
+const LONG = 'Couldn\'t start the 2%Ai Engine with "Qwen3-0.6B-Q4_K_M": The model file "Qwen3-0.6B-Q4_K_M" is not on this device. It may have been deleted, or the download did not finish. Open Models and download it again, then pick it in the chat.'
 
 describe('the note about a model file that is not on the phone', () => {
   it('says the name once and the way out, nothing else', () => {
@@ -25,7 +25,7 @@ describe('the note about a model file that is not on the phone', () => {
 })
 
 /** Short check of package 10 on iOS, F2: the file went while the model was still listed; the native side words it with the full path. */
-const RAW = 'Couldn\'t start the LU Engine with "Qwen3-0.6B-Q4_K_M": Model file not found: /private/var/mobile/Containers/Data/Application/4F2A-91/Library/Application Support/models/Qwen3-0.6B-Q4_K_M.gguf'
+const RAW = 'Couldn\'t start the 2%Ai Engine with "Qwen3-0.6B-Q4_K_M": Model file not found: /private/var/mobile/Containers/Data/Application/4F2A-91/Library/Application Support/models/Qwen3-0.6B-Q4_K_M.gguf'
 
 describe('the same note when the native side words it with a path (iOS F2)', () => {
   it('says the short sentence and never shows a folder', () => {
@@ -54,8 +54,8 @@ describe('the same note when the native side words it with a path (iOS F2)', () 
 
 /** Check iOS package 11, N1: the note named the file, the chip one line below the name of the catalogue. */
 describe('the note names a model of the catalogue as the phone does everywhere', () => {
-  const SMOL_LONG = 'Couldn\'t start the LU Engine with "SmolLM2-360M-Instruct-Q4_K_M": The model file "SmolLM2-360M-Instruct-Q4_K_M" is not on this device. It may have been deleted, or the download did not finish. Open Models and download it again, then pick it in the chat.'
-  const SMOL_RAW = 'Couldn\'t start the LU Engine with "SmolLM2-360M-Instruct-Q4_K_M": Model file not found: /private/var/mobile/Containers/Data/Application/4F2A-91/Library/Application Support/models/SmolLM2-360M-Instruct-Q4_K_M.gguf'
+  const SMOL_LONG = 'Couldn\'t start the 2%Ai Engine with "SmolLM2-360M-Instruct-Q4_K_M": The model file "SmolLM2-360M-Instruct-Q4_K_M" is not on this device. It may have been deleted, or the download did not finish. Open Models and download it again, then pick it in the chat.'
+  const SMOL_RAW = 'Couldn\'t start the 2%Ai Engine with "SmolLM2-360M-Instruct-Q4_K_M": Model file not found: /private/var/mobile/Containers/Data/Application/4F2A-91/Library/Application Support/models/SmolLM2-360M-Instruct-Q4_K_M.gguf'
   const SAID = 'The model file "SmolLM2 360M" is not on this device. Open Models and download it again.'
 
   it('in the sentence of the engine start', () => {
