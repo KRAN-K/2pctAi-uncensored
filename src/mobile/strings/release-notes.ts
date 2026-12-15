@@ -101,7 +101,7 @@ const ITEMS_315: readonly NoteItem[] = [
 export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
   // 3.1.9 (2%Ai build): the phone gets Settings, Updates, Check for Android
   // update; the 3.1.5 page stays for whoever skipped it.
-  note('3.1.10', 'The Android app can check for its own updates.', [
+  note('3.1.11', 'The Android app can check for its own updates.', [
     'Settings, Updates, Check for Android update. When a newer build is on GitHub, one tap downloads it and Android installs it over the old one. Your chats stay.',
     ...ITEMS_315,
   ]),
