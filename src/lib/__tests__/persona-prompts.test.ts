@@ -12,7 +12,7 @@
 
 import { describe, expect, it } from 'vitest'
 import { BUILT_IN_PERSONAS } from '../constants'
-import { buildChatSystemPrompt, CHAT_BASE_SYSTEM_PROMPT } from '../system-prompt'
+import { buildChatSystemPrompt, CHAT_BASE_SYSTEM_PROMPT, todayLine } from '../system-prompt'
 
 const byId = (id: string) => BUILT_IN_PERSONAS.find((p) => p.id === id)
 const defaultPersona = byId('unrestricted')
@@ -28,7 +28,7 @@ describe('built-in persona prompts', () => {
     expect(defaultPersona).toBeDefined()
     expect(defaultPersona!.systemPrompt).toBe('')
     expect(buildChatSystemPrompt({ systemPrompt: defaultPersona!.systemPrompt, personaEnabled: true }))
-      .toBe(CHAT_BASE_SYSTEM_PROMPT)
+      .toBe(`${CHAT_BASE_SYSTEM_PROMPT}\n\n${todayLine()}`)
   })
 
   it('gives every NAMED persona a non-empty prompt', () => {

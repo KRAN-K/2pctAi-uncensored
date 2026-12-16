@@ -62,6 +62,15 @@ export const CHAT_BASE_ROLE = "You are the user's own model, running for them al
 export const CHAT_BASE_SYSTEM_PROMPT = `${CHAT_BASE_ROLE} ${HOUSE_RULES}`
 
 /**
+ * Die Datumszeile. Ein Modell kennt das heutige Datum nicht und nennt sonst das
+ * Ende seiner Trainingsdaten. Sie wird bei jedem Aufruf frisch gebaut.
+ */
+export function todayLine(now: Date = new Date()): string {
+  const date = now.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })
+  return `Today is ${date}. Use this date whenever the user asks about today or the date, and ignore the end of your training data for that.`
+}
+
+/**
  * Der Systemtext einer Unterhaltung.
  *
  * Mit eingeschalteter Person traegt die Person die Rolle, der Grundtext haengt
@@ -83,13 +92,13 @@ export function buildChatSystemPrompt(
   personasOn = true,
 ): string {
   const persona = personasOn && conv.personaEnabled === true ? (conv.systemPrompt || '').trim() : ''
-  if (!persona) return CHAT_BASE_SYSTEM_PROMPT
+  if (!persona) return `${CHAT_BASE_SYSTEM_PROMPT}\n\n${todayLine()}`
   // R2-8: eine Person kann den Hausteil selbst schon tragen, etwa weil sie aus
   // dem Grundtext gebaut wurde oder weil ein Nutzer ihn hineinkopiert hat.
   // Dann stand er zweimal im Systemtext, und ein doppelter Befehl liest sich
   // fuer ein Modell als Nachdruck. `withHouseConduct` hat diesen Schutz seit
   // jeher, hier fehlte er.
-  return persona.includes(HOUSE_RULES) ? persona : `${persona}\n\n${HOUSE_RULES}`
+  return `${persona.includes(HOUSE_RULES) ? persona : `${persona}\n\n${HOUSE_RULES}`}\n\n${todayLine()}`
 }
 
 /**
@@ -101,5 +110,6 @@ export function buildChatSystemPrompt(
  */
 export function withHouseConduct(surfacePrompt: string): string {
   const base = surfacePrompt.trimEnd()
-  return base.includes(HOUSE_RULES) ? base : `${base}\n\n${HOUSE_RULES}`
+  const withRules = base.includes(HOUSE_RULES) ? base : `${base}\n\n${HOUSE_RULES}`
+  return withRules.includes(todayLine()) ? withRules : `${withRules}\n\n${todayLine()}`
 }

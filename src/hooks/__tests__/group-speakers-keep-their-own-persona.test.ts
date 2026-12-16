@@ -34,7 +34,7 @@ import { useProviderStore } from '../../stores/providerStore'
 import { useGenerationStore } from '../../stores/generationStore'
 import { __resetRunLanesForTests } from '../../lib/run-lanes'
 import { DEFAULT_SETTINGS, BUILT_IN_PERSONAS } from '../../lib/constants'
-import { CHAT_BASE_ROLE, HOUSE_RULES } from '../../lib/system-prompt'
+import { CHAT_BASE_ROLE, HOUSE_RULES, todayLine } from '../../lib/system-prompt'
 
 const A = 'openai::model-a'
 const B = 'openai::model-b'
@@ -183,7 +183,7 @@ describe('the default is what it was', () => {
     await round('hello')
     const [first, second] = requests
     expect(system(first)).toBe(
-      `${CHAT_BASE_ROLE} ${HOUSE_RULES}\n\n` +
+      `${CHAT_BASE_ROLE} ${HOUSE_RULES}\n\n${todayLine()}\n\n` +
       `You are "${A}", one of several AI models answering in the same group conversation with "${B}". ` +
       'What the other models said arrives as user messages that start with a [model-name] tag; the assistant messages are your own earlier turns. ' +
       'Answer as yourself in your own voice, add something new, and do not repeat what another model already said.',

@@ -24,7 +24,7 @@
  * requests stay byte for byte what they were.
  */
 
-import { CHAT_BASE_ROLE, CHAT_BASE_SYSTEM_PROMPT, HOUSE_CONDUCT, HOUSE_RULES, HOUSE_SCOPE } from './system-prompt'
+import { CHAT_BASE_ROLE, CHAT_BASE_SYSTEM_PROMPT, HOUSE_CONDUCT, HOUSE_RULES, HOUSE_SCOPE, todayLine } from './system-prompt'
 
 /**
  * R1 itself and the models built from it, under the names Ollama, Hugging
@@ -52,7 +52,7 @@ const LU_LINES = [CHAT_BASE_SYSTEM_PROMPT, HOUSE_RULES, HOUSE_CONDUCT, HOUSE_SCO
 /** The system text without LU's own lines. Empty when that was all of it. */
 export function withoutLuLines(system: string): string {
   let out = system
-  for (const line of LU_LINES) out = out.split(line).join('')
+  for (const line of [...LU_LINES, todayLine()]) out = out.split(line).join('')
   return out.replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim()
 }
 

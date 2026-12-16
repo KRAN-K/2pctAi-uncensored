@@ -20,6 +20,7 @@ import {
   HOUSE_SCOPE,
   buildChatSystemPrompt,
   withHouseConduct,
+  todayLine,
 } from '../system-prompt'
 import { BUILT_IN_PERSONAS, DEFAULT_SETTINGS } from '../constants'
 import { groupSystemPrompt } from '../group-chat'
@@ -53,13 +54,13 @@ describe('system prompt', () => {
 
   it('falls back to the base role only when no persona is in play', () => {
     expect(buildChatSystemPrompt({ personaEnabled: false, systemPrompt: 'x' }))
-      .toBe(CHAT_BASE_SYSTEM_PROMPT)
+      .toBe(`${CHAT_BASE_SYSTEM_PROMPT}\n\n${todayLine()}`)
   })
 
   it('lets an enabled persona carry the role and only appends the house part', () => {
     const devil = BUILT_IN_PERSONAS.find((p) => p.id === 'devil')!
     const built = buildChatSystemPrompt({ personaEnabled: true, systemPrompt: devil.systemPrompt })
-    expect(built).toBe(`${devil.systemPrompt}\n\n${HOUSE_RULES}`)
+    expect(built).toBe(`${devil.systemPrompt}\n\n${HOUSE_RULES}\n\n${todayLine()}`)
     expect(built).not.toContain("You are the user's own model")
   })
 
@@ -104,7 +105,7 @@ describe('system prompt', () => {
     expect(buildChatSystemPrompt(mitPerson, true)).toContain('You are a pirate.')
     const aus = buildChatSystemPrompt(mitPerson, false)
     expect(aus).not.toContain('You are a pirate.')
-    expect(aus).toBe(CHAT_BASE_SYSTEM_PROMPT)
+    expect(aus).toBe(`${CHAT_BASE_SYSTEM_PROMPT}\n\n${todayLine()}`)
     // Negativkontrolle: wer nichts uebergibt, bekommt das Verhalten von vorher.
     expect(buildChatSystemPrompt(mitPerson)).toContain('You are a pirate.')
   })

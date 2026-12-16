@@ -39,7 +39,7 @@ vi.mock(import('../../lib/context-compaction'), async (original) => ({
 const { useABCompare } = await import('../useABCompare')
 const { useCompareStore } = await import('../../stores/compareStore')
 const { useSettingsStore } = await import('../../stores/settingsStore')
-const { CHAT_BASE_SYSTEM_PROMPT, HOUSE_RULES } = await import('../../lib/system-prompt')
+const { CHAT_BASE_SYSTEM_PROMPT, HOUSE_RULES, todayLine } = await import('../../lib/system-prompt')
 
 const PIRAT = 'You are a pirate. Answer in pirate speech only.'
 
@@ -72,7 +72,7 @@ describe('der A/B-Vergleich', () => {
       // Negativkontrolle in dieselbe Richtung: der Hausteil faellt NICHT mit
       // der Person weg. Ohne ihn antwortet das Modell aus der Haltung seines
       // Anbieters, und dann vergleicht der Lauf nicht LU.
-      expect(nachrichten[0].content, `Seite ${seite} hat den Grundtext verloren`).toBe(CHAT_BASE_SYSTEM_PROMPT)
+      expect(nachrichten[0].content, `Seite ${seite} hat den Grundtext verloren`).toBe(`${CHAT_BASE_SYSTEM_PROMPT}\n\n${todayLine()}`)
       expect(nachrichten[0].content).toContain(HOUSE_RULES)
       expect(nachrichten.at(-1), `Seite ${seite} hat die Frage verloren`)
         .toEqual({ role: 'user', content: 'Was ist ein Zinssatz?' })
