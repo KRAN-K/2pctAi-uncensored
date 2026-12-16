@@ -11,8 +11,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from auth import User, verify_token
+import auth
 import gateway
 import legal
+import sessions
 from store import KINDS, MAX_ID_LEN, MAX_ITEM_BYTES, MAX_ITEMS_PER_PUSH, Store, find_secret_key
 
 import json
@@ -32,6 +34,7 @@ app.add_middleware(
 
 app.include_router(gateway.router)
 app.include_router(legal.router)
+app.include_router(sessions.router)
 
 _store: Optional[Store] = None
 
@@ -42,6 +45,9 @@ def store() -> Store:
         os.makedirs(os.path.dirname(DB_PATH) or ".", exist_ok=True)
         _store = Store(DB_PATH)
     return _store
+
+
+auth.set_session_lookup(lambda token: store().session_user(token))
 
 
 class Item(BaseModel):

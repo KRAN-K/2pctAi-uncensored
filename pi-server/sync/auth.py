@@ -10,6 +10,8 @@ from fastapi import Header, HTTPException
 from google.auth.transport import requests as google_requests
 from google.oauth2 import id_token
 
+from store import SESSION_PREFIX
+
 _request = google_requests.Request()
 _allow_cache: dict = {"mtime": None, "emails": set()}
 
@@ -41,11 +43,38 @@ class User:
         self.email = email
 
 
+_session_lookup = None
+
+
+def set_session_lookup(fn) -> None:
+    """app.py hands in `token -> (user id, email) or None` (kept in the sync DB)."""
+    global _session_lookup
+    _session_lookup = fn
+
+
+def verify_session(token: str) -> User:
+    found = _session_lookup(token) if _session_lookup else None
+    if not found:
+        raise HTTPException(401, "sign in again")
+    sub, email = found
+    # Taking someone off the approved list ends their sessions too.
+    if email not in allowed_emails():
+        raise HTTPException(403, "this account is not approved")
+    return User(sub=sub, email=email)
+
+
 def verify_token(authorization: Optional[str] = Header(default=None)) -> User:
     """FastAPI dependency. Tests replace it through dependency_overrides."""
     if not authorization or not authorization.lower().startswith("bearer "):
         raise HTTPException(401, "sign in required")
     token = authorization[7:].strip()
+    if token.startswith(SESSION_PREFIX):
+        return verify_session(token)
+    return verify_google_token(token)
+
+
+def verify_google_token(token: str) -> User:
+    """Check a Google ID token and the approved list."""
     aud = audiences()
     if not aud:
         raise HTTPException(503, "server has no GOOGLE_CLIENT_IDS set")
@@ -98,7 +127,7 @@ def verify_access(authorization: Optional[str] = Header(default=None)) -> User:
     Google sign-in token. Sync keeps using verify_token only."""
     if authorization and authorization.lower().startswith("bearer "):
         token = authorization[7:].strip()
-        if token and "." not in token:
+        if token and "." not in token and not token.startswith(SESSION_PREFIX):
             digest = hashlib.sha256(token.encode("utf-8")).hexdigest()
             for name, want in access_codes().items():
                 if hmac.compare_digest(digest, want):

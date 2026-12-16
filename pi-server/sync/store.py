@@ -7,12 +7,16 @@ clocks on the devices never decide what is missed. Which version of one item
 wins is decided by the item's own `updated_at` (newest edit wins; on a tie
 the version already on the server stays).
 """
+import hashlib
 import json
 import re
+import secrets
 import sqlite3
 import threading
+import time
 from typing import Any, Optional
 
+SESSION_PREFIX = "2pct_s_"
 KINDS = {"chat", "project", "settings"}
 MAX_ITEM_BYTES = 5 * 1024 * 1024
 MAX_ITEMS_PER_PUSH = 200
@@ -68,6 +72,19 @@ class Store:
                     user_id TEXT PRIMARY KEY,
                     email TEXT NOT NULL,
                     seq INTEGER NOT NULL DEFAULT 0
+                );
+                CREATE TABLE IF NOT EXISTS sessions (
+                    token_hash TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    created_at INTEGER NOT NULL,
+                    expires_at INTEGER NOT NULL
+                );
+                CREATE TABLE IF NOT EXISTS pairings (
+                    state_hash TEXT PRIMARY KEY,
+                    user_id TEXT NOT NULL,
+                    email TEXT NOT NULL,
+                    expires_at INTEGER NOT NULL
                 );
                 """
             )
@@ -150,3 +167,61 @@ class Store:
             self._db.execute("UPDATE users SET seq = ? WHERE user_id = ?", (seq, user_id))
             self._db.commit()
         return {"accepted": accepted, "conflicts": conflicts, "rejected": rejected, "cursor": seq}
+
+    # ── sign-in sessions ─────────────────────────────────────
+    @staticmethod
+    def _h(value: str) -> str:
+        return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+    def create_session(self, user_id: str, email: str, now: int, ttl: int) -> str:
+        """A long-lived token for one device. Only its hash is stored."""
+        token = SESSION_PREFIX + secrets.token_urlsafe(32)
+        with self._lock:
+            self._db.execute("DELETE FROM sessions WHERE expires_at < ?", (now,))
+            self._db.execute(
+                "INSERT INTO sessions (token_hash, user_id, email, created_at, expires_at) VALUES (?,?,?,?,?)",
+                (self._h(token), user_id, email, now, now + ttl),
+            )
+            self._db.commit()
+        return token
+
+    def session_user(self, token: str, now: Optional[int] = None) -> Optional[tuple]:
+        now = int(time.time()) if now is None else now
+        with self._lock:
+            row = self._db.execute(
+                "SELECT user_id, email, expires_at FROM sessions WHERE token_hash = ?", (self._h(token),)
+            ).fetchone()
+        if not row or row["expires_at"] < now:
+            return None
+        return row["user_id"], row["email"]
+
+    def revoke_session(self, token: str) -> None:
+        with self._lock:
+            self._db.execute("DELETE FROM sessions WHERE token_hash = ?", (self._h(token),))
+            self._db.commit()
+
+    def put_pairing(self, state: str, user_id: str, email: str, now: int, ttl: int = 600) -> None:
+        with self._lock:
+            self._db.execute("DELETE FROM pairings WHERE expires_at < ?", (now,))
+            n = self._db.execute("SELECT COUNT(*) AS n FROM pairings").fetchone()["n"]
+            if n >= 500:
+                raise ValueError("too many pending sign-ins")
+            self._db.execute(
+                "INSERT OR REPLACE INTO pairings (state_hash, user_id, email, expires_at) VALUES (?,?,?,?)",
+                (self._h(state), user_id, email, now + ttl),
+            )
+            self._db.commit()
+
+    def take_pairing(self, state: str, now: int) -> Optional[tuple]:
+        """Who signed in for this device (user id, email), handed out once."""
+        with self._lock:
+            row = self._db.execute(
+                "SELECT user_id, email, expires_at FROM pairings WHERE state_hash = ?", (self._h(state),)
+            ).fetchone()
+            if not row:
+                return None
+            self._db.execute("DELETE FROM pairings WHERE state_hash = ?", (self._h(state),))
+            self._db.commit()
+        if row["expires_at"] < now:
+            return None
+        return row["user_id"], row["email"]
