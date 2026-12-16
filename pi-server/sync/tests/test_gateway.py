@@ -153,3 +153,13 @@ def test_a_code_cannot_pull_or_delete_models(open_client, tmp_path, monkeypatch)
     h = {"Authorization": "Bearer " + "07" * 24}
     assert open_client.post("/api/pull", headers=h, json={}).status_code == 404
     assert open_client.delete("/api/delete", headers=h).status_code in (404, 405)
+
+
+def test_thinking_is_off_by_default_and_the_app_can_turn_it_on(client, monkeypatch):
+    seen = []
+    monkeypatch.setattr(gateway, "_client_factory", make_client(
+        lambda req: (seen.append(json.loads(req.content)), httpx.Response(200, json={"choices": []}))[1]))
+    client.post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "x"}]})
+    client.post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "x"}], "reasoning_effort": "high"})
+    assert seen[0]["reasoning_effort"] == "none"
+    assert seen[1]["reasoning_effort"] == "high"

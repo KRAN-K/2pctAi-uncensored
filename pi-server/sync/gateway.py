@@ -21,6 +21,8 @@ router = APIRouter()
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434").rstrip("/")
 DEFAULT_MODEL = os.environ.get("AI_DEFAULT_MODEL", "huihui_ai/qwen3-abliterated:4b")
+# Thinking is off unless the app asks: this model otherwise spends its answer on "thinking" and is slow.
+DEFAULT_REASONING = os.environ.get("AI_REASONING", "none")
 MAX_BODY = 2 * 1024 * 1024
 MAX_SEARCH_RESULTS = 10
 
@@ -61,6 +63,8 @@ async def chat(request: Request, user: User = Depends(verify_access)):
     if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
         raise HTTPException(400, "messages required")
     body.setdefault("model", DEFAULT_MODEL)
+    if DEFAULT_REASONING and DEFAULT_REASONING != "keep":
+        body.setdefault("reasoning_effort", DEFAULT_REASONING)
     # Ollama's pull/delete and everything else is not exposed: this route only chats.
     stream = bool(body.get("stream"))
     client = _client_factory()
