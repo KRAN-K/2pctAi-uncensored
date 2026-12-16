@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { LogIn, LogOut, RefreshCw } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
+import { connectHomeAi } from '../../lib/sync/home-ai'
 import { signInWithGoogle } from '../../lib/sync/signin'
 import { signOutOfSync, syncNow } from '../../lib/sync/auto'
 
@@ -30,6 +31,7 @@ export function SyncSettings() {
       useSyncStore.getState().set({ token: got.token, email: got.email, enabled: true, lastError: '' })
       setMsg(`Signed in as ${got.email}.`)
       void syncNow()
+      void connectHomeAi(serverUrl, got.token)
     } catch (e) {
       setMsg(e instanceof Error ? e.message : String(e))
     } finally {

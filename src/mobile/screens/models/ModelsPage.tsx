@@ -15,7 +15,9 @@
  */
 import { REMOTE_ONLY_MODEL, isRemoteOnlyModel } from '../../lib/phone-engine-limits'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDownToLine, Cpu, Gauge, Search, Trash2 } from 'lucide-react'
+import { ArrowDownToLine, Cpu, Gauge, Home, Search, Trash2 } from 'lucide-react'
+import { connectHomeAi } from '../../../lib/sync/home-ai'
+import { useSyncStore } from '../../../stores/syncStore'
 import { searchHuggingFaceModels } from '../../../api/discover'
 import type { BundledModel } from '../../../api/engine'
 import type { DiscoverModel } from '../../../api/model-bundles'
@@ -318,6 +320,17 @@ function Installed({ actions, onGetNew }: { actions: CardActions; onGetNew: () =
   const transfersKey = useDownloadStore((st) => JSON.stringify(installedCardTransfers(chat, st.downloads)))
   const transfers = useMemo(() => JSON.parse(transfersKey) as ReturnType<typeof installedCardTransfers>, [transfersKey])
 
+  const openHomeAi = async () => {
+    const st = useSyncStore.getState()
+    if (!st.token) {
+      nav.push('/settings/sync')
+      return
+    }
+    const ok = await connectHomeAi(st.serverUrl, st.token, true)
+    if (ok) nav.switchTab('chat')
+    else toast(S.models.homeAiOff, { testid: 'home-ai-off' })
+  }
+
   const cleanUp = async () => {
     if (partials.count === 0) {
       toast(S.models.cleanupNone, { testid: 'cleanup-none' })
@@ -373,6 +386,13 @@ function Installed({ actions, onGetNew }: { actions: CardActions; onGetNew: () =
         </div>
       )}
       <ListGroup>
+        <Row
+          icon={Home}
+          title={S.models.homeAi}
+          subtitle={useSyncStore.getState().token ? S.models.homeAiSub : S.models.homeAiSignIn}
+          testid="m-models-home-ai"
+          onPress={() => void openHomeAi()}
+        />
         <Row icon={Gauge} title={S.models.benchmark} subtitle={S.models.benchmarkSub} testid="m-models-benchmark" el="M1.10" onPress={() => nav.push('/models/benchmark')} />
         <Row
           icon={Trash2}

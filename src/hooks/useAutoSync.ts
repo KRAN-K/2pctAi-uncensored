@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import { useSyncStore } from '../stores/syncStore'
 import { syncNow } from '../lib/sync/auto'
+import { connectHomeAi } from '../lib/sync/home-ai'
 
 const EVERY_MS = 5 * 60 * 1000
 
@@ -10,6 +11,8 @@ export function useAutoSync() {
   useEffect(() => {
     if (!active) return
     void syncNow()
+    // Signed in: the Home AI stays set up, even on a device that signed in before it existed.
+    { const st = useSyncStore.getState(); void connectHomeAi(st.serverUrl, st.token) }
     const timer = setInterval(() => void syncNow(), EVERY_MS)
     const onVisible = () => { if (document.visibilityState === 'visible') void syncNow() }
     document.addEventListener('visibilitychange', onVisible)

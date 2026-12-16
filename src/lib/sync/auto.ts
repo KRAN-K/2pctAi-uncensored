@@ -1,6 +1,7 @@
 // What the buttons and the timer call: sync with this device's session token.
 import { useSyncStore } from '../../stores/syncStore'
 import { syncOnce } from './runner'
+import { disconnectHomeAi } from './home-ai'
 
 export const SIGN_IN_AGAIN = 'Sign in again'
 
@@ -29,4 +30,5 @@ export async function signOutOfSync(fetchFn: typeof fetch = fetch): Promise<void
     } catch { /* offline: the session simply expires on the server */ }
   }
   useSyncStore.getState().reset()
+  disconnectHomeAi()
 }

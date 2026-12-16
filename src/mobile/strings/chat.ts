@@ -68,8 +68,9 @@ export const CHAT_STRINGS = {
     emptyType: 'Type below to start.',
     emptyChoose: 'Choose a model below.',
     noModelTitle: 'No model yet.',
-    noModelText: 'Install a model on this phone, or let LU Cloud answer.',
+    noModelText: 'Sign in to use your Home AI, install a model on this phone, or let LU Cloud answer.',
     installModel: 'Install a model',
+    signInGoogle: 'Sign in with Google',
     useCloud: 'Use LU Cloud',
     // Not "Loading": that word is the engine taking a model into memory (loadingModel below). Here the file is still
     // on its way to the phone (round 9, N13 on Android).

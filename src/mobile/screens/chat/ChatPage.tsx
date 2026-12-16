@@ -1032,7 +1032,10 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
               testid="m-chat-empty"
               actions={
                 <>
-                  <Button variant="primary" onPress={() => nav.switchTab('models')} testid="m-chat-install-model">
+                  <Button variant="primary" onPress={() => nav.push('/settings/sync')} testid="m-chat-sign-in">
+                    {S.chat.signInGoogle}
+                  </Button>
+                  <Button variant="quiet" onPress={() => nav.switchTab('models')} testid="m-chat-install-model">
                     {S.chat.installModel}
                   </Button>
                   <Button variant="cloud" onPress={() => nav.push('/cloud')} testid="m-chat-use-cloud">
