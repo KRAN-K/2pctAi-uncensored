@@ -86,6 +86,7 @@ export function sectionsFor(tab: SettingsTab, flags: SettingsSectionFlags): stri
         'Generation',
         flags.gpuPicker ? 'Hardware (GPU picker)' : 'Hardware',
         'Import from other chatbots',
+        'Sign in and sync',
         'Chat Backup',
         ...(flags.chatTimeout ? ['Chat Reply Timeout'] : []),
         ...(flags.mediaTimeouts ? ['Image / Video Generation Timeouts'] : []),

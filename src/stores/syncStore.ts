@@ -4,12 +4,13 @@ import { safeJSONStorage } from '../lib/storage-quota'
 import type { SyncMemory } from '../lib/sync/engine'
 
 /** Sync settings of THIS device. The server address and what both sides last
- *  agreed on. The Google sign-in token is never stored here. */
+ *  agreed on, and this device's 2%Ai session token (from the server, not
+ *  Google's: Google's own token never reaches the app). */
 interface SyncState extends SyncMemory {
   enabled: boolean
   serverUrl: string
-  /** Google OAuth client ID of this app (a public value, not a secret). */
-  clientId: string
+  /** Long-lived session token for this device. Empty when signed out. */
+  token: string
   email: string
   cursor: number
   lastSyncAt: number
@@ -19,7 +20,7 @@ interface SyncState extends SyncMemory {
 }
 
 const EMPTY = {
-  enabled: false, serverUrl: 'https://2pct.app/sync', clientId: '', email: '',
+  enabled: false, serverUrl: 'https://ai.2pct.app', token: '', email: '',
   cursor: 0, lastSyncAt: 0, lastError: '',
   synced: {} as Record<string, number>, settingsHash: null as string | null, settingsUpdatedAt: 0,
 }

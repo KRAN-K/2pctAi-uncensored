@@ -47,6 +47,7 @@ import { useAgentModeStore } from '../../stores/agentModeStore'
 import { DEFAULT_SETTINGS, FEATURE_FLAGS } from '../../lib/constants'
 import { MemorySettings } from './MemorySettings'
 import { ChatBackupSettings } from './ChatBackupSettings'
+import { SyncSettings } from './SyncSettings'
 import { ImportScanSkeleton } from '../layout/ViewSkeletons'
 import { LocalApiSettings } from './LocalApiSettings'
 import { RemoteAccessSettings } from './RemoteAccessSettings'
@@ -2239,6 +2240,10 @@ export function SettingsPage() {
               RAG-document path stays as the second button. */}
           <Section title="Import from other chatbots">
             <ChatbotImporter />
+          </Section>
+
+          <Section title="Sign in and sync">
+            <SyncSettings />
           </Section>
 
           <Section title="Chat Backup">

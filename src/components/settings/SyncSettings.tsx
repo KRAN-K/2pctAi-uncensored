@@ -1,0 +1,103 @@
+import { useRef, useState } from 'react'
+import { LogIn, LogOut, RefreshCw } from 'lucide-react'
+import { useSyncStore } from '../../stores/syncStore'
+import { signInWithGoogle } from '../../lib/sync/signin'
+import { signOutOfSync, syncNow } from '../../lib/sync/auto'
+
+const btn =
+  'flex-1 text-[0.65rem] flex items-center justify-center gap-1.5 px-2 py-1.5 rounded border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-400 dark:hover:border-white/20 transition-colors disabled:opacity-50'
+
+/**
+ * Sign in with Google and keep chats, projects and a few settings the same on
+ * every device (desktop, phone, website chat). Passwords and API keys never
+ * leave the device.
+ */
+export function SyncSettings() {
+  const { token, email, enabled, lastSyncAt, lastError, serverUrl } = useSyncStore()
+  const [code, setCode] = useState('')
+  const [busy, setBusy] = useState(false)
+  const [msg, setMsg] = useState('')
+  const abortRef = useRef<AbortController | null>(null)
+  const signedIn = !!token
+
+  const signIn = async () => {
+    setMsg('')
+    setBusy(true)
+    const ctl = new AbortController()
+    abortRef.current = ctl
+    try {
+      const got = await signInWithGoogle({ serverUrl, onCode: setCode, signal: ctl.signal })
+      useSyncStore.getState().set({ token: got.token, email: got.email, enabled: true, lastError: '' })
+      setMsg(`Signed in as ${got.email}.`)
+      void syncNow()
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : String(e))
+    } finally {
+      setBusy(false)
+      setCode('')
+      abortRef.current = null
+    }
+  }
+
+  const syncButton = async () => {
+    setBusy(true)
+    setMsg('')
+    const r = await syncNow()
+    setBusy(false)
+    if (r) setMsg(`Synced: ${r.pulled} received, ${r.pushed} sent.`)
+  }
+
+  return (
+    <div className="space-y-2">
+      <div className="text-[0.6rem] text-gray-500 dark:text-gray-500 leading-relaxed">
+        Sign in with Google to keep your chats, projects and a few settings the same on all your devices. Passwords,
+        API keys and tokens never leave this device. Only approved accounts can sign in.
+      </div>
+
+      {signedIn ? (
+        <>
+          <div className="text-[0.65rem] text-gray-700 dark:text-gray-200">Signed in as {email}</div>
+          <div className="text-[0.6rem] text-gray-500">
+            {lastSyncAt ? `Last synced ${new Date(lastSyncAt).toLocaleString()}` : 'Not synced yet'}
+          </div>
+          <div className="flex gap-2">
+            <button onClick={() => void syncButton()} disabled={busy} className={btn}>
+              <RefreshCw size={12} /> Sync now
+            </button>
+            <button onClick={() => void signOutOfSync()} disabled={busy} className={btn}>
+              <LogOut size={12} /> Sign out
+            </button>
+          </div>
+          <label className="flex items-center gap-2 text-[0.65rem] text-gray-600 dark:text-gray-300">
+            <input
+              type="checkbox"
+              checked={enabled}
+              onChange={(e) => useSyncStore.getState().set({ enabled: e.target.checked })}
+            />
+            Keep devices in sync automatically
+          </label>
+        </>
+      ) : (
+        <>
+          <div className="flex gap-2">
+            <button onClick={() => void signIn()} disabled={busy} className={btn}>
+              <LogIn size={12} /> {busy ? 'Waiting for sign-in…' : 'Sign in with Google'}
+            </button>
+            {busy && (
+              <button onClick={() => abortRef.current?.abort()} className={btn}>Cancel</button>
+            )}
+          </div>
+          {busy && code && (
+            <div className="text-[0.65rem] text-gray-600 dark:text-gray-300">
+              Your browser opened. Make sure it shows this code before you sign in:{' '}
+              <span className="font-mono font-bold tracking-widest">{code}</span>
+            </div>
+          )}
+        </>
+      )}
+      {(msg || lastError) && (
+        <div className="text-[0.6rem] text-gray-500 dark:text-gray-400">{msg || lastError}</div>
+      )}
+    </div>
+  )
+}
