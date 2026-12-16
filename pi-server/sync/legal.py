@@ -1,12 +1,24 @@
 """Public Privacy Policy and Terms pages (no login). Google needs these links
 to publish the sign-in screen. Served at /privacy and /terms."""
+import html
+import os
+
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse
 
 router = APIRouter()
 
-CONTACT = "dougwhite2u@gmail.com"
 UPDATED = "December 16, 2026"
+
+
+def contact_html() -> str:
+    """The contact address comes from the CONTACT_EMAIL setting on the server,
+    so the public repository does not carry a personal address."""
+    addr = os.environ.get("CONTACT_EMAIL", "").strip()
+    if not addr or "@" not in addr:
+        return "the contact address on the 2%Ai home page"
+    safe = html.escape(addr, quote=True)
+    return f'<a href="mailto:{safe}">{safe}</a>'
 
 _STYLE = """
 body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:24px 18px 60px;line-height:1.6;color:#1a1a1a;background:#fff}
@@ -28,7 +40,8 @@ def _page(title: str, body: str) -> str:
     )
 
 
-PRIVACY = _page("Privacy Policy", f"""
+def build_privacy() -> str:
+    return _page("Privacy Policy", f"""
 <p>2%Ai is a small personal and family project run by Doug White. It is not a company.
 This page says what information 2%Ai keeps and what it does with it.</p>
 
@@ -62,7 +75,7 @@ Policy</a>, including its Limited Use requirements. We do not use it for adverti
 
 <h2>Keeping and deleting your data</h2>
 <p>You can ask to see or delete your account and everything synced to it at any time by emailing
-<a href="mailto:{CONTACT}">{CONTACT}</a>. Deletion is done within 30 days. Removing the app from your device does
+{contact_html()}. Deletion is done within 30 days. Removing the app from your device does
 not delete what is stored on the server.</p>
 
 <h2>Children</h2>
@@ -72,11 +85,12 @@ not delete what is stored on the server.</p>
 <p>If this policy changes, the date at the top changes too.</p>
 
 <h2>Contact</h2>
-<p><a href="mailto:{CONTACT}">{CONTACT}</a></p>
+<p>{contact_html()}</p>
 """)
 
 
-TERMS = _page("Terms of Service", f"""
+def build_terms() -> str:
+    return _page("Terms of Service", f"""
 <p>2%Ai is a small personal and family project run by Doug White. By signing in or using it you agree to these terms.</p>
 
 <h2>Who can use it</h2>
@@ -111,15 +125,15 @@ responsible for losses that come from using it.</p>
 <p>These terms may change. The date at the top shows the latest version. Using 2%Ai after a change means you accept it.</p>
 
 <h2>Contact</h2>
-<p><a href="mailto:{CONTACT}">{CONTACT}</a></p>
+<p>{contact_html()}</p>
 """)
 
 
 @router.get("/privacy", response_class=HTMLResponse, include_in_schema=False)
 def privacy() -> HTMLResponse:
-    return HTMLResponse(PRIVACY)
+    return HTMLResponse(build_privacy())
 
 
 @router.get("/terms", response_class=HTMLResponse, include_in_schema=False)
 def terms() -> HTMLResponse:
-    return HTMLResponse(TERMS)
+    return HTMLResponse(build_terms())

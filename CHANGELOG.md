@@ -2,6 +2,17 @@
 
 All notable changes to Locally Uncensored are documented here.
 
+## [3.1.14] - 2026-12-16
+
+LU Cloud keeps its open models: seventeen video models and eight image
+models in the cloud catalogue.
+
+### Added
+- **Sign in with Google** (Settings, Sign in and sync). Chats, projects and a
+  few settings stay the same on every signed-in device. Sign-in happens in the
+  browser against the 2%Ai server; passwords, API keys and tokens never leave
+  the device. Only approved accounts can sign in.
+
 ## [3.1.13] - 2026-12-16
 
 LU Cloud keeps its open models: seventeen video models and eight image

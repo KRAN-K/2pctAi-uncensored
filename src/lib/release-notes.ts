@@ -1104,7 +1104,22 @@ const NOTE_3112: ReleaseNote = {
   ],
 }
 
+// 3.1.14: sign in with Google, chats on every device.
+const NOTE_3114: ReleaseNote = {
+  ...NOTE_3112,
+  version: '3.1.14',
+  headline: 'Sign in with Google to keep your chats on every device.',
+  lines: [
+    {
+      title: 'Settings, Sign in and sync.',
+      detail: 'Sign in with Google in your browser. Your chats, projects and a few settings then stay the same on every device you sign in on. Passwords, API keys and tokens never leave this device. Only approved accounts can sign in.',
+    },
+    ...NOTE_3112.lines,
+  ],
+}
+
 export const RELEASE_NOTES: ReleaseNote[] = [
+  NOTE_3114,
   NOTE_3112,
   NOTE_319,
   NOTE_316,

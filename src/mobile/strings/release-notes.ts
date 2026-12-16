@@ -99,6 +99,12 @@ const ITEMS_315: readonly NoteItem[] = [
 ]
 
 export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
+  // 3.1.14: the sign-in work is for the computer first; the phone keeps its notes.
+  note('3.1.14', 'The app says 2%Ai on its main screens.', [
+    'Texts that said LU now say 2%Ai, for example the line on an empty chat.',
+    'Settings, Updates, Check for Android update. When a newer build is on GitHub, one tap downloads it and Android installs it over the old one. Your chats stay.',
+    ...ITEMS_315,
+  ]),
   // 3.1.13: the phone only gets the new name in its texts.
   note('3.1.13', 'The app says 2%Ai on its main screens.', [
     'Texts that said LU now say 2%Ai, for example the line on an empty chat.',

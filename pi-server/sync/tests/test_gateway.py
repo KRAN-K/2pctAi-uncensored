@@ -165,13 +165,25 @@ def test_thinking_is_off_by_default_and_the_app_can_turn_it_on(client, monkeypat
     assert seen[1]["reasoning_effort"] == "high"
 
 
-def test_privacy_and_terms_pages_are_public(client):
+def test_privacy_and_terms_pages_are_public(client, monkeypatch):
+    monkeypatch.setenv("CONTACT_EMAIL", "owner@example.com")
     for path in ("/privacy", "/terms"):
         r = client.get(path)
         assert r.status_code == 200
         assert "text/html" in r.headers["content-type"]
     assert "Google API Services User Data" in client.get("/privacy").text
-    assert "dougwhite2u@gmail.com" in client.get("/terms").text
+    assert "mailto:owner@example.com" in client.get("/terms").text
+    assert "mailto:owner@example.com" in client.get("/privacy").text
+
+
+def test_legal_pages_without_a_contact_setting_still_say_where_to_write(client, monkeypatch):
+    monkeypatch.delenv("CONTACT_EMAIL", raising=False)
+    assert "contact address on the 2%Ai home page" in client.get("/privacy").text
+
+
+def test_the_contact_address_cannot_inject_html(client, monkeypatch):
+    monkeypatch.setenv("CONTACT_EMAIL", 'a@b.c"><script>x</script>')
+    assert "<script>x</script>" not in client.get("/terms").text
 
 
 def test_every_module_app_imports_is_copied_into_the_image():
