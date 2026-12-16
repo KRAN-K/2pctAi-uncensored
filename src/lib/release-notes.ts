@@ -1086,10 +1086,10 @@ const NOTE_319: ReleaseNote = {
   ],
 }
 
-// 3.1.12: the update button and the name.
+// 3.1.13 (3.1.12 never shipped): the update button and the name.
 const NOTE_3112: ReleaseNote = {
   ...NOTE_319,
-  version: '3.1.12',
+  version: '3.1.13',
   headline: 'A Check for updates button at the top, and the app says 2%Ai on its main screens.',
   lines: [
     {

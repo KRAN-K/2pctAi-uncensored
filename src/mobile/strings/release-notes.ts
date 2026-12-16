@@ -72,7 +72,7 @@ const MEMORY_313 = 'A memory is no longer cut at 500 characters without a word. 
 // 3.1.5 page, shown again on the 3.1.6 phone (3.1.6 changes nothing there).
 const ITEMS_315: readonly NoteItem[] = [
   'In a long agent run, shortening the history no longer repeats until the run ends. Your requests, open items and values stay. After two attempts in a row that did not fit, older steps are only shortened, so a very long run can still lose detail.',
-  'The tools of 2%Ai read "2%Ai Service", "2%Ai Models", "2%Ai Download" and "2%Ai Open Settings".',
+  'The tools of LU read "LU Service", "LU Models", "LU Download" and "LU Open Settings".',
   {
     text: 'Create on your computer lists the LoRAs there that fit the model, each with a switch and a strength. Both galleries show which ones a picture used.',
     needs: 'remoteCreate',
@@ -99,9 +99,9 @@ const ITEMS_315: readonly NoteItem[] = [
 ]
 
 export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
-  // 3.1.12: the phone only gets the new name in its texts.
-  note('3.1.12', 'The app says 2%Ai on its main screens.', [
-    'Texts that said 2%Ai now say 2%Ai, for example the line on an empty chat.',
+  // 3.1.13: the phone only gets the new name in its texts.
+  note('3.1.13', 'The app says 2%Ai on its main screens.', [
+    'Texts that said LU now say 2%Ai, for example the line on an empty chat.',
     'Settings, Updates, Check for Android update. When a newer build is on GitHub, one tap downloads it and Android installs it over the old one. Your chats stay.',
     ...ITEMS_315,
   ]),
@@ -121,24 +121,24 @@ export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
   note('3.1.3', 'Long chats keep their memories whole.', [
     MEMORY_313,
     {
-      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so 2%Ai Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
-      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so 2%Ai Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
+      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
+      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
     },
     ...ITEMS_310,
   ]),
   // 3.1.2 (19.11.2026, hotfix A40 for the Mac engine): nothing changed on the phone, so it keeps the 3.1.1 page for whoever skipped it.
-  note('3.1.2', 'Long chats on 2%Ai Cloud cost what they should again.', [
+  note('3.1.2', 'Long chats on LU Cloud cost what they should again.', [
     {
-      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so 2%Ai Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
-      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so 2%Ai Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
+      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
+      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
     },
     ...ITEMS_310,
   ]),
   // 3.1.1 (17.11.2026, hotfix): who comes from 3.0.10 never saw the 3.1.0 page, so it follows the fix.
-  note('3.1.1', 'Long chats on 2%Ai Cloud cost what they should again.', [
+  note('3.1.1', 'Long chats on LU Cloud cost what they should again.', [
     {
-      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so 2%Ai Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
-      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so 2%Ai Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
+      text: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read and every message was charged in full. Now the cut stays in place and the earlier part is reused.',
+      unpriced: 'Once a long chat had to be shortened, the app cut it at a different place on every message, so LU Cloud could not reuse what it had already read. Now the cut stays in place and the earlier part is reused.',
     },
     ...ITEMS_310,
   ]),
@@ -155,17 +155,17 @@ export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
     'When the chat list comes back without its chats, the backup on this phone keeps the previous copy of those chats instead of replacing it.',
   ]),
   // 3.0.7 is the first version the phone app ships with (the desktop of 3.0.5 and 3.0.6 had no phone app).
-  note('3.0.7', '2%Ai is on your phone.', [
+  note('3.0.7', 'LU is on your phone.', [
     'Chat with models that run on this phone. No connection needed, and such a chat is not sent to any server.',
     'A model list made for phones. Every model says if it fits this phone before you download it.',
     {
-      text: '2%Ai Cloud for the models that are too large for a phone, with one switch and a price before anything runs.',
-      unpriced: '2%Ai Cloud for the models that are too large for a phone, with one switch.',
+      text: 'LU Cloud for the models that are too large for a phone, with one switch and a price before anything runs.',
+      unpriced: 'LU Cloud for the models that are too large for a phone, with one switch.',
     },
-    'Create images, video and audio on 2%Ai Cloud, with a gallery on this phone.',
+    'Create images, video and audio on LU Cloud, with a gallery on this phone.',
     'Attach photos and files, and ask questions about your documents.',
     'Agent mode with web search, memory and workflows.',
-    'Dictation and reading aloud through 2%Ai Cloud.',
+    'Dictation and reading aloud through LU Cloud.',
     { text: 'Remote desktop: use the models of your own computer from this phone.', needs: 'remoteDesktop' },
     'Back up all chats to a file, restore them, and import chats from ChatGPT, Claude or Gemini.',
     { text: 'Your own keys: add Anthropic, Groq, OpenRouter or any OpenAI compatible endpoint, and its models show up in the model list.', needs: 'externalProviders' },

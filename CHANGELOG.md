@@ -2,7 +2,7 @@
 
 All notable changes to Locally Uncensored are documented here.
 
-## [3.1.12] - 2026-12-15
+## [3.1.13] - 2026-12-16
 
 LU Cloud keeps its open models: seventeen video models and eight image
 models in the cloud catalogue.
