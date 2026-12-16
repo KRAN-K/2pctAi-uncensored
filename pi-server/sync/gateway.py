@@ -1,5 +1,5 @@
 """Home AI gateway: the 16 GB Pi's AI and free web search for approved Google
-accounts, behind the same sign-in as sync.
+accounts, behind the same sign-in as sync, or an access code for people without Google.
 
   GET  /v1/ai/models            -> Ollama's model list (OpenAI shape)
   POST /v1/ai/chat/completions  -> Ollama's OpenAI-compatible chat, streamed
@@ -15,7 +15,7 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse, StreamingResponse
 
-from auth import User, verify_token
+from auth import User, verify_access
 
 router = APIRouter()
 
@@ -37,8 +37,9 @@ def _search(q: str, n: int) -> list:
     return list(DDGS().text(q, max_results=n))
 
 
+@router.get("/v1/models")  # the OpenAI path, so an app can take this as an OpenAI-compatible server
 @router.get("/v1/ai/models")
-async def models(user: User = Depends(verify_token)):
+async def models(user: User = Depends(verify_access)):
     async with _client_factory() as c:
         try:
             r = await c.get(f"{OLLAMA_URL}/v1/models")
@@ -47,8 +48,9 @@ async def models(user: User = Depends(verify_token)):
     return JSONResponse(r.json(), status_code=r.status_code)
 
 
+@router.post("/v1/chat/completions")
 @router.post("/v1/ai/chat/completions")
-async def chat(request: Request, user: User = Depends(verify_token)):
+async def chat(request: Request, user: User = Depends(verify_access)):
     raw = await request.body()
     if len(raw) > MAX_BODY:
         raise HTTPException(413, "request too big")
@@ -93,7 +95,7 @@ async def chat(request: Request, user: User = Depends(verify_token)):
 
 @router.get("/v1/search")
 def search(q: str = Query(min_length=1, max_length=300), n: int = Query(5, ge=1, le=MAX_SEARCH_RESULTS),
-           user: User = Depends(verify_token)):
+           user: User = Depends(verify_access)):
     try:
         found = _search(q, n)
     except Exception:

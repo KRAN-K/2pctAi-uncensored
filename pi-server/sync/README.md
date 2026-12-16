@@ -39,3 +39,22 @@ Pi's web server, pointing at `http://<16GB-pi>:8650`. Never publish Ollama
 - `GET /v1/search?q=...&n=5`: DuckDuckGo results, no key, no account.
 - Set `OLLAMA_URL` (default `http://host.docker.internal:11434`) in `.env`.
 - Every request carries `Authorization: Bearer <Google ID token>`.
+
+## Access codes (Home AI without Google sign-in)
+
+An app can use the Home AI with an access code instead of a Google sign-in.
+Each person gets their own code, so one can be cancelled alone.
+
+- The server keeps only a hash: a line `name:sha256-of-the-code` in
+  `access_codes.txt` (re-read when the file changes, no restart).
+- Make a code and its line (the code shows on your screen once; type it into
+  the app, never into chat):
+
+      code=$(openssl rand -hex 24); echo "$code"
+      echo "doug:$(printf %s "$code" | sha256sum | cut -d' ' -f1)" >> access_codes.txt
+
+- To cancel a code, delete its line.
+- A code opens only the Home AI routes (`/v1/models`, `/v1/chat/completions`,
+  `/v1/ai/*`, `/v1/search`). It does not open sync.
+- The OpenAI paths `/v1/models` and `/v1/chat/completions` let any
+  OpenAI-compatible app use the Pi: address `https://<your-host>/ai/v1`, key = the code.

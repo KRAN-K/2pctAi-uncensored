@@ -6,7 +6,7 @@ from fastapi.testclient import TestClient
 
 import app as app_module
 import gateway
-from auth import User, verify_token
+from auth import User, verify_access, verify_token
 from store import Store
 
 
@@ -17,7 +17,7 @@ def make_client(handler):
 @pytest.fixture()
 def client(tmp_path, monkeypatch):
     monkeypatch.setattr(app_module, "_store", Store(str(tmp_path / "g.db")))
-    app_module.app.dependency_overrides[verify_token] = lambda: User("u1", "doug@example.com")
+    app_module.app.dependency_overrides[verify_access] = lambda: User("u1", "doug@example.com")
     yield TestClient(app_module.app)
     app_module.app.dependency_overrides.clear()
 
@@ -90,3 +90,66 @@ def test_gateway_needs_sign_in(monkeypatch):
     c = TestClient(app_module.app)
     for method, path in [("get", "/v1/ai/models"), ("post", "/v1/ai/chat/completions"), ("get", "/v1/search?q=a")]:
         assert getattr(c, method)(path).status_code == 401
+
+
+
+# ---- access codes -----------------------------------------------------------
+import hashlib
+
+
+def _codes_file(tmp_path, monkeypatch, entries):
+    f = tmp_path / "codes.txt"
+    f.write_text("\n".join(f"{n}:{hashlib.sha256(c.encode()).hexdigest()}" for n, c in entries) + "\n")
+    monkeypatch.setenv("ACCESS_CODES_FILE", str(f))
+    import auth
+    auth._codes_cache.update(mtime=None, codes={})
+
+
+@pytest.fixture()
+def open_client(tmp_path, monkeypatch):
+    """No dependency override: the real access check runs."""
+    monkeypatch.setattr(app_module, "_store", Store(str(tmp_path / "o.db")))
+    app_module.app.dependency_overrides.clear()
+    return TestClient(app_module.app)
+
+
+def test_a_good_code_chats_through_the_openai_path(open_client, tmp_path, monkeypatch):
+    _codes_file(tmp_path, monkeypatch, [("doug", "a1" * 24)])
+    monkeypatch.setattr(gateway, "_client_factory", make_client(
+        lambda req: httpx.Response(200, json={"choices": [{"message": {"content": "hi"}}]})))
+    r = open_client.post("/v1/chat/completions", headers={"Authorization": "Bearer " + "a1" * 24},
+                         json={"messages": [{"role": "user", "content": "yo"}]})
+    assert r.status_code == 200
+
+
+def test_models_answers_on_the_openai_path_too(open_client, tmp_path, monkeypatch):
+    _codes_file(tmp_path, monkeypatch, [("doug", "b2" * 24)])
+    monkeypatch.setattr(gateway, "_client_factory", make_client(lambda req: httpx.Response(200, json={"data": []})))
+    r = open_client.get("/v1/models", headers={"Authorization": "Bearer " + "b2" * 24})
+    assert r.status_code == 200 and r.json() == {"data": []}
+
+
+def test_a_wrong_code_and_no_code_are_refused(open_client, tmp_path, monkeypatch):
+    _codes_file(tmp_path, monkeypatch, [("doug", "c3" * 24)])
+    assert open_client.get("/v1/models", headers={"Authorization": "Bearer " + "d4" * 24}).status_code == 401
+    assert open_client.get("/v1/models").status_code == 401
+
+
+def test_no_codes_file_means_no_code_gets_in(open_client, monkeypatch):
+    monkeypatch.delenv("ACCESS_CODES_FILE", raising=False)
+    import auth
+    auth._codes_cache.update(mtime=None, codes={})
+    assert open_client.get("/v1/models", headers={"Authorization": "Bearer " + "e5" * 24}).status_code == 401
+
+
+def test_a_code_does_not_open_sync(open_client, tmp_path, monkeypatch):
+    _codes_file(tmp_path, monkeypatch, [("doug", "f6" * 24)])
+    r = open_client.get("/v1/pull", headers={"Authorization": "Bearer " + "f6" * 24})
+    assert r.status_code in (401, 503)
+
+
+def test_a_code_cannot_pull_or_delete_models(open_client, tmp_path, monkeypatch):
+    _codes_file(tmp_path, monkeypatch, [("doug", "07" * 24)])
+    h = {"Authorization": "Bearer " + "07" * 24}
+    assert open_client.post("/api/pull", headers=h, json={}).status_code == 404
+    assert open_client.delete("/api/delete", headers=h).status_code in (404, 405)

@@ -13,6 +13,8 @@ services:
     environment:
       SYNC_DB: /data/sync.db
       ALLOWED_EMAILS_FILE: /config/allowed_emails.txt
+      ACCESS_CODES_FILE: /config/access_codes.txt
     volumes:
       - /srv/data/sync:/data
       - ./allowed_emails.txt:/config/allowed_emails.txt:ro
+      - ./access_codes.txt:/config/access_codes.txt:ro

@@ -1,4 +1,6 @@
 """Who is calling: check the Google sign-in token and the approved list."""
+import hashlib
+import hmac
 import os
 import time
 from typing import Optional
@@ -63,3 +65,43 @@ def verify_token(authorization: Optional[str] = Header(default=None)) -> User:
     if email not in allowed_emails():
         raise HTTPException(403, "this account is not approved")
     return User(sub=str(claims["sub"]), email=email)
+
+
+_codes_cache: dict = {"mtime": None, "codes": {}}
+
+
+def access_codes() -> dict:
+    """Home AI access codes, one per person: lines of `name:sha256-of-the-code`
+    in the file named by ACCESS_CODES_FILE, re-read when the file changes. Only
+    the hash is stored, so the file alone cannot be used to get in."""
+    path = os.environ.get("ACCESS_CODES_FILE", "")
+    if not path or not os.path.exists(path):
+        return {}
+    mtime = os.path.getmtime(path)
+    if _codes_cache["mtime"] != mtime:
+        codes = {}
+        with open(path, encoding="utf-8") as fh:
+            for ln in fh:
+                ln = ln.split("#", 1)[0].strip()
+                if ":" not in ln:
+                    continue
+                name, digest = ln.split(":", 1)
+                name, digest = name.strip().lower(), digest.strip().lower()
+                if name and len(digest) == 64:
+                    codes[name] = digest
+        _codes_cache.update(mtime=mtime, codes=codes)
+    return _codes_cache["codes"]
+
+
+def verify_access(authorization: Optional[str] = Header(default=None)) -> User:
+    """For the Home AI routes: an access code (a hex string, no dots) or a
+    Google sign-in token. Sync keeps using verify_token only."""
+    if authorization and authorization.lower().startswith("bearer "):
+        token = authorization[7:].strip()
+        if token and "." not in token:
+            digest = hashlib.sha256(token.encode("utf-8")).hexdigest()
+            for name, want in access_codes().items():
+                if hmac.compare_digest(digest, want):
+                    return User(sub=f"code:{name}", email=f"{name}@access-code")
+            raise HTTPException(401, "bad access code")
+    return verify_token(authorization)
