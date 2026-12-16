@@ -163,3 +163,12 @@ def test_thinking_is_off_by_default_and_the_app_can_turn_it_on(client, monkeypat
     client.post("/v1/chat/completions", json={"messages": [{"role": "user", "content": "x"}], "reasoning_effort": "high"})
     assert seen[0]["reasoning_effort"] == "none"
     assert seen[1]["reasoning_effort"] == "high"
+
+
+def test_privacy_and_terms_pages_are_public(client):
+    for path in ("/privacy", "/terms"):
+        r = client.get(path)
+        assert r.status_code == 200
+        assert "text/html" in r.headers["content-type"]
+    assert "Google API Services User Data" in client.get("/privacy").text
+    assert "dougwhite2u@gmail.com" in client.get("/terms").text
