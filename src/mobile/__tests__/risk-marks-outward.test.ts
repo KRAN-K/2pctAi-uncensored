@@ -426,6 +426,8 @@ export const OUTWARD_BY_ID: Record<string, Outward> = {
   'm-settings-about-source': 'leaves-app',
   'm-settings-about-update': 'leaves-app',
   'm-settings-update': 'leaves-app',
+  // Sign in with Google opens the browser.
+  'm-settings-sync-in': 'leaves-app',
   'm-settings-about-contact': 'leaves-app',
   'm-settings-about-privacy': 'leaves-app',
   'm-settings-about-terms': 'leaves-app',

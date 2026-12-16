@@ -99,8 +99,9 @@ const ITEMS_315: readonly NoteItem[] = [
 ]
 
 export const MOBILE_RELEASE_NOTES: readonly MobileReleaseNote[] = [
-  // 3.1.14: the sign-in work is for the computer first; the phone keeps its notes.
-  note('3.1.14', 'The app says 2%Ai on its main screens.', [
+  // 3.1.14: sign in with Google and sync.
+  note('3.1.14', 'Sign in with Google to keep your chats on every device.', [
+    'Settings, Data, Sign in and sync. Sign in with Google in your browser, and your chats, projects and a few settings stay the same on every device you sign in on. Passwords, API keys and tokens never leave this phone.',
     'Texts that said LU now say 2%Ai, for example the line on an empty chat.',
     'Settings, Updates, Check for Android update. When a newer build is on GitHub, one tap downloads it and Android installs it over the old one. Your chats stay.',
     ...ITEMS_315,

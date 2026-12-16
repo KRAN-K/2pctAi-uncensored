@@ -19,6 +19,7 @@ import { Download,
   MessageSquareText,
   MonitorSmartphone,
   Palette,
+  RefreshCw,
   ShieldCheck,
   SlidersHorizontal,
   UserRound,
@@ -29,6 +30,7 @@ import { useSettingsStore } from '../../../stores/settingsStore'
 import { useVoiceStore } from '../../../stores/voiceStore'
 import { nav } from '../../nav'
 import type { ThemePref } from '../../platform'
+import { useSyncStore } from '../../../stores/syncStore'
 import { useRemoteClientStore } from '../../remote/remoteClientStore'
 import { SETTINGS_STRINGS } from '../../strings/settings'
 import { ListGroup, RootPage, Row } from '../../ui'
@@ -50,6 +52,7 @@ export default function SettingsPage() {
   const temperature = useSettingsStore((s) => s.settings.temperature)
   const voiceOn = useVoiceStore((s) => s.ttsEnabled)
   const remoteStatus = useRemoteClientStore((s) => s.status)
+  const syncEmail = useSyncStore((s) => (s.token ? s.email : ''))
   const policy = storePolicy()
 
   const update = useShownUpdate()
@@ -94,6 +97,7 @@ export default function SettingsPage() {
       </ListGroup>
 
       <ListGroup title={T.groupData}>
+        <Row icon={RefreshCw} title={T.sync} value={syncEmail || T.syncOff} onPress={() => nav.push('/settings/sync')} testid="m-settings-sync" />
         <Row icon={Database} title={T.data} onPress={() => nav.push('/settings/data')} testid="m-settings-data" el="E1.14" />
         <Row icon={ShieldCheck} title={T.privacy} onPress={() => nav.push('/settings/privacy')} testid="m-settings-privacy" el="E1.15" />
         <Row icon={MessageSquareText} title={T.contentPolicy} onPress={() => nav.push('/settings/content-policy')} testid="m-settings-content-policy" el="E1.16" />

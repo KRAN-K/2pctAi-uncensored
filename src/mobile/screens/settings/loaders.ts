@@ -15,7 +15,9 @@ import type { ScreenLoader } from '../../nav/define'
 import type { SETTINGS_ROUTES } from './routes'
 import type { SETTINGS_SHEETS } from './sheets'
 
-export const SETTINGS_ROUTE_LOADERS: Record<keyof typeof SETTINGS_ROUTES, ScreenLoader> = {}
+export const SETTINGS_ROUTE_LOADERS: Record<keyof typeof SETTINGS_ROUTES, ScreenLoader> = {
+  '/settings/sync': () => import('./SyncPage'),
+}
 
 export const SETTINGS_SHEET_LOADERS: Record<keyof typeof SETTINGS_SHEETS, ScreenLoader> = {
   'settings-licenses': () => import('./LicensesSheet'),
