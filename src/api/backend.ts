@@ -1310,6 +1310,7 @@ const CSP_DIRECT_HOSTS = new Set([
   'lu-labs.ai',
   'lrrhheztdytyfpizvuup.supabase.co',
   'openrouter.ai',
+  'ai.2pct.app',
   'api.openai.com',
   'api.groq.com',
   'api.together.xyz',
