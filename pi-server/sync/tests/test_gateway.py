@@ -172,3 +172,11 @@ def test_privacy_and_terms_pages_are_public(client):
         assert "text/html" in r.headers["content-type"]
     assert "Google API Services User Data" in client.get("/privacy").text
     assert "dougwhite2u@gmail.com" in client.get("/terms").text
+
+
+def test_every_module_app_imports_is_copied_into_the_image():
+    import pathlib, re
+    here = pathlib.Path(__file__).resolve().parent.parent
+    copied = set(re.search(r"^COPY (.+) \./$", (here / "Dockerfile").read_text(), re.M).group(1).split())
+    needed = {p.name for p in here.glob("*.py")}
+    assert needed <= copied, needed - copied
