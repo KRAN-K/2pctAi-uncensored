@@ -31,7 +31,7 @@ describe('the check at the start', () => {
     expect(state.getConversationChunks('c1')).toEqual([])
     const entry = state.pausedIndex.c1[0]
     expect(entry).toMatchObject({ name: 'b.pdf', size: 10, state: 'failed', code: NOT_SAVED_CODE })
-    expect(reasonForUser(entry.reason, entry.code)).toBe('"b.pdf" was not fully saved before LU closed, so it cannot be searched.')
+    expect(reasonForUser(entry.reason, entry.code)).toBe('"b.pdf" was not fully saved before 2%Ai closed, so it cannot be searched.')
   })
 
   it('judges nothing when IndexedDB could not be read', () => {

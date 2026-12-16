@@ -26,7 +26,7 @@ describe('fit verdict in the words of the screens', () => {
     const view = fitOfCatalogModel(largest, phone(4))
     expect(view.level).toBe('too-large')
     expect(view.short).toContain('Needs about')
-    expect(view.long).toContain('LU will not download it')
+    expect(view.long).toContain('2%Ai will not download it')
     expect(view.needBytes).toBeGreaterThan(view.usableBytes)
   })
 

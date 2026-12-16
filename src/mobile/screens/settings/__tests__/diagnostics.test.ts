@@ -27,7 +27,7 @@ const value = (d: DiagnosticsData, id: string) => diagnosticsRows(d).find((r) =>
 
 describe('diagnosticsRows', () => {
   it('has the rows of the checklist, in its order', () => {
-    expect(diagnosticsRows(full).map((r) => r.label)).toEqual(['Device', 'System', 'App version', 'Build', 'Memory', 'Memory available to LU', 'Storage free', 'Storage used by LU', 'Accelerator', 'Model loaded', 'Last speed'])
+    expect(diagnosticsRows(full).map((r) => r.label)).toEqual(['Device', 'System', 'App version', 'Build', 'Memory', 'Memory available to 2%Ai', 'Storage free', 'Storage used by 2%Ai', 'Accelerator', 'Model loaded', 'Last speed'])
   })
 
   it('shows what the device and the engine said', () => {
@@ -178,7 +178,7 @@ describe('the reading of the scaffold', () => {
     expect(text).toContain('Chip: Tensor G3')
     expect(text).toContain('Text size: 130 percent')
     expect(text).toContain('Last speed: 12 tokens per second')
-    expect(text.match(/LU diagnostics/g)).toHaveLength(1)
+    expect(text.match(/2%Ai diagnostics/g)).toHaveLength(1)
     expect(text).not.toContain('/data/models')
   })
 })
@@ -225,7 +225,7 @@ describe('shownModelName (N1)', () => {
 describe('buildReport', () => {
   it('starts with the title and carries every row', () => {
     const lines = buildReport(full, Date.UTC(2026, 9, 8)).split('\n')
-    expect(lines[0]).toBe('LU diagnostics report')
+    expect(lines[0]).toBe('2%Ai diagnostics report')
     expect(lines[1]).toBe('2026-10-08T00:00:00.000Z')
     expect(lines).toContain('Device: Pixel 8 (Android)')
     expect(lines).toContain('Model loaded: Gemma 3 4B (context 8K)')
@@ -300,7 +300,7 @@ describe('session log', () => {
 
   it('goes into the log text under the report', () => {
     const text = buildLogText(bare, [{ at: 0, kind: 'error', message: 'boom' }], [{ key: 'chat-conversations', at: 0 }], 0)
-    expect(text.split('\n')[0]).toBe('LU diagnostics report')
+    expect(text.split('\n')[0]).toBe('2%Ai diagnostics report')
     expect(text).toContain('1970-01-01T00:00:00.000Z error boom')
     expect(text).toContain(T.storageHeading)
     expect(buildLogText(bare, [], [], 0)).toContain(T.logNoErrors)
@@ -352,7 +352,7 @@ describe('the app log (readLogTail of the bridge)', () => {
     const appLog = { tail: { ...tail, lastCrash: 'panic at 09:00' }, text: logTailText({ ...tail, lastCrash: 'panic at 09:00' }) }
     const text = buildLogText(bare, [{ at: 0, kind: 'error', message: 'boom' }], [], 0, appLog)
     const at = (needle: string) => text.indexOf(needle)
-    expect(at('LU diagnostics report')).toBe(0)
+    expect(at('2%Ai diagnostics report')).toBe(0)
     expect(at(T.appLogHeading)).toBeGreaterThan(0)
     expect(at('Last crash:\npanic at 09:00')).toBeGreaterThan(at(T.appLogHeading))
     expect(at('line one\nline two')).toBeGreaterThan(at('Last crash:'))

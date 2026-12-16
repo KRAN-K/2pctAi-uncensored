@@ -1,17 +1,18 @@
-//! The newest published version, for the update hint of the open Android
+//! The newest published phone build, for the update hint of the open Android
 //! package (the APK from GitHub has no store that would tell its users).
 //!
 //! One fixed address and nothing from the caller: no parameter, no cookie, no
-//! account, no device data. GitHub's `releases/latest` leaves out drafts and
-//! prereleases, and the phone checks both flags again (`lib/app-update.ts`).
+//! account, no device data. It reads the rolling release `android-latest` of
+//! this app's own repository: a note "build: <commit>" and the APK. The phone
+//! compares that commit with the one it was built from (`lib/app-update.ts`).
 //! In Rust and not in the WebView so the content security policy of the app
 //! does not have to open for another host.
 
 use std::time::Duration;
 
-/// The official repository by its number: a phone package does not spell the
+/// This app's own repository by its number: a phone package does not spell the
 /// long product name (`app_identity.rs`), and the number survives a rename.
-const LATEST_URL: &str = "https://api.github.com/repositories/1191052193/releases/latest";
+const LATEST_URL: &str = "https://api.github.com/repositories/1490425509/releases/tags/android-latest";
 /// A release with its notes is a few dozen KB.
 const MAX_ANSWER_BYTES: usize = 2 * 1024 * 1024;
 
@@ -19,7 +20,7 @@ fn too_large(declared: Option<u64>) -> bool {
     declared.is_some_and(|n| n > MAX_ANSWER_BYTES as u64)
 }
 
-/// Only what the hint reads. The notes of the release do not reach the WebView.
+/// Only what the hint reads: the build note ("build: <commit>") and the assets.
 fn slim(raw: &serde_json::Value) -> serde_json::Value {
     let assets: Vec<serde_json::Value> = raw["assets"]
         .as_array()
@@ -29,7 +30,7 @@ fn slim(raw: &serde_json::Value) -> serde_json::Value {
                 .collect()
         })
         .unwrap_or_default();
-    serde_json::json!({ "tag": raw["tag_name"], "draft": raw["draft"], "prerelease": raw["prerelease"], "assets": assets })
+    serde_json::json!({ "tag": raw["tag_name"], "body": raw["body"], "assets": assets })
 }
 
 #[tauri::command]
@@ -65,12 +66,13 @@ mod tests {
     #[test]
     fn only_the_fields_of_the_hint_leave_this_file() {
         let v = slim(&serde_json::json!({
-            "tag_name": "v3.1.3", "draft": false, "prerelease": false, "body": "the notes", "author": { "login": "x" },
-            "assets": [{ "name": "LU-3.1.3-Android.apk", "digest": "sha256:ab", "browser_download_url": "https://github.com/a", "uploader": {} }],
+            "tag_name": "android-latest", "draft": false, "prerelease": true, "body": "build: abc1234", "author": { "login": "x" },
+            "assets": [{ "name": "2pctAi-debug.apk", "digest": "sha256:ab", "browser_download_url": "https://github.com/a", "uploader": {} }],
         }));
-        assert_eq!(v["tag"], "v3.1.3");
-        assert!(v.get("body").is_none() && v.get("author").is_none());
-        assert_eq!(v["assets"][0], serde_json::json!({ "name": "LU-3.1.3-Android.apk", "digest": "sha256:ab", "url": "https://github.com/a" }));
+        assert_eq!(v["tag"], "android-latest");
+        assert_eq!(v["body"], "build: abc1234");
+        assert!(v.get("author").is_none() && v.get("draft").is_none());
+        assert_eq!(v["assets"][0], serde_json::json!({ "name": "2pctAi-debug.apk", "digest": "sha256:ab", "url": "https://github.com/a" }));
     }
 
     #[test]
@@ -80,7 +82,7 @@ mod tests {
     }
 
     #[test]
-    fn the_address_is_the_official_repository() {
-        assert_eq!(LATEST_URL, "https://api.github.com/repositories/1191052193/releases/latest");
+    fn the_address_is_this_apps_own_phone_release() {
+        assert_eq!(LATEST_URL, "https://api.github.com/repositories/1490425509/releases/tags/android-latest");
     }
 }

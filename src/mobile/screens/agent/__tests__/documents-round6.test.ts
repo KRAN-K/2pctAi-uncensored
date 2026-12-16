@@ -26,7 +26,7 @@ describe('why a file was not read, for the user', () => {
 
   it('a reason about the file itself still is', () => {
     // Since round 35 (D1) without "Failed to extract text from": the row starts with "Failed." already.
-    expect(reasonForUser('Failed to extract text from "notes.pdf": Invalid PDF structure.')).toBe('LU could not read "notes.pdf": Invalid PDF structure.')
+    expect(reasonForUser('Failed to extract text from "notes.pdf": Invalid PDF structure.')).toBe('2%Ai could not read "notes.pdf": Invalid PDF structure.')
     expect(reasonForUser('No text could be extracted from this file.')).toBe('No text could be extracted from this file.')
   })
 })

@@ -122,7 +122,7 @@ describe('remote line', () => {
       }
     }
     const offline = remoteLine('offline', '192.168.1.20:11435')
-    expect(remoteBoxText(offline, 'offline', null)).toBe('Check that the computer is on, that LU is open there and that both are on the same Wi-Fi. Then tap Try again.')
+    expect(remoteBoxText(offline, 'offline', null)).toBe('Check that the computer is on, that 2%Ai is open there and that both are on the same Wi-Fi. Then tap Try again.')
     expect(remoteBoxText(offline, 'offline', '10/8/2026')).toMatch(/Then tap Try again\. Last reached 10\/8\/2026\.$/)
     // While it connects the box shows the address, without a stale "last reached".
     expect(remoteBoxText(remoteLine('connecting', 'studio.local'), 'connecting', 'yesterday')).toBe('studio.local')

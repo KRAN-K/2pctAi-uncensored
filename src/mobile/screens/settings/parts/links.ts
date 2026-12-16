@@ -27,6 +27,14 @@ export const LINKS = {
   licenses: 'https://github.com/purpledoubled/locally-uncensored/blob/HEAD/LICENSE',
 } as const
 
+/** This app's own pages (2%Ai), for the About screen of the open build. */
+export const OWN_LINKS = {
+  website: 'https://2pct.app/',
+  privacy: 'https://ai.2pct.app/privacy',
+  terms: 'https://ai.2pct.app/terms',
+  source: 'https://github.com/KRAN-K/2pctAi-uncensored',
+} as const
+
 /** Checkout of one plan. `src` tells the website the visit came from the phone app. */
 export function checkoutUrl(plan: PlanSlug): string {
   return `${CLOUD_BASE}/checkout/start?plan=${encodeURIComponent(plan)}&src=mobile`

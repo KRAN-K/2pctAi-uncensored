@@ -1,5 +1,5 @@
 /**
- * "Update to X" for the open Android package.
+ * "Update available" for the open Android package.
  *
  * The APK comes from GitHub, so no store tells its users about a new version.
  * At most once a day the app asks for the newest published release (Rust,
@@ -18,53 +18,48 @@ import { safeJSONStorage } from '../../lib/storage-quota'
 import type { StorePreset } from '../policy/storePolicy'
 
 export const UPDATE_EVERY_MS = 24 * 60 * 60 * 1000
-// The repository is fixed by the number in commands/app_update.rs. Its name stays out of a phone package.
-const DOWNLOAD_PREFIX = 'https://github.com/PurpleDoubleD/'
+// The repository is fixed by the number in commands/app_update.rs.
+const DOWNLOAD_PREFIX = 'https://github.com/KRAN-K/'
 
 export interface AppUpdate {
+  /** Short name of the build (first 7 characters of its commit). */
   version: string
+  /** The commit the build was made from. */
+  build: string
   url: string
   /** The SHA-256 GitHub states for the APK, when it does. */
   sha256: string | null
 }
 
-/** Pure: only a plain x.y.z counts; a prerelease suffix does not. */
-export function parseVersion(text: unknown): [number, number, number] | null {
-  if (typeof text !== 'string') return null
-  const m = /^v?(\d{1,4})\.(\d{1,4})\.(\d{1,4})$/.exec(text.trim())
-  return m ? [Number(m[1]), Number(m[2]), Number(m[3])] : null
-}
+const APK_NAME = '2pctAi-debug.apk'
+const APK_URL = `${DOWNLOAD_PREFIX}2pctAi-uncensored/releases/download/android-latest/${APK_NAME}`
 
-/** Pure: is `latest` newer than `current`. Anything unreadable is not. */
-export function isNewer(latest: unknown, current: unknown): boolean {
-  const a = parseVersion(latest)
-  const b = parseVersion(current)
-  if (!a || !b) return false
-  for (let i = 0; i < 3; i++) if (a[i] !== b[i]) return a[i] > b[i]
-  return false
-}
-
-/** Pure: the owner's address, one repository segment, then exactly this release file. */
-function isOfficialUrl(url: unknown, tail: string): url is string {
-  if (typeof url !== 'string' || !url.startsWith(DOWNLOAD_PREFIX) || !url.endsWith(tail)) return false
-  return /^[A-Za-z0-9._-]+$/.test(url.slice(DOWNLOAD_PREFIX.length, url.length - tail.length))
-}
-
-/** Pure: the update in an answer, or null. Not a draft, not a prerelease, and the APK at its exact official address. */
+/** Pure: the update in an answer, or null. It is the rolling phone release of this repository:
+ *  a note "build: <commit>" and the APK at its exact address. */
 export function readRelease(raw: unknown): AppUpdate | null {
   if (!raw || typeof raw !== 'object') return null
-  const r = raw as { tag?: unknown; draft?: unknown; prerelease?: unknown; assets?: unknown }
-  if (r.draft !== false || r.prerelease !== false || !Array.isArray(r.assets)) return null
-  const parsed = parseVersion(r.tag)
-  if (!parsed) return null
-  const version = parsed.join('.')
-  const name = `LU-${version}-Android.apk`
-  const tail = `/releases/download/v${version}/${name}`
-  const asset = r.assets.find((a: { name?: unknown; url?: unknown }) => a?.name === name && isOfficialUrl(a?.url, tail)) as { digest?: unknown; url: string } | undefined
+  const r = raw as { tag?: unknown; body?: unknown; assets?: unknown }
+  if (r.tag !== 'android-latest' || typeof r.body !== 'string' || !Array.isArray(r.assets)) return null
+  const m = /build:\s*([0-9a-f]{7,40})/i.exec(r.body)
+  if (!m) return null
+  const asset = r.assets.find((a: { name?: unknown; url?: unknown }) => a?.name === APK_NAME && a?.url === APK_URL) as { digest?: unknown; url: string } | undefined
   if (!asset) return null
-  const url = asset.url
   const digest = typeof asset.digest === 'string' ? /^sha256:([0-9a-f]{64})$/.exec(asset.digest)?.[1] ?? null : null
-  return { version, url, sha256: digest }
+  const build = m[1].toLowerCase()
+  return { version: build.slice(0, 7), build, url: asset.url, sha256: digest }
+}
+
+/** The commit this build was made from. Empty on a build the workflow did not make. */
+export function ownBuild(): string {
+  // Written out in full on purpose: Vite swaps this exact text for the value at build time.
+  const v = import.meta.env.VITE_LU_BUILD_ID as string | undefined
+  return (v ?? '').trim().toLowerCase()
+}
+
+/** Pure: is `latest` another build than `current`. Two commit ids name the same build when one starts with the other. */
+export function isNewerBuild(latest: string, current: string): boolean {
+  if (!latest || !current) return false
+  return !(current.startsWith(latest) || latest.startsWith(current))
 }
 
 /** Pure: does this build have the hint at all. */
@@ -97,15 +92,15 @@ export const useAppUpdate = create<UpdateState>()(
 )
 
 /** Pure: the update to show on this version. A stored one that is installed by now is none. */
-export function shownUpdate(latest: AppUpdate | null, current: string): AppUpdate | null {
-  return latest && isNewer(latest.version, current) ? latest : null
+export function shownUpdate(latest: AppUpdate | null, current: string = ownBuild()): AppUpdate | null {
+  return latest && isNewerBuild(latest.build, current) ? latest : null
 }
 
 let running: Promise<void> | null = null
 
 /** Ask if a day has passed. A failure says nothing and is asked again on the next start. */
-export function checkForUpdate(now: number = Date.now()): Promise<void> {
-  if (!checkDue(useAppUpdate.getState().checkedAt, now)) return Promise.resolve()
+export function checkForUpdate(now: number = Date.now(), force = false): Promise<void> {
+  if (!force && !checkDue(useAppUpdate.getState().checkedAt, now)) return Promise.resolve()
   running ??= backendCall<unknown>('app_latest_release')
     .then((raw) => {
       const latest = readRelease(raw)

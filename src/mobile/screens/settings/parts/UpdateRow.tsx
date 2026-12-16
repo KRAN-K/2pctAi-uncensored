@@ -8,7 +8,6 @@ import { mobileOS } from '../../../platform'
 import { openAppLink } from '../../../policy/links'
 import { SETTINGS_STRINGS } from '../../../strings/settings'
 import { toast } from '../../../ui'
-import { APP_VERSION } from './app-info'
 import { storePolicy } from './policy'
 
 const T = SETTINGS_STRINGS.about
@@ -35,7 +34,7 @@ export function useUpdateAtStart(): void {
     void checkForUpdate().then(() => {
       if (gone) return
       const state = useAppUpdate.getState()
-      const update = shownUpdate(state.latest, APP_VERSION)
+      const update = shownUpdate(state.latest)
       if (!update || state.announced === update.version) return
       state.set({ announced: update.version })
       toast(T.updateTo(update.version), { testid: 'app-update', action: { label: T.updateGet, onPress: () => void openUpdate(update) } })
@@ -49,5 +48,14 @@ export function useUpdateAtStart(): void {
 /** The update to show in this build, or null. */
 export function useShownUpdate(): AppUpdate | null {
   const latest = useAppUpdate((s) => s.latest)
-  return offered() ? shownUpdate(latest, APP_VERSION) : null
+  return offered() ? shownUpdate(latest) : null
+}
+
+/** The button: ask now, whatever the clock says. */
+export async function checkUpdateNow(): Promise<'newer' | 'current' | 'failed'> {
+  if (!offered()) return 'current'
+  await checkForUpdate(Date.now(), true)
+  const state = useAppUpdate.getState()
+  if (!state.latest) return 'failed'
+  return shownUpdate(state.latest) ? 'newer' : 'current'
 }

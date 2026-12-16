@@ -4,7 +4,7 @@
  * phase with a full disk, until the app restarts, D-VW), a document whose
  * passages the native keeper could not take either stayed in the list with
  * its passages nowhere, and the page said nothing. Now it leaves the list
- * and counts as not kept; the page says LU needs a restart.
+ * and counts as not kept; the page says 2%Ai needs a restart.
  *
  * Run: npx vitest run src/mobile/screens/settings/__tests__/import-search-not-kept.test.ts
  */
@@ -56,7 +56,7 @@ describe('chat import, searchable copies while IndexedDB refuses (round 42)', ()
 
   it('the page says it in the words of round 41: needs a restart', () => {
     const text = SETTINGS_STRINGS.dataImport.indexNotKept(2)
-    expect(text).toContain('LU needs a restart before it can save documents again.')
+    expect(text).toContain('2%Ai needs a restart before it can save documents again.')
     expect(text).not.toMatch(/—/)
   })
 })

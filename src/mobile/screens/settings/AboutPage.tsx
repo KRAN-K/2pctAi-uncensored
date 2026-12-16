@@ -1,11 +1,12 @@
 /**
- * E20 About LU. Route /settings/about, page, strand 5 (Account, cloud, settings).
+ * E20 About 2%Ai. Route /settings/about, page, strand 5 (Account, cloud, settings).
  *
  * Name, version, and the ways out: what is new, licenses, website, source.
  * A store build is updated by its store and the page says so. The open
  * Android package has no store: it shows "Update to X" (lib/app-update.ts).
  */
-import { Code2, Download, Copy, FileText, Globe, Mail, ScrollText, ShieldCheck, Sparkles } from 'lucide-react'
+import { useState } from 'react'
+import { Code2, Download, Copy, FileText, Globe, Mail, RefreshCw, ScrollText, ShieldCheck, Sparkles } from 'lucide-react'
 import { nav } from '../../nav'
 import { copyText, mobileOS } from '../../platform'
 import { appLinkAllowed } from '../../policy/links'
@@ -15,9 +16,9 @@ import { ListGroup, Monogram, Page, Row, toast } from '../../ui'
 import { APP_VERSION } from './parts/app-info'
 import { Block, Hint } from './parts/layout'
 import { contactSupport } from './parts/contact'
-import { LINKS, SUPPORT_EMAIL, openLink } from './parts/links'
+import { LINKS, OWN_LINKS, SUPPORT_EMAIL, openLink } from './parts/links'
 import { storePolicy } from './parts/policy'
-import { openUpdate, useShownUpdate, useUpdateCheck } from './parts/UpdateRow'
+import { checkUpdateNow, openUpdate, useShownUpdate, useUpdateCheck } from './parts/UpdateRow'
 import { updateHintOffered } from '../../lib/app-update'
 
 const T = SETTINGS_STRINGS.about
@@ -37,17 +38,26 @@ export default function AboutPage() {
     toast(ok ? T.versionCopied : C.copyFailed, { tone: ok ? 'default' : 'error', testid: ok ? 'version-copied' : 'copy-failed' })
   }
 
-  // A mail app where there is one. Where none comes to the front (a phone without a mail app set up says nothing
-  // by itself), the address goes to the clipboard and the toast says so (parts/contact.ts).
+  // The open build is the 2%Ai app itself and has no support mailbox of its own: the mail rows
+  // stay for store builds (they must carry a way to reach support) and the open build points to its pages.
+  const ownBuild = storePolicy().preset === 'open'
   const contact = async () => {
     const outcome = await contactSupport()
     if (outcome === 'mail-app') return
     toast(outcome === 'copied' ? `${T.contactFailed(SUPPORT_EMAIL)} ${T.contactCopied}.` : T.contactFailed(SUPPORT_EMAIL), { testid: 'contact-fallback' })
   }
-
   const copyAddress = async () => {
     const ok = await copyText(SUPPORT_EMAIL)
     toast(ok ? T.contactCopied : C.copyFailed, { tone: ok ? 'default' : 'error', testid: ok ? 'contact-copied' : 'copy-failed' })
+  }
+
+  const [checking, setChecking] = useState(false)
+  const checkNow = async () => {
+    setChecking(true)
+    const result = await checkUpdateNow()
+    setChecking(false)
+    if (result === 'current') toast(T.upToDate, { testid: 'update-current' })
+    else if (result === 'failed') toast(T.checkFailed, { tone: 'error', testid: 'update-check-failed' })
   }
 
   return (
@@ -89,22 +99,26 @@ export default function AboutPage() {
         <ListGroup>
           <Row icon={Download} title={T.updateTo(update.version)} subtitle={T.updateSub} chevron={false} onPress={() => void openUpdate(update)} risk="leaves-app" testid="m-settings-about-update" />
         </ListGroup>
+      ) : updateHintOffered(storePolicy().preset, os) ? (
+        <ListGroup>
+          <Row icon={RefreshCw} title={T.checkNow} subtitle={checking ? T.checking : T.checkNowSub} chevron={false} disabled={checking} onPress={() => void checkNow()} testid="m-settings-about-check-update" />
+        </ListGroup>
       ) : null}
 
       <ListGroup>
         <Row icon={Sparkles} title={T.whatsNew} onPress={() => nav.push('/whats-new')} testid="m-settings-about-whats-new" el="E20.1" />
         <Row icon={FileText} title={T.licenses} onPress={() => nav.openSheet('settings-licenses')} testid="m-settings-about-licenses" el="E20.2" />
         {/* Store switch externalLinks: a build with the legal links only has neither the website nor the repository here. */}
-        {appLinkAllowed(LINKS.website) ? <Row icon={Globe} title={T.website} subtitle={C.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.website)} risk="leaves-app" testid="m-settings-about-website" el="E20.3" /> : null}
-        {appLinkAllowed(LINKS.source) ? <Row icon={Code2} title={T.source} subtitle={T.sourceOpens} chevron={false} onPress={() => void openLink(LINKS.source)} risk="leaves-app" testid="m-settings-about-source" /> : null}
+        {appLinkAllowed(LINKS.website) ? <Row icon={Globe} title={T.website} subtitle={ownBuild ? C.on2pct : C.onLuLabs} chevron={false} onPress={() => void openLink(ownBuild ? OWN_LINKS.website : LINKS.website)} risk="leaves-app" testid="m-settings-about-website" el="E20.3" /> : null}
+        {appLinkAllowed(LINKS.source) ? <Row icon={Code2} title={T.source} subtitle={T.sourceOpens} chevron={false} onPress={() => void openLink(ownBuild ? OWN_LINKS.source : LINKS.source)} risk="leaves-app" testid="m-settings-about-source" /> : null}
       </ListGroup>
 
       {storePolicy().contactInfo ? (
         <ListGroup title={T.contactGroup} testid="m-settings-about-contact-group">
-          <Row icon={Mail} title={T.contact} subtitle={SUPPORT_EMAIL} chevron={false} onPress={() => void contact()} risk="leaves-app" testid="m-settings-about-contact" />
-          <Row icon={Copy} title={T.contactCopy} subtitle={T.contactCopySub} chevron={false} onPress={() => void copyAddress()} testid="m-settings-about-contact-copy" />
-          <Row icon={ShieldCheck} title={T.privacyPolicy} subtitle={C.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.privacy)} risk="leaves-app" testid="m-settings-about-privacy" />
-          <Row icon={ScrollText} title={T.terms} subtitle={C.onLuLabs} chevron={false} onPress={() => void openLink(LINKS.terms)} risk="leaves-app" testid="m-settings-about-terms" />
+          {ownBuild ? null : <Row icon={Mail} title={T.contact} subtitle={SUPPORT_EMAIL} chevron={false} onPress={() => void contact()} risk="leaves-app" testid="m-settings-about-contact" />}
+          {ownBuild ? null : <Row icon={Copy} title={T.contactCopy} subtitle={T.contactCopySub} chevron={false} onPress={() => void copyAddress()} testid="m-settings-about-contact-copy" />}
+          <Row icon={ShieldCheck} title={T.privacyPolicy} subtitle={ownBuild ? C.onAi2pct : C.onLuLabs} chevron={false} onPress={() => void openLink(ownBuild ? OWN_LINKS.privacy : LINKS.privacy)} risk="leaves-app" testid="m-settings-about-privacy" />
+          <Row icon={ScrollText} title={T.terms} subtitle={ownBuild ? C.onAi2pct : C.onLuLabs} chevron={false} onPress={() => void openLink(ownBuild ? OWN_LINKS.terms : LINKS.terms)} risk="leaves-app" testid="m-settings-about-terms" />
         </ListGroup>
       ) : null}
 

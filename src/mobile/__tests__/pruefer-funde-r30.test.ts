@@ -15,10 +15,10 @@ afterEach(() => {
 /**
  * Words that can make a sentence read as unfinished work or name the inside
  * of LU Cloud. Round 28 looked only for "not available ... yet" and
- * "cannot ... yet", so "LU has no graphics acceleration on Android yet" went
+ * "cannot ... yet", so "2%Ai has no graphics acceleration on Android yet" went
  * through. Here every "yet" counts, and every hit needs a reason below.
  */
-const PROMISE = /\byet\b|\bfor now\b|\bcoming soon\b|\bthis build\b|\bbuild of LU\b|\bnot built\b|\bGPU fleet\b|\bfleet is not live\b/i
+const PROMISE = /\byet\b|\bfor now\b|\bcoming soon\b|\bthis build\b|\bbuild of (LU|2%Ai)|\bnot built\b|\bGPU fleet\b|\bfleet is not live\b/i
 
 interface Allowed {
   reason: string
@@ -35,7 +35,7 @@ const ALLOWED: readonly Allowed[] = [
     },
   },
   {
-    reason: 'A state of the user\'s own things: nothing made, saved, sent, chosen or measured so far. "yet" says what the user can still do, not what LU will build later.',
+    reason: 'A state of the user\'s own things: nothing made, saved, sent, chosen or measured so far. "yet" says what the user can still do, not what 2%Ai will build later.',
     at: {
       'lib/request-usage.ts': ['No answer in this chat yet, so there is no token count to show.'],
       'mobile/strings/agent.ts': [
@@ -55,8 +55,8 @@ const ALLOWED: readonly Allowed[] = [
       'mobile/strings/models.ts': ['No model on this phone yet.', 'No model yet. Install one in Models.', 'No results yet.', 'Nothing was downloaded yet.'],
       'mobile/strings/remote.ts': ['No messages yet', 'No remote chats yet', 'Nothing of the answer was saved yet.', 'This message has no answer yet.'],
       'mobile/strings/settings.ts': [
-        'not synced yet. Sign out anyway?', 'No model is picked yet.', 'Not allowed yet. LU asks before the first Cloud request.', 'Not measured yet', 'Not run yet',
-        'Not written yet since LU was opened', 'There are no chats to back up yet.',
+        'not synced yet. Sign out anyway?', 'No model is picked yet.', 'Not allowed yet. 2%Ai asks before the first Cloud request.', 'Not measured yet', 'Not run yet',
+        'Not written yet since 2%Ai was opened', 'There are no chats to back up yet.',
       ],
       'mobile/lib/diagnostics.ts': ['Device figures: not read yet', 'Last speed: not measured yet'],
       'lib/model-slot.ts': ['The document reader is not installed yet.'],
@@ -65,19 +65,19 @@ const ALLOWED: readonly Allowed[] = [
     },
   },
   {
-    reason: 'A state that changes by itself or on the account: saving that LU retries, a plan or credits of the account (the App Store build says these without "yet", round 28 R1), a size or window LU is still reading.',
+    reason: 'A state that changes by itself or on the account: saving that 2%Ai retries, a plan or credits of the account (the App Store build says these without "yet", round 28 R1), a size or window 2%Ai is still reading.',
     at: {
       'mobile/strings/common.ts': ['This chat is not saved yet. Free up space'],
-      'mobile/strings/remote.ts': ['This chat is not saved yet. Free up space', 'This setting is not saved yet. Free up space', 'LU could not save this chat yet.', 'LU could not save this setting yet.'],
+      'mobile/strings/remote.ts': ['This chat is not saved yet. Free up space', 'This setting is not saved yet. Free up space', '2%Ai could not save this chat yet.', '2%Ai could not save this setting yet.'],
       'mobile/strings/settings.ts': [
         'LU Cloud is not switched on for this account yet.', 'No active plan found on this account yet.', 'This account has no active plan yet.', 'This account has no credits for LU Cloud yet.',
         'this account has no credits for it yet.',
       ],
       'mobile/strings/chat.ts': ['Your account has no plan with LU Cloud yet.'],
-      'mobile/strings/models.ts': ['LU does not know the size of this file yet. It checks the size', 'Loaded, not answering yet'],
-      'mobile/strings/agent.ts': ['LU does not know the window of this model yet.'],
+      'mobile/strings/models.ts': ['2%Ai does not know the size of this file yet. It checks the size', 'Loaded, not answering yet'],
+      'mobile/strings/agent.ts': ['2%Ai does not know the window of this model yet.'],
       // The Beta mark of the cloud models (mobile/ui/List.tsx, BetaTag "direct-models"): a screen reader reads the
-      // desktop's hover sentence. It says what is not measured so far, not what LU builds later.
+      // desktop's hover sentence. It says what is not measured so far, not what 2%Ai builds later.
       'lib/beta.ts': ['How they hold up when many people use them at once is not measured yet.'],
     },
   },
@@ -86,7 +86,7 @@ const ALLOWED: readonly Allowed[] = [
     at: { 'mobile/strings/models.ts': ['Skip for now'] },
   },
   {
-    reason: 'Words LU reads, not words it shows: matchers for an answer of the server or of the native layer.',
+    reason: 'Words 2%Ai reads, not words it shows: matchers for an answer of the server or of the native layer.',
     at: {
       'mobile/screens/create/parts/errors.ts': ['coming soon', 'not live yet'],
       'lib/engine-command-availability.ts': ['not available in this build'],
@@ -165,7 +165,7 @@ function coveredBy(file: string, text: string): string[] {
 
 describe('N1: no text the phone shows says that something comes later', () => {
   it('the engine page says how the phone computes, without "yet"', () => {
-    expect(MODELS_STRINGS.engine.noGraphics).toBe('This phone computes on the processor. On Android, LU runs models without graphics acceleration.')
+    expect(MODELS_STRINGS.engine.noGraphics).toBe('This phone computes on the processor. On Android, 2%Ai runs models without graphics acceleration.')
   })
 
   it('every hit in the files the phone loads has a reason, and every reason is still needed', () => {
@@ -199,15 +199,15 @@ describe('N1: no text the phone shows says that something comes later', () => {
 
   it('the rule catches the sentences of rounds 28 and 30', () => {
     for (const text of [
-      'This phone computes on the processor. LU has no graphics acceleration on Android yet.',
+      'This phone computes on the processor. 2%Ai has no graphics acceleration on Android yet.',
       "This model's supported lengths are not available yet. Try again in a moment.",
       'On device models are text only for now.',
-      'It is not part of this build of LU.',
+      'It is not part of this build of 2%Ai.',
       'Cloud rendering is coming soon, the GPU fleet is not live yet.',
       'This screen is not built yet.',
     ]) {
       expect(PROMISE.test(text)).toBe(true)
     }
-    expect(PROMISE.test('This version of LU does not include Remote desktop.')).toBe(false)
+    expect(PROMISE.test('This version of 2%Ai does not include Remote desktop.')).toBe(false)
   })
 })

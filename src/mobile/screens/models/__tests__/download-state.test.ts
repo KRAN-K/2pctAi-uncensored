@@ -102,7 +102,7 @@ describe('texts of a failure', () => {
   })
 
   it('has a sentence for the damaged file, the sign in and the silent source', () => {
-    expect(failureText('checksum', row({})).text).toBe('The file was damaged on the way. LU removed it.')
+    expect(failureText('checksum', row({})).text).toBe('The file was damaged on the way. 2%Ai removed it.')
     expect(failureText('gated', row({})).text).toBe('This model needs a Hugging Face token.')
     expect(failureText('unreachable', row({})).text).toBe('Hugging Face did not answer. Try again in a moment.')
   })

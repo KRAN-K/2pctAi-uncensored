@@ -49,7 +49,7 @@ describe('D1: the sentence for a file that was gone', () => {
 
   it('a broken file keeps its reason, without "Failed to extract text from"', () => {
     const said = reasonForUser('Failed to extract text from "notes.pdf": Invalid PDF structure.')
-    expect(said).toBe('LU could not read "notes.pdf": Invalid PDF structure.')
+    expect(said).toBe('2%Ai could not read "notes.pdf": Invalid PDF structure.')
     expect(isFileGone('Failed to extract text from "notes.pdf": Invalid PDF structure.')).toBe(false)
   })
 })

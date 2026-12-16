@@ -30,7 +30,7 @@ const TOOL: Record<CreateIntent, ToolText> = {
   },
   removebg: {
     name: 'Remove background', short: 'Cutout', placeholder: '',
-    empty: 'Add a photo. LU cuts out the subject and removes everything behind it.',
+    empty: 'Add a photo. 2%Ai cuts out the subject and removes everything behind it.',
     show: 'Cut a subject out of its background in one tap.',
   },
   upscale: {
@@ -56,7 +56,7 @@ const TOOL: Record<CreateIntent, ToolText> = {
   character: {
     name: 'Character', short: 'Character', placeholder: 'Describe the scene for your character',
     empty: 'Train a character from your photos, then put it into any scene.',
-    show: 'Teach LU a face or a figure from a few photos and use it in new pictures.',
+    show: 'Teach 2%Ai a face or a figure from a few photos and use it in new pictures.',
   },
   lipsync: {
     name: 'Talking character', short: 'Talking', placeholder: '',
@@ -141,7 +141,7 @@ export const CREATE_STRINGS = {
   gotIt: 'Got it',
   pickedUp: (n: number) => (n === 1 ? 'Picked up 1 running job.' : `Picked up ${n} running jobs.`),
   pickedUpText: 'Still rendering on LU Cloud. The result lands in your gallery when it is done.',
-  pickedUpOffline: 'Still rendering on LU Cloud. LU fetches the result when you are back online.',
+  pickedUpOffline: 'Still rendering on LU Cloud. 2%Ai fetches the result when you are back online.',
   improveFailed: 'Your prompt could not be improved this time. The run used your own prompt.',
   resultReady: 'Your result is ready',
   resultsReady: (n: number) => `${n} results are ready`,
@@ -154,7 +154,7 @@ export const CREATE_STRINGS = {
 
   // gate
   gateTitle: 'Create runs on LU Cloud',
-  gateText: "Images, video, music and edits are made on LU's hosted GPUs. Your phone only sends the prompt and shows the result.",
+  gateText: "Images, video, music and edits are made on 2%Ai's hosted GPUs. Your phone only sends the prompt and shows the result.",
   gateSignIn: 'Sign in to LU Cloud',
   gateTurnOn: 'Turn on Cloud',
   gatePlan: 'See LU Cloud plans',
@@ -248,7 +248,7 @@ export const CREATE_STRINGS = {
   },
   cancelling: 'Cancelling',
   runProgress: 'Run progress',
-  runningOffline: 'Still rendering on LU Cloud. LU fetches the result when you are back online.',
+  runningOffline: 'Still rendering on LU Cloud. 2%Ai fetches the result when you are back online.',
   runningLeave: 'You can leave this page. The result lands in your gallery.',
 
   // blocked reasons
@@ -374,7 +374,7 @@ export const CREATE_STRINGS = {
   shared: 'Shared',
   saveFailed: 'Could not save. Try Share instead.',
   saveStorage: 'Could not save. Your phone is out of storage. Free up some space and save again.',
-  saveDenied: 'LU is not allowed to add to Photos. Allow it in the system settings of this phone, then save again. Share still works.',
+  saveDenied: '2%Ai is not allowed to add to Photos. Allow it in the system settings of this phone, then save again. Share still works.',
   saveUnavailable: 'Saving does not work on this phone. Try Share.',
   shareUnavailable: 'Sharing does not work on this phone.',
   shareFailed: 'Could not share this result.',
@@ -403,7 +403,7 @@ export const CREATE_STRINGS = {
     empty: 'No model for this tool',
     emptyText: 'The cloud catalog offers no model for this tool right now.',
     get builtIn() {
-      return priced('The list could not be updated. These are the models LU knew at the last start. Prices may differ.', 'The list could not be updated. These are the models LU knew at the last start. Credits may differ.')
+      return priced('The list could not be updated. These are the models 2%Ai knew at the last start. Prices may differ.', 'The list could not be updated. These are the models 2%Ai knew at the last start. Credits may differ.')
     },
     refresh: 'Update list',
     refreshing: 'Updating the list',
@@ -528,7 +528,7 @@ export const CREATE_STRINGS = {
     savedDeleteText: 'Its photos are removed from this phone.',
     switchesToEdit: 'Adding a photo switches to Edit.',
     video: 'Video',
-    videoSub: 'LU takes still frames. The video stays on this phone.',
+    videoSub: '2%Ai takes still frames. The video stays on this phone.',
     batchStarted: (n: number) => `${n} images added to the batch`,
     batchLeftOut: (n: number) => `Only the first ${n} were added. A batch takes up to 50 images.`,
   },
@@ -639,7 +639,7 @@ export const CREATE_STRINGS = {
     characterNeedName: 'Give the character a name',
     characterNeedFrame: 'Add at least one frame',
     // D-VW, check of package 17: after a phase with a full phone the storage of the web view refuses every write until LU restarts.
-    characterNeedsRestart: 'LU could not save the character. LU needs a restart before it can save again.',
+    characterNeedsRestart: '2%Ai could not save the character. 2%Ai needs a restart before it can save again.',
     frameFailed: 'Could not read this frame. Let the clip load, then try again.',
     gone: 'This result is no longer available',
   },
@@ -732,7 +732,7 @@ export const CREATE_STRINGS = {
     train: (price: string) => `Train, ${price}`,
     trainPlain: 'Train',
     cellular: 'Uploading photos over mobile data can use a lot of your data plan.',
-    cellularUnknown: 'This phone does not tell LU whether it is on Wi-Fi. Uploading photos over mobile data can use a lot of your data plan.',
+    cellularUnknown: 'This phone does not tell 2%Ai whether it is on Wi-Fi. Uploading photos over mobile data can use a lot of your data plan.',
     waitWifi: 'Wait for Wi-Fi',
     waitingWifi: 'Waiting for Wi-Fi',
     onWifi: 'You are on Wi-Fi.',
@@ -780,9 +780,9 @@ export const CREATE_STRINGS = {
     stylesRow: 'Prompt styles',
     stylesRowSub: 'Prompt building blocks for Image and Video',
     noneTitle: 'No preset here',
-    noneText: 'This version of LU has no preset of this kind.',
+    noneText: 'This version of 2%Ai has no preset of this kind.',
     notFoundTitle: 'This preset is not available',
-    notFoundText: 'It is not part of this version of LU.',
+    notFoundText: 'It is not part of this version of 2%Ai.',
     backToPresets: 'All presets',
     otherTitle: (name: string) => `${name} is still running`,
     otherText: 'One preset runs at a time. Open it to see the step, or wait until it is done.',
@@ -1003,10 +1003,10 @@ export const CREATE_STRINGS = {
     reading: THREE_D_TEXT.framesReading,
     framesMany: THREE_D_TEXT.framesMany,
     framesOne: THREE_D_TEXT.framesOne,
-    framesSome: (n: number) => `LU picked ${n} moments from your video. Swap any of them.`,
+    framesSome: (n: number) => `2%Ai picked ${n} moments from your video. Swap any of them.`,
     frame: (i: number, n: number) => `Moment ${i} of ${n}`,
     honest: THREE_D_TEXT.videoHonest,
-    videoFailed: 'LU could not read this video. Try another one.',
+    videoFailed: '2%Ai could not read this video. Try another one.',
     detail: THREE_D_TEXT.detail,
     details: THREE_D_TEXT.details,
     viewer: 'Your 3D model',
@@ -1064,7 +1064,7 @@ export const COMPUTER_STRINGS = {
   noImageToImage: 'Your computer makes images from words only.',
   loading: 'Asking your computer',
   retry: 'Try again',
-  noModels: (what: string) => `Your computer has no model for ${what}. Add one in LU on your computer.`,
+  noModels: (what: string) => `Your computer has no model for ${what}. Add one in 2%Ai on your computer.`,
   busy: 'Your computer is busy. Your job waits its turn.',
   phase: {
     sending: 'Sending to your computer',

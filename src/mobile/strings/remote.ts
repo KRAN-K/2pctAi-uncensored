@@ -13,9 +13,9 @@ export const REMOTE_STRINGS = {
   home: {
     loading: 'Loading remote desktop',
     introTitle: 'Use the models on your desktop',
-    introText: 'This phone can chat with the models that run on your desktop LU. Both have to be on the same Wi-Fi.',
+    introText: 'This phone can chat with the models that run on your desktop 2%Ai. Both have to be on the same Wi-Fi.',
     steps: [
-      'Open LU on your desktop and turn on Remote Access.',
+      'Open 2%Ai on your desktop and turn on Remote Access.',
       'Scan the QR code it shows, or type the address.',
       'Enter the 6 digit code from the desktop.',
     ],
@@ -28,7 +28,7 @@ export const REMOTE_STRINGS = {
     connectedTo: (name: string) => `Connected to ${name}`,
     /** Under the name of the computer while the phone reaches it over the internet (the tunnel address is not written out). */
     viaInternet: 'via internet link',
-    connectedSub: (route: string, version: string) => (version ? `${route}, desktop LU ${version}` : route),
+    connectedSub: (route: string, version: string) => (version ? `${route}, desktop 2%Ai ${version}` : route),
     disconnect: 'Disconnect',
     disconnectQuestion: (name: string) => `Disconnect from ${name}?`,
     disconnectText: 'The session ends on the desktop too. Your remote chats stay on this phone. To come back you need the current code.',
@@ -96,10 +96,10 @@ export const REMOTE_STRINGS = {
     blockedTitle: 'Your desktop paused this session',
     // Sealed channel (3.0.7): QR code v2 and the confirmation at the computer.
     sealedTitle: (name: string) => `Pair with ${name}?`,
-    sealedText: 'This QR code comes from LU on your computer. The connection is encrypted end to end, on Wi-Fi and over the internet.',
+    sealedText: 'This QR code comes from 2%Ai on your computer. The connection is encrypted end to end, on Wi-Fi and over the internet.',
     sealedSubmit: 'Pair',
     confirmTitle: 'Confirm on your computer',
-    confirmText: (name: string) => `Allow this phone in LU on ${name}. This page goes on by itself.`,
+    confirmText: (name: string) => `Allow this phone in 2%Ai on ${name}. This page goes on by itself.`,
     confirmCode: (sas: string) => `Check that your computer shows ${sas.slice(0, 3)} ${sas.slice(3)}. If it shows other digits, choose Deny there.`,
     confirmDevice: (fingerprint: string) => `This phone has the device ID ${fingerprint}. Your computer shows the same.`,
     // H1: the computer names itself on Wi-Fi only while its pairing panel is open.
@@ -115,21 +115,21 @@ export const REMOTE_STRINGS = {
     torchOff: 'Turn the light off',
     aim: 'Point the camera at the QR code on your desktop.',
     starting: 'Starting the camera',
-    deniedTitle: 'LU needs the camera to scan the code.',
-    deniedText: 'Allow the camera for LU in the settings of this phone, or type the address instead.',
+    deniedTitle: '2%Ai needs the camera to scan the code.',
+    deniedText: 'Allow the camera for 2%Ai in the settings of this phone, or type the address instead.',
     openSettings: 'Open system settings',
-    settingsFailed: 'Open the settings of this phone yourself and allow the camera for LU.',
-    noScannerTitle: 'This phone cannot scan codes inside LU',
+    settingsFailed: 'Open the settings of this phone yourself and allow the camera for 2%Ai.',
+    noScannerTitle: 'This phone cannot scan codes inside 2%Ai',
     noScannerText: 'Type the address shown under the QR code on your desktop instead. It works the same way.',
     /** Android: the app does not ask for the camera at all, so there is nothing to allow in the settings. */
-    noCameraText: 'LU does not use the camera on this phone, so it cannot read the code. Type the address shown under the QR code on your desktop instead. It works the same way.',
+    noCameraText: '2%Ai does not use the camera on this phone, so it cannot read the code. Type the address shown under the QR code on your desktop instead. It works the same way.',
     closedTitle: 'No code scanned',
     closedText: 'The scanner was closed before it found a code.',
     noCodeTitle: 'No QR code in the photo',
     noCodeText: 'Take the photo again, close enough that the QR code on your desktop fills most of it.',
     again: 'Scan again',
-    wrongTitle: 'That is not a code from LU Remote Access',
-    wrongText: 'Scan the QR code that LU shows on your desktop under Remote Access.',
+    wrongTitle: 'That is not a code from 2%Ai Remote Access',
+    wrongText: 'Scan the QR code that 2%Ai shows on your desktop under Remote Access.',
     found: (address: string) => `Found ${address}`,
     cameraFailedTitle: 'The camera did not start',
     cameraFailedText: 'Close other apps that use the camera and try again, or type the address instead.',
@@ -145,7 +145,7 @@ export const REMOTE_STRINGS = {
     menu: 'Chat menu',
     emptyTitle: 'Ask the model on your desktop',
     emptyText: 'Answers are made on your desktop and arrive here in one piece.',
-    runsOnDesktop: 'This chat runs on your desktop. The messages are also shown in LU there.',
+    runsOnDesktop: 'This chat runs on your desktop. The messages are also shown in 2%Ai there.',
     working: 'Your desktop is working on it',
     workingText: 'The answer arrives in one piece when it is done.',
     stopped: 'Stopped',
@@ -308,7 +308,7 @@ export const REMOTE_STRINGS = {
     renameConfirm: 'Save',
     delete: 'Delete chat',
     deleteQuestion: (title: string) => `Delete ${title}?`,
-    deleteText: 'The chat is removed from this phone. The copy in LU on your desktop stays.',
+    deleteText: 'The chat is removed from this phone. The copy in 2%Ai on your desktop stays.',
     deleted: 'Chat deleted',
     connection: 'Connection details',
   },
@@ -317,7 +317,7 @@ export const REMOTE_STRINGS = {
     name: 'Computer',
     address: 'Address',
     route: 'Connected over',
-    version: 'Desktop LU',
+    version: 'Desktop 2%Ai',
     versionUnknown: 'unknown',
     pairedSince: 'Paired since',
     notPaired: 'not paired',
@@ -352,11 +352,11 @@ export const REMOTE_STRINGS = {
 
   // ---- hints for "not reachable", by the way the desktop is reached ----
   checks: {
-    open: 'LU is open on the desktop and Remote Access is turned on.',
+    open: '2%Ai is open on the desktop and Remote Access is turned on.',
     sameWifi: 'This phone and the desktop are on the same Wi-Fi. Mobile data does not reach it.',
     guest: 'Guest networks often keep devices apart. Use the main network.',
-    firewall: 'The firewall on the desktop allows LU. The desktop asks once when Remote Access starts.',
-    iosLocal: 'LU may find devices on your network: in the settings of this phone, open LU and turn on Local Network.',
+    firewall: 'The firewall on the desktop allows 2%Ai. The desktop asks once when Remote Access starts.',
+    iosLocal: '2%Ai may find devices on your network: in the settings of this phone, open 2%Ai and turn on Local Network.',
     tunnel: 'The internet link changes every time Remote Access restarts. Scan the QR code again.',
     phoneOffline: 'This phone has no network connection right now. Turn on Wi-Fi.',
     address: 'The address is the one shown under the QR code, with the numbers after the colon.',
@@ -367,7 +367,7 @@ export const REMOTE_STRINGS = {
     title: 'How it works',
     whatTitle: 'What it does',
     what: [
-      'Remote desktop turns this phone into a second screen for the LU on your computer.',
+      'Remote desktop turns this phone into a second screen for the 2%Ai on your computer.',
       'The models run on the desktop, not on this phone. So you can use models that are too large for a phone, and this phone stays cool.',
       'An answer arrives in one piece when the desktop has finished it.',
     ],
@@ -375,7 +375,7 @@ export const REMOTE_STRINGS = {
     howTypeAddress: 'On this phone, type the address shown under the QR code. Then enter the code.',
     howTitle: 'How to connect',
     how: [
-      'Open LU on your desktop and turn on Remote Access. It shows a QR code, an address and a 6 digit code.',
+      'Open 2%Ai on your desktop and turn on Remote Access. It shows a QR code, an address and a 6 digit code.',
       'On this phone, scan the QR code or type the address. Then enter the code.',
       'Both devices have to be on the same Wi-Fi. For use from elsewhere the desktop can open an internet link, which changes every time it restarts.',
       'A session ends after an hour without use and after a day at the latest. Then you enter the current code again.',
@@ -392,10 +392,10 @@ export const REMOTE_STRINGS = {
   // ---- G4 the error screen ----
   fatal: {
     copyReport: 'Copy report',
-    reportCopied: 'Report copied. Paste it into a message to the makers of LU.',
+    reportCopied: 'Report copied. Paste it into a message to the makers of 2%Ai.',
     reportNotCopied: 'Could not copy the report. Select the text below and copy it yourself.',
     reportLabel: 'Report',
-    restart: 'Restart LU',
+    restart: 'Restart 2%Ai',
     safe: 'Nothing was deleted. Restarting keeps your chats, models and settings.',
   },
 
@@ -406,7 +406,7 @@ export const REMOTE_STRINGS = {
 
   // ---- G8 the notice after a return ----
   resume: {
-    closedTitle: 'LU was closed while answering',
+    closedTitle: '2%Ai was closed while answering',
     // Only what the app knows: it was closed in the middle of an answer. Why, it cannot tell
     // (the system took the memory, or the user ended it), so it does not say.
     closedText: 'The answer is saved up to that point.',
@@ -426,22 +426,22 @@ export const REMOTE_STRINGS = {
 
   // ---- G12 storage ----
   storage: {
-    full: 'LU is running out of space for chats.',
+    full: '2%Ai is running out of space for chats.',
     manage: 'Manage storage',
     // The phone is out of storage (finding F11 of check 4 on Android). LU tries again by itself while this line stands.
     notSaved: 'Your phone is out of storage. This chat is not saved yet. Free up space, then try again.',
     // The stored chats could not be read, so nothing is written over them.
-    notSavedUnreadable: 'LU cannot read your saved chats right now, so new messages are not saved. Your saved chats are not changed. This happens when the phone is out of storage: free up space, then try again.',
+    notSavedUnreadable: '2%Ai cannot read your saved chats right now, so new messages are not saved. Your saved chats are not changed. This happens when the phone is out of storage: free up space, then try again.',
     // A write failed for another reason.
-    notSavedOther: 'LU could not save this chat yet. It stays here while the app is open, and LU keeps trying.',
+    notSavedOther: '2%Ai could not save this chat yet. It stays here while the app is open, and 2%Ai keeps trying.',
     notSavedSetting: 'Your phone is out of storage. This setting is not saved yet. Free up space, then try again.',
-    notSavedSettingOther: 'LU could not save this setting yet. It holds while the app is open, and LU keeps trying.',
+    notSavedSettingOther: '2%Ai could not save this setting yet. It holds while the app is open, and 2%Ai keeps trying.',
     // D-VW, check of package 17: there is room again, but the storage of the web view stays broken until LU restarts.
-    notSavedRestart: 'Your phone has room again, but LU can only save after a restart.',
+    notSavedRestart: 'Your phone has room again, but 2%Ai can only save after a restart.',
     // NH-T, check of package 18: how to restart, as the line has no button for it (LU cannot restart itself, and
     // "Try again" cannot help before a restart).
-    restartHowAndroid: 'Close LU completely: swipe it away in your recent apps, then open it again.',
-    restartHowIos: 'Close LU completely: swipe it away in the app switcher, then open it again.',
+    restartHowAndroid: 'Close 2%Ai completely: swipe it away in your recent apps, then open it again.',
+    restartHowIos: 'Close 2%Ai completely: swipe it away in the app switcher, then open it again.',
     tryAgain: 'Try again',
     slow: 'Saving is slower than usual. Your chats are safe.',
     savedAgain: 'Saved again. Your chats are on this phone.',
@@ -530,7 +530,7 @@ export const REMOTE_STRINGS = {
   line: {
     label: 'Connection to your computer',
     retryNow: 'Try now',
-    lanBlocked: 'Wi-Fi is blocked on your computer, see LU there',
+    lanBlocked: 'Wi-Fi is blocked on your computer, see 2%Ai there',
   },
   notices: {
     answer: 'Answer ready',
@@ -539,11 +539,11 @@ export const REMOTE_STRINGS = {
     renderText: 'Your computer finished it. It is in the gallery.',
     approvalText: (what: string) => (what ? `Your computer asks before it runs ${what}.` : 'Your computer asks before it runs a tool.'),
     setting: 'Notices from your computer',
-    settingSub: 'Answer ready, render ready and approval needed, while LU is not on the screen.',
-    settingLimit: 'They come while LU still runs in the background. When the system has closed LU, none can come.',
-    denied: 'Notifications of LU are turned off in the settings of your phone.',
+    settingSub: 'Answer ready, render ready and approval needed, while 2%Ai is not on the screen.',
+    settingLimit: 'They come while 2%Ai still runs in the background. When the system has closed 2%Ai, none can come.',
+    denied: 'Notifications of 2%Ai are turned off in the settings of your phone.',
     offerTitle: 'Get notified when your computer is done?',
-    offerText: 'LU tells you when an answer or a render is ready, or when your computer asks before it runs a tool, also while LU is not on the screen.',
+    offerText: '2%Ai tells you when an answer or a render is ready, or when your computer asks before it runs a tool, also while 2%Ai is not on the screen.',
     offerAllow: 'Allow',
     offerNotNow: 'Not now',
     openSettings: 'Open settings',
@@ -555,14 +555,14 @@ export const REMOTE_STRINGS = {
     listening: 'Listening',
     talk: 'Talk, let go to send',
     sending: 'Your computer writes it down',
-    waiting: 'LU is answering',
+    waiting: '2%Ai is answering',
     speaking: 'Reading the answer',
     interrupt: 'Tap to talk',
     end: 'End',
     endName: 'End voice',
     nothingHeard: 'Nothing was heard. Hold the microphone a little longer.',
-    micDenied: 'LU has no access to the microphone. Allow it in the system settings.',
-    noMic: 'This phone gives LU no microphone.',
+    micDenied: '2%Ai has no access to the microphone. Allow it in the system settings.',
+    noMic: 'This phone gives 2%Ai no microphone.',
     notConnected: 'Connect to your computer to talk to it.',
     gaveUp: 'Hands free ended after a long silence.',
     speakFailed: 'The answer could not be read aloud.',

@@ -153,7 +153,7 @@ for (const preset of ['play', 'appstore'] as const) {
       fireEvent.click(screen.getByTestId('m-age-no'))
       const second = screen.getByTestId('m-age-confirm')
       expect(`${second.querySelector('h2')!.textContent}. ${second.querySelector('p')!.textContent}`.replace(/­/g, '')).toBe(
-        'You said you are under 18. LU will stay closed on this device. Is that right?',
+        'You said you are under 18. 2%Ai will stay closed on this device. Is that right?',
       )
       expect(screen.getByTestId('m-age-gate').getAttribute('data-age')).toBe('confirm')
       expect(screen.getByTestId('m-age-confirm-back').textContent).toBe('Go back')

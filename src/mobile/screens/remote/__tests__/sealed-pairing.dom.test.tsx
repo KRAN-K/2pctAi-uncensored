@@ -52,7 +52,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
     render(<ConnectPage />)
     const box = screen.getByTestId('m-remote-connect-confirm')
     expect(box.textContent).toContain(S.connect.confirmTitle)
-    expect(box.textContent).toContain('Allow this phone in LU on Studio PC')
+    expect(box.textContent).toContain('Allow this phone in 2%Ai on Studio PC')
     expect(screen.queryByTestId('m-remote-connect-sas')).toBeNull()
   })
 
@@ -114,7 +114,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
   it('without an open panel the desktop answers nothing: round 57 shows "Open pairing", not "Cannot reach"', () => {
     setState({
       status: 'offline',
-      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that LU is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
+      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that 2%Ai is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
       connection: NEW_DESKTOP,
     })
     render(<ConnectPage />)
@@ -128,7 +128,7 @@ describe('pairing with the QR code of LU 3.0.7', () => {
   it('a desktop that worked before keeps "Cannot reach"', () => {
     setState({
       status: 'offline',
-      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that LU is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
+      error: { code: 'unreachable', message: 'Cannot reach your desktop. Check that 2%Ai is open there with Remote Access turned on and that this phone is on the same Wi-Fi.' },
       connection: { ...NEW_DESKTOP, lastOkAt: 1_700_000_000_000 },
     })
     render(<ConnectPage />)

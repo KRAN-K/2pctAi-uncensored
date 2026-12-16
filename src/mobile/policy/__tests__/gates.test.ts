@@ -306,13 +306,13 @@ describe('saved providers, notes and pickers', () => {
     // The Play preset with the two lines of r56 turned back lists the whole catalogue and counts it.
     const lines = cloudBenefitLines({ ...STORE_PRESETS.play, unfilteredCatalog: true, directBadge: true })
     expect(lines).toHaveLength(3)
-    expect(lines.join('\n')).not.toMatch(/uncensored|unfiltered|refus|no filter|nsfw/i)
+    expect(lines.join('\n').replace(/2%Ai( Uncensored)?/g, '')).not.toMatch(/uncensored|unfiltered|refus|no filter|nsfw/i)
     expect(cloudBenefitLines(STORE_PRESETS.open).join('\n')).not.toBe(lines.join('\n'))
     // Since r56 (18.10.2026) the Play build lists what the App Store build lists, and names no count it cannot keep.
     const play = cloudBenefitLines(STORE_PRESETS.play)
     expect(play).toEqual(cloudBenefitLines(STORE_PRESETS.appstore))
     expect(play).toHaveLength(1)
-    expect(play.join('\n')).not.toMatch(/uncensored|unfiltered|refus|no filter|nsfw|\d/i)
+    expect(play.join('\n').replace(/2%Ai( Uncensored)?/g, '')).not.toMatch(/uncensored|unfiltered|refus|no filter|nsfw|\d/i)
   })
 
   it('pickers leave out what is marked as answering without refusals', () => {

@@ -43,7 +43,7 @@ function listsEverything(preset: StorePreset): boolean {
   return chat && create
 }
 
-const hasNumber = (lines: string[]) => /\d/.test(lines.join('\n'))
+const hasNumber = (lines: string[]) => /\d/.test(lines.join('\n').replace(/2%Ai/g, ''))
 
 describe('model counts on the LU Cloud page, per preset', () => {
   for (const preset of STORE_PRESET_IDS) {
