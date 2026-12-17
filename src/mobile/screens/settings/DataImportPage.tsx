@@ -83,7 +83,7 @@ export default function DataImportPage() {
     // so a second import (a new export every month, say) never writes over a chat that was
     // continued on the phone.
     const have = new Set(useChatStore.getState().conversations.map((c) => c.id))
-    const chats = toConversations(source, Date.now(), (c) => T.importedTitle(PLATFORM[c.platform], c.title)).filter((c) => !have.has(c.id))
+    const chats = toConversations(source, Date.now(), (c) => T.importedTitle(PLATFORM[c.platform], c.title), have)
     const total = chats.length
     setStep({ kind: 'importing', done: 0, total })
 

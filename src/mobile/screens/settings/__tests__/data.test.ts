@@ -107,7 +107,7 @@ describe('toConversations', () => {
       ['user', 'Where to?'],
       ['assistant', 'Lisbon.'],
     ])
-    expect(chats[0].id.startsWith('imported-chatgpt-')).toBe(true)
+    expect(chats[0].id.startsWith('import-chatgpt-')).toBe(true)
   })
 
   it('gives the same ids on a second import, so nothing is added twice', () => {
@@ -120,7 +120,14 @@ describe('toConversations', () => {
   it('keeps two chats with the same title apart', () => {
     const one = { id: 'same', title: 'Same', platform: 'claude' as const, timestamp: null, createdAt: null, updatedAt: null, messageCount: 1, messages: [{ role: 'user' as const, content: 'A', timestamp: null }] }
     const chats = toConversations([one, { ...one, messages: [{ role: 'user' as const, content: 'B', timestamp: null }] }], 5, (c) => c.title)
-    expect(chats.map((c) => c.id)).toEqual(['imported-claude-same', 'imported-claude-same-2'])
+    expect(chats.map((c) => c.id)).toEqual(['import-same', 'import-same-2'])
+  })
+
+  it('leaves out a chat that is already here, under today\'s id or the old phone id', () => {
+    const one = { id: 'k', title: 'K', platform: 'claude' as const, timestamp: null, createdAt: null, updatedAt: null, messageCount: 1, messages: [{ role: 'user' as const, content: 'A', timestamp: null }] }
+    expect(toConversations([one], 5, (c) => c.title, new Set(['import-k']))).toHaveLength(0)
+    expect(toConversations([one], 5, (c) => c.title, new Set(['imported-claude-k']))).toHaveLength(0)
+    expect(toConversations([one], 5, (c) => c.title, new Set(['other']))).toHaveLength(1)
   })
 
   it('leaves out a conversation without a readable message', () => {

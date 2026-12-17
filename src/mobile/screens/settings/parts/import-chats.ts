@@ -8,6 +8,7 @@
  * file splits that text back into messages so the chat shows up in the chat
  * list like any other.
  */
+import { importedChatId } from '../../../../lib/chat-import'
 import type { NormalisedConversation } from '../../../../lib/parsers/chatbot-export'
 import type { Conversation, Message } from '../../../../types/chat'
 
@@ -54,7 +55,10 @@ function stamp(iso: string | null, fallback: number): number {
  * platform and title, so importing the same file twice adds nothing twice;
  * two conversations with the same title in one file get a running number.
  */
-export function toConversations(source: readonly NormalisedConversation[], now: number, titleOf: (c: NormalisedConversation) => string): Conversation[] {
+/** The id the phone gave an imported chat before it used the same id as the desktop and the grabber. */
+export const legacyImportId = (conv: NormalisedConversation): string => `imported-${conv.platform}-${conv.id}`
+
+export function toConversations(source: readonly NormalisedConversation[], now: number, titleOf: (c: NormalisedConversation) => string, have?: ReadonlySet<string>): Conversation[] {
   const seen = new Map<string, number>()
   const out: Conversation[] = []
   for (const conv of source) {
@@ -62,7 +66,9 @@ export function toConversations(source: readonly NormalisedConversation[], now: 
     // a message without text is left out, as the markdown split did.
     const parts = conv.messages.filter((m) => m.content.trim() !== '')
     if (parts.length === 0) continue
-    const base = `imported-${conv.platform}-${conv.id}`
+    // Already here (under the id of today or the old one): left alone.
+    if (have && (have.has(importedChatId(conv)) || have.has(legacyImportId(conv)))) continue
+    const base = importedChatId(conv)
     const nth = seen.get(base) ?? 0
     seen.set(base, nth + 1)
     const id = nth === 0 ? base : `${base}-${nth + 1}`

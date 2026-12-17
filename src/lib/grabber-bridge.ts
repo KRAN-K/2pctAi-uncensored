@@ -21,7 +21,7 @@ export async function addGrabbedChats(json: string): Promise<GrabberResult> {
   const parsed = parseJsonText(json)
   if (parsed.conversations.length === 0) return { ok: false, error: 'No chats found in what was sent.' }
   const have = new Map(useChatStore.getState().conversations.map((c) => [c.id, c]))
-  const fresh = parsed.conversations.filter((c) => importState(c, have) === 'new')
+  const fresh = parsed.conversations.filter((c) => importState(c, have) === 'new' && !have.has(`imported-${c.platform}-${c.id}`))
   const kept = parsed.conversations.length - fresh.length
   if (fresh.length === 0) return { ok: true, added: 0, skipped: kept, separate: 0 }
   const r = await importAsChats(fresh, {
