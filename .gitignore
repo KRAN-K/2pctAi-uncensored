@@ -213,3 +213,4 @@ service-account*.json
 !/mobile-docs/**/*.md
 
 __pycache__/
+pi-server/sync/github_token.txt

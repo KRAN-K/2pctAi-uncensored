@@ -167,7 +167,8 @@ const CODING_TOKEN_CEILING = 1730
 // gemessen 28.989, Deckel plus Rand. Der codierende Zug bleibt gleich:
 // image_read steht hinter dem Tor (PICTURE_KEYWORDS) und faehrt nur auf
 // einer Nachricht ueber ein Bild mit.
-const FULL_CHAR_CEILING = 29020
+// github (GitHub through the Pi) is gated by words (tool-selection.ts) and rides on no ordinary turn: +582 chars here only.
+const FULL_CHAR_CEILING = 29620
 const FULL_TOKEN_CEILING = 6215
 
 describe('the coding step carries a catalog the diet actually shrank', () => {

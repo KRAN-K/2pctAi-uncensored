@@ -34,6 +34,8 @@ export const MUTATING_TOOLS = new Set([
   'set_setting',
   // C59 A6/A7: write LU's memory, file a skill proposal.
   'memory',
+  // Changes the user's GitHub repos (commit, start a build) through the Pi.
+  'github',
   'skill_save',
   // C53: click, type, choose and submit in the LU browser.
   'browser_click',

@@ -58,7 +58,7 @@ const STAYS = [
   // W76: the phone's agent folder has pictures too, through the same jail.
   'image_read',
   // C59 A6–A8: they work on LU's own stores, so a phone keeps them too.
-  'memory', 'skill_view', 'skill_save', 'session_search',
+  'memory', 'github', 'skill_view', 'skill_save', 'session_search',
 ]
 /** The LU browser (P-L, 3.1.0): macOS and Windows desktop only. */
 const BROWSER = ['browser_open', 'browser_snapshot', 'browser_scroll', 'browser_click_link', 'browser_screenshot']

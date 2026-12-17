@@ -74,6 +74,7 @@ import { CHARACTER_ARG_SCHEMA, characterImageArgs, characterVideoArgs, type Char
 import { blockMessageFor, checkPromptSafety } from '../../lib/render/safety'
 import { dropSecretLines, secretAccessOf, secretRefusal } from '../../lib/secret-paths'
 import { MEMORY_TOOL_DEF, runMemoryTool } from '../../lib/memory-tool'
+import { GITHUB_TOOL, GITHUB_TOOL_DEF, runGithubTool } from '../../lib/github-tool'
 import { SKILL_SAVE_DEF, SKILL_VIEW_DEF, runSkillSave, runSkillView, type SkillPort } from '../../lib/skill-tools'
 import { SESSION_SEARCH_DEF, searchSessions } from '../../lib/session-search'
 import { pushRunNotice } from '../../lib/run-notices'
@@ -615,6 +616,7 @@ const BUILTIN_TOOLS: MCPToolDefinition[] = [
   // Local clock — so the agent never googles "what day is it".
   // C59 A6–A8: memory, skills, earlier chats (defined next to their runners).
   MEMORY_TOOL_DEF,
+  GITHUB_TOOL_DEF,
   SKILL_VIEW_DEF,
   SKILL_SAVE_DEF,
   SESSION_SEARCH_DEF,
@@ -2721,6 +2723,7 @@ const EXECUTOR_MAP: Record<
 > = {
   todo_write: executeTodoWrite,
   web_search: executeWebSearch,
+  [GITHUB_TOOL]: async (args) => missingArgs('github', args, 'action') ?? runGithubTool(args as Record<string, unknown>),
   web_fetch: executeWebFetch,
   web_research: executeWebResearch,
   file_read: executeFileRead,

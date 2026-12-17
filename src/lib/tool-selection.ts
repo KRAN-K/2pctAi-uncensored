@@ -121,8 +121,11 @@ const SESSION_KEYWORDS: string[] = ['früheren chat', 'frueheren chat', 'anderen
   'earlier chat', 'other chat', 'earlier conversation', 'last time we', 'letztes mal', 'neulich', 'besprochen', 'we discussed',
   'wir hatten', 'we talked', 'we decided', 'hatten wir', 'haben wir festgelegt']
 
+/** The user's GitHub repos and builds, through the Pi: only on a message that names them. */
+const GITHUB_KEYWORDS: string[] = ['github', 'repo', 'commit', 'push to', 'pull request', 'apk', 'workflow', 'build the app', 'make the extension', 'branch']
+
 /** The C59 tools that ride along only on their own words (see GATE_KEYWORDS). */
-const ON_DEMAND_TOOLS = new Set(['memory', 'session_search', 'skill_view', 'skill_save'])
+const ON_DEMAND_TOOLS = new Set(['memory', 'session_search', 'skill_view', 'skill_save', 'github'])
 
 /**
  * W76: a turn about a picture on the disk. The router offers image_read on
@@ -140,6 +143,7 @@ const GATE_KEYWORDS: Record<string, readonly string[]> = {
   // propose one, never by the catalog itself.
   memory: MEMORY_KEYWORDS,
   session_search: SESSION_KEYWORDS,
+  github: GITHUB_KEYWORDS,
   skill_view: [],
   skill_save: [],
   image_generate: MEDIA_KEYWORDS,
@@ -191,6 +195,10 @@ const TOOL_GROUPS: ToolGroup[] = [
     // C59 A6: the user asks the agent to keep or drop something for later.
     keywords: MEMORY_KEYWORDS,
     tools: ['memory'],
+  },
+  {
+    keywords: GITHUB_KEYWORDS,
+    tools: ['github'],
   },
   {
     // C59 A8: the user points at an earlier chat.

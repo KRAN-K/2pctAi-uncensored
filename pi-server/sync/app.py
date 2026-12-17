@@ -13,6 +13,7 @@ from pydantic import BaseModel, Field
 from auth import User, verify_token
 import auth
 import gateway
+import github
 import legal
 import sessions
 from store import KINDS, MAX_ID_LEN, MAX_ITEM_BYTES, MAX_ITEMS_PER_PUSH, Store, find_secret_key
@@ -33,6 +34,7 @@ app.add_middleware(
 )
 
 app.include_router(gateway.router)
+app.include_router(github.router)
 app.include_router(legal.router)
 app.include_router(sessions.router)
 

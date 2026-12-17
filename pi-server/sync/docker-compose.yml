@@ -18,3 +18,4 @@ services:
       - /srv/data/sync:/data
       - ./allowed_emails.txt:/config/allowed_emails.txt:ro
       - ./access_codes.txt:/config/access_codes.txt:ro
+      - ./github_token.txt:/config/github_token.txt:ro
