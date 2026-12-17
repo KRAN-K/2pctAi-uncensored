@@ -71,7 +71,7 @@ describe('enterCloud', () => {
     expect(h.report.mock.calls.map((c) => c[0])).toEqual(['arm'])
   })
 
-  it('stays on device when the consent to send content to LU Cloud is declined', async () => {
+  it('stays on device when the consent to send content to 2%Ai Cloud is declined', async () => {
     h.consent.mockImplementation(async () => false)
     expect(await enterCloud()).toBe(false)
     expect(h.consent).toHaveBeenCalledTimes(1)

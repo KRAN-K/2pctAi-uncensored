@@ -87,7 +87,7 @@ describe('redeemPurchase', () => {
   it('a session that cannot be read is "try again", not "signed out"', async () => {
     __setIapConfigForTests({ redeemUrl: URL_, productIds: ['a'] })
     const token = async () => {
-      throw new Error('LU Cloud unreachable. Check your connection.')
+      throw new Error('2%Ai Cloud unreachable. Check your connection.')
     }
     expect(await failure(redeemPurchase('jws', { token, fetch: vi.fn() }))).toBe('unavailable')
   })

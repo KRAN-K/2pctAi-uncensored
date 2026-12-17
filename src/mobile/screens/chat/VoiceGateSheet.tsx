@@ -1,5 +1,5 @@
 /**
- * "Dictation uses LU Cloud" and "Read aloud uses LU Cloud" (C2.7, C2.18).
+ * "Dictation uses 2%Ai Cloud" and "Read aloud uses 2%Ai Cloud" (C2.7, C2.18).
  * Sheet "chat-voice-gate", opened with { kind: 'dictate' | 'speak' } when
  * this phone has no way to do it on its own, and with { kind: 'speak-off' }
  * when "Read aloud" is switched off in the settings: then the way leads there.
@@ -31,7 +31,7 @@ export default function VoiceGateSheet() {
 
   const turnOn = async () => {
     // The one door of the mode (settings/parts/cloud-mode.ts): without a plan or a sign in it leads to
-    // E3, which explains LU Cloud; otherwise G11 asks and it switches.
+    // E3, which explains 2%Ai Cloud; otherwise G11 asks and it switches.
     if (await enterCloud({ quiet: true })) nav.closeSheet()
   }
 

@@ -2,7 +2,7 @@
  * A1 Welcome. Route /welcome, first step of the onboarding, strand 4.
  *
  * Says what LU is on a phone and offers the way in. A1.1 "Get started" goes
- * to A2. A1.2 "I have an LU Cloud account" opens the account page (E2) as a
+ * to A2. A1.2 "I have an 2%Ai Cloud account" opens the account page (E2) as a
  * page of the flow; once the user is signed in the flow moves on to A2,
  * where "Skip, use Cloud only" is offered.
  *

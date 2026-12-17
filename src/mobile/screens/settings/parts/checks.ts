@@ -1,5 +1,5 @@
 /**
- * The three checks of "Troubleshooting" (E19): engine, internet, LU Cloud.
+ * The three checks of "Troubleshooting" (E19): engine, internet, 2%Ai Cloud.
  * Each one ends in a light and one sentence that says what to do.
  */
 import { CLOUD_BASE } from '../../../../api/cloud/config'
@@ -56,7 +56,7 @@ export async function runEngineCheck(): Promise<CheckResult> {
 }
 
 /**
- * Is LU Cloud there at all. Asked without the account, so it also answers
+ * Is 2%Ai Cloud there at all. Asked without the account, so it also answers
  * for a signed out user, and as an opaque request: any answer of the server
  * counts, only a request that reaches nothing fails.
  */

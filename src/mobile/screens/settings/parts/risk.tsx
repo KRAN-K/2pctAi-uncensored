@@ -33,7 +33,7 @@ export const RISK_BY_ID: Record<string, Risk> = {
   'm-account-buy': 'paid',
   'm-account-manage': 'paid',
   'm-account-pay-invoice': 'paid',
-  // LU Cloud, credits, price
+  // 2%Ai Cloud, credits, price
   'm-cloud-plans': 'paid',
   'm-cloud-pay-invoice': 'paid',
   // A plan without credits: the button leads to the plans with credits, like m-cloud-plans.
@@ -60,7 +60,7 @@ export const RISK_BY_ID: Record<string, Risk> = {
 /** Test ids with a changing end: the plans of the gate and of its sheet, the previews of the Cloud voices. */
 export const RISK_BY_PREFIX: ReadonlyArray<readonly [string, Risk]> = [
   ['m-cloud-plan-', 'paid'],
-  // The same plans in the sheet of "Get LU Cloud" (round 51).
+  // The same plans in the sheet of "Get 2%Ai Cloud" (round 51).
   ['m-cloud-sheet-plan-', 'paid'],
   ['m-settings-voice-preview-', 'paid'],
 ]

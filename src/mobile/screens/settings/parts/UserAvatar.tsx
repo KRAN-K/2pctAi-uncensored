@@ -9,6 +9,7 @@
  * Without a picture it draws the fallback it was given, or nothing.
  */
 import type { ReactNode } from 'react'
+import { DEFAULT_AVATAR_DATA_URL } from '../../../../lib/default-avatar'
 import { useSettingsStore } from '../../../../stores/settingsStore'
 import { testProps, type Testable } from '../../../ui'
 
@@ -17,9 +18,9 @@ export function usableAvatar(value: unknown): string | null {
   return typeof value === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(value) ? value : null
 }
 
-/** The picture the user chose, or null. For a screen that draws it its own way. */
-export function useUserAvatar(): string | null {
-  return usableAvatar(useSettingsStore((s) => s.settings.userAvatarDataUrl))
+/** The picture the user chose, or the default one. For a screen that draws it its own way. */
+export function useUserAvatar(): string {
+  return usableAvatar(useSettingsStore((s) => s.settings.userAvatarDataUrl)) ?? DEFAULT_AVATAR_DATA_URL
 }
 
 export interface UserAvatarProps extends Testable {

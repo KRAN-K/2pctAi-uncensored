@@ -176,12 +176,12 @@ export const AGENT_STRINGS = {
     model: 'Model',
     modelNone: 'Choose a model',
     modelPhone: 'On this phone',
-    modelCloud: 'LU Cloud, uses credits',
+    modelCloud: '2%Ai Cloud, uses credits',
     modelOther: 'From a provider',
     documents: 'Documents',
     documentsSub: 'Files this chat can search',
     cost: 'Cost of this chat',
-    costSub: 'What a message on LU Cloud takes',
+    costSub: 'What a message on 2%Ai Cloud takes',
     groupNow: 'This chat',
     /** Above the switches that are settings of the app and hold in every chat (Thinking, Small model mode). */
     groupAll: 'All chats',
@@ -199,9 +199,9 @@ export const AGENT_STRINGS = {
     agentNoToolsFit: 'This model cannot use tools, and no model with the Tools mark fits the memory of this phone: use a cloud model or a phone with more memory.',
     agentNoToolsFitPacking: 'This model is packed too small for Agent mode, and no packing of it with 3 bits or more fits the memory of this phone: use a cloud model or a phone with more memory.',
     agentOtherModel: 'Choose another model',
-    // Where the row leads, as it is: without a sign in the list of LU Cloud is not there yet.
-    agentOtherModelSub: 'Opens the models of LU Cloud',
-    agentOtherModelSubSignedOut: 'Opens LU Cloud. Its models need a sign in.',
+    // Where the row leads, as it is: without a sign in the list of 2%Ai Cloud is not there yet.
+    agentOtherModelSub: 'Opens the models of 2%Ai Cloud',
+    agentOtherModelSubSignedOut: 'Opens 2%Ai Cloud. Its models need a sign in.',
     thinking: 'Thinking',
     thinkingSub: 'The model reasons before it answers. Slower, often better.',
     thinkingAlways: 'Always on for this model',
@@ -323,7 +323,7 @@ export const AGENT_STRINGS = {
       auto: 'Auto',
       localHint: 'The model on this phone has one window, so this size holds for every chat, not only this one. A larger window remembers more of the chat and needs more memory. Changing it loads the model again.',
       get cloudHint() {
-        return priced('How much of a chat each answer sends to LU Cloud. It holds for every chat with this model. A larger window costs more credits.', 'How much of a chat each answer sends to LU Cloud. It holds for every chat with this model. A larger window uses a larger share of your credits.')
+        return priced('How much of a chat each answer sends to 2%Ai Cloud. It holds for every chat with this model. A larger window costs more credits.', 'How much of a chat each answer sends to 2%Ai Cloud. It holds for every chat with this model. A larger window uses a larger share of your credits.')
       },
       fixedHint: 'This model sets its own window. It cannot be changed here.',
       applying: 'Loading the model with the new window',
@@ -559,7 +559,7 @@ export const AGENT_STRINGS = {
     gone: 'This chat is gone.',
     agentNote: 'A group round is plain talk. Agent mode and tools rest while the group is on.',
     onDevice: 'On this phone',
-    cloud: 'LU Cloud',
+    cloud: '2%Ai Cloud',
     turnedOff: 'Group chat turned off',
   },
   personas: {
@@ -651,7 +651,7 @@ export const AGENT_STRINGS = {
     collection: 'Use account memories',
     collectionSub: 'Off: the memories that belong to this phone only.',
     collectionFailed: 'Could not open this collection. Nothing was replaced.',
-    allow: 'Store this collection in LU Cloud',
+    allow: 'Store this collection in 2%Ai Cloud',
     allowSub: 'Needed for sync. Asked again each time you open this page.',
     allowSensitive: 'Include sensitive memories',
     allowSensitiveSub: 'Off: memories marked sensitive stay on this phone.',
@@ -664,7 +664,7 @@ export const AGENT_STRINGS = {
     syncFailed: 'Could not sync. Your memories are safe on this phone.',
     syncCancelled: 'Sync cancelled. Some changes may already be saved.',
     syncChanged: 'Memories changed while syncing. Sync again.',
-    syncNeedsConsent: 'Nothing was sent. Syncing stores your memories in LU Cloud, and 2%Ai needs your consent for that.',
+    syncNeedsConsent: 'Nothing was sent. Syncing stores your memories in 2%Ai Cloud, and 2%Ai needs your consent for that.',
     lastSynced: (when: string) => `Last synced ${when}`,
     neverSynced: 'Not synced yet',
     conflicts: (n: number) => (n === 1 ? '1 memory differs between this phone and the account' : `${n} memories differ between this phone and the account`),

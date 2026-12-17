@@ -2,8 +2,8 @@
  * G7 the offline line. Owned by strand 6 (Remote and resilience).
  *
  * A slim line under the header of every page that needs the network
- * (<Page needsNetwork>, all of them pages of LU Cloud). It shows when the
- * phone has no network, and with Cloud switched on also when LU Cloud does
+ * (<Page needsNetwork>, all of them pages of 2%Ai Cloud). It shows when the
+ * phone has no network, and with Cloud switched on also when 2%Ai Cloud does
  * not answer (resilience/useOnline.ts). It goes away by itself as soon as an
  * answer comes back; nothing has to be tapped.
  *

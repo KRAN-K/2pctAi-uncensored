@@ -7,7 +7,7 @@
  * the choice that was made before: by an earlier build, or brought in by a
  * backup or a draft.
  *
- *  - Chat: a marked LU Cloud model that is the active one is
+ *  - Chat: a marked 2%Ai Cloud model that is the active one is
  *    put down, and it is no longer the remembered Cloud choice. Nothing is
  *    chosen in its place: in Cloud the app never picks a chat model by
  *    itself (lib/active-model-mode.ts), the chat asks the user to choose.
@@ -44,7 +44,7 @@ interface ChatRow {
   unrestricted?: unknown
 }
 
-/** Pure: is this the name of a LU Cloud chat model the build does not list. Unknown names are left alone: the list may not be there yet. */
+/** Pure: is this the name of a 2%Ai Cloud chat model the build does not list. Unknown names are left alone: the list may not be there yet. */
 export function unlistedChatModel(name: string | null, models: readonly ChatRow[], policy: UnfilteredSwitches = { unfilteredCatalog: false, unfilteredMarketing: false, unfilteredWords: false }): boolean {
   if (!name) return false
   const row = models.find((m) => m.name === name)

@@ -1,5 +1,5 @@
 /**
- * The moving preview of the page LU Cloud (round 51, plan section 4): three
+ * The moving preview of the page 2%Ai Cloud (round 51, plan section 4): three
  * scenes, chat, image and video, rebuilt in HTML and CSS after the panels of
  * the website. No video file, no library, nothing loaded from the network.
  *

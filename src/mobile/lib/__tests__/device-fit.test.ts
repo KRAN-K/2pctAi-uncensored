@@ -478,7 +478,7 @@ describe('verdict boundaries', () => {
     expect(r.limitMb).toBe(0)
     expect(r.limitSource).toBe('none')
     expect(r.needMb).toBeGreaterThan(0)
-    expect(r.reason).toContain('LU Cloud')
+    expect(r.reason).toContain('2%Ai Cloud')
     expect(maxContextFor({ device: { platform: 'android', ramGb: 2 }, model: fitModel(MOBILE_CHAT_MODELS[0]) })).toBe(0)
   })
 

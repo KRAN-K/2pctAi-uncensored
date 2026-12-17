@@ -54,11 +54,11 @@ export function fileAccept(os: MobileOS): string | undefined {
 export type ImagesRowState =
   /** The chosen model reads images. */
   | 'ready'
-  /** No chat model is known to this phone: none installed, none of a provider, none of LU Cloud. */
+  /** No chat model is known to this phone: none installed, none of a provider, none of 2%Ai Cloud. */
   | 'none-installed'
   /** There are models, and none is chosen. */
   | 'no-model'
-  /** One is chosen, and the list of models no longer has it (deleted, its provider gone, signed out of LU Cloud). */
+  /** One is chosen, and the list of models no longer has it (deleted, its provider gone, signed out of 2%Ai Cloud). */
   | 'gone'
   /** One is chosen, it is there, and it reads no images. */
   | 'no-vision'

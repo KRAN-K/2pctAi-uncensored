@@ -39,7 +39,7 @@ export interface ChatController {
   continueAnswer: (messageId: string) => void
   speak: (message: Message) => void
   isSpeaking: (messageId: string) => boolean
-  /** Reading aloud would go through LU Cloud and cost credits. Missing: not known, no mark. */
+  /** Reading aloud would go through 2%Ai Cloud and cost credits. Missing: not known, no mark. */
   speakIsPaid?: () => boolean
   /** Send a text as the user (the retry of a failed search, "Compact now"). */
   send: (text: string) => void

@@ -8,7 +8,7 @@
  *               src/mobile/lib/speech.ts: `speechSynthesis` where it lists a
  *               voice, else the native bridge, else none. The chat reaches it
  *               only through this file. The hook speaks through the door built
- *               here, so an Android phone reads aloud without LU Cloud too.
+ *               here, so an Android phone reads aloud without 2%Ai Cloud too.
  */
 import { create } from 'zustand'
 import { setPhoneSpeech, setSystemVoiceAllowed } from '../../../../hooks/useVoice'

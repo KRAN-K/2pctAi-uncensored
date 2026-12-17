@@ -1,5 +1,5 @@
 /**
- * Store policy: before content goes to LU Cloud for the first time the user
+ * Store policy: before content goes to 2%Ai Cloud for the first time the user
  * is asked. One function for every way a message leaves the chat: the
  * composer, "Regenerate", "Edit and send", and a send from another screen.
  */
@@ -9,7 +9,7 @@ import { CHAT_STRINGS } from '../../../strings/chat'
 import { toast } from '../../../ui'
 import { ensureAiConsent } from './policy'
 
-/** True for a model of LU Cloud. */
+/** True for a model of 2%Ai Cloud. */
 export function isCloudModel(name: string | null | undefined): boolean {
   return modelPlace(name) === 'cloud'
 }

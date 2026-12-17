@@ -2,7 +2,7 @@
  * E3 "Choose a plan". Sheet "settings-cloud-plans", strand 5 (Account, cloud,
  * settings), round 51, decision D4.
  *
- * The main button "Get LU Cloud" of the page LU Cloud opens it: the three
+ * The main button "Get 2%Ai Cloud" of the page 2%Ai Cloud opens it: the three
  * plans as rows, each one opens the checkout in the system browser. Only a
  * build with buy links has that button (store switch purchase 'links'); in
  * every other build this sheet says "Not part of this version" and names no

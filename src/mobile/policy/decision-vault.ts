@@ -1,5 +1,5 @@
 /**
- * A second, durable home for two small decisions: the consent to LU Cloud
+ * A second, durable home for two small decisions: the consent to 2%Ai Cloud
  * and the note that the question for notifications was put.
  *
  * Both used to live only in the localStorage of the WebView. On Android with

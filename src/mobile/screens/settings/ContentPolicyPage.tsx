@@ -1,7 +1,7 @@
 /**
  * E18 Content policy. Route /settings/content-policy, page, strand 5 (Account, cloud, settings).
  *
- * The setting belongs to the LU Cloud account and lives on the server; the
+ * The setting belongs to the 2%Ai Cloud account and lives on the server; the
  * page shows what the server says and sends the choice back. "Off" asks for
  * the age first where the server wants that. A choice that could not be
  * saved goes back to what it was, and the page says so.

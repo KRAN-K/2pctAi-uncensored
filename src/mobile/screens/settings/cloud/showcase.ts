@@ -1,5 +1,5 @@
 /**
- * What the moving preview of the page LU Cloud may show, and when it moves.
+ * What the moving preview of the page 2%Ai Cloud may show, and when it moves.
  * Pure, so the guard (__tests__/cloud-schaukasten.test.ts) reads it.
  */
 

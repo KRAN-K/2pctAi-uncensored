@@ -66,7 +66,7 @@ export interface ModelsWish {
  * instead of where it was left (acceptance Android 08.10.2026, N13).
  *
  * A wish for a model that reads images is kept even while no model of the
- * phone catalogue can: the page then says so and points to LU Cloud, instead
+ * phone catalogue can: the page then says so and points to 2%Ai Cloud, instead
  * of showing the usual list as if nothing was asked.
  */
 export function showModelsWith(wish: ModelsWish): void {

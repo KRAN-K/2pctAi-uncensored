@@ -28,7 +28,7 @@ export function testProps(p: Testable): { 'data-testid'?: string; 'data-el'?: st
  *
  * One mark per target, the heavier one: a link to the plans is `paid`, the
  * link that deletes the account is `destructive`, the microphone of the chat
- * is `paid` (dictation over LU Cloud costs credits). The action button of a
+ * is `paid` (dictation over 2%Ai Cloud costs credits). The action button of a
  * question carries the mark of what was asked (ui/Dialog, dialogRisk).
  * A target that only opens the question still carries the mark: the question
  * is one tap further.

@@ -3,7 +3,7 @@
  * Round 10: the box under a cut answer says what its button does.
  *
  * "Continue" only where the answer really goes on: the engine of this phone
- * writes on inside it (lib/continue-answer.ts). For LU Cloud, a provider
+ * writes on inside it (lib/continue-answer.ts). For 2%Ai Cloud, a provider
  * with an own key, an agent run and a group chat the button is "Regenerate",
  * and the text says that the answer is written again.
  *

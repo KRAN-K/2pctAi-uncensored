@@ -1,7 +1,7 @@
 /**
  * K1 Create. Route /create, tab root, strand 3 (Create).
  *
- * Create runs on LU Cloud, or (LU 3.0.7, store switch remoteCreate) on the
+ * Create runs on 2%Ai Cloud, or (LU 3.0.7, store switch remoteCreate) on the
  * user's own paired computer: the source "My computer" (ComputerSurface.tsx,
  * parts/computer-*.ts), offered only over the sealed channel and only while
  * the computer names Create for this phone. The page reads the create store, the cloud
@@ -58,7 +58,7 @@ import { COMPUTER_STRINGS as C } from '../../strings/create'
 
 // ---------- the gate: signed out, no plan, or cloud off ----------
 
-/** Without LU Cloud the paired computer can still create: the gate says so with one button. */
+/** Without 2%Ai Cloud the paired computer can still create: the gate says so with one button. */
 function ComputerWay() {
   const avail = useComputerAvailability()
   const setSource = useCreateSource((s) => s.setSource)
@@ -670,7 +670,7 @@ export default function CreatePage() {
     installCreateServices()
     installComputerSource()
   }, [])
-  // "My computer" needs no LU Cloud: neither its gate nor its account.
+  // "My computer" needs no 2%Ai Cloud: neither its gate nor its account.
   if (source === 'computer') return <ComputerSurface />
   if (gate === 'checking') {
     return (

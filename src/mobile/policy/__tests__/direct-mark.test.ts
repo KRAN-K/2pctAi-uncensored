@@ -1,6 +1,6 @@
 /**
  * Decided 10.10.2026: no store package shows a word about answers without
- * refusals in the name of a LU Cloud model. The name the server gives is not
+ * refusals in the name of a 2%Ai Cloud model. The name the server gives is not
  * changed. A build with the mark "Direct" (the Play preset until r56, now
  * no preset) shows the name
  * without the word and the mark next to it; a build without the catalogue
@@ -27,7 +27,7 @@ const { open, play, appstore } = STORE_PRESETS
  */
 const withMark = { ...play, unfilteredCatalog: true, directBadge: true }
 
-/** A list as the models route of LU Cloud answers it, read into rows the way lib/cloud-model-row.ts does. */
+/** A list as the models route of 2%Ai Cloud answers it, read into rows the way lib/cloud-model-row.ts does. */
 const row = (id: string, name?: string, more: Record<string, unknown> = {}) => ({ name: `lu-cloud::${id}`, provider: 'lu-cloud', displayName: name, ...more })
 const SERVER = [
   row('moonshotai/Kimi-K2.6', 'Kimi K2.6'),

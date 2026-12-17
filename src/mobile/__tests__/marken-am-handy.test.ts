@@ -54,7 +54,7 @@ const LISTING = [
 
 async function storeModels() {
   vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ object: 'list', data: LISTING }))))
-  const provider = new OpenAIProvider({ id: 'lu-cloud', name: 'LU Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: 'https://lu-labs.ai/api/inference/v1' })
+  const provider = new OpenAIProvider({ id: 'lu-cloud', name: '2%Ai Cloud', enabled: true, isLocal: false, apiKey: '', baseUrl: 'https://lu-labs.ai/api/inference/v1' })
   return (await provider.listModels()).map(cloudModelRow)
 }
 

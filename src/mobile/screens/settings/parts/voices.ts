@@ -1,5 +1,5 @@
 /**
- * The voices of LU Cloud (E11.1) and why a preview did not play.
+ * The voices of 2%Ai Cloud (E11.1) and why a preview did not play.
  *
  * The list itself lives in the logic layer (src/lib/cloud-voices.ts), so the
  * chat and the settings offer the same voices; it is passed on here for the

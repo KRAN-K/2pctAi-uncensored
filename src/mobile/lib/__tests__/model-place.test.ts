@@ -45,7 +45,7 @@ describe('own providers in the screens', () => {
     const split = splitModels([
       { name: 'openai::gemma', type: 'text', provider: 'openai', providerName: 'LU Engine' },
       { name: 'openai-groq::llama', type: 'text', provider: 'openai-groq', providerName: 'Groq' },
-      { name: 'lu-cloud::kimi', type: 'text', provider: 'lu-cloud', providerName: 'LU Cloud' },
+      { name: 'lu-cloud::kimi', type: 'text', provider: 'lu-cloud', providerName: '2%Ai Cloud' },
     ])
     expect(split.device.map((m) => m.name)).toEqual(['openai::gemma'])
     expect(split.providers.map((m) => m.name)).toEqual(['openai-groq::llama'])

@@ -44,7 +44,7 @@ describe('M8: "This chat ran on X before" only when X is not the active model', 
 })
 
 describe('M3: attaching a photo without a model that reads images has a way', () => {
-  it('an installed one first, then the catalogue, else LU Cloud', () => {
+  it('an installed one first, then the catalogue, else 2%Ai Cloud', () => {
     expect(visionWay(true, false)).toBe('installed')
     expect(visionWay(true, true)).toBe('installed')
     expect(visionWay(false, true)).toBe('catalog')
@@ -55,7 +55,7 @@ describe('M3: attaching a photo without a model that reads images has a way', ()
       expect(text).toMatch(/image/)
       expect(text).not.toMatch(/[–—]/)
     }
-    expect(S.model.visionCloud).toMatch(/LU Cloud/)
+    expect(S.model.visionCloud).toMatch(/2%Ai Cloud/)
   })
 })
 

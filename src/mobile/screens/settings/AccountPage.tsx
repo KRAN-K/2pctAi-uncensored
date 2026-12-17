@@ -46,7 +46,7 @@ type Mode = 'signin' | 'signup'
 
 function SignedOut() {
   const online = useOnline()
-  // "Sign in" first, except right after "Create account" on the page LU Cloud (parts/account-start.ts).
+  // "Sign in" first, except right after "Create account" on the page 2%Ai Cloud (parts/account-start.ts).
   const [mode, setMode] = useState<Mode>(takeAccountStart)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')

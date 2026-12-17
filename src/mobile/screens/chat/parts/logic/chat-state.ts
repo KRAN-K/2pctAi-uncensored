@@ -33,7 +33,7 @@ export function ranOnOther(conversation: ConversationModelSource | null | undefi
  * Where a user who wants to attach a photo finds a model that reads images (M3):
  *   installed  one is on this phone already, pick it
  *   catalog    none is installed, the catalogue of the phone offers one
- *   cloud      on device models are text only, LU Cloud reads images
+ *   cloud      on device models are text only, 2%Ai Cloud reads images
  */
 export type VisionWay = 'installed' | 'catalog' | 'cloud'
 

@@ -1,6 +1,6 @@
 /**
  * Texts of the store building blocks (src/mobile/policy): reporting content,
- * the consent to LU Cloud, the age question. English, the app's language.
+ * the consent to 2%Ai Cloud, the age question. English, the app's language.
  * No promise the code does not keep, no provider is named.
  */
 export const POLICY = {
@@ -26,14 +26,14 @@ export const POLICY = {
   reportQueuedNoService: 'Report saved on this phone. It is sent once the report service is available.',
   reportNotSaved: 'The report could not be saved. Please try again.',
   // ---- consent ----
-  consentTitle: 'LU Cloud processes your content',
+  consentTitle: '2%Ai Cloud processes your content',
   consentText:
-    'When you use LU Cloud, your messages, attached files, images and voice recordings are sent to LU Cloud. LU Cloud passes them to third-party AI providers that run its models, so they can be processed.',
+    'When you use 2%Ai Cloud, your messages, attached files, images and voice recordings are sent to 2%Ai Cloud. 2%Ai Cloud passes them to third-party AI providers that run its models, so they can be processed.',
   consentLocal: 'On device models keep them on this phone.',
   /** The link to the privacy policy inside the sheet (one of the four legal links). */
   consentPrivacy: 'Read the privacy policy',
   consentPrivacyFailed: 'Could not open the browser.',
-  consentRevoke: 'You can take this back at any time. 2%Ai then asks again before it sends anything to LU Cloud.',
+  consentRevoke: 'You can take this back at any time. 2%Ai then asks again before it sends anything to 2%Ai Cloud.',
   consentAgree: 'Agree and continue',
   consentDecline: 'Not now',
   // ---- age ----
@@ -51,14 +51,14 @@ export const POLICY = {
   /** The ONE sentence about buying a store build may show, without a link. Every strand shows this one and no other. */
   plansOnWebsite: 'Plans and credits are available on lu-labs.ai.',
   // ---- the mark "Direct" (switch directBadge, policy/unfiltered.ts) ----
-  /** The mark of a LU Cloud model that is named, on the server, by a word a store build does not show. */
+  /** The mark of a 2%Ai Cloud model that is named, on the server, by a word a store build does not show. */
   directMark: 'Direct',
   /** The same mark where there is no room for the word. Its name for a screen reader is the word. */
   directMarkShort: 'D',
   /** The one sentence a tap on the mark shows. */
   directSentence: 'Direct models follow instructions closely and add fewer refusals of their own. Your content settings still apply.',
-  /** What a store build calls a LU Cloud model it has no name for that it may show. Never the id. */
-  unnamedCloudModel: 'LU Cloud model',
+  /** What a store build calls a 2%Ai Cloud model it has no name for that it may show. Never the id. */
+  unnamedCloudModel: '2%Ai Cloud model',
   // ---- personas (switch unfilteredPersonas) ----
   /** The default persona, which sends no instruction of its own, in a build that does not call it by its product name. */
   plainPersonaName: 'No persona',

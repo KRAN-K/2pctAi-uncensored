@@ -54,7 +54,7 @@ export interface PromptVerdict {
  * The check of the app for a prompt that goes to the computer. A build with
  * a cap (play: 'soft') checks like a cloud job at that cap; the open build
  * checks the floor that holds everywhere. The account's own level belongs
- * to LU Cloud and is not asked here.
+ * to 2%Ai Cloud and is not asked here.
  */
 export function checkComputerPrompt(text: string): PromptVerdict {
   const cap = contentPolicyCap()

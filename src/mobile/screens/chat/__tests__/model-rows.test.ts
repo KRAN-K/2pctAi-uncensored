@@ -10,7 +10,7 @@ describe('splitModels', () => {
       { name: 'openai::old', type: 'text', provider: 'openai', providerName: LEGACY_ENGINE_NAME },
       { name: 'openai::gpt', type: 'text', provider: 'openai', providerName: 'OpenRouter' },
       { name: 'anthropic::c', type: 'text', provider: 'anthropic', providerName: 'Anthropic' },
-      { name: 'lu-cloud::m', type: 'text', provider: 'lu-cloud', providerName: 'LU Cloud' },
+      { name: 'lu-cloud::m', type: 'text', provider: 'lu-cloud', providerName: '2%Ai Cloud' },
       { name: 'flux', type: 'image', provider: 'lu-cloud' },
     ]
     const split = splitModels(rows)

@@ -1,5 +1,5 @@
 /**
- * The one rule that says what counts as a model on the LU Cloud page (E3).
+ * The one rule that says what counts as a model on the 2%Ai Cloud page (E3).
  *
  * Decision D1 of mobile-docs/plaene/LU-CLOUD-SEITE.md (David, 17.10.2026):
  * the models a customer can pick for chat, image and video. A model that
@@ -18,7 +18,7 @@
  *    a mode (" • Reference"), an add on (" + Character", " + Style LoRA") or a
  *    note in brackets ("(fast)") count once. "LTX 2.5" text to video and
  *    "LTX 2.5" image to video are one model.
- * Chat: every LU Cloud chat model of the list, once per id.
+ * Chat: every 2%Ai Cloud chat model of the list, once per id.
  *
  * Pure. Used twice: by the guard that recounts the numbers in cloud-counts.ts
  * from the catalogue this app carries, and by the page, which counts the lists

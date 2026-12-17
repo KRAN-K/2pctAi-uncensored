@@ -70,10 +70,10 @@ const ALLOWED: readonly Allowed[] = [
       'mobile/strings/common.ts': ['This chat is not saved yet. Free up space'],
       'mobile/strings/remote.ts': ['This chat is not saved yet. Free up space', 'This setting is not saved yet. Free up space', '2%Ai could not save this chat yet.', '2%Ai could not save this setting yet.'],
       'mobile/strings/settings.ts': [
-        'LU Cloud is not switched on for this account yet.', 'No active plan found on this account yet.', 'This account has no active plan yet.', 'This account has no credits for LU Cloud yet.',
+        '2%Ai Cloud is not switched on for this account yet.', 'No active plan found on this account yet.', 'This account has no active plan yet.', 'This account has no credits for 2%Ai Cloud yet.',
         'this account has no credits for it yet.',
       ],
-      'mobile/strings/chat.ts': ['Your account has no plan with LU Cloud yet.'],
+      'mobile/strings/chat.ts': ['Your account has no plan with 2%Ai Cloud yet.'],
       'mobile/strings/models.ts': ['2%Ai does not know the size of this file yet. It checks the size', 'Loaded, not answering yet'],
       'mobile/strings/agent.ts': ['2%Ai does not know the window of this model yet.'],
       // The Beta mark of the cloud models (mobile/ui/List.tsx, BetaTag "direct-models"): a screen reader reads the

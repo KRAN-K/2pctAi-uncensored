@@ -121,7 +121,7 @@ export const CREATE_STRINGS = {
   addSource: 'Add source',
   settings: 'Settings',
   modelNone: 'Choose a model',
-  modelFixed: 'LU Cloud',
+  modelFixed: '2%Ai Cloud',
   create: 'Create',
   cancel: 'Cancel',
   train: 'Train',
@@ -140,8 +140,8 @@ export const CREATE_STRINGS = {
   retention: (days: number) => `Cloud results stay available for ${days} days. Save the ones you want to keep.`,
   gotIt: 'Got it',
   pickedUp: (n: number) => (n === 1 ? 'Picked up 1 running job.' : `Picked up ${n} running jobs.`),
-  pickedUpText: 'Still rendering on LU Cloud. The result lands in your gallery when it is done.',
-  pickedUpOffline: 'Still rendering on LU Cloud. 2%Ai fetches the result when you are back online.',
+  pickedUpText: 'Still rendering on 2%Ai Cloud. The result lands in your gallery when it is done.',
+  pickedUpOffline: 'Still rendering on 2%Ai Cloud. 2%Ai fetches the result when you are back online.',
   improveFailed: 'Your prompt could not be improved this time. The run used your own prompt.',
   resultReady: 'Your result is ready',
   resultsReady: (n: number) => `${n} results are ready`,
@@ -153,13 +153,13 @@ export const CREATE_STRINGS = {
   payInvoice: 'Pay open invoice',
 
   // gate
-  gateTitle: 'Create runs on LU Cloud',
+  gateTitle: 'Create runs on 2%Ai Cloud',
   gateText: "Images, video, music and edits are made on 2%Ai's hosted GPUs. Your phone only sends the prompt and shows the result.",
-  gateSignIn: 'Sign in to LU Cloud',
+  gateSignIn: 'Sign in to 2%Ai Cloud',
   gateTurnOn: 'Turn on Cloud',
-  gatePlan: 'See LU Cloud plans',
+  gatePlan: 'See 2%Ai Cloud plans',
   gateShowcase: 'See what you can make',
-  gateQuiet: 'Create needs LU Cloud. You can turn Cloud features on in Settings.',
+  gateQuiet: 'Create needs 2%Ai Cloud. You can turn Cloud features on in Settings.',
   gateOpenSettings: 'Open Settings',
   gateChecking: 'Checking your account',
 
@@ -248,7 +248,7 @@ export const CREATE_STRINGS = {
   },
   cancelling: 'Cancelling',
   runProgress: 'Run progress',
-  runningOffline: 'Still rendering on LU Cloud. 2%Ai fetches the result when you are back online.',
+  runningOffline: 'Still rendering on 2%Ai Cloud. 2%Ai fetches the result when you are back online.',
   runningLeave: 'You can leave this page. The result lands in your gallery.',
 
   // blocked reasons
@@ -298,7 +298,7 @@ export const CREATE_STRINGS = {
       return priced('This run failed. You were not charged.', 'This run failed. No credits were used.')
     },
     retry: 'Try again',
-    networkTitle: 'No connection to LU Cloud',
+    networkTitle: 'No connection to 2%Ai Cloud',
     get networkText() {
       return priced('The run did not start, so nothing was charged. Check your connection and try again.', 'The run did not start, so no credits were used. Check your connection and try again.')
     },
@@ -323,7 +323,7 @@ export const CREATE_STRINGS = {
       return priced('Review price', 'Review credits')
     },
     signedOutTitle: 'You are signed out',
-    signedOutText: 'Sign in to LU Cloud again to go on. Your prompt is kept.',
+    signedOutText: 'Sign in to 2%Ai Cloud again to go on. Your prompt is kept.',
     signIn: 'Sign in',
     policyTitle: 'This prompt cannot be sent.',
     policyText: 'Content that sexualizes minors is never generated.',
@@ -346,7 +346,7 @@ export const CREATE_STRINGS = {
     expiredTitle: 'This file is no longer available',
     expiredText: 'The cloud copy expired. Choose another one or make it again.',
     chooseAnother: 'Choose another',
-    notLiveTitle: 'LU Cloud cannot make this right now',
+    notLiveTitle: '2%Ai Cloud cannot make this right now',
     get notLiveText() {
       return priced('Nothing was charged. Try again later.', 'No credits were used. Try again later.')
     },
@@ -692,7 +692,7 @@ export const CREATE_STRINGS = {
     deleteFailed: 'Could not delete this character. Try again.',
     empty: 'No characters yet',
     emptyText: `Train one from ${TRAIN_MIN} to ${TRAIN_MAX} photos of the same person or figure.`,
-    signedOut: 'Characters belong to your LU Cloud account',
+    signedOut: 'Characters belong to your 2%Ai Cloud account',
     signedOutText: 'Sign in to see the characters you trained and to train a new one.',
     loadFailed: 'Your characters could not be loaded',
     loadFailedText: 'Check your connection and try again.',
@@ -889,7 +889,7 @@ export const CREATE_STRINGS = {
     notEnough: 'Not enough credits for this step',
     itemGone: 'This result is no longer available. Pick another one.',
     toCreate: 'Open Create',
-    gateText: 'Presets run on LU Cloud. Open Create to sign in or turn LU Cloud on.',
+    gateText: 'Presets run on 2%Ai Cloud. Open Create to sign in or turn 2%Ai Cloud on.',
   },
 
   // ---------- K12b: prompt styles (prompt building blocks) ----------
@@ -934,8 +934,8 @@ export const CREATE_STRINGS = {
   // ---------- K13 ----------
   showcase: {
     title: 'What you can make',
-    intro: 'Everything here runs on LU Cloud. Your phone sends the request and shows the result.',
-    signIn: 'Sign in to LU Cloud',
+    intro: 'Everything here runs on 2%Ai Cloud. Your phone sends the request and shows the result.',
+    signIn: 'Sign in to 2%Ai Cloud',
     turnOn: 'Turn on Cloud',
     plans: 'See plans',
     open: 'Open Create',
@@ -1021,7 +1021,7 @@ export const CREATE_STRINGS = {
     videoBudgetNeutral: 'This run was not started. The video budget of this month is used up.',
     trainingsNeutral: 'This training was not started. The included trainings of this account are used up.',
     gateNeutral: 'Create is not available for this account.',
-    pastDueNeutral: 'LU Cloud is paused for this account.',
+    pastDueNeutral: '2%Ai Cloud is paused for this account.',
   },
 
   common: { close: 'Close', back: 'Back', cancel: 'Cancel', loading: 'Loading', none: 'None' },
@@ -1035,14 +1035,14 @@ export const CREATE_STRINGS = {
 export const COMPUTER_STRINGS = {
   sourceLabel: 'Where to create',
   computer: 'My computer',
-  cloud: 'LU Cloud',
+  cloud: '2%Ai Cloud',
   useComputer: 'Create on my computer',
-  useCloud: 'Create on LU Cloud',
+  useCloud: 'Create on 2%Ai Cloud',
   image: 'Image',
   video: 'Video',
   mediaLabel: 'What to make',
   onYourComputer: 'On your computer',
-  hint: (name: string) => `Made on ${name || 'your computer'} with its own models. Nothing goes to LU Cloud.`,
+  hint: (name: string) => `Made on ${name || 'your computer'} with its own models. Nothing goes to 2%Ai Cloud.`,
   placeholderImage: 'Describe your image',
   placeholderVideo: 'Describe your video',
   promptLabel: 'Prompt',

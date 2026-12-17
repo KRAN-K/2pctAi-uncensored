@@ -110,8 +110,8 @@ export const SIGNIN_TEXT = {
   /** The computer asked its user too often in a short time (3 per phone, 10 in all, per 10 minutes). */
   desktopRateLimited: (s: number) => `Your computer was asked too often. Wait ${s > 90 ? `${Math.ceil(s / 60)} minutes` : `${s} seconds`}, then try again.`,
   badRequest: 'The sign in could not be read. Update LU on this phone and on your computer.',
-  unreachable: 'LU Cloud cannot be reached. Check your connection and try again.',
-  server: 'LU Cloud did not sign this phone in. Try again in a moment.',
+  unreachable: '2%Ai Cloud cannot be reached. Check your connection and try again.',
+  server: '2%Ai Cloud did not sign this phone in. Try again in a moment.',
   off: 'Sign in with your computer is not available in this version of the app.',
 } as const
 

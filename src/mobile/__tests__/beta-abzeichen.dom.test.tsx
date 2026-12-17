@@ -92,7 +92,7 @@ describe('one list', () => {
 })
 
 describe('the model sheet', () => {
-  const model = (id: string, extra: Record<string, unknown>) => ({ name: `lu-cloud::${id}`, model: id, size: 0, type: 'text' as const, provider: 'lu-cloud', providerName: 'LU Cloud', ...extra })
+  const model = (id: string, extra: Record<string, unknown>) => ({ name: `lu-cloud::${id}`, model: id, size: 0, type: 'text' as const, provider: 'lu-cloud', providerName: '2%Ai Cloud', ...extra })
   const MODELS = [
     model('direct/v-1.2', { displayName: 'Venice Uncensored 1.2', catalogName: 'Instruct 1.2', unrestricted: true }),
     model('Qwen/Qwen3.6-27B', { displayName: 'Qwen 3.6 27B' }),

@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * Round 30, B3: after hard ends at a full phone the consent to LU Cloud and
+ * Round 30, B3: after hard ends at a full phone the consent to 2%Ai Cloud and
  * the note of the notification question were gone from localStorage, and the
  * copy in IndexedDB (boot/settings-durable.ts) was gone too. The age answer,
  * which also sits in the native layer, was still there.

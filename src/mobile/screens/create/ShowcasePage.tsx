@@ -87,7 +87,7 @@ export default function ShowcasePage() {
       }
     >
       <p className="m-k-pad m-k-card-sub m-k-intro">{T.showcase.intro}</p>
-      {/* 3D (3.1.0) shows only once the catalog lists a 3D model: the page never names what LU Cloud cannot make. */}
+      {/* 3D (3.1.0) shows only once the catalog lists a 3D model: the page never names what 2%Ai Cloud cannot make. */}
       {TOOLS.filter((tool) => tool.id !== '3d' || toolProbe()['3d']).map((tool, i) => (
         <Card key={tool.id} tool={tool.id} index={i} />
       ))}

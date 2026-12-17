@@ -25,7 +25,7 @@ export interface ComposerProps extends Testable {
   sendLabel?: string
   /** What sending costs, written as data-m-risk on the send button ("paid" while a cloud model is chosen). */
   risk?: Risk
-  /** The mark of the microphone. The chat sets "paid" always: it records, and with LU Cloud the recording costs credits. */
+  /** The mark of the microphone. The chat sets "paid" always: it records, and with 2%Ai Cloud the recording costs credits. */
   micRisk?: Risk
   /**
    * Warnings above the field, nothing else (prompt v2, 14.11.2026): the state of the chat is in the summary of

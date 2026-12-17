@@ -1,5 +1,5 @@
 /**
- * The model counts of the LU Cloud page (E3), per store preset.
+ * The model counts of the 2%Ai Cloud page (E3), per store preset.
  *
  * The counts in lib/cloud-pitch.ts are counts of the WHOLE catalogue. A build
  * that leaves models out (App Store, and Play since r56: no model marked as
@@ -45,7 +45,7 @@ function listsEverything(preset: StorePreset): boolean {
 
 const hasNumber = (lines: string[]) => /\d/.test(lines.join('\n').replace(/2%Ai/g, ''))
 
-describe('model counts on the LU Cloud page, per preset', () => {
+describe('model counts on the 2%Ai Cloud page, per preset', () => {
   for (const preset of STORE_PRESET_IDS) {
     it(`${preset}: a count stands only where the build lists the whole catalogue`, () => {
       const lines = cloudBenefitLines(STORE_PRESETS[preset])

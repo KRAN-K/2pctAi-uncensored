@@ -1,5 +1,5 @@
 /**
- * The numbers of the LU Cloud page (parts/cloud-counts.ts), recounted.
+ * The numbers of the 2%Ai Cloud page (parts/cloud-counts.ts), recounted.
  *
  * Every number is held twice: against a written out value here, so whoever
  * changes it changes it twice and on purpose, and against a count of the
@@ -38,7 +38,7 @@ function measuredRows(): string[] {
   return rows
 }
 
-describe('the counts of the LU Cloud page', () => {
+describe('the counts of the 2%Ai Cloud page', () => {
   it('are written out here a second time', () => {
     expect(CATALOGUE_COUNTS).toEqual({ chat: 41, image: 24, video: 24 })
     expect(CLOUD_COUNTED_ON).toBe('2026-10-24')

@@ -8,7 +8,7 @@
  *
  * Elements of DESIGN.md: M2.1 variant, M2.2 download, pause, resume, cancel,
  * M2.3 use in chat, M2.4 delete, M2.5 run benchmark, M2.6 view on Hugging
- * Face, M2.7 pick a smaller model, M2.8 use it on LU Cloud.
+ * Face, M2.7 pick a smaller model, M2.8 use it on 2%Ai Cloud.
  */
 import { REMOTE_ONLY_MODEL, isRemoteOnlyModel } from '../../lib/phone-engine-limits'
 import { useMemo, useState } from 'react'

@@ -4,7 +4,7 @@
  * The picked model is kept in localStorage, so a restart in the middle of
  * the flow still knows which download belongs to it. Everything else is read
  * from the stores at the moment it is shown: what is installed, what is
- * still downloading, whether the user is signed in to LU Cloud.
+ * still downloading, whether the user is signed in to 2%Ai Cloud.
  */
 import { create } from 'zustand'
 import { backendCall } from '../../../../api/backend'

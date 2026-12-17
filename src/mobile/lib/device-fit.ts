@@ -475,7 +475,7 @@ export function assessFit(input: FitInput): FitResult {
   if (!limit) {
     return {
       ...base, verdict: 'too-large', needMb, parts,
-      reason: 'This device has less memory than local models need. Use LU Cloud on this device.',
+      reason: 'This device has less memory than local models need. Use 2%Ai Cloud on this device.',
     }
   }
 

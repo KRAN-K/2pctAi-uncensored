@@ -28,7 +28,7 @@ describe('R1: the App Store build says "credits" without a hint at getting more'
   it('open and play keep the wording of the product', () => {
     for (const preset of ['open', 'play'] as const) {
       setStorePresetForTests(preset)
-      expect(read()).toEqual(['Cloud credits this period', 'No credits left this period', 'This account has no credits for LU Cloud yet.', 'Off. Dictation runs on LU Cloud, and this account has no credits for it yet.'])
+      expect(read()).toEqual(['Cloud credits this period', 'No credits left this period', 'This account has no credits for 2%Ai Cloud yet.', 'Off. Dictation runs on 2%Ai Cloud, and this account has no credits for it yet.'])
     }
   })
 })

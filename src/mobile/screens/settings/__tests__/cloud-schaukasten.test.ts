@@ -1,5 +1,5 @@
 /**
- * The moving preview of the page LU Cloud (cloud/CloudShowcase.tsx), held to
+ * The moving preview of the page 2%Ai Cloud (cloud/CloudShowcase.tsx), held to
  * plan sections 4.3 to 4.5 and decision D5:
  *  - stills only from the neutral list, never spicy or horror, and the files exist;
  *  - the chat scene names a model every package lists;
@@ -25,7 +25,7 @@ const ROOT = resolve(__dirname, '../../../../..')
 const read = (rel: string) => readFileSync(resolve(__dirname, rel), 'utf8')
 const NEUTRAL = ['two-speakers', 'product-scene', 'product-360', 'sharpen-4k', 'restyle-video', 'animate-character']
 
-describe('the preview of LU Cloud', () => {
+describe('the preview of 2%Ai Cloud', () => {
   it('shows neutral stills only, and they are in the package', () => {
     for (const id of SHOWCASE_IMAGES) {
       expect(NEUTRAL, id).toContain(id)

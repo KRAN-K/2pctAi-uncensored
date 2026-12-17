@@ -1,7 +1,7 @@
 /**
  * A sentence the phone did not write, as a store build may show it.
  *
- * Errors of LU Cloud and of the logic layer arrive as English sentences, and
+ * Errors of 2%Ai Cloud and of the logic layer arrive as English sentences, and
  * some are shown as they are: the reason under a failed answer, the reason of
  * a failed run in Create. Such a sentence can say what a store build must not
  * say: where to buy ("Top up at lu-labs.ai/pricing"), a price, the website,

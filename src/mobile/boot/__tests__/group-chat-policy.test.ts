@@ -20,9 +20,9 @@ type Models = ReturnType<typeof useModelStore.getState>['models']
 
 const CHAT = [
   { name: 'openai::local-3b', provider: 'openai', model: 'local-3b', providerName: 'LU Engine', size: 0, type: 'text' },
-  { name: 'lu-cloud::plain', provider: 'lu-cloud', model: 'plain', providerName: 'LU Cloud', size: 0, type: 'text' },
-  { name: 'lu-cloud::other', provider: 'lu-cloud', model: 'other', providerName: 'LU Cloud', size: 0, type: 'text' },
-  { name: 'lu-cloud::marked', provider: 'lu-cloud', model: 'marked', providerName: 'LU Cloud', size: 0, type: 'text', unfiltered: 'full' },
+  { name: 'lu-cloud::plain', provider: 'lu-cloud', model: 'plain', providerName: '2%Ai Cloud', size: 0, type: 'text' },
+  { name: 'lu-cloud::other', provider: 'lu-cloud', model: 'other', providerName: '2%Ai Cloud', size: 0, type: 'text' },
+  { name: 'lu-cloud::marked', provider: 'lu-cloud', model: 'marked', providerName: '2%Ai Cloud', size: 0, type: 'text', unfiltered: 'full' },
 ] as unknown as Models
 
 const HIDDEN = STORE_HIDDEN_PERSONAS[0]

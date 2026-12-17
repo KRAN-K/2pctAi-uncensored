@@ -138,7 +138,7 @@ export default function ModelSheet() {
   const downloads = useDownloadStore((s) => s.downloads)
 
   // Asked once, when the sheet opens: is there a model on this phone that reads images. Without one
-  // the sheet for "attach a photo" opens on LU Cloud, where such models are, instead of an empty list (M3).
+  // the sheet for "attach a photo" opens on 2%Ai Cloud, where such models are, instead of an empty list (M3).
   const [localVisionAtOpen] = useState(() => splitModels(useModelStore.getState().models).device.some((m) => declaredVision(m) === true))
   const [segment, setSegment] = useState<'local' | 'cloud'>(props.segment ?? (appMode === 'cloud' || (props.vision && (cloudAvailable || !localVisionAtOpen)) ? 'cloud' : 'local'))
   const [visionOnly, setVisionOnly] = useState(!!props.vision)
@@ -484,7 +484,7 @@ export default function ModelSheet() {
           <ListGroup
             key={group.family ?? 'all'}
             title={group.family ?? S.cloudGroup}
-            // The models under the statement head are new in LU Cloud: the head carries the Beta mark, as on the desktop.
+            // The models under the statement head are new in 2%Ai Cloud: the head carries the Beta mark, as on the desktop.
             titleMark={group.family === STATEMENT_MARK_LABEL ? <BetaTag feature="direct-models" /> : undefined}
             role="radiogroup"
             label={group.family ?? S.cloudGroup}

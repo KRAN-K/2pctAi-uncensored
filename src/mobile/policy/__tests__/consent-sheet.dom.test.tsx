@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 /**
  * Round 28, R5 (Apple 5.1.2(i)): the sheet before the first content goes to
- * LU Cloud says that it goes on to third-party AI providers and links the
+ * 2%Ai Cloud says that it goes on to third-party AI providers and links the
  * privacy policy, in every preset. A yes to the older text counts no more.
  *
  * Run: npx vitest run src/mobile/policy/__tests__/consent-sheet.dom.test.tsx

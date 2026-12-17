@@ -2,7 +2,7 @@
  * Which segment the page Account (E2) opens on, asked once.
  *
  * Always "Sign in" (E2.1), except right after the button "Create account" of
- * the page LU Cloud (round 51, decision D3): that button asks for the other
+ * the page 2%Ai Cloud (round 51, decision D3): that button asks for the other
  * segment, and the page takes the wish when it draws its form and forgets it
  * at once. The route stays without parameters (nav/routes.ts belongs to the
  * scaffold).

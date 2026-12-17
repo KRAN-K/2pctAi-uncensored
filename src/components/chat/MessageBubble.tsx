@@ -1,4 +1,5 @@
 import { ChatAttachment } from './ChatAttachment'
+import { DEFAULT_AVATAR_DATA_URL } from '../../lib/default-avatar'
 import { ChatFileChip } from './ChatFileChip'
 import { FILE_ONLY_TEXT } from '../../lib/chat-files'
 import { motion } from 'framer-motion'
@@ -124,7 +125,7 @@ function MessageBubbleImpl({ message, onRegenerate, onRegenerateRound, onEdit, p
     message.modelId ? modelDisplayLabel(s.models, message.modelId) : '',
   )
   const toggleAgentMode = useAgentModeStore((s) => s.toggleAgentMode)
-  const userAvatarDataUrl = useSettingsStore((s) => s.settings.userAvatarDataUrl)
+  const userAvatarDataUrl = useSettingsStore((s) => s.settings.userAvatarDataUrl) || DEFAULT_AVATAR_DATA_URL
   // GH #202: the Enter key in the edit field follows the same setting as the composer.
   const enterMode = enterKeyMode(useSettingsStore((s) => s.settings.enterKey))
   const editKeys = editShortcuts(enterMode, isMacOS())

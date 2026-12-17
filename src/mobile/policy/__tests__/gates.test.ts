@@ -280,7 +280,7 @@ describe('personas in a store build', () => {
 })
 
 describe('saved providers, notes and pickers', () => {
-  it('every slot except the engine and LU Cloud counts as a provider of the user', () => {
+  it('every slot except the engine and 2%Ai Cloud counts as a provider of the user', () => {
     expect(
       foreignProvidersOn({
         openai: { enabled: true },
@@ -302,7 +302,7 @@ describe('saved providers, notes and pickers', () => {
     for (const note of MOBILE_RELEASE_NOTES) expect(note.items.join('\n')).not.toMatch(/remote desktop|your own key|price|plan\b/i)
   })
 
-  it('the LU Cloud page counts models and promises nothing about refusals', () => {
+  it('the 2%Ai Cloud page counts models and promises nothing about refusals', () => {
     // The Play preset with the two lines of r56 turned back lists the whole catalogue and counts it.
     const lines = cloudBenefitLines({ ...STORE_PRESETS.play, unfilteredCatalog: true, directBadge: true })
     expect(lines).toHaveLength(3)

@@ -11,7 +11,7 @@
  *  - where the purchase is offered at all: the switch AND an iPhone AND the
  *    address that credits a purchase AND at least one pack,
  *  - that a build without it shows no sign of it: no button on the page
- *    Account, on the page LU Cloud or in "out of credits", and the sheet
+ *    Account, on the page 2%Ai Cloud or in "out of credits", and the sheet
  *    itself says "Not part of this version",
  *  - every state of the sheet, with the price as the store words it,
  *  - the order on a real tap: the sheet of the system, then the server, and
@@ -295,7 +295,7 @@ describe('a build that does not offer it shows no sign of it', () => {
 })
 
 describe('the three ways to the sheet, where it is offered', () => {
-  it('the page Account, the page LU Cloud and "out of credits" each have the button, and none is a link', () => {
+  it('the page Account, the page 2%Ai Cloud and "out of credits" each have the button, and none is a link', () => {
     offer()
     const account = render(<AccountPage />)
     expect(screen.getByTestId('m-account-add-credits').textContent).toContain(T.open)
@@ -323,7 +323,7 @@ describe('the three ways to the sheet, where it is offered', () => {
     expect(screen.queryByTestId('m-account-add-credits')).toBeNull()
   })
 
-  it('signed out, the page LU Cloud has no button', () => {
+  it('signed out, the page 2%Ai Cloud has no button', () => {
     offer()
     useCloudAuthStore.setState({ status: 'signed-out', user: null } as never)
     render(<CloudGatePage />)

@@ -29,7 +29,7 @@ export default function ComposerPage() {
           }}
           running={running}
           onStop={() => setRunning(false)}
-          onDictate={() => toast('Dictation uses LU Cloud', { testid: 'dev-composer' })}
+          onDictate={() => toast('Dictation uses 2%Ai Cloud', { testid: 'dev-composer' })}
           idPrefix="m-dev-composer"
           testid="m-dev-composer"
           status={

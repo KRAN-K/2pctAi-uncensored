@@ -1,7 +1,7 @@
 /**
  * E11 Voice. Route /settings/voice, page, strand 5 (Account, cloud, settings).
  *
- * Dictation and the Cloud voices run on LU Cloud. The page picks the voice,
+ * Dictation and the Cloud voices run on 2%Ai Cloud. The page picks the voice,
  * plays a preview, and switches reading aloud. A Cloud preview is a real
  * request and uses credits like any other; the page says so.
  *
@@ -157,7 +157,7 @@ export default function VoicePage() {
       setFailure(T.previewOffline)
       return
     }
-    // The preview is a request to LU Cloud like every read-aloud: same consent (M1).
+    // The preview is a request to 2%Ai Cloud like every read-aloud: same consent (M1).
     if (!(await ensureAiConsent())) {
       setFailure(T.previewNeedsConsent)
       return

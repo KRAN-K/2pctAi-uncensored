@@ -1,4 +1,5 @@
 import { SkillsSettings } from './SkillsSettings'
+import { DEFAULT_AVATAR_DATA_URL } from '../../lib/default-avatar'
 import { CreditLimitSettings, RunTokenLimitSettings } from './CreditLimitSettings'
 import { CommandRulesSettings } from './CommandRulesSettings'
 import { useState, useEffect, useLayoutEffect, useRef, type ReactNode, type ChangeEvent } from 'react'
@@ -116,7 +117,7 @@ import { isGitMissing } from '../../lib/git-missing'
 // stays small. Shows next to the user's messages in chat / code / agent.
 // The AI avatar is always the LU monogram and is NOT user-settable.
 function AvatarSetting() {
-  const userAvatarDataUrl = useSettingsStore((s) => s.settings.userAvatarDataUrl)
+  const userAvatarDataUrl = useSettingsStore((s) => s.settings.userAvatarDataUrl) || DEFAULT_AVATAR_DATA_URL
   const updateSettings = useSettingsStore((s) => s.updateSettings)
   const inputRef = useRef<HTMLInputElement>(null)
 

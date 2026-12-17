@@ -60,7 +60,7 @@ describe('the catalogue of the phone decides for its own models', () => {
     }
   })
 
-  it('LU Cloud and no model keep the answer of the logic layer', () => {
+  it('2%Ai Cloud and no model keep the answer of the logic layer', () => {
     expect(deviceToolVerdict('lu-cloud::SmolLM2-360M-Instruct-Q4_K_M')).toBeNull()
     expect(deviceToolVerdict(null)).toBeNull()
   })
@@ -136,7 +136,7 @@ describe('a phone that no model with the Tools mark fits', () => {
     expect(sheet).toContain('const noTools = AGENT_BLOCK_TEXT[agentBlockReason({ deviceWithoutTools: tools.deviceWithoutTools, packedTooSmall: tools.packedTooSmall, noneFits })]')
     // Check 4 on Android, F6: without a sign in the row does not promise a list.
     expect(sheet).toContain('subtitle={cloudSignedIn ? S.agentOtherModelSub : S.agentOtherModelSubSignedOut}')
-    expect(T.options.agentOtherModelSubSignedOut).toBe('Opens LU Cloud. Its models need a sign in.')
+    expect(T.options.agentOtherModelSubSignedOut).toBe('Opens 2%Ai Cloud. Its models need a sign in.')
     expect(sheet).toContain("nav.openSheet('model', { segment: 'cloud' })")
     expect(sheet).toContain('testid="m-options-agent-other-model"')
   })

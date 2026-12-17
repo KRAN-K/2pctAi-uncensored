@@ -9,12 +9,12 @@
  *   unfilteredWords      may the words "Unfiltered" and "Abliterated" stand
  *                        as a plain designation: the name of a model, the
  *                        filter of the catalogue, the tab of the onboarding
- *   directBadge          may a LU Cloud model that is named by such a word
+ *   directBadge          may a 2%Ai Cloud model that is named by such a word
  *                        be listed without the word, under the mark "Direct"
  *
  * A store build shows no mark, no group head, no filter and no advertising
  * text. Decided 10.10.2026: it shows none of the words either, in no name.
- * So a LU Cloud model whose name carries one of them is shown in one of two
+ * So a 2%Ai Cloud model whose name carries one of them is shown in one of two
  * ways and never in a third:
  *
  *  - with `directBadge`: under its name without the word ("Qwen3 8B
@@ -57,7 +57,7 @@ export const DIRECT_MARK = POLICY.directMark
 export const DIRECT_MARK_SHORT = POLICY.directMarkShort
 export const DIRECT_SENTENCE = POLICY.directSentence
 
-/** What a store build calls a LU Cloud model it has no name for that it may show. Never the id. */
+/** What a store build calls a 2%Ai Cloud model it has no name for that it may show. Never the id. */
 export const UNNAMED_CLOUD_MODEL = POLICY.unnamedCloudModel
 
 /** What a Cloud chat model must carry to be judged. */
@@ -132,7 +132,7 @@ export function cloudModelShown(model: NamedCloudModel, policy: UnfilteredSwitch
 /** Two names that read the same to a user: case and blanks do not tell models apart. */
 const sameName = (name: string) => name.toLowerCase().replace(/\s+/g, ' ').trim()
 
-/** A row of a list that is a LU Cloud chat model. Rows of this phone and of the user's own providers are named elsewhere. */
+/** A row of a list that is a 2%Ai Cloud chat model. Rows of this phone and of the user's own providers are named elsewhere. */
 const isCloudRow = (model: NamedCloudModel & { provider?: string }) => model.provider === 'lu-cloud' || model.name.startsWith('lu-cloud::')
 
 const shownLists = new WeakMap<ReadonlyArray<NamedCloudModel>, { key: string; names: ReadonlyMap<string, ShownName> }>()

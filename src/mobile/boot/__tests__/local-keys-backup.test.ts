@@ -74,7 +74,7 @@ const NOT_IN_BACKUP: Record<string, string> = {
   'lu-remote-notices': 'the switch for notices of the computer, on by default and set again with one tap',
   'lu-remote-notices-offered': 'the question for notices was put once; on a restored phone the system has its own answer, and the switch asks again',
   'lu-create-computer-tool': 'the last picked tool of Create on My computer, picked again with one tap',
-  'lu-create-source': 'the last picked source in Create (LU Cloud or My computer), picked again with one tap',
+  'lu-create-source': 'the last picked source in Create (2%Ai Cloud or My computer), picked again with one tap',
   // Not localStorage at all.
   'lu-mobile-settings-mirror': 'name of the IndexedDB copy of the settings',
   'lu-computer-media': 'name of the IndexedDB of results from the computer; they stay on the computer',

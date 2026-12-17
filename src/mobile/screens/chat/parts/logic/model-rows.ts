@@ -19,7 +19,7 @@ export interface SplitModels<T> {
   device: T[]
   /** Models of a provider the user added with an own key. */
   providers: T[]
-  /** Models of LU Cloud. */
+  /** Models of 2%Ai Cloud. */
   cloud: T[]
 }
 

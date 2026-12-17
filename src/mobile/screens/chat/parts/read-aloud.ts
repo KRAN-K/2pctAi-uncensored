@@ -11,7 +11,7 @@
  * hands it to the voice hook: `systemVoiceUsable()` of the hook then answers
  * for both sources and for the switch "Use the system voice".
  *
- *   hook   something can speak: a voice of LU Cloud, an engine the user set
+ *   hook   something can speak: a voice of 2%Ai Cloud, an engine the user set
  *          up, or the voice of the phone.
  *   null   nothing can speak. The button is not shown then. "Read aloud" in
  *          the menu of a message stays and explains what is missing.
@@ -19,7 +19,7 @@
 export type ReadAloudWay = 'hook' | null
 
 export interface ReadAloudFacts {
-  /** A voice of LU Cloud, a local neural voice or an own engine is ready. */
+  /** A voice of 2%Ai Cloud, a local neural voice or an own engine is ready. */
   hookVoice: boolean
   /** The phone has a voice (WebView or native) and the user allows it. */
   systemVoice: boolean

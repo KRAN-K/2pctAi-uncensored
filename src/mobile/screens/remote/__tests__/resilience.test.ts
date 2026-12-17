@@ -169,7 +169,7 @@ describe('the online state behind the offline line', () => {
     w.monitor.dispose()
   })
 
-  it('with Cloud off nobody is asked: the link is the answer, and a dead LU Cloud changes nothing', async () => {
+  it('with Cloud off nobody is asked: the link is the answer, and a dead 2%Ai Cloud changes nothing', async () => {
     const w = world({ link: true, reachable: false, cloud: false })
     w.monitor.subscribe(() => {})
     await w.settle()
@@ -204,7 +204,7 @@ describe('the online state behind the offline line', () => {
     expect(w.state.probes).toBe(before)
   })
 
-  it('downloads and everything local hang on the phone network alone, never on LU Cloud', () => {
+  it('downloads and everything local hang on the phone network alone, never on 2%Ai Cloud', () => {
     const local = [
       'screens/models/ModelsPage.tsx',
       'screens/models/DownloadsPage.tsx',

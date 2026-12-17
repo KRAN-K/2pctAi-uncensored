@@ -96,7 +96,7 @@ export async function enterCloud(options: EnterCloudOptions = {}): Promise<boole
     testid: 'cloud-switch',
   })
   if (!yes) return false
-  // Store duty (STORE-BAUSTEINE.md 3.2): nothing goes to LU Cloud before the user agreed, once.
+  // Store duty (STORE-BAUSTEINE.md 3.2): nothing goes to 2%Ai Cloud before the user agreed, once.
   if (!(await ensureAiConsent())) return false
   // The account may have changed while the dialog was open.
   const second = cloudSwitchClick({ on: cloudIsOn(), available: cloudIsAvailable(), armed: true })

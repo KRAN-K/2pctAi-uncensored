@@ -5,7 +5,7 @@
  * nothing else: there is no second local backend on a handheld, so the slot
  * of the desktop's other local backend stays off and the desktop's backend
  * detection is never called. `lu-cloud` follows the account; useCloudAuth
- * keeps it in step. Create runs on LU Cloud only (DESIGN.md 4.4).
+ * keeps it in step. Create runs on 2%Ai Cloud only (DESIGN.md 4.4).
  */
 import { LU_ENGINE_NAME } from '../../lib/engine-name'
 import { useCreateStore } from '../../stores/createStore'
@@ -31,7 +31,7 @@ export function pinMobileProviders(): void {
   }
 }
 
-/** The two slots a phone always has: the engine on the device and LU Cloud. */
+/** The two slots a phone always has: the engine on the device and 2%Ai Cloud. */
 const OWN_SLOTS = new Set<string>(['openai', 'lu-cloud'])
 
 /** Pure: the slots of providers with the user's own key that are switched on. */

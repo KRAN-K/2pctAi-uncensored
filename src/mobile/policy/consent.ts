@@ -1,5 +1,5 @@
 /**
- * Consent before content goes to LU Cloud (Apple 5.1.2(i), switch
+ * Consent before content goes to 2%Ai Cloud (Apple 5.1.2(i), switch
  * aiDisclosureConsent).
  *
  *   if (!(await ensureAiConsent())) return   // before the first cloud send
@@ -154,7 +154,7 @@ export function answerAiConsent(agreed: boolean): void {
 }
 
 /**
- * Resolve true when content may go to LU Cloud. Shows the sheet when the
+ * Resolve true when content may go to 2%Ai Cloud. Shows the sheet when the
  * user has not agreed yet. Several calls while the sheet is open share its
  * one answer.
  */

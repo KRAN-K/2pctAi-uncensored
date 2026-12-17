@@ -36,7 +36,7 @@ export function buyHint(purchase: Purchase): string | null {
 }
 
 /**
- * Does this build list the whole LU Cloud catalogue: every chat model, the
+ * Does this build list the whole 2%Ai Cloud catalogue: every chat model, the
  * ones marked as answering without refusals too (under their name or under
  * the mark "Direct"), and every model of Create, the `adult` ones too
  * (policy/unfiltered.ts cloudModelListed, create/parts/policy.ts
@@ -48,7 +48,7 @@ export function listsWholeCloudCatalogue(policy: UnfilteredSwitches): boolean {
 }
 
 /**
- * The lines under the headline of the LU Cloud page.
+ * The lines under the headline of the 2%Ai Cloud page.
  *
  *  - A build that advertises (switch unfilteredMarketing): the counts of the
  *    models without refusals (lib/cloud-pitch.ts cloudSalesLines).

@@ -6,8 +6,8 @@
  *   useOnline()       the phone has a network (navigator.onLine and its
  *                     events). Nothing is asked of any server. Model
  *                     downloads, the model search and everything else that
- *                     does not need LU Cloud hang on this alone: a download
- *                     reports its own failure, and LU Cloud being down or
+ *                     does not need 2%Ai Cloud hang on this alone: a download
+ *                     reports its own failure, and 2%Ai Cloud being down or
  *                     filtered must never lock a model from huggingface.co.
  *
  *   useCloudOnline()  the same, and while Cloud is switched on also "LU
@@ -295,7 +295,7 @@ function shared(): OnlineMonitor {
   return monitor
 }
 
-/** Cloud is switched on. Only then LU Cloud is asked whether it answers. */
+/** Cloud is switched on. Only then 2%Ai Cloud is asked whether it answers. */
 export function cloudIsOn(): boolean {
   try {
     return useSettingsStore.getState().settings.appMode === 'cloud'
@@ -337,7 +337,7 @@ function subscribeLink(fn: () => void): () => void {
  * hangs on useOnline(). The system is asked through the native layer where
  * there is one (the kind of connection, "none" means no network), else
  * navigator.onLine. No server of anybody is asked for this: what is local
- * hangs on the network of the system alone. With Cloud switched on, LU Cloud
+ * hangs on the network of the system alone. With Cloud switched on, 2%Ai Cloud
  * is probed again as well, for the pages that hang on useCloudOnline().
  * Resolves with the answer every useOnline() shows from then on. Never throws.
  */
@@ -368,7 +368,7 @@ export function useOnline(): boolean {
 }
 
 /**
- * True while LU Cloud can be reached: the phone has a network and, with
+ * True while 2%Ai Cloud can be reached: the phone has a network and, with
  * Cloud switched on, the last probe came back. With Cloud off this is the
  * same as useOnline() and nothing is sent.
  */
@@ -390,7 +390,7 @@ export function noteNetworkFailure(): void {
   shared().noteFailure()
 }
 
-/** Outside React: can LU Cloud be reached right now (see useCloudOnline). */
+/** Outside React: can 2%Ai Cloud be reached right now (see useCloudOnline). */
 export function isConfirmedOnline(): boolean {
   return shared().get().online
 }

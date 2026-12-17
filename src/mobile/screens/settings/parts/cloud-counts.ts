@@ -1,5 +1,5 @@
 /**
- * How many models the LU Cloud page (E3) names, per store preset.
+ * How many models the 2%Ai Cloud page (E3) names, per store preset.
  *
  * The page names a number BEFORE anybody is signed in, so there is no list
  * to count yet: the numbers stand here, counted by the one rule of
@@ -80,7 +80,7 @@ export function measuredWithoutRefusals(policy: Pick<StorePolicy, 'unfilteredMar
 
 /**
  * Pure: the counts of the lists a signed in account really sees in this
- * build: the LU Cloud chat models the picker lists and the Create models the
+ * build: the 2%Ai Cloud chat models the picker lists and the Create models the
  * sheet offers. Null while one of the two is not there yet.
  */
 export function cloudCountsSeen(

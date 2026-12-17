@@ -74,7 +74,7 @@ export function reasonForUser(message: string | undefined, code?: string): strin
  * step is "Choose the file again". A reason that already names its own step
  * (memory, a busy port, a missing reader, a file too large) keeps only that
  * one. Before, both stood one after the other: "... add the file or send the
- * message again, or switch this chat to LU Cloud. Choose the file again to
+ * message again, or switch this chat to 2%Ai Cloud. Choose the file again to
  * try once more." (iOS check of package 17, N-2).
  */
 export function failedRowText(reason: string | undefined, code: string | undefined, held: boolean): string {

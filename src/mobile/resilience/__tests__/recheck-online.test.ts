@@ -67,7 +67,7 @@ describe('recheckOnline', () => {
     expect(await recheckOnline()).toBe(true)
   })
 
-  it('with Cloud on LU Cloud is probed again too, and nobody else', async () => {
+  it('with Cloud on 2%Ai Cloud is probed again too, and nobody else', async () => {
     state.appMode = 'cloud'
     state.kind = 'wifi'
     expect(await recheckOnline()).toBe(true)

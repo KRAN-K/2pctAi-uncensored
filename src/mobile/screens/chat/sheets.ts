@@ -17,7 +17,7 @@
 import { defineSheets } from '../../nav/define'
 
 export const CHAT_SHEETS = defineSheets({
-  /** C2.7 and C2.18: "Dictation uses LU Cloud" and "Read aloud uses LU Cloud". Props: { kind: 'dictate' | 'speak' }. */
+  /** C2.7 and C2.18: "Dictation uses 2%Ai Cloud" and "Read aloud uses 2%Ai Cloud". Props: { kind: 'dictate' | 'speak' }. */
   'chat-voice-gate': { code: 'C2', title: 'Voice uses 2%Ai Cloud', owner: 'chat' },
   /** C2.34: "Open link?" with the whole address. Props: { url }. */
   'chat-link': { code: 'C2', title: 'Open link?', owner: 'chat' },

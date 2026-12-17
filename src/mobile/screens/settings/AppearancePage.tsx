@@ -12,6 +12,7 @@ import { pickPhotos, setThemePref, type ThemePref } from '../../platform'
 import { SETTINGS_STRINGS } from '../../strings/settings'
 import { Button, Icon, ListGroup, Notice, Page, Row, Segmented, toast } from '../../ui'
 import { fileToAvatar } from './parts/avatar'
+import { DEFAULT_AVATAR_DATA_URL } from '../../../lib/default-avatar'
 import { useUserAvatar } from './parts/UserAvatar'
 import { Block, Hint } from './parts/layout'
 import { useMobilePrefs } from './parts/prefs'
@@ -29,6 +30,7 @@ export default function AppearancePage() {
   const theme = useThemePref()
   // Only a picture that can be drawn counts as "has one": what the cards show and what this page says stay the same.
   const avatar = useUserAvatar()
+  const hasOwn = avatar !== DEFAULT_AVATAR_DATA_URL
   const teasers = useSettingsStore((s) => s.settings.cloudTeasersEnabled !== false)
   const updateSettings = useSettingsStore((s) => s.updateSettings)
   const hintShown = useMobilePrefs((s) => s.teaserHintShown)
@@ -71,7 +73,7 @@ export default function AppearancePage() {
       </Block>
 
       <ListGroup title={T.picture}>
-        <div className="m-row" data-testid="m-settings-appearance-picture" data-has={avatar ? 'yes' : 'no'}>
+        <div className="m-row" data-testid="m-settings-appearance-picture" data-has={hasOwn ? 'yes' : 'no'}>
           {avatar ? (
             <img src={avatar} alt="" width={44} height={44} style={{ borderRadius: '50%', objectFit: 'cover', flex: 'none' }} />
           ) : (
@@ -85,9 +87,9 @@ export default function AppearancePage() {
       </ListGroup>
       <Block>
         <Button block icon={ImagePlus} busy={busy} onPress={() => void choosePhoto()} risk="sensor" testid="m-settings-appearance-picture-choose" el="E4.2">
-          {avatar ? T.pictureChange : T.pictureChoose}
+          {hasOwn ? T.pictureChange : T.pictureChoose}
         </Button>
-        {avatar ? (
+        {hasOwn ? (
           <Button
             variant="quiet"
             block

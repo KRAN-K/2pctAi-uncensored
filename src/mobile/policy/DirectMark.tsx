@@ -1,6 +1,6 @@
 /**
  * The mark "Direct" (switch directBadge, policy/unfiltered.ts): a small tag
- * at a LU Cloud model that is named, on the server, by a word a store build
+ * at a 2%Ai Cloud model that is named, on the server, by a word a store build
  * does not show. A tap on it shows the one sentence that says what the mark
  * means.
  *

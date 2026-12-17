@@ -81,7 +81,7 @@ export interface MessageItemProps {
   canSpeak?: boolean
   /** How fast this answer was written, as a finished line. Only the answer measured last carries one. */
   speed?: string
-  /** What a tap would cost: asking again goes to a cloud model, reading aloud to the voice of LU Cloud. */
+  /** What a tap would cost: asking again goes to a cloud model, reading aloud to the voice of 2%Ai Cloud. */
   paid?: { regenerate: boolean; speak: boolean }
   /** The store asks for a report button at every answer (policy). */
   reportable?: boolean

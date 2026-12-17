@@ -1,5 +1,5 @@
 /**
- * Where Create makes things: LU Cloud, or "My computer" (LU 3.0.7).
+ * Where Create makes things: 2%Ai Cloud, or "My computer" (LU 3.0.7).
  *
  * "My computer" is offered only when all of this holds:
  *   - the build has it (store switch `remoteCreate`, never without Remote),
@@ -9,7 +9,7 @@
  *     since A17 `create-edit`, `create-upscale`, `create-removebg`,
  *     `create-music`) in its signed in status, which it does only while
  *     Create is on there for this phone.
- * Otherwise Create is LU Cloud, as before, and the choice is not shown.
+ * Otherwise Create is 2%Ai Cloud, as before, and the choice is not shown.
  */
 import { useEffect } from 'react'
 import { create } from 'zustand'

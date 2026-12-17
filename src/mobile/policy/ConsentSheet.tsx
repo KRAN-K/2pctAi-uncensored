@@ -1,5 +1,5 @@
 /**
- * The sheet "ai-consent": what goes to LU Cloud and on to third-party AI
+ * The sheet "ai-consent": what goes to 2%Ai Cloud and on to third-party AI
  * providers, a link to the privacy policy, and the two answers (Apple
  * 5.1.2(i)). Opened only by ensureAiConsent() in policy/consent.ts.
  */

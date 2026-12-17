@@ -1,7 +1,7 @@
 /**
  * E12 Providers. Route /settings/providers, page, strand 5 (Account, cloud, settings).
  *
- * What LU can answer with: the engine on this phone, LU Cloud, and providers
+ * What LU can answer with: the engine on this phone, 2%Ai Cloud, and providers
  * the user brings a key for. Each row shows its state and leads to its page.
  */
 import { Cloud, Cpu, KeyRound, Link2 } from 'lucide-react'

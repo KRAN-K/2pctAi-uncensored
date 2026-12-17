@@ -73,7 +73,7 @@ const CORE_ROUTES = defineRoutes({
   // ---- 4.6 Settings: account, cloud, app (strand 5) ----
   '/settings': { code: 'E1', title: 'Settings', kind: 'root', tab: 'settings', screen: 'settings', owner: 'settings' },
   '/settings/account': { code: 'E2', title: 'Account', kind: 'page', tab: 'settings', screen: 'account', owner: 'settings' },
-  '/cloud': { code: 'E3', title: 'LU Cloud', kind: 'page', tab: 'any', screen: 'cloud', owner: 'settings' },
+  '/cloud': { code: 'E3', title: '2%Ai Cloud', kind: 'page', tab: 'any', screen: 'cloud', owner: 'settings' },
   '/settings/appearance': { code: 'E4', title: 'Appearance', kind: 'page', tab: 'settings', screen: 'settings-appearance', owner: 'settings' },
   '/settings/chat': { code: 'E5', title: 'Chat defaults', kind: 'page', tab: 'settings', screen: 'settings-chat', owner: 'settings' },
   '/settings/voice': { code: 'E11', title: 'Voice', kind: 'page', tab: 'settings', screen: 'settings-voice', owner: 'settings' },

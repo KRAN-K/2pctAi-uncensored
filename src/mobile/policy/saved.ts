@@ -1,6 +1,6 @@
 /**
  * The few answers of the store building blocks that outlive the session:
- * the age declaration, the consent to LU Cloud, the reports that wait.
+ * the age declaration, the consent to 2%Ai Cloud, the reports that wait.
  * One value per key in localStorage, and a way to hear a change.
  * Never throws: a blocked or full storage counts as "nothing saved".
  */

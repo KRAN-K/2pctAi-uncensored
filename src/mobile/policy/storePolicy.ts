@@ -28,7 +28,7 @@ export interface StorePolicy {
   accountDeletion: boolean
   /** A way to contact the maker, in About. */
   contactInfo: boolean
-  /** Ask before content is sent to LU Cloud for the first time. */
+  /** Ask before content is sent to 2%Ai Cloud for the first time. */
   aiDisclosureConsent: boolean
   ageGate: 'none' | 'declare-18'
   /** Content policy: every level / without "Off" / a fixed filter without a switch. */
@@ -87,7 +87,7 @@ export interface StorePolicy {
    * Create over the desktop (LU 3.0.7): the source "My computer" next to LU
    * Cloud in Create, where a paired computer makes images and videos with
    * its own engines, and "Sign in with my computer" on the page Account.
-   * Never on without `remoteDesktop`. Off: Create offers LU Cloud only,
+   * Never on without `remoteDesktop`. Off: Create offers 2%Ai Cloud only,
    * whatever the computer says (screens/create/parts/computer-source.ts).
    *
    * Decided by David (E5, E6, E7): on in `play`, with the prompt check of
@@ -156,7 +156,7 @@ export interface StorePolicy {
    */
   unfilteredWords: boolean
   /**
-   * The mark "Direct" for a LU Cloud model whose name says that it does not
+   * The mark "Direct" for a 2%Ai Cloud model whose name says that it does not
    * refuse. On, in a build that lists such models and may not show the words:
    * the word is taken out of the name the build shows, the server's name
    * stays what it is, and the model carries the mark "Direct" (a small tag,
@@ -245,7 +245,7 @@ export const STORE_PRESETS: Readonly<Record<StorePreset, StorePolicy>> = {
     hubSearch: false,
     externalProviders: true,
     remoteDesktop: true,
-    // E5 and E6, decided by David: local images and videos over the computer, with the prompt check and the report button. `false` keeps Create on LU Cloud only.
+    // E5 and E6, decided by David: local images and videos over the computer, with the prompt check and the report button. `false` keeps Create on 2%Ai Cloud only.
     remoteCreate: true,
     webSearchKeys: true,
     thirdPartySignIn: true,
@@ -255,7 +255,7 @@ export const STORE_PRESETS: Readonly<Record<StorePreset, StorePolicy>> = {
     unfilteredMarketing: false,
     // Decided 10.10.2026: no store package shows "Unfiltered" or "Abliterated". `true` brings the words back as a plain designation.
     unfilteredWords: false,
-    // Decided 18.10.2026 (r56): off, together with `unfilteredCatalog`. No LU Cloud model that is named by such a word is listed.
+    // Decided 18.10.2026 (r56): off, together with `unfilteredCatalog`. No 2%Ai Cloud model that is named by such a word is listed.
     directBadge: false,
     unfilteredPersonas: false,
     realPersonPersonas: false,

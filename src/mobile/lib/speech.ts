@@ -1,7 +1,7 @@
 /**
  * The voice of the phone, behind ONE door.
  *
- * A phone can read aloud in two ways without LU Cloud: the WebView speaks
+ * A phone can read aloud in two ways without 2%Ai Cloud: the WebView speaks
  * itself (`speechSynthesis`, there on iOS, missing in the Android System
  * WebView), or the native layer speaks (plugin lu-native: `speak`,
  * `stopSpeaking`, `listVoices` in src/lib/lu-native.ts). Which one a phone

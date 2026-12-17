@@ -84,7 +84,7 @@ describe('N2: a broken stream of a model on this phone', () => {
     expect(screen.getByTestId('m-chat-cut').textContent).toBe(S.message.cutDevice)
   })
 
-  it('an answer from LU Cloud keeps the sentence about the connection', () => {
+  it('an answer from 2%Ai Cloud keeps the sentence about the connection', () => {
     place.of = 'cloud'
     show(answer({ content: 'Half', error: { kind: 'network', detail: 'fetch failed', at: 4 } }))
     expect(screen.getByTestId('m-chat-error').textContent).toContain(S.errors.networkTitle)

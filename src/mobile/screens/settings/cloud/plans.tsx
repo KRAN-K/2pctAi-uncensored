@@ -1,7 +1,7 @@
 /**
- * The three plans of LU Cloud as compact rows (round 51, plan 3.2): name,
+ * The three plans of 2%Ai Cloud as compact rows (round 51, plan 3.2): name,
  * price, one sentence. The whole row is the target and opens the checkout in
- * the system browser. Shown by the page LU Cloud and by the sheet of its main
+ * the system browser. Shown by the page 2%Ai Cloud and by the sheet of its main
  * button, in a build with buy links only.
  */
 import { ExternalLink } from 'lucide-react'

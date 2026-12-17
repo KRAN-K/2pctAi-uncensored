@@ -38,7 +38,7 @@ const CORE_SHEETS = defineSheets({
   'link-offer': { code: 'G14', title: 'Continue?', owner: 'settings' },
   // ---- store building blocks (scaffold, src/mobile/policy) ----
   report: { code: 'P1', title: 'Report this content', owner: 'shell' },
-  'ai-consent': { code: 'P2', title: 'LU Cloud processes your content', owner: 'shell' },
+  'ai-consent': { code: 'P2', title: '2%Ai Cloud processes your content', owner: 'shell' },
   // ---- internal ----
   'dev-demo': { code: 'DEV', title: 'Demo sheet', owner: 'shell' },
 })

@@ -11,7 +11,7 @@ export interface DictationInput {
   /** The account is still being read. */
   probing: boolean
   signedIn: boolean
-  /** Signed in with a plan that can use LU Cloud. */
+  /** Signed in with a plan that can use 2%Ai Cloud. */
   cloudUsable: boolean
   /** The system refused the microphone for LU. */
   micDenied: boolean

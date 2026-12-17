@@ -15,7 +15,7 @@
  * families the desktop uses for a local model (lib/model-compatibility.ts).
  * That list was never asked on a phone: the engine runs as an OpenAI style
  * server, and for those the logic layer says "can" without looking.
- * For everything else (LU Cloud, an own provider) the answer of the logic
+ * For everything else (2%Ai Cloud, an own provider) the answer of the logic
  * layer stands.
  */
 import { useToolSupport, type ActiveToolSupport } from '../../../../hooks/useToolSupport'

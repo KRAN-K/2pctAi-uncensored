@@ -30,7 +30,7 @@ export const SETTINGS_SHEETS = defineSheets({
   // Round 17: credits as an in-app purchase of the system (store switch purchase 'in-app', iOS, in no preset).
   // A build that does not offer it shows "Not part of this version" here; no button leads to the sheet there.
   'settings-add-credits': { code: 'E2', title: 'Credits', owner: 'settings' },
-  // Round 51, D4: "Get LU Cloud" on the page LU Cloud opens the three plans. Only a build with buy links has the button;
+  // Round 51, D4: "Get 2%Ai Cloud" on the page 2%Ai Cloud opens the three plans. Only a build with buy links has the button;
   // anywhere else the sheet says "Not part of this version".
   'settings-cloud-plans': { code: 'E3', title: 'Plans', owner: 'settings' },
 })

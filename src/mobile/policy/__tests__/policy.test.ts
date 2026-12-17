@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 /**
- * The store building blocks: the three presets, the consent to LU Cloud,
+ * The store building blocks: the three presets, the consent to 2%Ai Cloud,
  * the report queue and the age declaration.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
@@ -133,7 +133,7 @@ describe('store presets', () => {
   })
 })
 
-describe('consent before content goes to LU Cloud', () => {
+describe('consent before content goes to 2%Ai Cloud', () => {
   it('the two sheets are in the table and have a file', () => {
     expect(SHEETS[AI_CONSENT_SHEET].owner).toBe('shell')
     expect(SHEETS[REPORT_SHEET].owner).toBe('shell')
@@ -207,7 +207,7 @@ describe('consent before content goes to LU Cloud', () => {
 
   it('the text names what is sent and to whom, and no provider by name', () => {
     const text = `${POLICY.consentTitle} ${POLICY.consentText}`
-    for (const word of ['messages', 'images', 'voice recordings', 'LU Cloud', 'third-party AI providers']) expect(text).toContain(word)
+    for (const word of ['messages', 'images', 'voice recordings', '2%Ai Cloud', 'third-party AI providers']) expect(text).toContain(word)
     expect(text).not.toMatch(/fal\b|OpenAI|Anthropic|Google|RunPod|Together|Replicate/i)
   })
 })

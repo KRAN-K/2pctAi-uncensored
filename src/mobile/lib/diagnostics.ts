@@ -274,7 +274,7 @@ export function formatDiagnosticsReport(d: Diagnostics): string {
     `Engine: ${d.engine.state}${d.engine.model ? `, ${d.engine.model}` : ''}${d.engine.contextTokens ? `, context ${d.engine.contextTokens}` : ''}`,
     `Accelerator: ${d.engine.accelerator ?? 'unknown'}${d.engine.note ? ` (${d.engine.note})` : ''}`,
     d.speed
-      ? `Last speed: ${d.speed.tokensPerSecond} tokens per second (${d.speed.tokens} tokens in ${(d.speed.ms / 1000).toFixed(1)} s, ${bareModelName(d.speed.model)}, ${d.speed.where === 'cloud' ? 'LU Cloud' : 'on device'}${simulated && d.speed.where === 'device' ? ', simulator figure' : ''})`
+      ? `Last speed: ${d.speed.tokensPerSecond} tokens per second (${d.speed.tokens} tokens in ${(d.speed.ms / 1000).toFixed(1)} s, ${bareModelName(d.speed.model)}, ${d.speed.where === 'cloud' ? '2%Ai Cloud' : 'on device'}${simulated && d.speed.where === 'device' ? ', simulator figure' : ''})`
       : 'Last speed: not measured yet',
     `Text size: ${Math.round(d.fontScale * 100)} percent`,
     `Theme: ${d.theme}`,

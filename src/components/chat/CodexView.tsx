@@ -1,4 +1,5 @@
 import { registerChatSender } from '../../lib/remote-chat-senders'
+import { DEFAULT_AVATAR_DATA_URL } from '../../lib/default-avatar'
 import { PlanBar, PlanHistoryRow, usePlanHistory } from './PlanBar'
 import { composeFileMessage } from '../../lib/chat-files'
 import { useCodex } from '../../hooks/useCodex'
@@ -184,7 +185,7 @@ export function CodexView() {
 
   const codexReviewMode = useSettingsStore((s) => s.settings.codexReviewMode)
   const cloudMode = useSettingsStore((s) => s.settings.appMode === 'cloud')
-  const userAvatarDataUrl = useSettingsStore((s) => s.settings.userAvatarDataUrl)
+  const userAvatarDataUrl = useSettingsStore((s) => s.settings.userAvatarDataUrl) || DEFAULT_AVATAR_DATA_URL
   const activeModel = useModelStore((s) => s.activeModel)
   const codexWorkingDir = useCodexStore((s) => s.workingDirectory)
   const clearWorkingDirectory = useCodexStore((s) => s.clearWorkingDirectory)

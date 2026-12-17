@@ -1,5 +1,5 @@
 /**
- * A sentence from outside (LU Cloud, the logic layer) in a store build.
+ * A sentence from outside (2%Ai Cloud, the logic layer) in a store build.
  * Apple 3.1.3(f): no purchasing inside the app, no call to action for
  * purchase outside of it. A sentence of the server is no exception, so what
  * is shown of one is held against the same rules as the texts of the app.

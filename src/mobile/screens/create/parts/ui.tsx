@@ -192,7 +192,7 @@ export function useCloseOwnSheet(): () => void {
 
 /**
  * The media of a result on the stage: an image opens the result view, a
- * video and a track play right here. Shared by LU Cloud and "My computer"
+ * video and a track play right here. Shared by 2%Ai Cloud and "My computer"
  * (A17), so a track from the computer plays like one from the cloud.
  */
 export function ResultMediaView({ item, openTestid, el }: { item: GalleryItem; openTestid: string; el?: string }) {

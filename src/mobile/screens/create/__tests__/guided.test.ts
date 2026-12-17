@@ -227,7 +227,7 @@ describe('guided presets, the run of a step', () => {
   it('an answer that never came leaves the question open for the resume pass', async () => {
     await ready()
     cloud.submit = async () => {
-      throw new CloudJobError('could not reach LU Cloud', 0)
+      throw new CloudJobError('could not reach 2%Ai Cloud', 0)
     }
     await runGuidedStep()
     expect(cloud.order).toEqual(['intent', 'submit', 'settle:false'])
@@ -250,7 +250,7 @@ describe('guided presets, the run of a step', () => {
   it('a lost line while rendering keeps the job in the ledger', async () => {
     await ready()
     cloud.poll = async () => {
-      throw new CloudJobError('could not reach LU Cloud', 0)
+      throw new CloudJobError('could not reach 2%Ai Cloud', 0)
     }
     await runGuidedStep()
     expect(cloud.order.slice(-2)).toEqual(['poll', 'unwatch'])

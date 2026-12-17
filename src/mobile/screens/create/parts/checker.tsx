@@ -8,7 +8,7 @@
  * itself, not under the bars that `object-fit: contain` leaves around it,
  * and it follows the zoom of the result view (same transform as the image).
  * A solid picture covers it completely; only see-through parts show it.
- * Reading the pixels to decide is not possible: results of LU Cloud come
+ * Reading the pixels to decide is not possible: results of 2%Ai Cloud come
  * from another address, and a canvas may not read them.
  */
 import { useEffect, useState, type RefObject, type SyntheticEvent } from 'react'

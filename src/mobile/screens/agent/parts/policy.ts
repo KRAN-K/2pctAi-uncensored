@@ -11,7 +11,7 @@ import { ensureAiConsent, openReport, storePolicy } from '../../../policy'
 export { ensureAiConsent, openReport, storePolicy }
 export type { ReportTarget, StorePolicy } from '../../../policy'
 
-/** Does this model run on LU Cloud? */
+/** Does this model run on 2%Ai Cloud? */
 export function isCloudModel(model: string | null | undefined): boolean {
   if (!model) return false
   try {
