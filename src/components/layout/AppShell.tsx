@@ -33,6 +33,7 @@ import { useModelStore } from '../../stores/modelStore'
 import { useRemoteStore } from '../../stores/remoteStore'
 import { useRemoteRecovery } from '../../hooks/useRemoteRecovery'
 import { useAutoSync } from '../../hooks/useAutoSync'
+import { useGrabberBridge } from '../../lib/grabber-bridge'
 import { useRemoteAnywhere } from '../../hooks/useRemoteAnywhere'
 import { RemotePairPrompt } from '../remote/RemotePairPrompt'
 import { PhoneContinuedBar } from '../remote/PhoneContinuedBar'
@@ -148,6 +149,7 @@ const loadOnboarding = () => import('../onboarding/Onboarding').then((m) => ({ d
 export function AppShell() {
   useRemoteRecovery()
   useAutoSync()
+  useGrabberBridge()
   useRemoteAnywhere()
   // Targeted, NOT `useUIStore()`. A whole-store subscription here put the
   // entire app tree behind every uiStore write — and the explorer's resize
