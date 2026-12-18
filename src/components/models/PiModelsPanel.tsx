@@ -100,8 +100,18 @@ export function PiModelsPanel() {
           const note = modelNote(m.name, m.parameters)
           const full = slot ? prefixModelName(slot, m.name) : m.name
           const isActive = active === full
+          const isDefault = defaultModel === m.name
           return (
-            <li key={m.name} className="flex items-center justify-between gap-2 t-micro">
+            <li
+              key={m.name}
+              data-testid="pi-model-row"
+              data-default={isDefault ? 'true' : 'false'}
+              className={`flex items-center justify-between gap-2 t-micro rounded-lg border p-2 ${
+                isDefault
+                  ? 'border-green-500 bg-green-500/15'
+                  : 'border-red-500/60 bg-red-500/10'
+              }`}
+            >
               <div className="min-w-0">
                 <span className="font-mono truncate">{displayModelName(m.name)}</span>
                 <span className="ml-2 text-gray-500">
@@ -152,9 +162,11 @@ export function PiModelsPanel() {
                 onClick={() => setDefaultModel(defaultModel === m.name ? '' : m.name)}
                 aria-pressed={defaultModel === m.name}
                 title="The model that is picked every time the app starts"
-                className="t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border border-gray-200 dark:border-white/10"
+                className={`t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border ${
+                  isDefault ? 'border-green-500 bg-green-500/20 font-medium' : 'border-gray-200 dark:border-white/10'
+                }`}
               >
-                <Star size={10} fill={defaultModel === m.name ? 'currentColor' : 'none'} /> {defaultModel === m.name ? 'Default' : 'Make default'}
+                <Star size={10} className={isDefault ? 'text-green-500' : ''} fill={isDefault ? 'currentColor' : 'none'} /> {defaultModel === m.name ? 'Default' : 'Make default'}
               </button>
               </div>
             </li>
