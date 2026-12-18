@@ -529,7 +529,8 @@ export function Sidebar() {
       {/* Collapsed: the slim icon rail. Chat/Code/Remote stay visible and
           clickable, the top button expands to the full conversation list.
           56 px and w-9 buttons are the web numbers, unchanged. */}
-      {showSidebar && !sidebarOpen && (
+      {/* On a phone-width window the rail would eat a seventh of the screen; the menu button in the header opens the list instead. */}
+      {showSidebar && !sidebarOpen && !overlay && (
         <motion.aside
           key="rail"
           data-testid="sidebar-rail"

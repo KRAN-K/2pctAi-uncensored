@@ -1,4 +1,5 @@
 import { PanelRightClose, PanelRightOpen } from 'lucide-react'
+import { useUIStore, isNarrowViewport } from '../../stores/uiStore'
 import { useChatStore } from '../../stores/chatStore'
 import { useModelStore } from '../../stores/modelStore'
 import { usePanelStore, type RightSection } from '../../stores/panelStore'
@@ -100,6 +101,7 @@ export function RightPanel() {
   const width = usePanelStore((s) => s.rightWidth)
   const sections = usePanelStore((s) => s.right)
   const toggle = usePanelStore((s) => s.toggleRight)
+  const narrow = isNarrowViewport(useUIStore((s) => s.viewportWidth))
   if (!open) {
     return (
       <button onClick={toggle} aria-label="Open the right side bar" title="Open the right side bar"
@@ -109,8 +111,12 @@ export function RightPanel() {
     )
   }
   const shown = ORDER.filter((id) => sections[id])
+  // On a phone-width window the bar floats over the chat (never wider than the screen) with a dim area to tap to close.
+  const frame = narrow ? 'fixed right-0 top-0 bottom-0 z-40 shadow-xl max-w-[88vw]' : 'shrink-0'
   return (
-    <aside style={{ width }} className="flex shrink-0 flex-col overflow-hidden rounded-xl bg-white ring-1 ring-black/[0.04] dark:bg-[#1e1e1e] dark:ring-white/[0.05]" aria-label="Right side bar">
+    <>
+    {narrow && <div className="fixed inset-0 z-30 bg-black/40" onClick={toggle} data-testid="right-bar-scrim" aria-hidden="true" />}
+    <aside style={{ width: narrow ? Math.min(width, 340) : width }} className={`flex ${frame} flex-col overflow-hidden ${narrow ? '' : 'rounded-xl'} bg-white ring-1 ring-black/[0.04] dark:bg-[#1e1e1e] dark:ring-white/[0.05]`} aria-label="Right side bar">
       <div className="flex items-center justify-between px-3 py-2">
         <span className="text-xs font-medium">Details</span>
         <button onClick={toggle} aria-label="Close the right side bar" title="Close the right side bar" className="text-gray-500 hover:text-gray-800 dark:hover:text-gray-200">
@@ -123,5 +129,6 @@ export function RightPanel() {
         <BarCustomize side="right" />
       </div>
     </aside>
+    </>
   )
 }
