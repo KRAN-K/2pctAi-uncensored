@@ -21,7 +21,7 @@ describe('talking to the Pi', () => {
     expect(await piVoiceAvailable(T, (async () => { throw new Error('x') }) as unknown as typeof fetch)).toBe(false)
   })
   it('asks the model and speaks', async () => {
-    expect(await piAsk(T, 'm', [{ role: 'user', content: 'hi' }], json({ choices: [{ message: { content: 'Hi!' } }] }))).toBe('Hi!')
+    expect(await piAsk(T, 'm', [{ role: 'user', content: 'hi' }], '', json({ choices: [{ message: { content: 'Hi!' } }] }))).toBe('Hi!')
     await expect(piSpeak(T, 'x', undefined, json({}, 502))).rejects.toThrow(/not answering/)
   })
 })

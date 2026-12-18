@@ -18,7 +18,7 @@ from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import JSONResponse, Response
 
 MODELS = os.environ.get("VOICE_MODELS", "/models")
-WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "base.en")
+WHISPER_MODEL = os.environ.get("WHISPER_MODEL", "small.en")
 DEFAULT_VOICE = os.environ.get("VOICE_DEFAULT", "af_heart")
 KOKORO_BASE = "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/"
 KOKORO_FILES = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")

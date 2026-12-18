@@ -3,7 +3,8 @@ import { Mic, Square } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
 import { useModelStore } from '../../stores/modelStore'
 import { displayModelName } from '../../api/providers/model-name'
-import { piAsk, piSpeak, piTranscribe, piVoiceAvailable, type PiTurn } from '../../lib/sync/pi-voice'
+import { fetchPiModels, type PiModel } from '../../lib/sync/pi-models'
+import { piLookup, piAsk, piSpeak, piTranscribe, piVoiceAvailable, type PiTurn } from '../../lib/sync/pi-voice'
 
 type Phase = 'idle' | 'listening' | 'hearing' | 'thinking' | 'speaking'
 const LABEL: Record<Phase, string> = {
@@ -23,6 +24,10 @@ export function PiVoicePanel() {
   const [turns, setTurns] = useState<PiTurn[]>([])
   const [error, setError] = useState('')
   const [available, setAvailable] = useState<boolean | null>(null)
+  const [piModels, setPiModels] = useState<PiModel[]>([])
+  const [chosen, setChosen] = useState('')
+  const [timing, setTiming] = useState('')
+  const [lookUp, setLookUp] = useState(true)
   const rec = useRef<MediaRecorder | null>(null)
   const chunks = useRef<Blob[]>([])
   const audio = useRef<HTMLAudioElement | null>(null)
@@ -30,18 +35,28 @@ export function PiVoicePanel() {
   useEffect(() => {
     if (!token) return
     void piVoiceAvailable({ serverUrl, token }).then(setAvailable)
+    // A voice chat wants a quick answer: start with the smallest model on the Pi.
+    void fetchPiModels(serverUrl, token).then((m) => {
+      setPiModels(m)
+      const smallest = [...m].sort((a, b) => a.size - b.size)[0]
+      if (smallest) setChosen((c) => c || smallest.name)
+    }).catch(() => undefined)
   }, [serverUrl, token])
 
   const turn = useCallback(async (blob: Blob) => {
     const t = { serverUrl, token }
     try {
       setPhase('hearing')
+      const t0 = performance.now()
       const said = await piTranscribe(t, blob)
+      const t1 = performance.now()
       if (!said) { setError('I did not hear anything. Try again, a little closer to the microphone.'); setPhase('idle'); return }
       const history: PiTurn[] = [...turns, { role: 'user', content: said }]
       setTurns(history)
       setPhase('thinking')
-      const reply = await piAsk(t, displayModelName(model ?? ''), history)
+      const facts = lookUp ? await piLookup(t, said) : ''
+      const reply = await piAsk(t, chosen || displayModelName(model ?? ''), history, facts)
+      const t2 = performance.now()
       setTurns([...history, { role: 'assistant', content: reply }])
       if (!reply) { setPhase('idle'); return }
       setPhase('speaking')
@@ -51,11 +66,13 @@ export function PiVoicePanel() {
       el.onended = () => { URL.revokeObjectURL(url); setPhase('idle') }
       el.onerror = () => { setPhase('idle') }
       await el.play()
+      const sec = (a: number, b: number) => `${Math.round((b - a) / 1000)}s`
+      setTiming(`Listening ${sec(t0, t1)} · thinking ${sec(t1, t2)} · voice ${sec(t2, performance.now())}`)
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))
       setPhase('idle')
     }
-  }, [model, serverUrl, token, turns])
+  }, [chosen, lookUp, model, serverUrl, token, turns])
 
   const start = async () => {
     setError('')
@@ -90,6 +107,17 @@ export function PiVoicePanel() {
       </div>
       {error && <p className="t-body text-red-400 text-center max-w-xl">{error}</p>}
       <p className="t-body text-gray-500">{LABEL[phase]}</p>
+      {timing && <p className="text-[0.65rem] text-gray-500">{timing}</p>}
+      <label className="text-[0.7rem] text-gray-500 flex items-center gap-2">
+        <input type="checkbox" checked={lookUp} onChange={(e) => setLookUp(e.target.checked)} /> Look things up on the web first (slower, more accurate for news and scores)
+      </label>
+      {piModels.length > 1 && (
+        <label className="text-[0.7rem] text-gray-500 flex items-center gap-2">Answering model
+          <select value={chosen} onChange={(e) => setChosen(e.target.value)} className="bg-transparent border border-gray-600 rounded px-2 py-1">
+            {piModels.map((m) => <option key={m.name} value={m.name}>{m.name}</option>)}
+          </select>
+        </label>
+      )}
       {phase === 'listening' ? (
         <button type="button" onClick={stop} className="inline-flex items-center gap-2 h-12 px-8 rounded-full bg-red-500 text-white"><Square size={16} /> Stop</button>
       ) : (

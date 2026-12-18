@@ -40,11 +40,21 @@ export function spokenText(reply: string): string {
 
 const SYSTEM = 'You are talking out loud. Answer in one to three short sentences of plain speech: no lists, no markdown, no emoji.'
 
-export async function piAsk(t: PiVoiceTarget, model: string, history: PiTurn[], f: typeof fetch = fetch): Promise<string> {
+/** Fresh facts from the web (through the Pi), as a few lines the answer can lean on. */
+export async function piLookup(t: PiVoiceTarget, q: string, f: typeof fetch = fetch): Promise<string> {
+  try {
+    const res = await f(`${base(t)}/v1/search?q=${encodeURIComponent(q.slice(0, 200))}&n=4`, { headers: auth(t) })
+    if (!res.ok) return ''
+    const j = (await res.json()) as { results?: { title?: string; snippet?: string }[] }
+    return (j.results ?? []).map((r) => `- ${r.title ?? ''}: ${r.snippet ?? ''}`).join('\n').slice(0, 1800)
+  } catch { return '' }
+}
+
+export async function piAsk(t: PiVoiceTarget, model: string, history: PiTurn[], facts = '', f: typeof fetch = fetch): Promise<string> {
   const res = await f(`${base(t)}/v1/ai/chat/completions`, {
     method: 'POST',
     headers: { ...auth(t), 'Content-Type': 'application/json' },
-    body: JSON.stringify({ model, stream: false, messages: [{ role: 'system', content: SYSTEM }, ...history.slice(-12)] }),
+    body: JSON.stringify({ model, stream: false, max_tokens: 160, messages: [{ role: 'system', content: facts ? `${SYSTEM}\nToday is ${new Date().toDateString()}. Use these fresh web results for current facts, and say so if they do not answer it:\n${facts}` : `${SYSTEM} If you are not sure of a fact, say you are not sure.` }, ...history.slice(-12)] }),
   })
   if (!res.ok) throw failure(res)
   const j = (await res.json()) as { choices?: { message?: { content?: string } }[] }
