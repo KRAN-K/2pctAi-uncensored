@@ -29,3 +29,8 @@ export function modelNote(name: string, parameters = ''): ModelNote {
   if (size) parts.push(small ? 'Faster, less deep.' : 'Slower, better answers.')
   return { tags, blurb: parts.join(' ') }
 }
+
+/** The one word to show next to a model: Code, Vision, Reasoning, or Chat. */
+export function mainSpecialty(name: string): Specialty {
+  return modelNote(name).tags.find((t) => t !== 'Uncensored') ?? 'Chat'
+}

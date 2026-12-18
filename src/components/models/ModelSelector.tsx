@@ -25,6 +25,7 @@ import { CallTimeoutError } from '../../lib/call-limit'
 import { loadedOnCpuLabel, loadedOnCpuTitle } from '../../lib/ollama-window-fit'
 import { ModelLoadError } from '../../lib/ollama-errors'
 import { displayModelName, isOpenAISlotModel } from '../../api/providers'
+import { mainSpecialty } from '../../lib/sync/model-specialty'
 import { splitForMiddleEllipsis, modelDisplayLabel } from '../../lib/model-label'
 import { formatContextWindow } from '../../lib/formatters'
 import { lmStudioLoadContext, savedLmStudioContext } from '../../lib/lmstudio-context-pick'
@@ -1822,6 +1823,11 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
         <span className="min-w-0 max-w-[140px] truncate leading-none">
           {activeDisplayName}
         </span>
+        {activeModel && mainSpecialty(activeModel) !== 'Chat' && (
+          <span data-testid="model-specialty-chip" className="t-micro shrink-0 rounded bg-black/[0.06] px-1 leading-none dark:bg-white/[0.1]">
+            {mainSpecialty(activeModel)}
+          </span>
+        )}
 
         {/* Chevron / Spinner */}
         {wechselLaeuft ? (
@@ -2192,6 +2198,11 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
                           {modelProvider !== 'ollama' && (
                             <span className={`text-[0.5rem] ${providerBadge.color}`}>
                               {providerBadge.label}
+                            </span>
+                          )}
+                          {model.type === 'text' && (
+                            <span data-testid="model-specialty" className="t-micro rounded bg-black/[0.05] px-1 text-gray-600 dark:bg-white/[0.08] dark:text-gray-300">
+                              {mainSpecialty(model.name)}
                             </span>
                           )}
                           {/* 2.5.8, tool-calling capability at a glance. Text
