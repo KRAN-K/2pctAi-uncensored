@@ -5,6 +5,7 @@ import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName, displayModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
 import { fetchPiModels, type PiModel } from '../../lib/sync/pi-models'
+import { modelNote, type Specialty } from '../../lib/sync/model-specialty'
 import { formatBytes } from '../../lib/formatters'
 
 /**
@@ -19,6 +20,7 @@ export function PiModelsPanel() {
   const [models, setModels] = useState<PiModel[] | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const [filter, setFilter] = useState<Specialty | null>(null)
 
   const load = useCallback(async () => {
     if (!token) return
@@ -57,8 +59,23 @@ export function PiModelsPanel() {
       </div>
       {error && <p className="t-micro text-gray-500">{error}</p>}
       {models && models.length === 0 && !error && <p className="t-micro text-gray-500">Nothing is installed on the Pi yet.</p>}
-      <ul className="space-y-1">
-        {(models ?? []).map((m) => {
+      {models && models.length > 1 && (
+        <div className="mb-2 flex flex-wrap gap-1" role="group" aria-label="Show models for">
+          {([null, 'Code', 'Chat', 'Vision', 'Reasoning'] as const).map((f) => (
+            <button
+              key={f ?? 'all'}
+              onClick={() => setFilter(f)}
+              aria-pressed={filter === f}
+              className={`t-micro px-2 py-0.5 rounded-full border border-gray-200 dark:border-white/10 ${filter === f ? 'bg-black/[0.06] dark:bg-white/[0.1] font-medium' : ''}`}
+            >
+              {f ?? 'All'}
+            </button>
+          ))}
+        </div>
+      )}
+      <ul className="space-y-2">
+        {(models ?? []).filter((m) => !filter || modelNote(m.name, m.parameters).tags.includes(filter)).map((m) => {
+          const note = modelNote(m.name, m.parameters)
           const full = slot ? prefixModelName(slot, m.name) : m.name
           const isActive = active === full
           return (
@@ -68,6 +85,12 @@ export function PiModelsPanel() {
                 <span className="ml-2 text-gray-500">
                   {[m.parameters, m.quantization, formatBytes(m.size)].filter(Boolean).join(' · ')}
                 </span>
+                <div className="flex flex-wrap items-center gap-1 mt-0.5">
+                  {note.tags.map((t) => (
+                    <span key={t} className="px-1.5 rounded bg-black/[0.05] dark:bg-white/[0.08]">{t}</span>
+                  ))}
+                  <span className="text-gray-500">{note.blurb}</span>
+                </div>
               </div>
               <button
                 onClick={() => setActiveModel(full)}
