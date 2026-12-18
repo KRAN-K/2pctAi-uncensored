@@ -77,6 +77,18 @@ async def installed(user: User = Depends(verify_access)):
 
 
 MAX_AUDIO = 25 * 1024 * 1024
+DATA_DIR = os.environ.get("DATA_DIR", "/data")
+
+
+@router.get("/v1/ai/pi-status")
+async def pi_status(user: User = Depends(verify_access)):
+    """Free space on the Pi's big drive (where the server keeps its data)."""
+    import shutil
+    try:
+        u = shutil.disk_usage(DATA_DIR)
+        return {"disk_total": u.total, "disk_free": u.free}
+    except OSError:
+        return {"disk_total": 0, "disk_free": 0}
 
 
 @router.get("/v1/ai/voice-status")

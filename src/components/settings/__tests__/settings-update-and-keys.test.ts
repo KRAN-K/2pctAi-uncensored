@@ -46,12 +46,8 @@ describe('Settings update section uses the in-app updater', () => {
 })
 
 describe('Cloud API Keys section', () => {
-  it('exists and points at the account page on lu-labs.ai', () => {
-    expect(src).toContain('<Section title="Cloud API Keys">')
-    expect(src).toContain("openExternal(cloudLink('/account', 'settings'))")
-  })
-
-  it('names the OpenAI-compatible base URL', () => {
-    expect(src).toContain('/api/inference/v1')
+  it('is gone: this build has no paid cloud, and My Pis took its place', () => {
+    expect(src).not.toContain('<Section title="Cloud API Keys">')
+    expect(src).toContain('<Section title="My Pis"')
   })
 })

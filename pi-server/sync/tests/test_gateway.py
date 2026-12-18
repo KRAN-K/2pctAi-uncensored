@@ -234,3 +234,9 @@ def test_voice_down(client, monkeypatch):
     assert client.get("/v1/ai/voice-status").json() == {"available": False}
     assert client.post("/v1/ai/transcribe", content=b"a").status_code == 502
     assert client.post("/v1/ai/speak", json={"text": "x"}).status_code == 502
+
+
+def test_pi_status_reports_disk(client, tmp_path, monkeypatch):
+    monkeypatch.setattr(gateway, "DATA_DIR", str(tmp_path))
+    j = client.get("/v1/ai/pi-status").json()
+    assert j["disk_total"] > 0 and 0 < j["disk_free"] <= j["disk_total"]
