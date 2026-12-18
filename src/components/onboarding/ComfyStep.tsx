@@ -27,7 +27,7 @@ import { withInstallerOutput, withDetail } from '../../lib/error-text'
 import { ICON_LG } from '../ui/icon-size'
 import { Hinweis } from '../ui/Hinweis'
 import { ProgressBar } from '../ui/ProgressBar'
-import { backendCall, isMacOS, isWindows, localFetch, comfyuiUrl } from '../../api/backend'
+import { backendCall, isMacOS, isWindows, isTauri, localFetch, comfyuiUrl } from '../../api/backend'
 import { comfyPathPlaceholder } from '../../lib/comfy-path-placeholder'
 import { formatBytes } from '../../lib/formatters'
 import { probeRunningComfyPort } from './comfyPortProbe'
@@ -66,7 +66,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
   // geblieben, die auch der Effekt fuehrt: auf dem Mac wird hier nichts
   // gesucht (harte Regel — Bild/Video ist dort MLX, nie ComfyUI).
   const [comfyDetecting, setComfyDetecting] = useState(() => !isMacOS())
-  const [comfyFound, setComfyFound] = useState<{ found: boolean; path?: string; complete?: boolean } | null>(null)
+  const [comfyFound, setComfyFound] = useState<{ found: boolean; path?: string; complete?: boolean; unchecked?: boolean } | null>(null)
 
   const [comfyPathInput, setComfyPathInput] = useState('')
   const [comfyReady, setComfyReady] = useState(false)
@@ -170,7 +170,9 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
             setComfyFound({ found: running, complete: running })
             if (running) setComfyReady(true)
           } catch {
-            setComfyFound({ found: false, complete: false })
+            // `unchecked`: the check itself could not run (a web page cannot look
+            // at the computer), so "not found" would be a guess and the screen says so.
+            setComfyFound({ found: false, complete: false, unchecked: true })
           }
         })
         .finally(() => setComfyDetecting(false))
@@ -451,11 +453,25 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
         </div>
       )}
 
+      {/* The check could not run (a web page cannot look at the computer):
+          say that instead of showing install buttons that would do nothing. */}
+      {comfyFound?.unchecked && !isTauri() && !comfyDetecting && !comfyReady && (
+        <Hinweis className="text-left">
+          This page can't look at your computer, so it can't tell whether ComfyUI is installed, and it can't install it. Install or check it in the 2%Ai desktop app, or skip this step.
+        </Hinweis>
+      )}
+      {/* Checked and not there: say so, and that the screen keeps looking. */}
+      {comfyFound && !comfyFound.found && !comfyFound.unchecked && !comfyDetecting && !comfyReady && !isRunning(comfyInstall) && !isRunning(pythonInstall) && (
+        <p className={`text-[0.7rem] ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>
+          ComfyUI is not installed on this computer yet. This screen checks again every few seconds and switches by itself once it is.
+        </p>
+      )}
+
       {/* Not found OR found-but-incomplete — install options.
           P14: a found-but-incomplete dir is the ComfyUI carcass case;
           the same install button restarts the flow (Python pre-flight
           + git pull + pip install). */}
-      {comfyFound && (!comfyFound.found || comfyFound.complete === false) && !isRunning(comfyInstall) && !isRunning(pythonInstall) && !comfyReady && (
+      {comfyFound && !(comfyFound.unchecked && !isTauri()) && (!comfyFound.found || comfyFound.complete === false) && !isRunning(comfyInstall) && !isRunning(pythonInstall) && !comfyReady && (
         <div className="space-y-2">
           {/* Auch das war ein gelber Kasten. Der Satz sagt, was da liegt und
               welcher Knopf es zu Ende bringt. Er informiert, also ruhig und
@@ -704,7 +720,7 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
                 setComfyFound(null)
                 backendCall<{ found: boolean; path?: string; complete?: boolean }>('find_comfyui')
                   .then(result => { setComfyFound(result); if (result.found && result.complete !== false) setComfyReady(true) })
-                  .catch(() => setComfyFound({ found: false, complete: false }))
+                  .catch(() => setComfyFound({ found: false, complete: false, unchecked: true }))
                   .finally(() => setComfyDetecting(false))
               }}
               className={secondaryBtn}
