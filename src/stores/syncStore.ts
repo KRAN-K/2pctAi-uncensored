@@ -23,6 +23,7 @@ const EMPTY = {
   enabled: false, serverUrl: 'https://ai.2pct.app', token: '', email: '',
   cursor: 0, lastSyncAt: 0, lastError: '',
   synced: {} as Record<string, number>, settingsHash: null as string | null, settingsUpdatedAt: 0,
+  prefsHash: null as string | null, prefsUpdatedAt: 0,
 }
 
 export const useSyncStore = create<SyncState>()(

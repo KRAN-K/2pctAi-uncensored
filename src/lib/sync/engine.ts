@@ -8,7 +8,7 @@
 import type { Conversation } from '../../types/chat'
 import type { Project } from '../../stores/projectStore'
 
-export type SyncKind = 'chat' | 'project' | 'settings'
+export type SyncKind = 'chat' | 'project' | 'settings' | 'prefs'
 
 export interface SyncItem {
   kind: SyncKind
@@ -27,6 +27,43 @@ export const SYNCED_SETTINGS = [
 ] as const
 
 export const SETTINGS_ID = 'settings'
+export const PREFS_ID = 'prefs'
+
+/** The side-bar and model choices that travel as one item: project notes, your model descriptions,
+ *  the default model, and which parts each side bar shows. Widths and open/closed stay per device. */
+export interface Prefs {
+  notes: Record<string, string>
+  modelNotes: Record<string, string>
+  defaultPiModel: string
+  left: Record<string, boolean>
+  right: Record<string, boolean>
+}
+
+const isRec = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v)
+
+/** Only what is expected, with the right shapes, from whatever arrived. */
+export function cleanPrefs(raw: unknown): Partial<Prefs> {
+  if (!isRec(raw)) return {}
+  const strMap = (v: unknown): Record<string, string> | undefined => {
+    if (!isRec(v)) return undefined
+    const o: Record<string, string> = {}
+    for (const [k, x] of Object.entries(v)) if (typeof x === 'string') o[k] = x
+    return o
+  }
+  const boolMap = (v: unknown): Record<string, boolean> | undefined => {
+    if (!isRec(v)) return undefined
+    const o: Record<string, boolean> = {}
+    for (const [k, x] of Object.entries(v)) if (typeof x === 'boolean') o[k] = x
+    return o
+  }
+  const out: Partial<Prefs> = {}
+  const notes = strMap(raw.notes); if (notes) out.notes = notes
+  const mn = strMap(raw.modelNotes); if (mn) out.modelNotes = mn
+  if (typeof raw.defaultPiModel === 'string') out.defaultPiModel = raw.defaultPiModel
+  const l = boolMap(raw.left); if (l) out.left = l
+  const r = boolMap(raw.right); if (r) out.right = r
+  return out
+}
 
 /** Items bigger than this are not sent (the server refuses 5 MB). */
 export const MAX_ITEM_CHARS = 4_500_000
@@ -53,6 +90,7 @@ export interface LocalSnapshot {
   chats: Conversation[]
   projects: Project[]
   settings: Record<string, unknown>
+  prefs?: Partial<Prefs>
 }
 
 export interface SyncMemory {
@@ -60,6 +98,8 @@ export interface SyncMemory {
   synced: Record<string, number>
   settingsHash: string | null
   settingsUpdatedAt: number
+  prefsHash?: string | null
+  prefsUpdatedAt?: number
 }
 
 /** What has to go up: edits, new things, deletions and changed settings. */
@@ -67,7 +107,7 @@ export function planPush(
   snap: LocalSnapshot,
   mem: SyncMemory,
   now: number,
-): { items: SyncItem[]; skippedTooBig: string[]; settingsHash: string; settingsUpdatedAt: number } {
+): { items: SyncItem[]; skippedTooBig: string[]; settingsHash: string; settingsUpdatedAt: number; prefsHash: string | null; prefsUpdatedAt: number } {
   const items: SyncItem[] = []
   const skippedTooBig: string[] = []
   const present = new Set<string>()
@@ -100,7 +140,18 @@ export function planPush(
     settingsUpdatedAt = now
     items.push({ kind: 'settings', id: SETTINGS_ID, updated_at: now, deleted: false, data: pickSettings(snap.settings) })
   }
-  return { items, skippedTooBig, settingsHash: hash, settingsUpdatedAt }
+  let prefsHash: string | null = mem.prefsHash ?? null
+  let prefsUpdatedAt = mem.prefsUpdatedAt ?? 0
+  if (snap.prefs) {
+    const clean = cleanPrefs(snap.prefs)
+    const ph = stableStringify(clean)
+    if (ph !== prefsHash) {
+      prefsHash = ph
+      prefsUpdatedAt = now
+      items.push({ kind: 'prefs', id: PREFS_ID, updated_at: now, deleted: false, data: clean })
+    }
+  }
+  return { items, skippedTooBig, settingsHash: hash, settingsUpdatedAt, prefsHash, prefsUpdatedAt }
 }
 
 export interface PullResult {
@@ -113,6 +164,16 @@ export interface PullResult {
   synced: Record<string, number>
   dropSynced: string[]
   settingsUpdatedAt: number | null
+  prefsPatch: Partial<Prefs> | null
+  prefsUpdatedAt: number | null
+}
+
+/** True when `theirs` has the same first messages as `mine` and more after them. */
+export function extendsMessages(mine: Conversation, theirs: Conversation): boolean {
+  const a = mine.messages ?? []
+  const b = theirs.messages ?? []
+  if (b.length <= a.length) return false
+  return a.every((m, i) => m.id === b[i].id)
 }
 
 /** Decide what to take from the server. Local wins when it is newer; a remote
@@ -120,7 +181,7 @@ export interface PullResult {
 export function planPull(remote: SyncItem[], snap: LocalSnapshot, mem: SyncMemory): PullResult {
   const res: PullResult = {
     upsertChats: [], deleteChatIds: [], upsertProjects: [], deleteProjectIds: [],
-    settingsPatch: null, synced: {}, dropSynced: [], settingsUpdatedAt: null,
+    settingsPatch: null, synced: {}, dropSynced: [], settingsUpdatedAt: null, prefsPatch: null, prefsUpdatedAt: null,
   }
   const chats = new Map(snap.chats.map((c) => [c.id, c]))
   const projects = new Map(snap.projects.map((p) => [p.id, p]))
@@ -129,7 +190,15 @@ export function planPull(remote: SyncItem[], snap: LocalSnapshot, mem: SyncMemor
     const key = keyOf(it.kind, it.id)
     if (it.kind === 'chat') {
       const local = chats.get(it.id)
-      if (local && local.updatedAt > it.updated_at) continue
+      if (local && local.updatedAt > it.updated_at) {
+        // This device holds the newer edit, but the other one may have carried the chat on (more messages after
+        // the ones held here): keep this device's edit and take the extra messages, so nothing typed elsewhere is lost.
+        const theirs = !it.deleted ? (it.data as Conversation) : null
+        if (theirs && extendsMessages(local, theirs)) {
+          res.upsertChats.push({ ...local, messages: theirs.messages })
+        }
+        continue
+      }
       if (it.deleted) {
         if (local) res.deleteChatIds.push(it.id)
         res.dropSynced.push(key)
@@ -146,10 +215,14 @@ export function planPull(remote: SyncItem[], snap: LocalSnapshot, mem: SyncMemor
         if (local) res.deleteProjectIds.push(it.id)
         res.dropSynced.push(key)
       } else {
-        const p = { ...(it.data as Project), updatedAt: it.updated_at }
+        // A working folder is a path on ONE computer: this device keeps its own, a new one starts empty.
+        const p = { ...(it.data as Project), updatedAt: it.updated_at, folder: local?.folder ?? '' }
         if (!local || local.updatedAt < it.updated_at) res.upsertProjects.push(p)
         res.synced[key] = it.updated_at
       }
+    } else if (it.kind === 'prefs' && !it.deleted && it.updated_at > (mem.prefsUpdatedAt ?? 0)) {
+      res.prefsPatch = cleanPrefs(it.data)
+      res.prefsUpdatedAt = it.updated_at
     } else if (it.kind === 'settings' && !it.deleted && it.updated_at > mem.settingsUpdatedAt) {
       res.settingsPatch = pickSettings((it.data ?? {}) as Record<string, unknown>)
       res.settingsUpdatedAt = it.updated_at

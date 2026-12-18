@@ -17,7 +17,7 @@ import time
 from typing import Any, Optional
 
 SESSION_PREFIX = "2pct_s_"
-KINDS = {"chat", "project", "settings"}
+KINDS = {"chat", "project", "settings", "prefs"}
 MAX_ITEM_BYTES = 5 * 1024 * 1024
 MAX_ITEMS_PER_PUSH = 200
 MAX_ID_LEN = 200

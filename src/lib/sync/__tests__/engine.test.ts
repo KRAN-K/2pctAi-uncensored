@@ -82,3 +82,49 @@ describe('chunkItems', () => {
     expect(chunkItems(items, 50).map((c) => c.length)).toEqual([50, 50, 20])
   })
 })
+
+describe('side-bar and model choices (prefs)', () => {
+  const prefs = { notes: { p1: 'hello' }, modelNotes: { 'a:7b': 'quick code' }, defaultPiModel: 'a:7b', left: { projects: true }, right: { tasks: false } }
+  it('sends them once, then only when they change', () => {
+    const first = planPush(snap({ prefs }), mem({ settingsHash: '{}' }), 50)
+    expect(first.items.find((i) => i.kind === 'prefs')?.updated_at).toBe(50)
+    const again = planPush(snap({ prefs }), mem({ settingsHash: '{}', prefsHash: first.prefsHash, prefsUpdatedAt: 50 }), 60)
+    expect(again.items).toEqual([])
+    const changed = planPush(snap({ prefs: { ...prefs, defaultPiModel: 'b:14b' } }), mem({ settingsHash: '{}', prefsHash: first.prefsHash, prefsUpdatedAt: 50 }), 70)
+    expect(changed.items.map((i) => i.kind)).toEqual(['prefs'])
+  })
+  it('takes newer ones from the server and ignores junk shapes', () => {
+    const remote: SyncItem[] = [{ kind: 'prefs', id: 'prefs', updated_at: 80, deleted: false, data: { defaultPiModel: 'x', notes: { a: 1, b: 'ok' }, left: 'no' } }]
+    const plan = planPull(remote, snap(), mem({ prefsUpdatedAt: 50 }))
+    expect(plan.prefsPatch).toEqual({ defaultPiModel: 'x', notes: { b: 'ok' } })
+    expect(plan.prefsUpdatedAt).toBe(80)
+    expect(planPull(remote, snap(), mem({ prefsUpdatedAt: 90 })).prefsPatch).toBeNull()
+  })
+})
+
+describe('chats continued on another device', () => {
+  const m = (id: string) => ({ id, role: 'user', content: id })
+  it('keeps the newer local edit but takes the extra messages', () => {
+    const local = chat('a', 20, { title: 'my title', messages: [m('1'), m('2')] })
+    const remote: SyncItem[] = [{ kind: 'chat', id: 'a', updated_at: 10, deleted: false, data: chat('a', 10, { title: 'old', messages: [m('1'), m('2'), m('3')] }) }]
+    const plan = planPull(remote, snap({ chats: [local] }), mem())
+    expect(plan.upsertChats).toHaveLength(1)
+    expect(plan.upsertChats[0].title).toBe('my title')
+    expect(plan.upsertChats[0].messages.map((x: any) => x.id)).toEqual(['1', '2', '3'])
+  })
+  it('does nothing when the messages differ', () => {
+    const local = chat('a', 20, { messages: [m('1'), m('x')] })
+    const remote: SyncItem[] = [{ kind: 'chat', id: 'a', updated_at: 10, deleted: false, data: chat('a', 10, { messages: [m('1'), m('2'), m('3')] }) }]
+    expect(planPull(remote, snap({ chats: [local] }), mem()).upsertChats).toEqual([])
+  })
+})
+
+describe('project working folder', () => {
+  it('keeps this device folder and starts empty on a new device', () => {
+    const remoteItem = (): SyncItem[] => [{ kind: 'project', id: 'p', updated_at: 9, deleted: false, data: { ...project('p', 9), kind: 'codebase', folder: 'C:\\other\\pc' } }]
+    const have = planPull(remoteItem(), snap({ projects: [{ ...project('p', 1), folder: 'D:\\mine' }] }), mem())
+    expect(have.upsertProjects[0].folder).toBe('D:\\mine')
+    const fresh = planPull(remoteItem(), snap(), mem())
+    expect(fresh.upsertProjects[0].folder).toBe('')
+  })
+})

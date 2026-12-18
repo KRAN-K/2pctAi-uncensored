@@ -1,20 +1,25 @@
 // Runs one sync round: pull what changed on the server, merge, push what changed here.
 import { useChatStore } from '../../stores/chatStore'
 import { useProjectStore, type Project } from '../../stores/projectStore'
+import { usePanelStore } from '../../stores/panelStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { useSyncStore } from '../../stores/syncStore'
-import { chunkItems, createApi, pickSettings, planPull, planPush, SETTINGS_ID, stableStringify, type SyncApi, type SyncMemory } from './engine'
+import { chunkItems, createApi, cleanPrefs, pickSettings, planPull, planPush, SETTINGS_ID, stableStringify, type SyncApi, type SyncMemory } from './engine'
 
 let running = false
 
 const memory = (): SyncMemory => {
   const s = useSyncStore.getState()
-  return { synced: s.synced, settingsHash: s.settingsHash, settingsUpdatedAt: s.settingsUpdatedAt }
+  return { synced: s.synced, settingsHash: s.settingsHash, settingsUpdatedAt: s.settingsUpdatedAt, prefsHash: s.prefsHash, prefsUpdatedAt: s.prefsUpdatedAt }
 }
 const snapshot = () => ({
   chats: useChatStore.getState().conversations,
   projects: useProjectStore.getState().projects,
   settings: useSettingsStore.getState().settings as unknown as Record<string, unknown>,
+  prefs: (() => {
+    const p = usePanelStore.getState()
+    return { notes: p.notes, modelNotes: p.modelNotes, defaultPiModel: p.defaultPiModel, left: p.left, right: p.right }
+  })(),
 })
 
 /** One round. `getToken` returns a fresh Google ID token. */
@@ -44,6 +49,16 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
         useProjectStore.getState().applyRemote(plan.upsertProjects as Project[], plan.deleteProjectIds)
       }
       if (plan.settingsPatch) useSettingsStore.getState().updateSettings(plan.settingsPatch as never)
+      if (plan.prefsPatch) {
+        const patch = plan.prefsPatch
+        usePanelStore.setState((p) => ({
+          notes: patch.notes ?? p.notes,
+          modelNotes: patch.modelNotes ?? p.modelNotes,
+          defaultPiModel: patch.defaultPiModel ?? p.defaultPiModel,
+          left: { ...p.left, ...(patch.left ?? {}) } as typeof p.left,
+          right: { ...p.right, ...(patch.right ?? {}) } as typeof p.right,
+        }))
+      }
       const cur = useSyncStore.getState()
       const synced = { ...cur.synced, ...plan.synced }
       for (const k of plan.dropSynced) delete synced[k]
@@ -52,7 +67,11 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
       const agreed = plan.settingsUpdatedAt !== null
         ? { settingsUpdatedAt: plan.settingsUpdatedAt, settingsHash: stableStringify(pickSettings(snapshot().settings)) }
         : {}
-      useSyncStore.getState().set({ synced, ...agreed })
+      // The same for the side-bar choices: taken ones count as agreed.
+      const agreedPrefs = plan.prefsUpdatedAt !== null
+        ? { prefsUpdatedAt: plan.prefsUpdatedAt, prefsHash: stableStringify(cleanPrefs(snapshot().prefs)) }
+        : {}
+      useSyncStore.getState().set({ synced, ...agreed, ...agreedPrefs })
       pulled += page.items.length
       cursor = page.cursor
       if (!page.more) break
@@ -78,6 +97,7 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
     useSyncStore.getState().set({
       synced, cursor,
       settingsHash: push.settingsHash, settingsUpdatedAt: push.settingsUpdatedAt,
+      prefsHash: push.prefsHash, prefsUpdatedAt: push.prefsUpdatedAt,
       lastSyncAt: Date.now(), lastError: '',
     })
     return { pulled, pushed }

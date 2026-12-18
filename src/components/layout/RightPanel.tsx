@@ -1,4 +1,5 @@
 import { PanelRightClose, PanelRightOpen } from 'lucide-react'
+import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { useUIStore, isNarrowViewport } from '../../stores/uiStore'
 import { useChatStore } from '../../stores/chatStore'
 import { useModelStore } from '../../stores/modelStore'
@@ -102,6 +103,8 @@ export function RightPanel() {
   const sections = usePanelStore((s) => s.right)
   const toggle = usePanelStore((s) => s.toggleRight)
   const narrow = isNarrowViewport(useUIStore((s) => s.viewportWidth))
+  // Floating over the chat on a narrow window: Escape closes it.
+  useDismissOnEscape(open && narrow, toggle)
   if (!open && narrow) return null
   if (!open) {
     return (
