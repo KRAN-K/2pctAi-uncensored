@@ -13,6 +13,7 @@
  * to the logic layer once (`installCatalogueFacts`), so the Thinking switch
  * is right before the engine has run and could be asked itself.
  */
+import { compatProviderId } from '../../../../api/providers/compat-id'
 import { displayModelName } from '../../../../api/providers/model-name'
 import { setEngineThinkingHint } from '../../../../lib/engine-view'
 import { modelDisplayLabel } from '../../../../lib/model-label'
@@ -51,6 +52,19 @@ function storeShown(models: ReadonlyArray<StoreNamedModel>, name: string): Shown
  * way the catalogue route does, without a word it may not show.
  */
 export function chatModelLabel(models: ReadonlyArray<StoreNamedModel>, name: string): string {
+  return isHomeAiModel(name) ? `${HOME_AI_MARK} ${plainChatModelLabel(models, name)}` : plainChatModelLabel(models, name)
+}
+
+/** A model the phone gets from the Pi (the Home AI) wears this mark in front of its name. */
+export const HOME_AI_MARK = '*'
+
+/** True for a model that comes from the Pi through the Home AI connection. */
+export function isHomeAiModel(name: string | null | undefined): boolean {
+  const slot = compatProviderId('home-ai')
+  return !!name && !!slot && name.startsWith(`${slot}::`)
+}
+
+function plainChatModelLabel(models: ReadonlyArray<StoreNamedModel>, name: string): string {
   // Another packing of a catalogue model is called as in the list "Installed": "SmolLM3 3B IQ2_M", not by its file (lib/model-facts.ts).
   const known = isDeviceModel(name) ? deviceFileLabel(displayModelName(name)) : undefined
   if (known) return known
