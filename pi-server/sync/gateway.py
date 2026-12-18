@@ -103,7 +103,7 @@ async def transcribe(request: Request, user: User = Depends(verify_access)):
         except httpx.HTTPError:
             raise HTTPException(502, "the voice on the Pi is not answering")
     if r.status_code != 200:
-        raise HTTPException(502 if r.status_code >= 500 else r.status_code, "the voice could not read that audio")
+        raise HTTPException(502 if r.status_code >= 500 else r.status_code, "the voice could not read that audio: " + str((r.json() if r.headers.get("content-type", "").startswith("application/json") else {}).get("detail", ""))[:300])
     return JSONResponse(r.json())
 
 

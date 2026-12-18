@@ -7,7 +7,9 @@ The models load on first use and are kept; the Kokoro files are fetched once
 into /models.
 """
 import io
+import logging
 import os
+import threading
 import tempfile
 import urllib.request
 from typing import Any, Optional
@@ -23,6 +25,8 @@ KOKORO_FILES = ("kokoro-v1.0.int8.onnx", "voices-v1.0.bin")
 MAX_AUDIO = 25 * 1024 * 1024
 MAX_TEXT = 1500
 
+log = logging.getLogger("voice")
+logging.basicConfig(level=logging.INFO)
 app = FastAPI()
 _whisper: Any = None
 _kokoro: Any = None
@@ -64,6 +68,22 @@ def synthesize(text: str, voice: str) -> bytes:
     return buf.getvalue()
 
 
+def _warm() -> None:
+    """Fetch and load both models at start, so the first talk is quick and a failure shows in the log."""
+    for name, fn in (("whisper", _load_whisper), ("kokoro", _load_kokoro)):
+        try:
+            fn()
+            log.info("%s ready", name)
+        except Exception:
+            log.exception("%s failed to load", name)
+
+
+@app.on_event("startup")
+def _start() -> None:
+    if os.environ.get("VOICE_WARM", "1") == "1":
+        threading.Thread(target=_warm, daemon=True).start()
+
+
 @app.get("/health")
 def health():
     return {"ok": True}
@@ -81,8 +101,9 @@ async def stt(request: Request):
         f.flush()
         try:
             text = transcribe(f.name)
-        except Exception:
-            raise HTTPException(422, "could not read that audio")
+        except Exception as e:
+            log.exception("transcribe failed")
+            raise HTTPException(422, "could not read that audio: %s: %s" % (type(e).__name__, str(e)[:200]))
     return {"text": text}
 
 
@@ -102,6 +123,7 @@ async def tts(request: Request):
         raise HTTPException(400, "bad voice")
     try:
         wav = synthesize(text, str(voice))
-    except Exception:
-        raise HTTPException(500, "could not speak that")
+    except Exception as e:
+        log.exception("speak failed")
+        raise HTTPException(500, "could not speak that: %s: %s" % (type(e).__name__, str(e)[:200]))
     return Response(wav, media_type="audio/wav")
