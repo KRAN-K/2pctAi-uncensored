@@ -4,7 +4,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY voice.py ./
-RUN useradd -r -u 10001 voice && mkdir /models && chown voice /models
-USER voice
+RUN useradd -r -u 10001 voiceapp && mkdir -p /models && chown voiceapp /models
+USER voiceapp
 EXPOSE 8000
 CMD ["uvicorn", "voice:app", "--host", "0.0.0.0", "--port", "8000"]
