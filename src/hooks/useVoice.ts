@@ -34,6 +34,8 @@ import { systemVoiceFallbackAllowed } from "../lib/mobile-prefs";
 import { log } from "../lib/logger";
 import { registerAutoSpeak, speakAgain } from "../lib/ttsBridge";
 import { hasLocalVoice } from "../lib/capabilities";
+import { piTranscribe } from "../lib/sync/pi-voice";
+import { useSyncStore } from "../stores/syncStore";
 import { isMobile } from "../lib/device-kind";
 import { onAppBackground } from "../lib/app-lifecycle";
 import { signalCreditsExhausted } from "../lib/credits-exhausted";
@@ -142,9 +144,21 @@ export function externalTts(s: Parameters<typeof ttsRoute>[0]): SpeechRoute | nu
   return ttsRoute(s, engineBaseUrl());
 }
 
+/** The Pi at home, when this device is signed in to it: it can write dictation down too. */
+function piTarget(): { serverUrl: string; token: string } | null {
+  const { token, serverUrl } = useSyncStore.getState();
+  return token ? { serverUrl, token } : null;
+}
+
+/** Dictation goes to the Pi only when nothing else on this device or in the settings does it. */
+function piDictation(store: ReturnType<typeof useVoiceStore.getState>, cloudVoice: boolean): boolean {
+  return !cloudVoice && externalStt(store) === null && store.sttMode !== "parakeet" && !store.sttAvailable && piTarget() !== null;
+}
+
 export async function transcribeTake(blob: Blob, cloudVoice: boolean): Promise<string> {
   const store = useVoiceStore.getState();
-  if (!cloudVoice && !hasLocalVoice()) {
+  const onPi = piDictation(store, cloudVoice);
+  if (!cloudVoice && !hasLocalVoice() && !onPi) {
     keepFailedTake(blob);
     store.setSttError(MOBILE_TEXT.dictationNeedsCloud);
     store.setTranscribing(false);
@@ -171,6 +185,7 @@ export async function transcribeTake(blob: Blob, cloudVoice: boolean): Promise<s
     // desktop; it has no route and goes first.
     const transcript = cloudVoice
       ? await transcribeAudioCloud(blob)
+      : onPi ? await piTranscribe(piTarget()!, blob)
       : store.sttMode === "parakeet" ? await transcribeParakeet(blob)
       : ext ? await transcribeExternal(blob, ext.url, ext.model).catch((err: unknown) => {
           const refusal = speechRefusalText(err instanceof Error ? err.message : String(err), ext);
@@ -703,8 +718,10 @@ export function useVoice() {
   // Reactive: the source of truth is the store flag set by the startup probe
   // (App.tsx) and the in-app install (Settings). Reading a module-level boolean
   // here was the bug — it never re-rendered when Whisper came up.
+  const piSignedIn = useSyncStore((s) => s.token !== "");
   const sttSupported = cloudVoice || store.sttAvailable || externalStt(store) !== null
-    || (store.sttMode === "parakeet" && store.parakeetReady);
+    || (store.sttMode === "parakeet" && store.parakeetReady) || piSignedIn;
+  const sttOnPi = piSignedIn && piDictation(store, cloudVoice);
   const ttsSupported = systemVoiceUsable();
 
   // Reactive neural-TTS availability (Piper), same model as sttAvailable.
@@ -742,7 +759,7 @@ export function useVoice() {
       store.setSttError(null);
       // A phone without cloud voice has nothing to transcribe with. Saying so
       // before the microphone opens beats recording a take nobody can read.
-      if (!cloudVoice && !hasLocalVoice()) {
+      if (!cloudVoice && !hasLocalVoice() && !piDictation(store, cloudVoice)) {
         store.setSttError(MOBILE_TEXT.dictationNeedsCloud);
         return false;
       }
@@ -1151,6 +1168,8 @@ export function useVoice() {
     sttError: store.sttError,
     clearSttError,
     sttSupported,
+    /** Dictation is written down by the Pi at home: no 2%Ai Cloud consent is needed. */
+    sttOnPi,
     ttsSupported,
     ttsAvailable,
     ttsExternalReady,

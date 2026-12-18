@@ -17,6 +17,7 @@ import { formatBytes, formatContextWindow } from '../../../lib/formatters'
 import { dismissEngineError, useEngineView } from '../../../lib/engine-view'
 import { declaredVision } from '../../../lib/model-compatibility'
 import { modelDisplayLabel } from '../../../lib/model-label'
+import { mainSpecialty } from '../../../lib/sync/model-specialty'
 import { filterRows, pickerGroups, pickerRows, PICKER_FILTERS, type PickerFilter, type PickerRow } from '../../../lib/model-picker'
 import { STATEMENT_MARK_LABEL } from '../../../lib/unfiltered-mark'
 import { useCloudAuthStore } from '../../../stores/cloudAuthStore'
@@ -379,7 +380,7 @@ export default function ModelSheet() {
               testid="m-chat-model-provider"
               el="C3.11"
               title={modelDisplayLabel(allModels, model.name)}
-              subtitle={'providerName' in model ? model.providerName : undefined}
+              subtitle={[mainSpecialty(model.name), 'providerName' in model ? model.providerName : undefined].filter(Boolean).join(' · ')}
               radio={pickOrClose(model.name === activeModel, () => pickLocal(model.name))}
             />
           ))}

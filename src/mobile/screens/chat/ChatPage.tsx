@@ -739,7 +739,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
       return
     }
     // The recording goes to 2%Ai Cloud: asked before the microphone opens (M1).
-    if (!(await ensureAiConsent())) {
+    if (!voice.sttOnPi && !(await ensureAiConsent())) {
       toast(S.voice.consentNeeded, { testid: 'consent-declined' })
       return
     }
