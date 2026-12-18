@@ -31,6 +31,8 @@ export interface PageProps extends Testable {
   screen?: string
   /** Up to two IconButtons at the right of the header. */
   actions?: ReactNode
+  /** One IconButton at the left of the header, after the back arrow (the left side bar). */
+  startAction?: ReactNode
   /** Lines under the header: engine notices, goal line. The offline line comes on its own with `needsNetwork`. */
   banner?: ReactNode
   /**
@@ -107,7 +109,7 @@ function useFoot(footer: ReactNode, bare: boolean | undefined): { kind: 'none' |
 
 /** A pushed page: header with back, title and up to two actions, scrolling content, optional footer. */
 export function Page(props: PageProps) {
-  const { title, subtitle, screen, actions, banner, footer, bareFooter, needsNetwork, noBack, onBack, children, flush, noJumpWithKeyboard } = props
+  const { title, subtitle, screen, actions, startAction, banner, footer, bareFooter, needsNetwork, noBack, onBack, children, flush, noJumpWithKeyboard } = props
   const page = useContext(PageContext)
   const chrome = useContext(PageChromeContext)
   const bodyRef = useScrollMemory(page?.entry.key)
@@ -119,6 +121,7 @@ export function Page(props: PageProps) {
       <header className="m-hdr">
         <div className="m-hdr-side">
           {noBack ? null : <IconButton icon={ChevronLeft} label="Back" testid={pageControlId('m-page-back', page?.place)} onPress={onBack ?? (() => void navApi.back())} />}
+          {startAction}
         </div>
         <h1 className="m-hdr-title" tabIndex={-1} ref={titleRef} data-m-focus-title="">
           <span className="m-hdr-text">{hyphenated(title)}</span>

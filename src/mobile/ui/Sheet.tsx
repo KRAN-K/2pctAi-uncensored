@@ -16,6 +16,8 @@ export interface SheetProps extends Testable {
   children?: ReactNode
   /** Fixed under the scrolling content: the main button, a price line. On a screen too low for that (ui/screen-shape.ts) it ends the scrolling content. */
   footer?: ReactNode
+  /** A side bar instead of a bottom sheet: it slides in from that edge, full height. Same back, scrim and Close. */
+  side?: 'left' | 'right'
 }
 
 /** Pulling the grabber down this far closes the sheet. */
@@ -163,7 +165,7 @@ export function sheetMarks(sheetId: string | undefined, own: string | undefined)
 }
 
 export function Sheet(props: SheetProps) {
-  const { title, children, footer } = props
+  const { title, children, footer, side } = props
   const ctx = useContext(SheetContext)
   const titleId = useId()
   const ref = useRef<HTMLDivElement>(null)
@@ -200,7 +202,7 @@ export function Sheet(props: SheetProps) {
   }
 
   return (
-    <div className="m-scrim" data-testid={marks.frame}>
+    <div className={side ? `m-scrim m-scrim--${side}` : 'm-scrim'} data-testid={marks.frame}>
       <div
         className="m-scrim-hit"
         data-testid={sheetControlId('m-sheet-scrim', ctx?.depth)}
@@ -209,7 +211,7 @@ export function Sheet(props: SheetProps) {
       />
       <div
         ref={ref}
-        className="m-sheet"
+        className={side ? `m-sheet m-sheet--${side}` : 'm-sheet'}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}

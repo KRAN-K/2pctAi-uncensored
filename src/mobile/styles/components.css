@@ -1005,6 +1005,46 @@ html[data-shell='mobile'].light .m-app .m-btn--apple {
     animation: m-fade var(--m-fast) linear;
   }
 }
+/* A side bar (ui/Sheet.tsx side): full height, from the left or the right edge. */
+.m-scrim--left,
+.m-scrim--right {
+  flex-direction: row;
+  align-items: stretch;
+}
+.m-scrim--left {
+  justify-content: flex-start;
+}
+.m-scrim--right {
+  justify-content: flex-end;
+}
+.m-sheet--left,
+.m-sheet--right,
+.m-app[data-orient='land'] .m-sheet--left,
+.m-app[data-orient='land'] .m-sheet--right {
+  width: min(86%, 360px);
+  max-height: none;
+  margin: 0;
+  padding-top: var(--m-safe-top);
+  border-top: 0;
+}
+.m-sheet--left {
+  border-radius: 0 var(--m-r-xl) var(--m-r-xl) 0;
+  animation-name: m-side-left;
+}
+.m-sheet--right {
+  border-radius: var(--m-r-xl) 0 0 var(--m-r-xl);
+  animation-name: m-side-right;
+}
+.m-sheet--left > .m-sheet-grab,
+.m-sheet--right > .m-sheet-grab {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .m-sheet--left,
+  .m-sheet--right {
+    animation-name: m-fade;
+  }
+}
 /* On its way in the sheet moves under the finger: its content takes taps
    once it stands still (ui/Sheet.tsx). Close and the scrim work at once. */
 .m-sheet[data-m-settling] > .m-sheet-body,

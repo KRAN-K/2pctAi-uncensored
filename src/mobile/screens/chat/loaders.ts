@@ -20,4 +20,6 @@ export const CHAT_ROUTE_LOADERS: Record<keyof typeof CHAT_ROUTES, ScreenLoader> 
 export const CHAT_SHEET_LOADERS: Record<keyof typeof CHAT_SHEETS, ScreenLoader> = {
   'chat-voice-gate': () => import('./VoiceGateSheet'),
   'chat-link': () => import('./LinkSheet'),
+  'chat-left-bar': () => import('./LeftBarSheet'),
+  'chat-right-bar': () => import('./RightBarSheet'),
 }

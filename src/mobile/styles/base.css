@@ -148,6 +148,16 @@ html.m-kb-open .m-resume-alert .m-note {
     transform: translateY(100%);
   }
 }
+@keyframes m-side-left {
+  from {
+    transform: translateX(-100%);
+  }
+}
+@keyframes m-side-right {
+  from {
+    transform: translateX(100%);
+  }
+}
 @keyframes m-spin {
   to {
     transform: rotate(360deg);

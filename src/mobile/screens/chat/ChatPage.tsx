@@ -12,7 +12,7 @@
  * C8, preview C11, group chat C13, price G13.
  */
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowDown, Ellipsis, Users, X } from 'lucide-react'
+import { ArrowDown, Ellipsis, PanelLeft, PanelRight, Users, X } from 'lucide-react'
 import type { Conversation, Message } from '../../../types/chat'
 import { useChat, useIsSendPending } from '../../../hooks/useChat'
 import { useCloudSession } from '../../../hooks/useCloudSession'
@@ -994,7 +994,13 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
       bareFooter
       // A chat that has not been started has nothing to rename, export, compare or delete: its menu was one line
       // saying so (second check on Android, F13). The button comes with the first message.
-      actions={chatId ? <IconButton icon={Ellipsis} label={S.chat.menu} onPress={() => nav.openSheet('chat-menu', { chatId })} testid="m-chat-menu" el="C2.2" /> : undefined}
+      startAction={<IconButton icon={PanelLeft} label={CHAT_STRINGS.bars.openLeft} onPress={() => nav.openSheet('chat-left-bar')} testid="m-chat-left-bar" />}
+      actions={
+        <>
+          <IconButton icon={PanelRight} label={CHAT_STRINGS.bars.openRight} onPress={() => nav.openSheet('chat-right-bar', { chatId })} testid="m-chat-right-bar" />
+          {chatId ? <IconButton icon={Ellipsis} label={S.chat.menu} onPress={() => nav.openSheet('chat-menu', { chatId })} testid="m-chat-menu" el="C2.2" /> : null}
+        </>
+      }
     >
       <div className="m-chat-scroll" ref={rootRef} data-m-running={running ? '' : undefined}>
         {visible.length === 0 ? (
