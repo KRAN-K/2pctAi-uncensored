@@ -9,6 +9,7 @@ Ollama itself stays private on the Pi (it has no login). Only this gateway,
 which checks the Google token and the approved-email list, is published.
 """
 import os
+import re
 from typing import AsyncIterator, Callable, Optional
 
 import httpx
@@ -49,6 +50,32 @@ async def models(user: User = Depends(verify_access)):
         except httpx.HTTPError:
             raise HTTPException(502, "the AI on the Pi is not answering")
     return JSONResponse(r.json(), status_code=r.status_code)
+
+
+@router.post("/v1/ai/preload")
+async def preload(request: Request, user: User = Depends(verify_access)):
+    """Load a model into memory now and keep it there (keep_alive -1 = until the Pi restarts or another model is asked for),
+    so the first question does not wait for the load. Body: {"model": "name", "keep_alive": "-1"|"24h"|"0"}; "0" unloads."""
+    try:
+        body = await request.json()
+    except Exception:
+        raise HTTPException(400, "bad JSON")
+    model = str((body or {}).get("model") or "").strip()
+    if not model or len(model) > 200:
+        raise HTTPException(400, "model required")
+    keep = str((body or {}).get("keep_alive") or "-1")
+    if keep not in ("-1", "0") and not re.fullmatch(r"\d{1,4}[smh]", keep):
+        raise HTTPException(400, "bad keep_alive")
+    ka: object = int(keep) if keep in ("-1", "0") else keep
+    # A generate call with no prompt only loads the model.
+    async with _client_factory() as c:
+        try:
+            r = await c.post(f"{OLLAMA_URL}/api/generate", json={"model": model, "keep_alive": ka}, timeout=600)
+        except httpx.HTTPError:
+            raise HTTPException(502, "the AI on the Pi is not answering")
+    if r.status_code != 200:
+        raise HTTPException(502, "the AI on the Pi could not load that model")
+    return {"ok": True, "model": model, "keep_alive": keep}
 
 
 @router.get("/v1/ai/installed")

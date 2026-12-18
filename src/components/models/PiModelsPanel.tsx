@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import { RefreshCw, Server } from 'lucide-react'
+import { Pencil, RefreshCw, Server, Zap } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
+import { usePanelStore } from '../../stores/panelStore'
 import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName, displayModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
-import { fetchPiModels, type PiModel } from '../../lib/sync/pi-models'
+import { fetchPiModels, preloadPiModel, type PiModel } from '../../lib/sync/pi-models'
 import { modelNote, type Specialty } from '../../lib/sync/model-specialty'
 import { formatBytes } from '../../lib/formatters'
 
@@ -20,6 +21,11 @@ export function PiModelsPanel() {
   const [models, setModels] = useState<PiModel[] | null>(null)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
+  const modelNotes = usePanelStore((s) => s.modelNotes)
+  const setModelNote = usePanelStore((s) => s.setModelNote)
+  const [editing, setEditing] = useState<string | null>(null)
+  const [loading, setLoading] = useState<string | null>(null)
+  const [loadMsg, setLoadMsg] = useState('')
   const [filter, setFilter] = useState<Specialty | null>(null)
 
   const load = useCallback(async () => {
@@ -36,6 +42,20 @@ export function PiModelsPanel() {
   }, [serverUrl, token])
 
   useEffect(() => { void load() }, [load])
+
+  const keepLoaded = async (name: string) => {
+    if (!token) return
+    setLoading(name)
+    setLoadMsg('')
+    try {
+      await preloadPiModel(serverUrl, token, name)
+      setLoadMsg(`${displayModelName(name)} is loaded and will stay in memory.`)
+    } catch (e) {
+      setLoadMsg(e instanceof Error ? e.message : String(e))
+    } finally {
+      setLoading(null)
+    }
+  }
 
   if (!token) return null
   const slot = homeAiSlot()
@@ -89,9 +109,36 @@ export function PiModelsPanel() {
                   {note.tags.map((t) => (
                     <span key={t} className="px-1.5 rounded bg-black/[0.05] dark:bg-white/[0.08]">{t}</span>
                   ))}
-                  <span className="text-gray-500">{note.blurb}</span>
+                  {editing === m.name ? (
+                    <input
+                      autoFocus
+                      defaultValue={modelNotes[m.name] ?? ''}
+                      placeholder={note.blurb}
+                      maxLength={200}
+                      aria-label={`Your description of ${displayModelName(m.name)}`}
+                      onBlur={(e) => { setModelNote(m.name, e.target.value); setEditing(null) }}
+                      onKeyDown={(e) => { if (e.key === 'Enter') e.currentTarget.blur() }}
+                      className="min-w-0 flex-1 rounded border border-gray-200 bg-transparent px-1 dark:border-white/10"
+                    />
+                  ) : (
+                    <>
+                      <span className="text-gray-500">{modelNotes[m.name] || note.blurb}</span>
+                      <button onClick={() => setEditing(m.name)} aria-label={`Edit the description of ${displayModelName(m.name)}`} className="text-gray-500">
+                        <Pencil size={10} />
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
+              <div className="flex shrink-0 flex-col gap-1">
+              <button
+                onClick={() => void keepLoaded(m.name)}
+                disabled={loading !== null}
+                title="Load it into memory now and keep it there"
+                className="t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border border-gray-200 dark:border-white/10 disabled:opacity-60"
+              >
+                <Zap size={10} /> {loading === m.name ? 'Loading…' : 'Keep loaded'}
+              </button>
               <button
                 onClick={() => setActiveModel(full)}
                 disabled={isActive}
@@ -99,10 +146,12 @@ export function PiModelsPanel() {
               >
                 {isActive ? 'In use' : 'Use'}
               </button>
+              </div>
             </li>
           )
         })}
       </ul>
+      {loadMsg && <p className="mt-2 t-micro text-gray-500">{loadMsg}</p>}
       <p className="mt-2 t-micro text-gray-500">New models are added on the Pi itself, then they show up here.</p>
     </section>
   )

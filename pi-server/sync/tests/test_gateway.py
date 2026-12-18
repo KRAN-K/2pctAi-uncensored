@@ -240,3 +240,17 @@ def test_pi_status_reports_disk(client, tmp_path, monkeypatch):
     monkeypatch.setattr(gateway, "DATA_DIR", str(tmp_path))
     j = client.get("/v1/ai/pi-status").json()
     assert j["disk_total"] > 0 and 0 < j["disk_free"] <= j["disk_total"]
+
+
+def test_preload_loads_and_keeps(client, monkeypatch):
+    seen = {}
+    def handler(req):
+        seen["path"] = req.url.path
+        seen["body"] = json.loads(req.content)
+        return httpx.Response(200, json={"done": True})
+    monkeypatch.setattr(gateway, "_client_factory", make_client(handler))
+    assert client.post("/v1/ai/preload", json={"model": "a:7b"}).json()["keep_alive"] == "-1"
+    assert seen == {"path": "/api/generate", "body": {"model": "a:7b", "keep_alive": -1}}
+    assert client.post("/v1/ai/preload", json={"model": "a:7b", "keep_alive": "0"}).status_code == 200
+    assert client.post("/v1/ai/preload", json={"model": "a:7b", "keep_alive": "forever"}).status_code == 400
+    assert client.post("/v1/ai/preload", json={}).status_code == 400

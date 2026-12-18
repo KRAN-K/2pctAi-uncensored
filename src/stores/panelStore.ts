@@ -32,6 +32,9 @@ interface PanelState {
   right: Record<RightSection, boolean>
   left: Record<LeftSection, boolean>
   notes: Record<string, string>
+  /** Your own one-line description of a model (key: the model's name), shown instead of the guessed one. */
+  modelNotes: Record<string, string>
+  setModelNote: (model: string, text: string) => void
   toggleRight: () => void
   setRightOpen: (open: boolean) => void
   setRightWidth: (w: number) => void
@@ -50,6 +53,13 @@ export const usePanelStore = create<PanelState>()(
       right: { chat: true, tasks: true, notes: true, projectChats: true },
       left: { projects: true, toolbox: true, tips: true },
       notes: {},
+      modelNotes: {},
+      setModelNote: (model, text) => set((s) => {
+        const next = { ...s.modelNotes }
+        if (text.trim()) next[model] = text.slice(0, 200)
+        else delete next[model]
+        return { modelNotes: next }
+      }),
       toggleRight: () => set((s) => ({ rightOpen: !s.rightOpen })),
       setRightOpen: (open) => set({ rightOpen: open }),
       setRightWidth: (w) => set({ rightWidth: clampRightWidth(w) }),
@@ -60,7 +70,7 @@ export const usePanelStore = create<PanelState>()(
     {
       name: 'side-panels',
       storage: safeJSONStorage(),
-      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes }),
+      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes, modelNotes: s.modelNotes }),
       // A saved choice from before a section existed must not hide the new one.
       merge: (saved, current) => {
         const p = (saved ?? {}) as Partial<PanelState>

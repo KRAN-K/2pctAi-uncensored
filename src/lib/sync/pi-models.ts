@@ -24,3 +24,20 @@ export async function fetchPiModels(
   const j = (await res.json()) as { models?: PiModel[] }
   return Array.isArray(j.models) ? j.models : []
 }
+
+/** Load a model into the Pi's memory now and keep it there ("-1"), or let it go ("0"). Can take a minute or two. */
+export async function preloadPiModel(
+  serverUrl: string,
+  token: string,
+  model: string,
+  keepAlive: '-1' | '0' = '-1',
+  fetchFn: typeof fetch = fetch,
+): Promise<void> {
+  const res = await fetchFn(`${serverUrl.replace(/\/+$/, '')}/v1/ai/preload`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model, keep_alive: keepAlive }),
+  })
+  if (res.status === 401) throw new Error('Your sign-in ran out. Sign in again in Settings.')
+  if (!res.ok) throw new Error('The Pi could not load that model.')
+}
