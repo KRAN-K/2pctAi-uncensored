@@ -11,12 +11,13 @@
 // die acht Jocelyn-Eintraege). Sie bleiben waehlbar, nur ohne Bild: die Liste
 // ist die des Anbieters, nicht unsere.
 import karte from './heygen-avatars.json'
+import { publicAsset } from '../public-asset'
 
 const AVATARS = karte as Record<string, string[]>
 
 export function avatarPreview(name: string): string | undefined {
   const slug = AVATARS[name]?.[0]
-  return slug ? `/heygen-avatars/${slug}.webp` : undefined
+  return slug ? publicAsset(`/heygen-avatars/${slug}.webp`) : undefined
 }
 
 export function avatarGender(name: string): 'f' | 'm' | '' {

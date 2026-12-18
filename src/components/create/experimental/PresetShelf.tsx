@@ -5,6 +5,7 @@ import { roleForModel } from '../../../lib/render/preset-models'
 import { STUDIO_MODELS } from '../../../lib/render/studio-contract'
 import { useCreateStore } from '../../../stores/createStore'
 import { useCloudCatalogStore } from '../../../stores/cloudCatalogStore'
+import { publicAsset } from '../../../lib/public-asset'
 
 /** Die Presets.
  *
@@ -46,7 +47,7 @@ export function PresetShelf({onSelect,resume,open,onOpenChange}:{onSelect:(p:Cre
       {resume&&<button onClick={resume.onResume} title={resume.title} className="ml-auto flex shrink-0 items-center gap-1 rounded-md bg-lu-accent/15 px-2 py-1 t-micro font-medium text-lu-accent hover:bg-lu-accent/25"><Play size={9}/>Continue</button>}</>
       :<><div className="my-1 h-px w-6 bg-white/10"/>{resume&&<button aria-label={`Continue ${resume.title}`} onClick={resume.onResume} className="flex h-7 w-7 items-center justify-center rounded-md bg-lu-accent/15 text-lu-accent hover:bg-lu-accent/25"><Play size={11}/></button>}<button onClick={()=>setOpen(true)} className="py-3 t-micro font-medium tracking-wide text-lu-accent [writing-mode:vertical-rl]">Presets</button></>}
     </div>
-    {open&&<div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">{CREATE_PRESETS.map(p=><button key={p.id} disabled={generating} onClick={()=>onSelect(p)} className="group block w-full overflow-hidden rounded-lg bg-black/25 text-left ring-1 ring-white/[0.08] hover:ring-lu-accent/60 disabled:opacity-40"><img src={`/create-presets/${p.id}.webp?v=2`} alt={p.title} loading="lazy" className="aspect-video w-full object-cover"/><span className="block px-2.5 py-2"><span className="block t-control font-medium text-gray-200">{p.title}</span><span className="mt-1 block t-micro leading-4 text-gray-400">{p.summary}</span></span></button>)}</div>}
+    {open&&<div className="min-h-0 flex-1 space-y-3 overflow-y-auto p-3">{CREATE_PRESETS.map(p=><button key={p.id} disabled={generating} onClick={()=>onSelect(p)} className="group block w-full overflow-hidden rounded-lg bg-black/25 text-left ring-1 ring-white/[0.08] hover:ring-lu-accent/60 disabled:opacity-40"><img src={publicAsset(`/create-presets/${p.id}.webp?v=2`)} alt={p.title} loading="lazy" className="aspect-video w-full object-cover"/><span className="block px-2.5 py-2"><span className="block t-control font-medium text-gray-200">{p.title}</span><span className="mt-1 block t-micro leading-4 text-gray-400">{p.summary}</span></span></button>)}</div>}
     {open&&<div className="shrink-0 border-t border-white/[0.08] p-3"><Select size="sm" ariaLabel="Explore individual cloud models" placeholder="Individual cloud models…" value="" className="w-full" options={Object.entries(STUDIO_MODELS).map(([id,m])=>({value:id,label:m.label}))} onChange={id=>{const m=STUDIO_MODELS[id];if(m)onSelect({id,title:m.label,summary:'Configure your generation below.',category:'Video',adult:m.adult,accent:'',steps:[{model:id,kind:m.kind,op:'studio',title:m.label,role:roleForModel(id)??'image'}]})}}/></div>}
   </aside>
 }

@@ -57,6 +57,12 @@ def _check_state(state: str) -> str:
     return state
 
 
+@router.get("/v1/signin-config")
+def signin_config() -> dict:
+    """The Google web client id (public by design) so a web page can show the Google button itself."""
+    return {"google_client_id": web_client_id()}
+
+
 @router.post("/v1/session")
 def session(body: Credential) -> dict:
     """Trade a Google sign-in for a 2%Ai session token (used by the web chat)."""

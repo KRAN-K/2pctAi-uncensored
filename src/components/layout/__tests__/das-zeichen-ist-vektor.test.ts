@@ -84,7 +84,7 @@ describe('keine Komponente laedt das 512px-PNG mehr', () => {
       .filter(([, src]) => src.includes("'/LU-monogram"))
       .map(([f]) => f.slice(ROOT.length + 1))
     expect(literale, `Pfad als Literal: ${literale.join(', ')}`).toEqual([])
-    expect(BRAND).toMatch(/export const MONOGRAM = '\/LU-monogram\.svg'/)
+    expect(BRAND).toMatch(/export const MONOGRAM = publicAsset\('\/LU-monogram\.svg'\)/)
   })
 
   it('und das Invertierungsrezept ebenfalls', () => {

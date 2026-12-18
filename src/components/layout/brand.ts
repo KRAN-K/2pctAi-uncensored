@@ -77,7 +77,9 @@
  */
 
 /** Die Vektorfassung des Monogramms. Liegt in `public/`, wird nie gebuendelt. */
-export const MONOGRAM = '/LU-monogram.svg'
+import { publicAsset } from '../../lib/public-asset'
+
+export const MONOGRAM = publicAsset('/LU-monogram.svg')
 
 /**
  * Das Zeichen ist weiss gezeichnet (`fill="#ffffff"` im SVG). Im Dunkelmodus

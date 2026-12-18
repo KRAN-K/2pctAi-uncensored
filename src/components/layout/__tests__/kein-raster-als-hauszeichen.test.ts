@@ -109,7 +109,7 @@ describe('das Hauszeichen ist nirgends mehr ein Rasterbild', () => {
     expect(literale, `zweite Kopie des Pfads: ${literale.join(', ')}`).toEqual([])
 
     const brand = readFileSync(resolve(SRC, 'components', 'layout', 'brand.ts'), 'utf-8')
-    expect(brand).toMatch(/export const MONOGRAM = '\/LU-monogram\.svg'/)
+    expect(brand).toMatch(/export const MONOGRAM = publicAsset\('\/LU-monogram\.svg'\)/)
   })
 
   it('jedes <img>, das die Marke zeigt, zieht die Konstante statt eines Pfads', () => {

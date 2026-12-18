@@ -11,9 +11,10 @@
 // wenn der Bildschritt des Swaps Fotos hochlaedt.
 
 import type { CropBox, FaceBox } from './head-crop-boxes'
+import { publicAsset } from '../public-asset'
 
 /** Wo die Dateien liegen (public/face/). */
-export const FACE_ASSET_BASE = '/face'
+export const FACE_ASSET_BASE = publicAsset('/face').replace(/\/$/, '')
 export const FACE_MODEL_PATH = `${FACE_ASSET_BASE}/blaze_face_short_range.tflite`
 
 /** SHA-256 des Modells, wie es am 14.11.2026 von der offiziellen Quelle kam:

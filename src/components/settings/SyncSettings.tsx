@@ -1,9 +1,11 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { LogIn, LogOut, RefreshCw } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
 import { connectHomeAi } from '../../lib/sync/home-ai'
 import { signInWithGoogle } from '../../lib/sync/signin'
 import { signOutOfSync, syncNow } from '../../lib/sync/auto'
+import { isHostedWeb } from '../../lib/hosted-web'
+import { renderGoogleButton } from '../../lib/sync/web-signin'
 
 const btn =
   'flex-1 text-[0.65rem] flex items-center justify-center gap-1.5 px-2 py-1.5 rounded border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-400 dark:hover:border-white/20 transition-colors disabled:opacity-50'
@@ -20,6 +22,21 @@ export function SyncSettings() {
   const [msg, setMsg] = useState('')
   const abortRef = useRef<AbortController | null>(null)
   const signedIn = !!token
+  // Website: the Google button sits right here, no other tab, no code.
+  const webButton = useRef<HTMLDivElement>(null)
+  const onWeb = isHostedWeb()
+  useEffect(() => {
+    if (!onWeb || signedIn || !webButton.current) return
+    void renderGoogleButton(
+      webButton.current,
+      serverUrl,
+      (got) => {
+        useSyncStore.getState().set({ token: got.token, email: got.email, enabled: true, lastError: '' })
+        void connectHomeAi(serverUrl, got.token, true).finally(() => window.location.reload())
+      },
+      setMsg,
+    )
+  }, [onWeb, signedIn, serverUrl])
 
   const signIn = async () => {
     setMsg('')
@@ -80,6 +97,9 @@ export function SyncSettings() {
           </label>
         </>
       ) : (
+        onWeb ? (
+          <div ref={webButton} className="flex justify-start min-h-[44px]" />
+        ) : (
         <>
           <div className="flex gap-2">
             <button onClick={() => void signIn()} disabled={busy} className={btn}>
@@ -96,6 +116,7 @@ export function SyncSettings() {
             </div>
           )}
         </>
+        )
       )}
       {(msg || lastError) && (
         <div className="text-[0.6rem] text-gray-500 dark:text-gray-400">{msg || lastError}</div>

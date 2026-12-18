@@ -99,3 +99,14 @@ def test_expired_pairing_is_gone(client):
     s = app_module.store()
     s.put_pairing(STATE, "g-123", "doug@example.com", now=1000, ttl=10)
     assert s.take_pairing(STATE, now=2000) is None
+
+
+def test_signin_config_gives_the_public_client_id_and_nothing_secret(client):
+    r = client.get("/v1/signin-config")
+    assert r.status_code == 200
+    assert r.json() == {"google_client_id": "web-id.apps.googleusercontent.com"}
+
+
+def test_session_endpoint_signs_a_web_page_in_without_any_code(client):
+    r = client.post("/v1/session", json={"credential": "x" * 20})
+    assert r.status_code == 200 and r.json()["token"].startswith(SESSION_PREFIX)
