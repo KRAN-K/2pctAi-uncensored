@@ -3,8 +3,8 @@
  *
  * A16 (A14-3a), Windows counter-check 02.09.: "Wer LM Studio einmal verlaesst,
  * findet es im Picker nicht wieder." Start the LM Studio server from the
- * picker, pick an LM Studio model, then click an LU Engine tile. From there
- * the picker lists LU Engine models only, although LM Studio's server is still
+ * picker, pick an LM Studio model, then click an 2%Ai Engine tile. From there
+ * the picker lists 2%Ai Engine models only, although LM Studio's server is still
  * up on 1234, and the card that offers to start it stays away, correctly,
  * because it IS running. The way back was Settings, AI Backends, Providers,
  * Enable on the standby card, and nothing in the picker said so. The way out
@@ -83,7 +83,7 @@ function lmStudioAnswers() {
  *  pushed onto the standby card, its server still running. */
 function luEngineTookTheSlotFromLmStudio() {
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true,
     displaced: { name: 'LM Studio', baseUrl: LMS_URL, isLocal: true },
   })
@@ -102,7 +102,7 @@ beforeEach(() => {
 })
 afterEach(() => { __resetLuEngineSwapLockForTests() })
 
-describe('LM Studio while the LU Engine holds the chat slot', () => {
+describe('LM Studio while the 2%Ai Engine holds the chat slot', () => {
   it('keeps its models in the list under its own name', async () => {
     const { result } = renderHook(() => useModels())
     await act(async () => { await result.current.fetchModels() })
@@ -132,19 +132,19 @@ describe('LM Studio while the LU Engine holds the chat slot', () => {
     expect(useModelStore.getState().activeModel).toBe(LMS_ROW)
   })
 
-  it('leaves the LU Engine on the standby card, so the way out stays one click too', async () => {
+  it('leaves the 2%Ai Engine on the standby card, so the way out stays one click too', async () => {
     const { result } = renderHook(() => useModels())
     await act(async () => { await result.current.fetchModels() })
     await act(async () => { await result.current.setActiveModel(LMS_ROW) })
     const slot = useProviderStore.getState().providers.openai as { displaced?: { name: string } }
-    expect(slot.displaced?.name, 'the engine vanished instead of waiting').toBe('LU Engine')
+    expect(slot.displaced?.name, 'the engine vanished instead of waiting').toBe('2%Ai Engine')
   })
 
   // NEGATIVE CONTROL: a machine with nothing on standby must not gain an HTTP
   // request on every model refresh.
   it('asks nobody when no backend was displaced', async () => {
     useProviderStore.getState().setProviderConfig('openai', {
-      enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+      enabled: true, managed: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1',
       isLocal: true, displaced: undefined,
     })
     const { result } = renderHook(() => useModels())
@@ -165,10 +165,10 @@ describe('LM Studio while the LU Engine holds the chat slot', () => {
 
   // NEGATIVE CONTROL: picking one of OUR models must not hand the slot to
   // anybody. Without this the fix would give the slot away on every click.
-  it('holds the slot when an LU Engine row is picked', async () => {
+  it('holds the slot when an 2%Ai Engine row is picked', async () => {
     useModelStore.setState({
       models: [
-        { name: LU_ROW, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+        { name: LU_ROW, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
       ] as never,
       activeModel: null,
     })

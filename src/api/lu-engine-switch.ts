@@ -1,13 +1,13 @@
 /**
- * Handing the shared local slot to the LU Engine because the user picked one
+ * Handing the shared local slot to the 2%Ai Engine because the user picked one
  * of its models.
  *
  * A14 (2.6.8), the owner: on a Mac with Ollama as the chat backend, a GGUF in the
- * LU Engine folder is listed now, and Use on it has to do the whole job. Half
+ * 2%Ai Engine folder is listed now, and Use on it has to do the whole job. Half
  * a job would be worse than the old invisibility: a tile that starts an engine
  * nothing routes to, or a picked model that answers from Ollama.
  *
- * "The LU Engine is not set up at all" is not a separate case. `ProviderId` is
+ * "The 2%Ai Engine is not set up at all" is not a separate case. `ProviderId` is
  * a fixed set of four slots and every OpenAI-protocol backend shares the
  * `openai` one, so there is no such thing as adding a fifth entry: taking the
  * slot IS setting the engine up. That is why this goes through the same
@@ -38,7 +38,7 @@ import { dieZeileIstZuSehen } from '../lib/engine-offload'
 import { displayModelName } from './providers'
 
 /** What the user is told when the pick moved his chat backend. */
-export const LU_ENGINE_SWITCH_NOTE = 'Switched your chat provider to the LU Engine for this model.'
+export const LU_ENGINE_SWITCH_NOTE = 'Switched your chat provider to the 2%Ai Engine for this model.'
 
 /**
  * What a click that ran into the swap bolt says (api/lu-engine-swap-lock).
@@ -48,12 +48,12 @@ export const LU_ENGINE_SWITCH_NOTE = 'Switched your chat provider to the LU Engi
  * same one on the card and in the picker, saying it is a wait and not a
  * refusal.
  */
-export const LU_ENGINE_SWAP_BUSY_NOTE = 'The LU Engine is still switching, one moment.'
+export const LU_ENGINE_SWAP_BUSY_NOTE = 'The 2%Ai Engine is still switching, one moment.'
 
 /**
  * Say it, from whichever door was blocked.
  *
- * A16 (A14-6): the Windows counter-check clicked two LU Engine tiles 150 ms
+ * A16 (A14-6): the Windows counter-check clicked two 2%Ai Engine tiles 150 ms
  * apart and reported that the second click vanished without a word. Two things
  * were behind that. The composer's picker checked its own `selectingLms` first
  * and returned in silence BEFORE it ever reached the bolt that has this
@@ -73,9 +73,9 @@ export function announceLuEngineSwapBusy(): void {
  *
  * A16 counter-check follow-up: the picker answers "something is already going
  * on" with one sentence, and one of the three conditions it asks about is not
- * about our engine at all. `selectingLms` / `togglingLms` with no LU Engine
+ * about our engine at all. `selectingLms` / `togglingLms` with no 2%Ai Engine
  * swap running is LM Studio warming a model of its own, and telling the user
- * that "The LU Engine is still switching" then describes something that is not
+ * that "The 2%Ai Engine is still switching" then describes something that is not
  * happening. Someone who reads it goes looking for an engine swap he never
  * started.
  *
@@ -110,7 +110,7 @@ export const LU_ENGINE_FILE_GONE = platformText('engineFileGone')
  */
 export function luEngineStartFailureNote(modelName: string, reason: unknown): string {
   const text = reason instanceof Error ? reason.message : String(reason)
-  return `Couldn't start the LU Engine with "${displayModelName(modelName)}": ${text}`
+  return `Couldn't start the 2%Ai Engine with "${displayModelName(modelName)}": ${text}`
 }
 
 /**
@@ -151,7 +151,7 @@ export function announceLuEngineStartFailure(
 const FALLBACK_BASE_URL = 'http://127.0.0.1:8127/v1'
 
 /**
- * Make the LU Engine the backend of the shared local slot.
+ * Make the 2%Ai Engine the backend of the shared local slot.
  *
  * Returns true when it was NOT already, which is precisely when the user has
  * to be told. An engine that already holds the slot is left completely alone:
@@ -175,8 +175,8 @@ export function ensureLuEngineIsChatProvider(): boolean {
 // ── The way back (A16, A14-3a) ──────────────────────────────────────────────
 //
 // Windows counter-check 02.09.: start the LM Studio server from the picker,
-// chat with an LM Studio model, then click an LU Engine tile. From that moment
-// the picker shows LU Engine models and nothing else, although LM Studio's
+// chat with an LM Studio model, then click an 2%Ai Engine tile. From that moment
+// the picker shows 2%Ai Engine models and nothing else, although LM Studio's
 // server is still up on 1234. The card that offers to start it is gone too,
 // correctly, because the server is running. The only way back is Settings, AI
 // Backends, Providers, Enable on the standby card, and no line anywhere says
@@ -238,7 +238,7 @@ export function announceChatModelReplaced(gone: string, now: string): void {
  * anderes Backend gegangen ist und die Wahl damit hinfaellig war.
  */
 function chatModelLostItsEngineNote(gone: string, taker: string): string {
-  return `"${displayModelName(gone)}" was served by the LU Engine, and ${taker} has the local slot now, so it is no longer the chat model.`
+  return `"${displayModelName(gone)}" was served by the 2%Ai Engine, and ${taker} has the local slot now, so it is no longer the chat model.`
 }
 
 /**
@@ -287,7 +287,7 @@ export const CHAT_PROVIDER_SWITCH_HOLD_MS = 45_000
  * Den Providerwechsel ansagen, und zwar so lange, bis er auch stimmt.
  *
  * Gegenprobe G1, 04.09.2026, gemessen im echten Windows-Build: Klick auf eine
- * LM-Studio-Zeile, waehrend die LU Engine bedient. Der Satz erscheint nach
+ * LM-Studio-Zeile, waehrend die 2%Ai Engine bedient. Der Satz erscheint nach
  * 0,17 s, ist bis 12,04 s zu sehen und ist bei 12,44 s weg. Bei 12,44 s
  * springt der Waehlerknopf auf das neue Modell und Port 8127 schliesst. Der
  * Satz stand also genau so lange auf dem Schirm, wie er noch nicht stimmte,
@@ -354,7 +354,7 @@ function bisJemandHinsehenKann(): () => boolean {
 }
 
 /**
- * Den Wechsel auf die LU Engine ansagen, und zwar so lange, bis er stimmt.
+ * Den Wechsel auf die 2%Ai Engine ansagen, und zwar so lange, bis er stimmt.
  *
  * Nachpruefung G3, 04.09.2026, zweimal am echten Build gemessen: der Satz kam
  * nach 15 bzw. 18 ms, ging nach 12,3 s, und wahr wurde er erst nach 16,4 bzw.
@@ -389,7 +389,7 @@ export function clearEngineErrorAfterSuccess(): void {
 }
 
 /**
- * The local backend waiting beside the slot while the LU Engine holds it, or
+ * The local backend waiting beside the slot while the 2%Ai Engine holds it, or
  * null when there is none to go back to.
  *
  * Local only, and never a managed one: a cloud backend on standby has nothing
@@ -502,7 +502,7 @@ export const STANDBY_MODEL_LIST_TIMEOUT_MS = 3_000
  * The standby backend's own model list, read straight from its server.
  *
  * A one-off client rather than the registry's cached one: the registry is
- * keyed on the slot, and the slot is currently the LU Engine. Nothing is
+ * keyed on the slot, and the slot is currently the 2%Ai Engine. Nothing is
  * cached, so a server that has gone away since simply throws and the caller
  * adds no rows, which is exactly the old behaviour.
  *

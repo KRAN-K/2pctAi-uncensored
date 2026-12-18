@@ -4,7 +4,7 @@
  * Until 3.0.7 every OpenAI-protocol backend shared the one `openai` slot, so
  * adding KoboldCpp pushed LM Studio out ("took over the local OpenAI
  * compatible slot, which holds one backend at a time"), and a group chat could
- * never mix a model from each. The slot stays (it is where the LU Engine
+ * never mix a model from each. The slot stays (it is where the 2%Ai Engine
  * lives, and every stored `openai::<model>` points at it), and next to it the
  * provider store keeps a list of additional entries, each with its own
  * address, key and model list.
@@ -13,7 +13,7 @@
  * detection and the tests ask the same thing:
  *
  *   - Not OpenAI-protocol (Ollama, Anthropic): its own fixed slot, as always.
- *   - The LU Engine: only the slot can hold it, so the slot, as always.
+ *   - The 2%Ai Engine: only the slot can hold it, so the slot, as always.
  *   - Already configured, in the slot or as an entry: that one, no double.
  *   - The slot is on and serves some other backend: a new entry next to it.
  *   - The slot is off or unused: the slot, exactly as before.

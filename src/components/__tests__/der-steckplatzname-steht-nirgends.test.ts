@@ -1,6 +1,6 @@
 /**
  * `openai::` ist unser Steckplatzname. Kein Kunde hat ihn je gewaehlt, und
- * viele, die die LU Engine benutzen, haben mit OpenAI nichts zu tun.
+ * viele, die die 2%Ai Engine benutzen, haben mit OpenAI nichts zu tun.
  *
  * Die Zusage stand schon einmal als erfuellt in den Papieren. Die Nachpruefung
  * G3 hat am 04.09.2026 am echten Build NEUNZEHN Stellen gezaehlt, neun davon

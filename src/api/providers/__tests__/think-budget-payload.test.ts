@@ -61,7 +61,7 @@ async function drain(gen: AsyncGenerator<ChatStreamChunk>) {
 const chatBodies = () => sent.filter((s) => s.url.endsWith('/chat/completions')).map((s) => s.body)
 
 const ENGINE: ProviderConfig = {
-  id: 'openai', name: 'LU Engine', apiKey: '', enabled: true,
+  id: 'openai', name: '2%Ai Engine', apiKey: '', enabled: true,
   baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true,
 }
 const LM_STUDIO: ProviderConfig = {
@@ -90,7 +90,7 @@ afterEach(() => {
   vi.resetModules()
 })
 
-describe('LU Engine (bundled llama-server b9949)', () => {
+describe('2%Ai Engine (bundled llama-server b9949)', () => {
   it('Think ON with a budget sends thinking_budget_tokens', async () => {
     const p = await makeOpenAI(ENGINE)
     await drain(p.chatStream('tb-on', [{ role: 'user', content: 'hi' }], { thinking: true, thinkingBudget: 2048 }))

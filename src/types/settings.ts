@@ -99,7 +99,7 @@ export interface Settings {
    *  on starts its local MCP server. Default off. */
   reaPluginEnabled: boolean
   /** Neurons, the neuron tweaker as a plugin (3.1.0, components/neuron):
-   *  on lets saved sliders steer the LU Engine in Chat, Code and Agent and
+   *  on lets saved sliders steer the 2%Ai Engine in Chat, Code and Agent and
    *  offers its window. Default off; off starts the engine without sliders. */
   neuronsPluginEnabled?: boolean
   /**
@@ -241,7 +241,7 @@ export interface Settings {
   /** Cap for the model files LU downloads itself, in MB/s, shared by all
    *  downloads at once. 0 = no limit (Discord 2026-09-23). */
   downloadLimitMBps: number
-  /** Unload the LU Engine's chat model after this many minutes without a
+  /** Unload the 2%Ai Engine's chat model after this many minutes without a
    *  request (commands/engine_idle.rs), 0 or absent for never (Discord
    *  21.10.2026). Optional: an existing profile has no key and reads as never,
    *  so no store version is spent on it. */
@@ -423,7 +423,7 @@ export interface Settings {
   backgroundMediaTools: boolean
   /**
    * Which card each service runs on, for a machine with two or more GPUs
-   * (3.0.8, A2). `chat` is the chat engine (LU Engine, Ollama), `comfy` is
+   * (3.0.8, A2). `chat` is the chat engine (2%Ai Engine, Ollama), `comfy` is
    * ComfyUI. null = the card pick above (gpuVendor/gpuIndices) applies, which
    * is what a machine with one card always gets.
    */

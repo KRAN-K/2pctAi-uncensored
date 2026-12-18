@@ -233,9 +233,9 @@ describe('a shared chat on the phone', () => {
     const rig = await setup()
     await refreshChatModels(['qwen3:8b'])
     const list = useSharedChats.getState().modelList!
-    expect(list.models.map((m) => m.label)).toEqual(['Qwen3 8B', 'Qwen3.5 9B (LU Engine)'])
+    expect(list.models.map((m) => m.label)).toEqual(['Qwen3 8B', 'Qwen3.5 9B (2%Ai Engine)'])
     expect(list.default).toBe('ollama::qwen3:8b')
-    expect(modelShown('lu-engine::Qwen3.5-9B-Q4_K_M', list, (n) => n)).toBe('Qwen3.5 9B (LU Engine)')
+    expect(modelShown('lu-engine::Qwen3.5-9B-Q4_K_M', list, (n) => n)).toBe('Qwen3.5 9B (2%Ai Engine)')
     expect(modelShown('C:\\m\\x.gguf', list, () => 'x')).toBe('x')
 
     const chat = addFakeChat(rig.desk.chats!, { title: 'Long', history: 120 })

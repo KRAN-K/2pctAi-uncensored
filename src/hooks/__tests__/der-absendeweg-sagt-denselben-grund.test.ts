@@ -34,7 +34,7 @@ import { errorText } from '../../types/json-guards'
 
 /** Wort fuer Wort, was der Rust-Teil zu einer kaputten GGUF-Datei sagt. */
 const RUST_TEXT =
-  'The LU Engine started and exited again before it could serve on port 8127. ' +
+  'The 2%Ai Engine started and exited again before it could serve on port 8127. ' +
   'It was tried twice. The engine could not read the model file. It may be ' +
   'damaged, cut short, or of a type this engine cannot run. Open Models, Get ' +
   'new and download it again, or pick another model.'

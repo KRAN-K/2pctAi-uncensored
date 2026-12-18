@@ -15,8 +15,8 @@ export function MyPisSettings() {
     void fetchPiOverview(serverUrl, token).then(setO)
   }, [serverUrl, token])
 
-  if (!token) return <p className="text-[0.65rem] text-gray-500">Sign in under "Sign in and sync" to see your Pi at home.</p>
-  const row = 'flex items-center justify-between text-[0.7rem] text-gray-700 dark:text-gray-400'
+  if (!token) return <p className="t-micro text-gray-500">Sign in under "Sign in and sync" to see your Pi at home.</p>
+  const row = 'flex items-center justify-between t-micro text-gray-700 dark:text-gray-400'
   const used = o && o.diskTotal > 0 ? Math.round(((o.diskTotal - o.diskFree) / o.diskTotal) * 100) : null
   return (
     <div className="space-y-1.5" data-testid="my-pis">
@@ -25,7 +25,7 @@ export function MyPisSettings() {
       <div className={row}><span>AI models on the Pi</span><span>{o ? `${o.models.length} (${formatBytes(o.models.reduce((n, m) => n + m.size, 0))})` : '…'}</span></div>
       <div className={row}><span>Voice (listen and speak)</span><span>{o ? (o.voice ? 'running' : 'not running') : '…'}</span></div>
       <div className={row}><span>Big drive</span><span>{o && o.diskTotal > 0 ? `${formatBytes(o.diskFree)} free of ${formatBytes(o.diskTotal)} (${used}% used)` : o ? 'unknown' : '…'}</span></div>
-      <p className="text-[0.6rem] text-gray-500 leading-snug">More Pis (for example Pi 4s for extra storage) can be added later. They will show up here.</p>
+      <p className="t-micro text-gray-500 leading-snug">More Pis (for example Pi 4s for extra storage) can be added later. They will show up here.</p>
     </div>
   )
 }

@@ -13,7 +13,10 @@
  */
 
 /** The name written into every new provider config and model row. */
-export const LU_ENGINE_NAME = 'LU Engine'
+export const LU_ENGINE_NAME = '2%Ai Engine'
+
+/** Called "LU Engine" from 2.6.8 until the 2%Ai rename. Still on disk, never written again. */
+export const LU_ENGINE_FORMER_NAME = 'LU Engine'
 
 /** The name written by 2.5.7 through 2.6.7. Still on disk, never written again. */
 export const LEGACY_ENGINE_NAME = 'Built-in Engine'
@@ -28,7 +31,7 @@ export const LEGACY_ENGINE_NAME = 'Built-in Engine'
  */
 export function isLuEngineName(name: string | null | undefined): boolean {
   const n = (name || '').toLowerCase()
-  return n.includes('lu engine') || n.includes('built-in engine') || n.includes('built in engine')
+  return n.includes('2%ai engine') || n.includes('lu engine') || n.includes('built-in engine') || n.includes('built in engine')
 }
 
 /**
@@ -38,6 +41,7 @@ export function isLuEngineName(name: string | null | undefined): boolean {
  */
 export function renameLegacyEngine<T extends { name?: string }>(config: T): T {
   if (!config || typeof config.name !== 'string') return config
-  if (config.name.trim().toLowerCase() !== LEGACY_ENGINE_NAME.toLowerCase()) return config
+  const old = config.name.trim().toLowerCase()
+  if (old !== LEGACY_ENGINE_NAME.toLowerCase() && old !== LU_ENGINE_FORMER_NAME.toLowerCase()) return config
   return { ...config, name: LU_ENGINE_NAME }
 }

@@ -97,7 +97,7 @@ describe('the boot resume goes to the right process', () => {
     expect(bundledEngineStatus).not.toHaveBeenCalled()
   })
 
-  it('while the LU Engine holds the chat: both, exactly as before', async () => {
+  it('while the 2%Ai Engine holds the chat: both, exactly as before', async () => {
     managedBuiltin = true
     await bootAndRefresh()
     expect(bundledEngineStatus).toHaveBeenCalled()

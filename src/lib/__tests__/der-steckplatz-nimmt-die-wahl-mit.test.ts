@@ -3,9 +3,9 @@
  *
  * Der Chip im Chat nennt ein Modell, das nichts mehr bedient.
  *
- * Gemessen am Stand von 2.6.8: in Settings, AI Backends steht die LU Engine im
+ * Gemessen am Stand von 2.6.8: in Settings, AI Backends steht die 2%Ai Engine im
  * geteilten `openai`-Steckplatz und LM Studio daneben auf der Standby-Karte.
- * Ein Druck auf Enable dort gibt den Steckplatz an LM Studio, die LU Engine
+ * Ein Druck auf Enable dort gibt den Steckplatz an LM Studio, die 2%Ai Engine
  * geht in den Standby, und Port 8127 stirbt. Der Waehler im Chat steht danach
  * weiter auf `openai::Qwen3-4B-Q4_K_M`, einem GGUF, das nur die eigene Engine
  * bedienen konnte.
@@ -59,7 +59,7 @@ const FOREIGN = { enabled: true, managed: false }
 /** Die Zeilen, die im Waehler stehen, in der Form, die `bundledToAIModels` und
  *  die Fremdlisten wirklich schreiben. */
 const ROWS = [
-  { name: LU_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+  { name: LU_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
   { name: LMS_ROW, model: 'qwen2.5-0.5b-instruct@q4_k_m', size: 0, type: 'text', provider: 'openai', providerName: 'LM Studio' },
   { name: OLLAMA_ROW, model: OLLAMA_ROW, size: 0, type: 'text', provider: 'ollama', providerName: 'Ollama' },
 ]
@@ -69,11 +69,11 @@ function listeSetzen(): void {
   useModelStore.setState({ models: ROWS as never, activeModel: null })
 }
 
-/** Der Steckplatz, wie er nach einem Wechsel zur LU Engine dasteht: unsere
+/** Der Steckplatz, wie er nach einem Wechsel zur 2%Ai Engine dasteht: unsere
  *  Engine drin, LM Studio auf der Standby-Karte. */
 function luEngineImSteckplatz(): void {
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true, displaced: { name: 'LM Studio', baseUrl: LMS_URL, isLocal: true },
   })
 }
@@ -179,13 +179,13 @@ describe('NEGATIVKONTROLLE: wessen Wahl stehen bleibt', () => {
     // hier raeumt, laesst die zurueckgeholte Engine ohne Modell stehen.
     useProviderStore.getState().setProviderConfig('openai', {
       enabled: true, managed: false, name: 'LM Studio', baseUrl: LMS_URL, isLocal: true,
-      displaced: { name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
+      displaced: { name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
     })
     await durchlassen()
     __resetBuiltinSlotOffloadForTests()
     useModelStore.setState({ activeModel: LU_ROW })
 
-    enableAufDerStandbyKarte() // hier ist es die Karte der LU Engine
+    enableAufDerStandbyKarte() // hier ist es die Karte der 2%Ai Engine
     await durchlassen()
 
     expect(useProviderStore.getState().providers.openai.managed).toBe(true)

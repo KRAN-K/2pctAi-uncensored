@@ -287,7 +287,7 @@ export function HardwareSettings() {
           on the Mac (one GPU, and ComfyUI does not run there). */}
       {!isMlxImageHost() && <GpuRolesPicker gpus={gpus} />}
 
-      {/* 314-CUDA: the LU Engine on CUDA, only on Windows/Linux with an
+      {/* 314-CUDA: the 2%Ai Engine on CUDA, only on Windows/Linux with an
           NVIDIA card (the panel asks Rust and hides itself otherwise). */}
       {!isMlxImageHost() && <EngineCudaPack gpus={gpus} />}
 

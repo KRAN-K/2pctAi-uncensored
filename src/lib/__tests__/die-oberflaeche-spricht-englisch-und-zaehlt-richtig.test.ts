@@ -5,7 +5,7 @@
  * 1. "1 files" auf den Bildmodell-Kacheln unter Models, Image, auch bei genau
  *    einer Datei. Dasselbe im Download-Streifen und im Bestaetigungsfenster.
  * 2. Das X ueber einem EINZELNEN Download traegt den Titel "Cancel all".
- * 3. "Download cancelled. The LU Engine keeps the model it is running." stand
+ * 3. "Download cancelled. The 2%Ai Engine keeps the model it is running." stand
  *    da, waehrend gar keine Engine lief. Der Tester hat das ausdruecklich
  *    notiert: "Beim ersten Abbruch lief gar keine Engine auf 8127."
  * 4. Zwei Katalogeintraege beschrieben sich auf Deutsch in einer englischen
@@ -73,7 +73,7 @@ describe('die Stellen, an denen es stand', () => {
   it('die Abbruchmeldung behauptet nichts ueber eine Engine, die vielleicht nicht laeuft', () => {
     const src = lies('components/models/DiscoverModels.tsx')
     expect(src).toContain('Download cancelled, so the chat model was not switched.')
-    expect(src).not.toContain('The LU Engine keeps the model it is running')
+    expect(src).not.toContain('The 2%Ai Engine keeps the model it is running')
   })
 })
 

@@ -44,7 +44,7 @@ describe('engineOptedOut backfill on a blob written before the flag existed', ()
     seed({
       providers: {
         ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
-        openai: { id: 'openai', name: 'LU Engine', enabled: false, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: false },
+        openai: { id: 'openai', name: '2%Ai Engine', enabled: false, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: false },
         anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
         'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
       },
@@ -57,11 +57,11 @@ describe('engineOptedOut backfill on a blob written before the flag existed', ()
     expect(state.engineOptedOut).toBe(true)
   })
 
-  it('(b) a blob with no engineOptedOut key but managed: true stays false: nothing to backfill, LU Engine was never displaced', async () => {
+  it('(b) a blob with no engineOptedOut key but managed: true stays false: nothing to backfill, 2%Ai Engine was never displaced', async () => {
     seed({
       providers: {
         ollama: { id: 'ollama', name: 'Ollama', enabled: false, baseUrl: 'http://localhost:11434', apiKey: '', isLocal: true },
-        openai: { id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true },
+        openai: { id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true },
         anthropic: { id: 'anthropic', name: 'Anthropic', enabled: false, baseUrl: 'https://api.anthropic.com', apiKey: '', isLocal: false },
         'lu-cloud': { id: 'lu-cloud', name: 'LU Cloud', enabled: false, baseUrl: 'https://lu-labs.ai/api/inference/v1', apiKey: '', isLocal: false },
       },

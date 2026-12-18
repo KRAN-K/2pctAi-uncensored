@@ -73,7 +73,7 @@ export function GpuRolesPicker({ gpus }: { gpus: RoleCard[] }) {
   const [changed, setChanged] = useState(false)
 
   // Rust holds the pick in memory; every change goes down at once, so the
-  // next start of ComfyUI, Ollama or the LU Engine reads it.
+  // next start of ComfyUI, Ollama or the 2%Ai Engine reads it.
   useEffect(() => {
     backendCall('set_gpu_roles', { roles }).catch(() => {})
   }, [roles])
@@ -149,7 +149,7 @@ export function GpuRolesPicker({ gpus }: { gpus: RoleCard[] }) {
           Chat on one card, pictures and video on the other, so the chat stays fast while a video renders.
         </div>
       </div>
-      {select('chat', 'Chat (LU Engine, Ollama)', 'The chat model loads onto this card only.')}
+      {select('chat', 'Chat (2%Ai Engine, Ollama)', 'The chat model loads onto this card only.')}
       {select(
         'comfy',
         'Pictures and video (ComfyUI)',

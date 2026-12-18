@@ -698,7 +698,7 @@ export async function backendCall<T = unknown>(
     // W69: which other computers use the model folder. Rust only.
     shared_folder_status: { path: "/local-api/shared-folder-status", method: "POST" },
     // C41 / C17: show a model file in the file manager, and what Delete would
-    // take for an LU Engine row. Rust only, the dev server answers 501.
+    // take for an 2%Ai Engine row. Rust only, the dev server answers 501.
     comfy_model_reveal: { path: "/local-api/comfy-model-reveal", method: "POST" },
     // A26 (3.1.0): Settings → Chat Backup, clear the chats only the backup
     // holds and show its folder. Rust only, the dev server answers 501.

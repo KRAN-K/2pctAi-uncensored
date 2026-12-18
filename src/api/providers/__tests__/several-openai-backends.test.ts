@@ -57,7 +57,7 @@ const lmStudioSlot: ProviderConfig = {
   id: 'openai', name: 'LM Studio', enabled: true, baseUrl: LMS, apiKey: '', isLocal: false, managed: false,
 }
 const engineSlot: ProviderConfig = {
-  id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
+  id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
 }
 
 const sse = (text: string) =>
@@ -87,7 +87,7 @@ function twoServers() {
 }
 
 async function pickerRows(): Promise<AIModel[]> {
-  // As useModels does: the LU Engine's rows come from its own file list, not
+  // As useModels does: the 2%Ai Engine's rows come from its own file list, not
   // from /v1/models, so a managed slot is not asked here.
   const managedSlot = useProviderStore.getState().providers.openai.managed === true
   const clients = getEnabledProviders().filter((p) => !(managedSlot && p.id === 'openai' && !p.entryId))
@@ -180,7 +180,7 @@ describe('two OpenAI-compatible backends at the same time', () => {
     // The same server twice is the same entry.
     const entry = { ...lmStudioSlot, entryId: 'koboldcpp-0001', name: 'KoboldCpp', baseUrl: `${KOBOLD}/` }
     expect(placeBackend(lmStudioSlot, [entry], kobold)).toEqual({ kind: 'entry-existing', entryId: 'koboldcpp-0001' })
-    // Negative controls: a free slot is still taken as before, the LU Engine
+    // Negative controls: a free slot is still taken as before, the 2%Ai Engine
     // only ever lives in the slot, and Ollama keeps its own slot.
     expect(placeBackend({ ...lmStudioSlot, enabled: false }, [], kobold)).toEqual({ kind: 'slot' })
     expect(placeBackend(lmStudioSlot, [], { providerId: 'openai', baseUrl: engineSlot.baseUrl, managed: true })).toEqual({ kind: 'slot' })
@@ -265,7 +265,7 @@ describe('stored settings of an older version', () => {
 })
 
 describe('a group chat with members from two backends', () => {
-  it('each member answers from its own server, and the LU Engine is left alone', async () => {
+  it('each member answers from its own server, and the 2%Ai Engine is left alone', async () => {
     resetStore(engineSlot)
     const calls = twoServers()
     const lms = useProviderStore.getState().addOpenAIEntry({ name: 'LM Studio', baseUrl: LMS, isLocal: false })

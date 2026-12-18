@@ -45,7 +45,7 @@ export type RemoteErrorCode =
   | 'stale-address'
   /** W73: eine Nachricht kam kaputt, doppelt oder ausser der Reihe an; ein neuer Versuch geht meist durch. */
   | 'disturbed'
-  /** W72: die LU Engine am Computer war entladen und laedt jetzt das Chatmodell. */
+  /** W72: die 2%Ai Engine am Computer war entladen und laedt jetzt das Chatmodell. */
   | 'engine-loading'
 
 /** Was ein Store oder eine Oberflaeche von einem Fehler behalten darf. */
@@ -346,7 +346,7 @@ export class RemoteDisturbedError extends RemoteError {
 }
 
 /**
- * W72 (GH #270): the computer is there, its LU Engine was unloaded (for a
+ * W72 (GH #270): the computer is there, its 2%Ai Engine was unloaded (for a
  * render, or after a while) and loads the chat model now. Not "not reachable".
  */
 export class RemoteEngineLoadingError extends RemoteError {

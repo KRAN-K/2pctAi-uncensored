@@ -12,7 +12,7 @@ import { normalizeThinkBudget } from './think-budget'
  * (checked 15.10.2026). A server we cannot place gets no rungs and the
  * control says so, in the same way the Think budget field does.
  *
- *  - LU Engine (llama-server b9949, commit 049326a0): the server itself has
+ *  - 2%Ai Engine (llama-server b9949, commit 049326a0): the server itself has
  *    no `reasoning_effort` field (no match anywhere under tools/server).
  *    b11960 (the pin since 3.0.9, E1) reads a top-level one and writes it
  *    over the template variable; LU keeps it off the engine's wire
@@ -51,7 +51,7 @@ export const ENGINE_EFFORT_LEVELS: readonly string[] = ['low', 'medium', 'high']
 export const LLAMACPP_EFFORT_LEVELS: readonly string[] = ['low', 'medium', 'high']
 export const KOBOLD_EFFORT_LEVELS: readonly string[] = ['low', 'medium', 'high', 'max']
 
-/** The Think budget the LU Engine gets for a rung when the user set none.
+/** The Think budget the 2%Ai Engine gets for a rung when the user set none.
  *  High and Max are absent on purpose: no limit, as before this existed. */
 export const ENGINE_EFFORT_BUDGET: Readonly<Record<string, number>> = { low: 1024, medium: 4096 }
 
@@ -138,7 +138,7 @@ export function applyLocalEffort(body: EffortBody, server: LocalEffortServer, ow
 /**
  * 3.0.11: the rungs this model's chat template really renders.
  *
- * llama.cpp b11960 (the LU Engine pin since 3.0.9) tries every rung on the
+ * llama.cpp b11960 (the 2%Ai Engine pin since 3.0.9) tries every rung on the
  * template once at load time and reports the ones that render distinctly in
  * /props, `chat_template_caps.reasoning_effort_levels`, lowest first
  * (common/jinja/caps.cpp, tools/server/README.md). A template that raises on

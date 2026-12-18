@@ -4,7 +4,7 @@
  * 3.0.8, A2 (.molot, two GPUs): Settings, Hardware offers a card per task, the
  * chat on one, pictures and video on the other. Two simulated cards, the
  * Windows order case included: nvidia-smi lists the 4090 as #0 and the 3060 as
- * #1, and the pick goes down to Rust as vendor, index AND name (the LU Engine
+ * #1, and the pick goes down to Rust as vendor, index AND name (the 2%Ai Engine
  * finds its Vulkan device by the name, gpu_roles.rs).
  *
  * Negative controls: one card shows no such section at all (one card behaves
@@ -28,7 +28,7 @@ vi.mock('../../../api/backend', async (importOriginal) => ({
     if (cmd === 'describe_gpu_roles') {
       return [
         { service: 'ComfyUI', env: ['CUDA_DEVICE_ORDER=PCI_BUS_ID', 'CUDA_VISIBLE_DEVICES=GPU-111'], args: [], note: null },
-        { service: 'LU Engine', env: [], args: ['--device', 'Vulkan1'], note: null },
+        { service: '2%Ai Engine', env: [], args: ['--device', 'Vulkan1'], note: null },
       ]
     }
     return null
@@ -58,7 +58,7 @@ describe('a card per task', () => {
   it('two cards: chat on the 4090, video on the 3060, and Rust gets both with their names', async () => {
     cards = TWO
     render(<HardwareSettings />)
-    const chat = await screen.findByLabelText('Chat (LU Engine, Ollama)')
+    const chat = await screen.findByLabelText('Chat (2%Ai Engine, Ollama)')
     const video = screen.getByLabelText('Pictures and video (ComfyUI)')
     fireEvent.change(chat, { target: { value: 'nvidia:0' } })
     fireEvent.change(video, { target: { value: 'nvidia:1' } })
@@ -79,7 +79,7 @@ describe('a card per task', () => {
   it('both on one card says the chat still makes room', async () => {
     cards = TWO
     render(<HardwareSettings />)
-    fireEvent.change(await screen.findByLabelText('Chat (LU Engine, Ollama)'), { target: { value: 'nvidia:1' } })
+    fireEvent.change(await screen.findByLabelText('Chat (2%Ai Engine, Ollama)'), { target: { value: 'nvidia:1' } })
     fireEvent.change(screen.getByLabelText('Pictures and video (ComfyUI)'), { target: { value: 'nvidia:1' } })
     expect(screen.getByText(/still has to make room/)).toBeTruthy()
   })
@@ -88,7 +88,7 @@ describe('a card per task', () => {
     cards = TWO
     useSettingsStore.getState().updateSettings({ gpuRoles: { chat: { vendor: 'nvidia', index: 0, name: 'x' }, comfy: null } })
     render(<HardwareSettings />)
-    fireEvent.change(await screen.findByLabelText('Chat (LU Engine, Ollama)'), { target: { value: '' } })
+    fireEvent.change(await screen.findByLabelText('Chat (2%Ai Engine, Ollama)'), { target: { value: '' } })
     expect(useSettingsStore.getState().settings.gpuRoles).toEqual({ chat: null, comfy: null })
   })
 
@@ -98,7 +98,7 @@ describe('a card per task', () => {
     await waitFor(() => expect(calls.some((c) => c.cmd === 'detect_gpus')).toBe(true))
     await screen.findByText(/NVIDIA GeForce RTX 4090/)
     expect(screen.queryByTestId('gpu-roles')).toBeNull()
-    expect(screen.queryByLabelText('Chat (LU Engine, Ollama)')).toBeNull()
+    expect(screen.queryByLabelText('Chat (2%Ai Engine, Ollama)')).toBeNull()
   })
 
   it('a card of a vendor LU cannot pin (Apple, unknown) does not count as a second card', async () => {

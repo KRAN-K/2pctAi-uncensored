@@ -3,11 +3,11 @@
 //! ── WARUM DAS EIN ROUTER IST UND KEIN SERVER ───────────────────────────────
 //!
 //! Auftrag am 02.09.2026: "eine API nicht nur fuer die Cloud-Modelle, sondern
-//! fuer ALLE lokalen" — Ollama, LM Studio, LU Engine. Der erste Reflex waere,
+//! fuer ALLE lokalen" — Ollama, LM Studio, 2%Ai Engine. Der erste Reflex waere,
 //! eine Inferenz-Schicht zu bauen. Nachgesehen hat sich das erledigt: alle drei
 //! sprechen bereits OpenAI.
 //!
-//!   LU Engine   llama-server auf 127.0.0.1:8127/v1   (engine.rs::DEFAULT_ENGINE_PORT)
+//!   2%Ai Engine   llama-server auf 127.0.0.1:8127/v1   (engine.rs::DEFAULT_ENGINE_PORT)
 //!   Ollama      127.0.0.1:11434/v1
 //!   LM Studio   127.0.0.1:1234/v1
 //!
@@ -48,7 +48,7 @@ use std::net::{IpAddr, Ipv4Addr, SocketAddr};
 
 /// Der Vorgabeport der lokalen API.
 ///
-/// 8129 und nicht 8127: 8127 ist die LU Engine selbst (engine.rs), 8128 laesst
+/// 8129 und nicht 8127: 8127 ist die 2%Ai Engine selbst (engine.rs), 8128 laesst
 /// Platz fuer einen zweiten Engine-Prozess (der Embedder laeuft heute schon als
 /// eigener `bundled_embed`). Wer beide Zahlen nebeneinander sieht, soll nicht
 /// raten muessen, welche welche ist.
@@ -88,7 +88,7 @@ impl Lane {
     /// Wie die Lane in einer Fehlermeldung heisst — fuer Menschen, nicht fuer URLs.
     pub fn label(self) -> &'static str {
         match self {
-            Lane::Engine => "LU Engine",
+            Lane::Engine => "2%Ai Engine",
             Lane::Ollama => "Ollama",
             Lane::LmStudio => "LM Studio",
         }
@@ -477,7 +477,7 @@ pub fn forward_headers(eingehend: &BTreeMap<String, String>) -> BTreeMap<String,
         .collect()
 }
 
-/// Der Schluessel der LU Engine fuer eine Weiterleitung, oder nichts.
+/// Der Schluessel der 2%Ai Engine fuer eine Weiterleitung, oder nichts.
 ///
 /// Nur die Engine-Lane bekommt ihn, und nur auf einer Loopback-Adresse: eine
 /// Lane, die jemand auf eine Adresse im Netz gestellt hat, sieht ihn nie.
@@ -688,7 +688,7 @@ pub fn usage_lesen(json: &serde_json::Value) -> Option<(u64, u64)> {
 /// auch wenn LU selbst ein Ollama auf einem anderen Port oder Host benutzte.
 /// Die Quelle wird bei jeder Anfrage gefragt und nicht einmal beim Start,
 /// weil der Nutzer die Ollama-Adresse umstellen kann, waehrend die API laeuft
-/// (`set_ollama_host`), und die LU Engine nach einem Neustart auf einem
+/// (`set_ollama_host`), und die 2%Ai Engine nach einem Neustart auf einem
 /// anderen Port stehen kann. `None` heisst: der Eintrag aus `cfg.upstreams`.
 pub type LaneQuelle = Arc<dyn Fn(Lane) -> Option<String> + Send + Sync>;
 
@@ -700,7 +700,7 @@ pub struct LocalApiState {
     /// Die laufenden Adressen der App. `None` in Tests und wenn der Aufrufer
     /// eigene `upstreams` uebergeben hat: dann gelten genau die.
     pub live: Option<LaneQuelle>,
-    /// The app's LU Engine: installed models, the loaded one, loading on
+    /// The app's 2%Ai Engine: installed models, the loaded one, loading on
     /// demand (local_api_engine.rs, C57). `None` in tests and with caller
     /// upstreams: then the engine lane is what its `/v1/models` says.
     pub engine: Option<Arc<dyn EngineHost>>,
@@ -732,7 +732,7 @@ pub fn ollama_v1(base: &str) -> String {
 /// Die Adresse einer Lane aus dem, was die App gerade benutzt.
 ///
 /// Ollama: der aufgeloeste Base der App (config.json, dann OLLAMA_HOST, dann
-/// Vorgabe). LU Engine: der Port, auf dem sie gerade wirklich laeuft; laeuft
+/// Vorgabe). 2%Ai Engine: der Port, auf dem sie gerade wirklich laeuft; laeuft
 /// keine, bleibt der Vorgabeport. LM Studio: LU fuehrt dafuer keine eigene
 /// Adresse, es erkennt LM Studio selbst an der Vorgabe :1234
 /// (lib/lmstudio-backend-adopt.ts), also bleibt auch hier die Vorgabe.
@@ -857,7 +857,7 @@ struct ModelZeile {
 /// gleichzeitig), und sie darf die Liste der anderen nicht mitnehmen.
 /// Was eine Lane auf `/models` meldet.
 ///
-/// C57 (3.1.0): die LU Engine bekommt ihren Schluessel auch hier. Seit
+/// C57 (3.1.0): die 2%Ai Engine bekommt ihren Schluessel auch hier. Seit
 /// llama.cpp b11960 (LU 3.0.9) ist `/v1/models` dort nicht mehr offen; ohne
 /// Schluessel kam eine 401, und die Lane galt als leer. Die Engine nennt ihr
 /// Modell beim vollen Pfad; nach aussen heisst es wie auf der Modellseite.
@@ -887,7 +887,7 @@ async fn lane_modelle(http: &reqwest::Client, up: &Upstream) -> Vec<String> {
     ids
 }
 
-/// Die Modelle der LU Engine, wenn die App sie kennt: installiert und geladen.
+/// Die Modelle der 2%Ai Engine, wenn die App sie kennt: installiert und geladen.
 async fn engine_modelle(host: &Arc<dyn EngineHost>) -> Vec<EngineModell> {
     let h = Arc::clone(host);
     let installiert = tokio::task::spawn_blocking(move || h.installiert()).await.unwrap_or_default();
@@ -1042,7 +1042,7 @@ async fn weiterleiten_mit(
             req = req.header(name, val);
         }
     }
-    // Die LU Engine will ihren Schluessel (engine_key.rs). Er geht nur an
+    // Die 2%Ai Engine will ihren Schluessel (engine_key.rs). Er geht nur an
     // eine Loopback-Adresse; das Token des Aufrufers ist oben schon gestrichen.
     if let Some(s) = engine_schluessel(ziel.lane, &ziel_url) {
         req = req.header(header::AUTHORIZATION, s);
@@ -1344,7 +1344,7 @@ fn lu_doku() -> serde_json::Value {
             "round_trip": "Responses echo the qualified id, so what comes back is always findable in GET /v1/models.",
         },
         "routes": [
-            { "method": "GET",  "path": "/v1/models",           "note": "Every model across every running lane. LU Engine models are listed whether loaded or not." },
+            { "method": "GET",  "path": "/v1/models",           "note": "Every model across every running lane. 2%Ai Engine models are listed whether loaded or not." },
             { "method": "POST", "path": "/v1/chat/completions",  "note": "Requires `model` and `messages`. `stream: true` streams." },
             { "method": "POST", "path": "/v1/completions",       "note": "Requires `model` and `prompt`." },
             { "method": "POST", "path": "/v1/embeddings",        "note": "Requires `model` and `input`." },
@@ -1352,7 +1352,7 @@ fn lu_doku() -> serde_json::Value {
             { "method": "GET",  "path": "/lu/v1/tools",          "note": "Catalogue of LU agent tools. Not callable over HTTP yet." },
             { "method": "GET",  "path": "/lu/v1/docs",           "note": "This page." },
         ],
-        "loading": "The LU Engine holds one model at a time. A chat or completion for an LU Engine model that is not loaded loads it first, so that first answer takes as long as the load (like Ollama). A swap waits until the engine has finished the answer it is writing. GET /lu/v1/health names the loaded model.",
+        "loading": "The 2%Ai Engine holds one model at a time. A chat or completion for an 2%Ai Engine model that is not loaded loads it first, so that first answer takes as long as the load (like Ollama). A swap waits until the engine has finished the answer it is writing. GET /lu/v1/health names the loaded model.",
         "passthrough": "Everything other than `model` goes to the backend untouched — temperature, tools, response_format, and whatever else that backend supports. What a lane cannot do, this API cannot add.",
         "errors": {
             "shape": "OpenAI's: { error: { message, type, param, code } }",
@@ -2728,7 +2728,7 @@ mod tests {
         assert_eq!(e, ResolveError::LaneLeer { lane: Lane::Engine, requested: "lu/qwen3-8b".into() });
         assert_eq!(e.code(), "lane_unavailable");
         let m = e.message();
-        assert!(m.contains("LU Engine"), "{}", m);
+        assert!(m.contains("2%Ai Engine"), "{}", m);
         assert!(m.contains("not running"), "{}", m);
         assert!(m.contains("/lu/v1/health"), "{}", m);
     }
@@ -3075,7 +3075,7 @@ mod c57_engine_lane {
         assert!(schluessel_fehlertext("", "").contains("Generate"));
     }
 
-    /// Gegen die echte LU Engine (llama-server aus `bin/`, b11960) mit einem
+    /// Gegen die echte 2%Ai Engine (llama-server aus `bin/`, b11960) mit einem
     /// echten GGUF: `LU_C57_GGUF=/pfad/modell.gguf cargo test c57 -- --nocapture`.
     /// Ohne die Variable uebersprungen.
     #[tokio::test]

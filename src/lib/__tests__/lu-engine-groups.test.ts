@@ -1,9 +1,9 @@
 /**
  * A14 (2.6.8), the owner: "Die Modelle erscheinen unter Installed in einer Gruppe
- * 'LU Engine' (analog zu den Provider-Gruppen)" and the same in the composer's
+ * '2%Ai Engine' (analog zu den Provider-Gruppen)" and the same in the composer's
  * picker.
  *
- * The heading is not decoration. Since the LU Engine's GGUFs are listed even
+ * The heading is not decoration. Since the 2%Ai Engine's GGUFs are listed even
  * while Ollama or LM Studio holds the chat, one of those rows is the only kind
  * of row in the list whose use moves the chat backend, and the user should
  * read that before he clicks rather than after.
@@ -15,7 +15,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { splitBackendSwitchRows, groupInstalledByProvider, dropDuplicateLuEngineRows, needsBackendSwitchHeading, LU_ENGINE_GROUP } from '../lu-engine-rows'
 
-const lu = (n: string) => ({ name: `openai::${n}`, model: n, provider: 'openai', providerName: 'LU Engine' })
+const lu = (n: string) => ({ name: `openai::${n}`, model: n, provider: 'openai', providerName: '2%Ai Engine' })
 const luOld = (n: string) => ({ name: `openai::${n}`, model: n, provider: 'openai', providerName: 'Built-in Engine' })
 const lms = (n: string) => ({ name: `openai::${n}`, model: n, provider: 'openai', providerName: 'LM Studio' })
 const ollama = (n: string) => ({ name: n, model: n, provider: 'ollama', providerName: 'Ollama' })
@@ -37,7 +37,7 @@ describe('splitBackendSwitchRows, ein fremdes Backend bedient den Chat', () => {
 
   // NEGATIVE CONTROL: LM Studio shares provider id 'openai' with the engine.
   // A split that went by provider id would sweep every LM Studio row into the
-  // LU Engine group and offer to switch the backend for models that are
+  // 2%Ai Engine group and offer to switch the backend for models that are
   // already running on the one in front.
   it('never takes an LM Studio row along', () => {
     expect(teilen([lms('c')]).switching).toEqual([])
@@ -47,10 +47,10 @@ describe('splitBackendSwitchRows, ein fremdes Backend bedient den Chat', () => {
 // ── Persona 2, Punkt 9 (03.09.2026): der Weg zurueck hatte keine Ueberschrift ──
 //
 // Versprochen war „a running LM Studio stays in the model picker after the
-// chat has moved to the LU Engine. Its models keep their own heading in the
+// chat has moved to the 2%Ai Engine. Its models keep their own heading in the
 // list". Im Waehler standen sie zwischen Qwen und Hermes, ohne ein Wort
 // darueber, dass ein Klick den Steckplatz zurueckgibt.
-describe('splitBackendSwitchRows, die LU Engine bedient den Chat', () => {
+describe('splitBackendSwitchRows, die 2%Ai Engine bedient den Chat', () => {
   const teilen = <T extends { model: string; provider: string; providerName: string }>(rows: T[]) =>
     splitBackendSwitchRows(rows, true, 'LM Studio')
 
@@ -87,7 +87,7 @@ describe('splitBackendSwitchRows, die LU Engine bedient den Chat', () => {
 
 // ── Persona 5, Punkt E2 (03./04.09.2026): die Sortierung war verkehrtherum ──
 //
-// Gemessen am echten Build: solange die LU Engine bediente, standen die
+// Gemessen am echten Build: solange die 2%Ai Engine bediente, standen die
 // LM-Studio-Modelle unter einer eigenen Ueberschrift LM STUDIO. Richtig.
 // Sobald LM Studio selbst bediente, verteilten sich seine sieben Zeilen auf
 // QWEN und OTHER, unterscheidbar nur noch am kleinen Abzeichen am
@@ -118,7 +118,7 @@ describe('splitBackendSwitchRows, ein fremdes Backend HAELT den Platz', () => {
   // und QWEN neben PHI neben HERMES ist die Ordnung, nach der Menschen
   // waehlen.
   it('unsere eigene Engine bekommt keine Halter-Ueberschrift', () => {
-    const { holderLabel, holding } = splitBackendSwitchRows([lu('b')], true, 'LM Studio', 'LU Engine')
+    const { holderLabel, holding } = splitBackendSwitchRows([lu('b')], true, 'LM Studio', '2%Ai Engine')
     expect(holderLabel).toBeNull()
     expect(holding).toEqual([])
   })
@@ -144,7 +144,7 @@ describe('splitBackendSwitchRows, ein fremdes Backend HAELT den Platz', () => {
 })
 
 describe('groupInstalledByProvider', () => {
-  it('puts the LU Engine group first, whatever order the rows arrived in', () => {
+  it('puts the 2%Ai Engine group first, whatever order the rows arrived in', () => {
     const groups = groupInstalledByProvider([ollama('a'), lms('c'), lu('b')])
     expect(groups.map((g) => g.label)).toEqual([LU_ENGINE_GROUP, 'Ollama', 'LM Studio'])
     expect(groups[0].models.map((m) => m.model)).toEqual(['b'])
@@ -176,7 +176,7 @@ describe('groupInstalledByProvider', () => {
 // ── A14 review, point 1: one file, not one model ─────────────────────────────
 
 describe('de-duplication asks about the FILE, never about the model', () => {
-  const luFile = (stem: string) => ({ name: `openai::${stem}`, model: stem, path: `/u/models/${stem}.gguf`, provider: 'openai', providerName: 'LU Engine' })
+  const luFile = (stem: string) => ({ name: `openai::${stem}`, model: stem, path: `/u/models/${stem}.gguf`, provider: 'openai', providerName: '2%Ai Engine' })
   const lmsHas = (id: string) => [{ name: `openai::${id}`, model: id, provider: 'openai', providerName: 'LM Studio' }]
 
   it('drops the row when LM Studio holds the very same quant', () => {
@@ -191,7 +191,7 @@ describe('de-duplication asks about the FILE, never about the model', () => {
 
   // THE REVIEW FINDING. The Discover badge's matcher answers a catalogue
   // question: a name with no quant means "any quant counts as installed". Used
-  // for de-duplication it made a quant-less GGUF in the LU Engine folder
+  // for de-duplication it made a quant-less GGUF in the 2%Ai Engine folder
   // disappear behind whichever quant LM Studio happened to hold, and those are
   // two different files with two different answer qualities.
   it('keeps a quant-less GGUF beside a NAMED LM Studio quant of the same model', () => {
@@ -229,7 +229,7 @@ describe('de-duplication asks about the FILE, never about the model', () => {
       model: 'Qwen2.5-0.5B-Instruct-Q8_0',
       path: '/Users/d/lu-e2e-models/Qwen2.5-0.5B-Instruct-Q8_0.gguf',
       provider: 'openai',
-      providerName: 'LU Engine',
+      providerName: '2%Ai Engine',
     }
     expect(dropDuplicateLuEngineRows([q8], lmsHas('qwen/qwen2.5-0.5b-instruct'))).toEqual([q8])
   })
@@ -243,7 +243,7 @@ describe('de-duplication asks about the FILE, never about the model', () => {
   })
 
   it('drops the row when the file itself lies in LM Studio own store', () => {
-    // The auto-detect case: the LU Engine folder is ~/.lmstudio/models, so the
+    // The auto-detect case: the 2%Ai Engine folder is ~/.lmstudio/models, so the
     // folder walk finds LM Studio own files. Then the identity settles it and
     // no quant needs to be named anywhere.
     const inStore = {
@@ -251,7 +251,7 @@ describe('de-duplication asks about the FILE, never about the model', () => {
       model: 'Qwen2.5-0.5B-Instruct',
       path: '/Users/d/.lmstudio/models/qwen/Qwen2.5-0.5B-Instruct/Qwen2.5-0.5B-Instruct.gguf',
       provider: 'openai',
-      providerName: 'LU Engine',
+      providerName: '2%Ai Engine',
     }
     expect(dropDuplicateLuEngineRows([inStore], lmsHas('qwen/qwen2.5-0.5b-instruct@q4_k_m'))).toEqual([])
   })
@@ -268,7 +268,7 @@ describe('de-duplication asks about the FILE, never about the model', () => {
 
   it('drops the row when both sides name the same path', () => {
     const shared = '/Users/d/models/Qwen2.5-0.5B-Instruct-Q8_0.gguf'
-    const ours = { name: 'openai::Qwen2.5-0.5B-Instruct-Q8_0', model: 'Qwen2.5-0.5B-Instruct-Q8_0', path: shared, provider: 'openai', providerName: 'LU Engine' }
+    const ours = { name: 'openai::Qwen2.5-0.5B-Instruct-Q8_0', model: 'Qwen2.5-0.5B-Instruct-Q8_0', path: shared, provider: 'openai', providerName: '2%Ai Engine' }
     const theirs = [{ name: 'openai::whatever-lm-studio-calls-it', model: 'whatever-lm-studio-calls-it', path: shared, provider: 'openai', providerName: 'LM Studio' }]
     expect(dropDuplicateLuEngineRows([ours], theirs)).toEqual([])
   })
@@ -308,7 +308,7 @@ describe('when the switch heading has to be drawn', () => {
   // THE REVIEW FINDING. A user whose only local models are GGUFs in the LU
   // Engine folder, with Ollama or LM Studio in front, got one unlabelled list
   // and a click that moved his chat backend without a word of warning.
-  it('one LU Engine group under a foreign backend still gets its heading', () => {
+  it('one 2%Ai Engine group under a foreign backend still gets its heading', () => {
     expect(needsBackendSwitchHeading(luGroup, LU_ENGINE_GROUP)).toBe(true)
   })
 
@@ -331,9 +331,9 @@ describe('when the switch heading has to be drawn', () => {
     expect(needsBackendSwitchHeading(ollamaGroup, null)).toBe(false)
   })
 
-  // NEGATIVE CONTROL: with the LU Engine itself in front there is no switch to
+  // NEGATIVE CONTROL: with the 2%Ai Engine itself in front there is no switch to
   // warn about, so its own single group needs no heading either.
-  it('and neither does the LU Engine when it is already the chat backend', () => {
+  it('and neither does the 2%Ai Engine when it is already the chat backend', () => {
     expect(needsBackendSwitchHeading(luGroup, null)).toBe(false)
   })
 

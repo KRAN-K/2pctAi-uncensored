@@ -1,4 +1,4 @@
-//! CUDA for the LU Engine on NVIDIA cards, as a pack loaded on request
+//! CUDA for the 2%Ai Engine on NVIDIA cards, as a pack loaded on request
 //! (314-CUDA).
 //!
 //! The engine LU ships on Windows and Linux is one llama-server built with
@@ -52,7 +52,7 @@ use super::cuda_pack_pin::{self as pin, ArchiveKind, PackArchive, PackPin};
 
 // ── The setting ─────────────────────────────────────────────────────────
 
-/// Which backend the LU Engine computes on with an NVIDIA card.
+/// Which backend the 2%Ai Engine computes on with an NVIDIA card.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum EngineGpuBackend {
@@ -322,19 +322,19 @@ pub fn decide(input: &DecideInput) -> Choice {
         return Choice::Vulkan { note: None };
     }
     if !input.installed {
-        return vulkan(mode, "CUDA is selected, but the CUDA pack is not installed. The LU Engine runs on Vulkan.");
+        return vulkan(mode, "CUDA is selected, but the CUDA pack is not installed. The 2%Ai Engine runs on Vulkan.");
     }
     if let Some(why) = input.failed {
         // Shown in both modes: the user saw CUDA start and fail.
         return Choice::Vulkan { note: Some(why.to_string()) };
     }
     if input.nvidia.is_empty() {
-        return vulkan(mode, "CUDA is selected, but nvidia-smi finds no NVIDIA card. The LU Engine runs on Vulkan.");
+        return vulkan(mode, "CUDA is selected, but nvidia-smi finds no NVIDIA card. The 2%Ai Engine runs on Vulkan.");
     }
     let cuda: Vec<&super::gpu_roles::LlamaDevice> = input.devices.iter().filter(|d| d.id.starts_with("CUDA")).collect();
     let vk: Vec<&super::gpu_roles::LlamaDevice> = input.devices.iter().filter(|d| d.id.starts_with("Vulkan")).collect();
     if cuda.is_empty() {
-        return vulkan(mode, "The LU Engine lists no CUDA device with the pack loaded. It runs on Vulkan; removing and downloading the pack again may help.");
+        return vulkan(mode, "The 2%Ai Engine lists no CUDA device with the pack loaded. It runs on Vulkan; removing and downloading the pack again may help.");
     }
     let fits = |name: &str| -> Result<(), String> {
         match input.nvidia.iter().find(|c| names_agree(&c.name, name)) {
@@ -345,7 +345,7 @@ pub fn decide(input: &DecideInput) -> Choice {
     match input.chat_card {
         Some(card) => {
             if card.vendor != "nvidia" {
-                return vulkan(mode, "The chat card picked under Card per task is not an NVIDIA card, so the LU Engine runs on Vulkan.");
+                return vulkan(mode, "The chat card picked under Card per task is not an NVIDIA card, so the 2%Ai Engine runs on Vulkan.");
             }
             let owned: Vec<super::gpu_roles::LlamaDevice> = cuda.iter().map(|d| (*d).clone()).collect();
             let detected: Vec<super::gpu::DetectedGpu> = input
@@ -369,7 +369,7 @@ pub fn decide(input: &DecideInput) -> Choice {
                     Ok(()) => Choice::Cuda { devices: vec![dev.id.clone()] },
                     Err(why) => vulkan(mode, why),
                 },
-                Err(why) => vulkan(mode, format!("The chat card has no CUDA device ({why}). The LU Engine runs on Vulkan.")),
+                Err(why) => vulkan(mode, format!("The chat card has no CUDA device ({why}). The 2%Ai Engine runs on Vulkan.")),
             }
         }
         None => {
@@ -447,9 +447,9 @@ pub fn failure_note(stderr: &str) -> String {
     let last = stderr.lines().rev().map(str::trim).find(|l| !l.is_empty()).unwrap_or("");
     let last: String = last.chars().take(200).collect();
     if last.is_empty() {
-        "The LU Engine did not start on CUDA, so it runs on Vulkan for this session.".to_string()
+        "The 2%Ai Engine did not start on CUDA, so it runs on Vulkan for this session.".to_string()
     } else {
-        format!("The LU Engine did not start on CUDA ({last}), so it runs on Vulkan for this session.")
+        format!("The 2%Ai Engine did not start on CUDA ({last}), so it runs on Vulkan for this session.")
     }
 }
 

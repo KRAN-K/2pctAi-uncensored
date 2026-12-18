@@ -9,7 +9,7 @@
  * which works and says nothing about itself, so the counter-check filed the
  * button as missing and was right to.
  *
- * The button is here now, on LU Engine rows that are not already active, and
+ * The button is here now, on 2%Ai Engine rows that are not already active, and
  * it takes exactly the path the tile click takes (`activateModel` in
  * useModels, behind the shared bolt in api/lu-engine-swap-lock).
  *
@@ -88,8 +88,8 @@ const OLLAMA = 'llama3.2:3b'
 
 function installedList() {
   return [
-    { name: ACTIVE, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
-    { name: OTHER, model: 'mlabonne_gemma-3-4b-it-abliterated-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+    { name: ACTIVE, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
+    { name: OTHER, model: 'mlabonne_gemma-3-4b-it-abliterated-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
     { name: OLLAMA, model: OLLAMA, size: 1, type: 'text', provider: 'ollama', providerName: 'Ollama' },
   ] as never
 }
@@ -150,7 +150,7 @@ beforeEach(() => {
   __resetLuEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1',
   })
   useModelStore.setState({ models: installedList(), activeModel: ACTIVE, categoryFilter: 'text' })
 })
@@ -160,7 +160,7 @@ describe.each(['classic', 'mac'] as const)('Fassung %s', (fassung) => {
   beforeEach(() => { face.name = fassung })
 
   describe('the Use button the 2.6.8 notes promise on the Installed tile', () => {
-    it('is on every LU Engine row that is not the active one', async () => {
+    it('is on every 2%Ai Engine row that is not the active one', async () => {
       await openInstalled()
       expect(useButtonFor(OTHER), 'the notes promise this button twice').not.toBeNull()
       expect(useButtonFor(OTHER)!.textContent).toContain('Use')
@@ -195,14 +195,14 @@ describe.each(['classic', 'mac'] as const)('Fassung %s', (fassung) => {
     })
 
     // NEGATIVE CONTROL: an Ollama row is served by another backend. A Use button
-    // there would promise something the LU Engine cannot do for that row.
+    // there would promise something the 2%Ai Engine cannot do for that row.
     it('is absent on a row that is not ours', async () => {
       await openInstalled()
       expect(useButtonFor(OLLAMA)).toBeNull()
     })
 
     // Persona P5, 03./04.09.2026: "openai:: steht vor jedem lokalen
-    // Modellnamen. Fuer einen Kunden, der LU Engine benutzt und mit OpenAI
+    // Modellnamen. Fuer einen Kunden, der 2%Ai Engine benutzt und mit OpenAI
     // nichts zu tun hat, ist das verwirrend." Es ist unser Steckplatzname,
     // nicht seiner.
     // Persona P2, 04.09.2026: nach `Stop-Process` auf den Engine-Prozess behielt

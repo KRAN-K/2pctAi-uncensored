@@ -1,7 +1,7 @@
 // The tray menu (T2, 3.0.9): a short Claude-Desktop-style menu instead of
 // "Show" / "Quit".
 //
-//   LU Cloud · Signed in              Local · LU Engine
+//   LU Cloud · Signed in              Local · 2%Ai Engine
 //   ● Pro plan · active               ● Qwen3 8B · ready
 //   1,240 credits left · …            GPU memory 9.2 of 24 GB
 //   ─────────                         ─────────

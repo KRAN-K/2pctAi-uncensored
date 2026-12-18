@@ -2,7 +2,7 @@
  * 3.1.4: the voice of Voice (Pocket TTS) is the default of read-aloud. A
  * saved "piper" from before was the old default, saved because the whole
  * engine choice is saved (#58), and becomes "pocket". External HTTP and the
- * LU Engine were chosen, and stay.
+ * 2%Ai Engine were chosen, and stay.
  *
  * Run: npx vitest run src/stores/__tests__/voice-default-pocket.test.ts
  */
@@ -22,7 +22,7 @@ describe('read-aloud defaults to the voice of Voice', () => {
     expect(migrateVoiceSettings(before, 0)).toEqual({ ...before, ttsMode: 'pocket' })
   })
 
-  it('a chosen External HTTP or LU Engine stays', () => {
+  it('a chosen External HTTP or 2%Ai Engine stays', () => {
     const external = { ttsMode: 'external', externalTtsUrl: 'http://localhost:8880/v1/audio/speech' }
     expect(migrateVoiceSettings(external, 0)).toEqual(external)
     expect(migrateVoiceSettings({ ttsMode: 'engine' }, 0)).toEqual({ ttsMode: 'engine' })

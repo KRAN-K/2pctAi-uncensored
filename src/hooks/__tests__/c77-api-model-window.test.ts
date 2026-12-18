@@ -56,7 +56,7 @@ vi.mock('../../api/lmstudio', async () => {
   const actual = await vi.importActual<typeof import('../../api/lmstudio')>('../../api/lmstudio')
   return { ...actual, getLmStudioModelContext: vi.fn(async () => ({ loaded: 4096, max: 4096, state: 'loaded' })) }
 })
-// The LU Engine runs with -c 8192.
+// The 2%Ai Engine runs with -c 8192.
 vi.mock('../../api/engine', async () => {
   const actual = await vi.importActual<typeof import('../../api/engine')>('../../api/engine')
   return { ...actual, bundledEngineStatus: vi.fn(async () => ({ running: true, healthy: true, ctx: 8192 })), bundledCtxTrain: () => 0 }

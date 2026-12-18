@@ -91,8 +91,8 @@ export function providerSlotView(id: ProviderId, config: ProviderConfig): SlotVi
       endpointEditable: false,
       needsKey: false,
       note: config.baseUrl
-        ? `LU Engine, runs locally on ${config.baseUrl}, nothing to configure.`
-        : 'LU Engine, runs locally, nothing to configure.',
+        ? `2%Ai Engine, runs locally on ${config.baseUrl}, nothing to configure.`
+        : '2%Ai Engine, runs locally, nothing to configure.',
     }
   }
   return {
@@ -125,7 +125,7 @@ export function ProviderSettings() {
   const [testing, setTesting] = useState<ProviderId | null>(null)
   const [statuses, setStatuses] = useState<Record<string, SlotStatus>>({})
   // Der laufende Zustand unserer eigenen Engine, dieselbe Schleife, die der
-  // Abschnitt LU Engine (expert) weiter unten liest. Gegenprobe G2: ohne sie
+  // Abschnitt 2%Ai Engine (expert) weiter unten liest. Gegenprobe G2: ohne sie
   // blieb der Punkt in dieser Liste 150 Sekunden gruen, waehrend derselbe
   // Bildschirm "Engine not running" meldete.
   const engineAnswer = useBuiltinEngineStatus()
@@ -140,7 +140,7 @@ export function ProviderSettings() {
   // A slot id, or `entry:<id>` for an additional OpenAI-compatible entry
   // (GitHub #173), so one row at a time is open across both lists.
   const [expandedProvider, setExpandedProvider] = useState<string | null>(null)
-  // R13D Nebenfund 1: LU Engine can fall out of the `openai` slot entirely
+  // R13D Nebenfund 1: 2%Ai Engine can fall out of the `openai` slot entirely
   // (see lib/builtin-engine-presence.ts for the read and the root cause).
   // Dismissal is session-only, not persisted: a restart re-checks the slot
   // and shows the notice again while the engine is still missing, so a
@@ -347,7 +347,7 @@ export function ProviderSettings() {
 
   // GitHub #173: "Run side by side" on the standby card. Instead of choosing
   // which of the two backends holds the slot, both run: the one that is not
-  // the LU Engine gets its own entry, with its own key, and the LU Engine (or
+  // the 2%Ai Engine gets its own entry, with its own key, and the 2%Ai Engine (or
   // whoever held the slot) keeps or gets the slot. Nothing is forgotten.
   async function runSideBySide() {
     const slot = providers.openai
@@ -355,7 +355,7 @@ export function ProviderSettings() {
     if (!waiting) return
     const already = (url: string) => openaiEntries.find((e) => sameEndpoint(e.baseUrl, url))
     if (waiting.managed) {
-      // The LU Engine waits: the backend in the slot moves to an entry and
+      // The 2%Ai Engine waits: the backend in the slot moves to an entry and
       // the engine gets its slot back.
       const update = slotRemoveOccupantUpdate(slot)
       if (!update) return
@@ -612,13 +612,13 @@ export function ProviderSettings() {
         >
           <AlertTriangle size={11} className="shrink-0 mt-0.5" />
           <span className="flex-1 min-w-0">
-            LU Engine is missing from your providers. Restore it below.
+            2%Ai Engine is missing from your providers. Restore it below.
           </span>
           <button
             onClick={() => selectPreset(PROVIDER_PRESETS.find(p => p.id === 'builtin')!)}
             className="self-center shrink-0 text-lu-accent underline underline-offset-2"
           >
-            Restore LU Engine
+            Restore 2%Ai Engine
           </button>
           <button
             onClick={() => { dismissEngineNoticeForSession(); setEngineNoticeDismissed(true) }}

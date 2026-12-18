@@ -80,31 +80,31 @@ const TEXTS = {
 
   // ── The engine on this device (api/builtin-ensure.ts and friends) ──────
   repeatedQuestionMarks: {
-    desktop: 'Generation stopped because the local model repeated question marks continuously. Try setting GPU Layers to 0 in LU Engine settings, or verify and download the model again.',
+    desktop: 'Generation stopped because the local model repeated question marks continuously. Try setting GPU Layers to 0 in 2%Ai Engine settings, or verify and download the model again.',
     mobile: 'Generation stopped because the model on this device repeated question marks continuously. Open Models and download the model again, or pick a smaller one.',
   },
   engineNotAnswering: {
-    desktop: 'The LU Engine is not answering on {host}. It is either still loading a model, failed to start, or was shut down. Wait for the model to finish loading and send again, or open Settings, AI Backends, LU Engine and start it there.',
+    desktop: 'The 2%Ai Engine is not answering on {host}. It is either still loading a model, failed to start, or was shut down. Wait for the model to finish loading and send again, or open Settings, AI Backends, 2%Ai Engine and start it there.',
     mobile: 'The model on this device is not answering. It is either still loading or the system stopped it to free memory. Wait a moment and send again, or open Models and load it again.',
   },
   engineSwitchedOff: {
-    desktop: 'The LU Engine is switched off in Settings, AI Backends. Turn it back on there, or pick a model from another provider.',
+    desktop: 'The 2%Ai Engine is switched off in Settings, AI Backends. Turn it back on there, or pick a model from another provider.',
     mobile: 'The engine on this device is switched off. Turn it back on in Settings, or pick an LU Cloud model.',
   },
   engineModelFileMissing: {
-    desktop: 'The LU Engine has no model file named "{name}". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again, then pick it in the chat.',
+    desktop: 'The 2%Ai Engine has no model file named "{name}". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again, then pick it in the chat.',
     mobile: 'The model file "{name}" is not on this device. It may have been deleted, or the download did not finish. Open Models and download it again, then pick it in the chat.',
   },
   engineModelFileMissingShort: {
-    desktop: 'The LU Engine has no model file named "{name}". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again.',
+    desktop: 'The 2%Ai Engine has no model file named "{name}". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again.',
     mobile: 'The model file "{name}" is not on this device. It may have been deleted, or the download did not finish. Open Models and download it again.',
   },
   engineNoChatModel: {
-    desktop: 'The LU Engine is installed but has no chat model to load yet. Open Models, Get new and install one, then test again.',
+    desktop: 'The 2%Ai Engine is installed but has no chat model to load yet. Open Models, Get new and install one, then test again.',
     mobile: 'No chat model is on this device yet. Open Models and download one, then test again.',
   },
   engineFileGone: {
-    desktop: 'the file behind that row is not in the LU Engine folder any more. Check Settings, AI Backends, Storage.',
+    desktop: 'the file behind that row is not in the 2%Ai Engine folder any more. Check Settings, AI Backends, Storage.',
     mobile: 'the file behind that row is not on this device any more. Open Models and download it again.',
   },
   engineCpuOnly: {
@@ -138,7 +138,7 @@ const TEXTS = {
     mobile: "Your model's context window is only {ctx} tokens. Document Chat works best with 4096 or more. Pick a model with a larger context window.",
   },
   ragNoEmbedBackend: {
-    desktop: 'No embedding backend is running. Start the LU Engine (or Ollama) and try again.',
+    desktop: 'No embedding backend is running. Start the 2%Ai Engine (or Ollama) and try again.',
     mobile: 'The embedding model on this device is not running. Open Document Chat, install or load it, then try again.',
   },
 

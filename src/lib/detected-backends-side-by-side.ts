@@ -35,7 +35,7 @@ export function addDetectedSideBySide(backends: readonly DetectedBackend[]): num
     if (preset.providerId !== 'openai') continue
     if (endpointConfigured(st.providers.openai, st.openaiEntries, b.baseUrl)) continue
     const place = placeBackend(st.providers.openai, st.openaiEntries, { providerId: 'openai', baseUrl: b.baseUrl })
-    // The LU Engine's slot is never overwritten from here, not even while it
+    // The 2%Ai Engine's slot is never overwritten from here, not even while it
     // is switched off: the engine has no other place to live.
     if (place.kind === 'entry-new' || (place.kind === 'slot' && st.providers.openai.managed === true)) {
       st.addOpenAIEntry({ name: b.name, baseUrl: b.baseUrl, isLocal: true })

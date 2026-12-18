@@ -48,7 +48,7 @@ describe('resolveVoiceBrain', () => {
     await expect(resolveVoiceBrain('')).rejects.toBeInstanceOf(VoiceBrainError)
   })
 
-  it('wakes the LU Engine on the model and reads its address afterwards', async () => {
+  it('wakes the 2%Ai Engine on the model and reads its address afterwards', async () => {
     provider('openai', { baseUrl: 'http://127.0.0.1:8127/v1', managed: true, isLocal: true, apiKey: '' })
     resolves('openai', 'qwen-9b')
     // The engine may come back on another port. The brain must carry that one.
@@ -61,7 +61,7 @@ describe('resolveVoiceBrain', () => {
     expect(brain).toMatchObject({ providerId: 'openai', toolsSupported: true, modelLabel: 'qwen-9b' })
   })
 
-  it('can put the model back on the LU Engine after a screen model used it, and knows when that is needed', async () => {
+  it('can put the model back on the 2%Ai Engine after a screen model used it, and knows when that is needed', async () => {
     provider('openai', { baseUrl: 'http://127.0.0.1:8127/v1', managed: true, isLocal: true, apiKey: '' })
     resolves('openai', 'qwen-9b')
     const brain = await resolveVoiceBrain('openai::qwen-9b')
@@ -88,8 +88,8 @@ describe('resolveVoiceBrain', () => {
   it('reports an engine that does not start as a model error with its own sentence', async () => {
     provider('openai', { managed: true })
     resolves('openai', 'qwen-9b')
-    engine.alive.mockRejectedValueOnce(new Error('The LU Engine could not load this model.'))
-    await expect(resolveVoiceBrain('openai::qwen-9b')).rejects.toMatchObject({ kind: 'model-error', message: 'The LU Engine could not load this model.' })
+    engine.alive.mockRejectedValueOnce(new Error('The 2%Ai Engine could not load this model.'))
+    await expect(resolveVoiceBrain('openai::qwen-9b')).rejects.toMatchObject({ kind: 'model-error', message: 'The 2%Ai Engine could not load this model.' })
   })
 
   it('does not wake anything for LM Studio or another server in the same slot', async () => {

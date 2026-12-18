@@ -91,7 +91,7 @@ describe('the two local chat providers ask for room before a load', () => {
     }
   })
 
-  it('LM Studio: only a server on this machine that is LM Studio, never the LU Engine', () => {
+  it('LM Studio: only a server on this machine that is LM Studio, never the 2%Ai Engine', () => {
     const src = read('../providers/openai-provider.ts')
     expect(src.split('else await this.makeRoomForLocalModel(model)').length - 1).toBe(2)
     const body = src.slice(src.indexOf('private async makeRoomForLocalModel('), src.indexOf('private get isLanBackend()'))

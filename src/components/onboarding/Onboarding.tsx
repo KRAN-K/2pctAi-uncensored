@@ -189,7 +189,7 @@ function OnboardingWizard() {
       if (detectedOllama) setProviderConfig('ollama', { baseUrl: detectedOllama.baseUrl })
       setProviderConfig('openai', { enabled: false, managed: false })
       // Opus review, R13D follow-up: a deliberate pick here, not an eviction
-      // bug, so the missing-engine notice must not read this as LU Engine
+      // bug, so the missing-engine notice must not read this as 2%Ai Engine
       // having fallen out from under the customer. See
       // lib/builtin-engine-presence.ts.
       setEngineOptedOut(true)

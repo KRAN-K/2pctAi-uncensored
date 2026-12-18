@@ -87,7 +87,7 @@ export function BackendSelector({ open, backends, onClose }: Props) {
       })
       // Opus review, R13D follow-up: a deliberate pick in this dialog, not
       // an eviction bug, so the missing-engine notice must not read this as
-      // LU Engine having fallen out from under the customer. See
+      // 2%Ai Engine having fallen out from under the customer. See
       // lib/builtin-engine-presence.ts.
       setEngineOptedOut(true)
     }

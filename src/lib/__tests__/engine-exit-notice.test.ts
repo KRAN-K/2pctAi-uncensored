@@ -1,13 +1,13 @@
 /**
  * C81 (3.1.0): an engine that dies on its own is named, with its cause, on the
- * LU Engine line. Negative control: return null from engineStoppedMessage and
+ * 2%Ai Engine line. Negative control: return null from engineStoppedMessage and
  * the first case turns red.
  */
 import { describe, it, expect, beforeEach } from 'vitest'
 import { engineStoppedMessage, noteSidecarGone } from '../engine-exit-notice'
 import { useLuEngineSwitchStore } from '../../stores/luEngineSwitchStore'
 
-const SENTENCE = 'The LU Engine stopped unexpectedly (signal 6, SIGABRT). The graphics card ran out of memory.'
+const SENTENCE = 'The 2%Ai Engine stopped unexpectedly (signal 6, SIGABRT). The graphics card ran out of memory.'
 
 beforeEach(() => useLuEngineSwitchStore.getState().dismiss())
 

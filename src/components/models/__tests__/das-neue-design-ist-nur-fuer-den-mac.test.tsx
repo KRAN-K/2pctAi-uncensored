@@ -107,7 +107,7 @@ const MODEL: DiscoverModel = {
 }
 const ROW = {
   name: 'openai::Phi-4-mini-instruct-Q4_K_M', model: 'Phi-4-mini-instruct-Q4_K_M', size: 2_500_000_000,
-  type: 'text', provider: 'openai', providerName: 'LU Engine',
+  type: 'text', provider: 'openai', providerName: '2%Ai Engine',
 } as unknown as AIModel
 
 function frame() {

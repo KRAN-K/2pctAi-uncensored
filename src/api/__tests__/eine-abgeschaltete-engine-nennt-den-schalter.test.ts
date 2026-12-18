@@ -1,7 +1,7 @@
 /**
  * Der Fehlfund aus dem Persona-Lauf P1 am 04.09.2026, Build 4.
  *
- * Der Tester hat die LU Engine in Settings, AI Backends ueber Disable
+ * Der Tester hat die 2%Ai Engine in Settings, AI Backends ueber Disable
  * abgeschaltet und danach im Chat etwas abgeschickt. Was er las:
  *
  *   The connection dropped before the model finished its answer.

@@ -24,7 +24,7 @@ describe('viewAnswer', () => {
     expect(viewAnswer({ content: 'Error: connection refused' }, { cloud: true }).error?.kind).toBe('network')
     expect(viewAnswer({ content: 'Error: connection refused' }).error?.kind).toBe('engine')
     expect(viewAnswer({ content: 'Error: The model is still loading' }).error?.kind).toBe('engine')
-    expect(viewAnswer({ content: 'Error from LU Engine: out of memory' }).error).toEqual({ kind: 'engine', detail: 'out of memory' })
+    expect(viewAnswer({ content: 'Error from 2%Ai Engine: out of memory' }).error).toEqual({ kind: 'engine', detail: 'out of memory' })
   })
   it('keeps the reason of anything else', () => {
     expect(viewAnswer({ content: 'Error: Something odd' }, { cloud: true }).error).toEqual({ kind: 'generic', detail: 'Something odd' })

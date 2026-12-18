@@ -72,7 +72,7 @@ describe('zwei Aufrufer, eine Engine', () => {
   it('bestellt auch dann einen Start, wenn die Engine gar nicht hochkommt', async () => {
     // Der teure Fall: ohne laufende Engine greift Rusts argv-Idempotenz nicht,
     // und der zweite Aufruf haette die ganze Routine ein zweites Mal gefahren.
-    const tot = new Error('The LU Engine started and exited again before it could serve on port 8127.')
+    const tot = new Error('The 2%Ai Engine started and exited again before it could serve on port 8127.')
     aufruf.mockRejectedValue(tot)
     const ergebnisse = await Promise.allSettled([
       activateBuiltinModel('openai::diag-kaputt'),

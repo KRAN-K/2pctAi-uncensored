@@ -1,6 +1,6 @@
 /**
  * "Start here" recommends what this machine can fetch (persona walk,
- * 09.10.2026, Fund 18): with the LU Engine alone the first row recommended an
+ * 09.10.2026, Fund 18): with the 2%Ai Engine alone the first row recommended an
  * entry "(Ollama)". The rule holds on every platform.
  *
  * Run: npx vitest run src/lib/__tests__/start-here-picks.test.ts

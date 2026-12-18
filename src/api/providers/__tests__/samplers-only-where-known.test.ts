@@ -72,7 +72,7 @@ const SAMPLERS: ChatOptions = {
 }
 
 const ENGINE: ProviderConfig = {
-  id: 'openai', name: 'LU Engine', apiKey: '', enabled: true,
+  id: 'openai', name: '2%Ai Engine', apiKey: '', enabled: true,
   baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true,
 }
 const LM_STUDIO: ProviderConfig = {

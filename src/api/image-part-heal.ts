@@ -3,14 +3,14 @@
  * can't read images".
  *
  * Gemma 4 12B Abliterated can read images, and its image part (the mmproj
- * GGUF llama.cpp needs for that) was on disk. The LU Engine was running the
+ * GGUF llama.cpp needs for that) was on disk. The 2%Ai Engine was running the
  * model WITHOUT it: either the start found no room for the part on the
  * graphics card (engine.rs IMAGE_PART_NO_ROOM_NOTE), the part could not be
  * loaded, or the engine was started before the part was downloaded. The
  * server then refused the picture, and the chat blamed the model. A restart
  * of the engine fixed it, which nobody could guess from that sentence.
  *
- * So, for the managed LU Engine only:
+ * So, for the managed 2%Ai Engine only:
  *   1. Before a send that carries a picture, the loaded model is asked
  *      whether it runs with its image part. When the part is on disk but not
  *      loaded, the engine is restarted with it first (a fresh start plans
@@ -45,7 +45,7 @@ import { useProviderStore } from '../stores/providerStore'
 import { log } from '../lib/logger'
 
 export type ImagePartState =
-  /** Not the managed LU Engine, not loaded, or a backend too old to say. */
+  /** Not the managed 2%Ai Engine, not loaded, or a backend too old to say. */
   | { kind: 'unknown' }
   | { kind: 'sees'; model: string }
   /** The model has no image part installed next to it. */

@@ -40,7 +40,7 @@ export const CLOUD_PICKER_MAX_HEIGHT = 520
 /** What the list is not showing in Cloud mode, and how to get it back (G20:
  *  the silence used to read as "my local models are gone"). */
 export const CLOUD_MODE_LIST_NOTE =
-  'Cloud mode shows hosted models only. Switch the app to Local mode to use Ollama, LM Studio or the LU Engine.'
+  'Cloud mode shows hosted models only. Switch the app to Local mode to use Ollama, LM Studio or the 2%Ai Engine.'
 
 // A full agent tool set is about 5k tokens of definitions before the
 // conversation starts, so a 4k model calls tools in Chat but cannot carry

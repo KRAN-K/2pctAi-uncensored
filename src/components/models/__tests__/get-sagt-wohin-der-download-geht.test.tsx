@@ -8,7 +8,7 @@
  * nie.
  *
  * Am gerenderten Discover: das Ziel steht ueber der Liste und am Get-Knopf,
- * "Send to LU Engine instead" schickt den naechsten Download in die LU Engine,
+ * "Send to 2%Ai Engine instead" schickt den naechsten Download in die 2%Ai Engine,
  * ohne das Chatmodell zu wechseln, und der Knopf des Neuron tweakers kommt
  * mit diesem Ziel schon gesetzt an.
  *
@@ -72,7 +72,7 @@ function ollamaInChat() {
     providers: {
       ...p,
       ollama: { ...p.ollama, enabled: true },
-      openai: { ...p.openai, enabled: true, managed: true, name: 'LU Engine' },
+      openai: { ...p.openai, enabled: true, managed: true, name: '2%Ai Engine' },
     },
   })
   useModelStore.setState({ activeModel: 'llama3:8b' })
@@ -96,12 +96,12 @@ describe('Get says where a chat model goes', () => {
     for (const b of gets()) expect(b.textContent).toMatch(/→ Ollama$/)
   })
 
-  it('LU Engine for this download: the file lands in the LU Engine folder and the chat model stays', async () => {
+  it('2%Ai Engine for this download: the file lands in the 2%Ai Engine folder and the chat model stays', async () => {
     ollamaInChat()
     render(<DiscoverModels category="text" />)
     fireEvent.click(await screen.findByTestId('discover-target-builtin'))
-    expect(targetName()).toBe('LU Engine')
-    const get = gets().find((b) => /→ LU Engine$/.test(b.textContent ?? ''))!
+    expect(targetName()).toBe('2%Ai Engine')
+    const get = gets().find((b) => /→ 2%Ai Engine$/.test(b.textContent ?? ''))!
     expect(get).toBeTruthy()
     fireEvent.click(get)
     await waitFor(() => expect(started).toEqual([{ dir: '/lu/models' }]))
@@ -113,19 +113,19 @@ describe('Get says where a chat model goes', () => {
     expect(targetName()).toBe('Ollama')
   })
 
-  it('arrives with the LU Engine set when the Neuron tweaker sent the user here', async () => {
+  it('arrives with the 2%Ai Engine set when the Neuron tweaker sent the user here', async () => {
     ollamaInChat()
     useUIStore.getState().openDiscoverFor('builtin')
     render(<DiscoverModels category="text" />)
-    await waitFor(() => expect(targetName()).toBe('LU Engine'))
+    await waitFor(() => expect(targetName()).toBe('2%Ai Engine'))
     expect(useUIStore.getState().discoverTarget).toBeNull()
   })
 
-  it('offers no choice when the chat model already runs on the LU Engine', async () => {
+  it('offers no choice when the chat model already runs on the 2%Ai Engine', async () => {
     ollamaInChat()
     useModelStore.setState({ activeModel: 'openai::qwen' })
     render(<DiscoverModels category="text" />)
-    await waitFor(() => expect(targetName()).toBe('LU Engine'))
+    await waitFor(() => expect(targetName()).toBe('2%Ai Engine'))
     expect(screen.queryByTestId('discover-target-builtin')).toBeNull()
   })
 })

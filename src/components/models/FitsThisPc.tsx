@@ -12,7 +12,7 @@ interface Props {
   ramGb: number | null
   isInstalled: (m: DiscoverModel) => boolean
   onGet: (m: DiscoverModel) => void
-  /** Where Get puts it (LU Engine, Ollama ...): same words as the tiles. */
+  /** Where Get puts it (2%Ai Engine, Ollama ...): same words as the tiles. */
   targetOf: (m: DiscoverModel) => string
 }
 

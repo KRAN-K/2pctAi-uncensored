@@ -3,7 +3,7 @@
  * after an update. A pick made in the context menu is the user's word about
  * their hardware and must ride every update untouched: the Ollama num_ctx
  * (contextWindowOverride), the per model picks of LM Studio and of a custom
- * server (contextWindowByModel), the LU Engine's ctx and the cloud send
+ * server (contextWindowByModel), the 2%Ai Engine's ctx and the cloud send
  * windows.
  *
  * (The loss reported for 3.0.6 to 3.0.7 was the move of LM Studio's pick out

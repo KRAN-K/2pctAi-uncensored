@@ -1,5 +1,5 @@
 /**
- * W72 (GH #270): a phone wakes the LU Engine.
+ * W72 (GH #270): a phone wakes the 2%Ai Engine.
  *
  * LU unloads the chat model for a render (vram-handoff) or on the way into
  * Cloud, and loads it again with the next message on the desktop. A paired

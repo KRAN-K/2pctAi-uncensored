@@ -25,7 +25,7 @@ export const BELEGTE_PORTS: Record<number, string> = {
   1234: 'LM Studio',
   5173: 'a Vite dev server',
   5273: 'the Vite dev server LU runs in development',
-  8127: 'the LU Engine (llama-server)',
+  8127: 'the 2%Ai Engine (llama-server)',
   8188: 'ComfyUI',
   11434: 'Ollama',
   11435: 'the Remote Access server for your phone',
@@ -118,7 +118,7 @@ export function clientAnleitung(base: string): AnleitungsAbschnitt[] {
         'API Connections: API "Chat Completion", source "Custom (OpenAI-compatible)".',
         `Custom Endpoint (Base URL): ${base}`,
         'Custom API Key: the API Key above (copy button).',
-        'Press Connect, then pick a model. lu/… are LU Engine models, ollama/… and lmstudio/… the other apps.',
+        'Press Connect, then pick a model. lu/… are 2%Ai Engine models, ollama/… and lmstudio/… the other apps.',
       ],
     },
     {
@@ -126,7 +126,7 @@ export function clientAnleitung(base: string): AnleitungsAbschnitt[] {
       schritte: [
         'Set the Base URL and the API Key from above. The key is required, also on this machine.',
         'Model: an id from GET /v1/models, for example lu/<model name>.',
-        'An LU Engine model that is not loaded is loaded by the first request, so the first answer takes longer.',
+        'An 2%Ai Engine model that is not loaded is loaded by the first request, so the first answer takes longer.',
       ],
     },
   ]

@@ -89,6 +89,7 @@ describe('which keys are kept', () => {
       // Already in IndexedDB, which has no delay.
       ...Object.fromEntries([...IDB_STORE_KEYS].map((key) => [key, 'lives in IndexedDB'])),
       'chat-models': 'the list of models, read from the device again at every start',
+      'side-panels': 'which side bars are open: a screen layout the website and the desktop app use, not the phone',
       'create-store': 'large (the gallery), rewritten while a job runs; a running paid job is kept through lu-pending-cloud-jobs',
       'locally-uncensored-downloads': 'downloads of the desktop; the phone keeps its own list on the native side',
       'locally-uncensored-model-sources': 'source pages of the desktop model files (D1); the phone has no Models page',
@@ -110,7 +111,7 @@ describe('which keys are kept', () => {
       'workflow-store': 'desktop only',
       'lu-local-api': 'desktop only',
       'locally-uncensored-computer': 'desktop only: the settings of computer use, which the phone does not have',
-      'lu-neuron-tweaker': 'desktop only (3.0.9, P11): the Neuron tweaker steers LU Engine, which the phone does not have',
+      'lu-neuron-tweaker': 'desktop only (3.0.9, P11): the Neuron tweaker steers 2%Ai Engine, which the phone does not have',
       'lu-neuron-window': 'desktop only (3.1.0): where the Neurons window stood, a window the phone does not have',
       'lu-watcher-settings': 'desktop only: the notification switches of the watchers, which the phone does not run',
       'lu-settings-audit': 'desktop only (3.1.0, C60): what the agent changed in the desktop app; the phone has no self-control tools',

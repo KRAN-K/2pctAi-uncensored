@@ -3,8 +3,8 @@
  * loop's own Whisper and Pocket TTS (N1, Liquid LFM3 Audio).
  *
  * The same choice as dictation and read-aloud in Settings, Voice: External
- * HTTP (Ollama with lfm3-audio or lfm3-omni) or the LU Engine with one of
- * them loaded. The voice loop talks to the service itself, so the LU Engine's
+ * HTTP (Ollama with lfm3-audio or lfm3-omni) or the 2%Ai Engine with one of
+ * them loaded. The voice loop talks to the service itself, so the 2%Ai Engine's
  * key travels along, handed out by the Rust side for an engine address only
  * (engine_key.rs), as for the model that answers (voice-brain.ts).
  */

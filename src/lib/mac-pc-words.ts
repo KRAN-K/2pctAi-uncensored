@@ -19,7 +19,7 @@ export function computerOffLimitsLine(mac: boolean): string {
     : 'Always off limits, and not a setting: LU itself, terminals and shells, password managers, sign-in and permission dialogs, the Run dialog and system launchers, security settings and windows with administrator rights.'
 }
 
-/** The row label of the layer offload in the expert settings of the LU Engine. */
+/** The row label of the layer offload in the expert settings of the 2%Ai Engine. */
 export function gpuLayersLabel(mac: boolean): string {
   return mac ? 'Graphics layers' : 'GPU layers'
 }

@@ -31,7 +31,7 @@
 //!
 //! ── Where it works ─────────────────────────────────────────────────────────
 //!
-//! LU Engine only. Ollama, LM Studio and cloud models are answered by
+//! 2%Ai Engine only. Ollama, LM Studio and cloud models are answered by
 //! programs that take no control vector; the panel says so.
 
 pub mod calib;

@@ -91,8 +91,8 @@ describe('the bin of an Installed row', () => {
   })
 })
 
-describe('LU Engine and Ollama', () => {
-  it('an LU Engine model lists every part and the image part', () => {
+describe('2%Ai Engine and Ollama', () => {
+  it('an 2%Ai Engine model lists every part and the image part', () => {
     const plan = engineUninstallPlan('Qwen', [{ path: '/m/q-00001-of-00002.gguf', bytes: 10 }, { path: '/m/q-00002-of-00002.gguf', bytes: 10 }, { path: '/m/q.mmproj.gguf', bytes: 3 }])
     expect(plan.files.map((f) => f.label)).toEqual(['q-00001-of-00002.gguf', 'q-00002-of-00002.gguf', 'q.mmproj.gguf'])
     expect(plan.freeBytes).toBe(23)

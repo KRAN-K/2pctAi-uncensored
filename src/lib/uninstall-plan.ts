@@ -132,7 +132,7 @@ export function installedFileUninstallPlan(
   }
 }
 
-/** The plan for an LU Engine row, from the files the backend says go. */
+/** The plan for an 2%Ai Engine row, from the files the backend says go. */
 export function engineUninstallPlan(title: string, files: readonly { path: string; bytes: number }[]): UninstallPlan {
   const rows: UninstallFile[] = files.map((f) => ({
     label: leaf(f.path),

@@ -1,5 +1,5 @@
 /**
- * A81 (Discord, 25.11.2026): "The LU Engine is not answering on
+ * A81 (Discord, 25.11.2026): "The 2%Ai Engine is not answering on
  * 127.0.0.1:8127" and nothing more. The engine is checked right before a
  * send; when it goes away after that check, LU now starts it again once and
  * sends the same request. A second failure, or someone else's server, keeps
@@ -64,7 +64,7 @@ describe('A81: the engine went away between the check and the send', () => {
 
   it('a second failure keeps the plain message, no loop', async () => {
     transport.fetch.mockRejectedValue(new Error(DEAD))
-    await expect(read(provider(true))).rejects.toThrow('The LU Engine is not answering on 127.0.0.1:8127')
+    await expect(read(provider(true))).rejects.toThrow('The 2%Ai Engine is not answering on 127.0.0.1:8127')
     expect(transport.fetch).toHaveBeenCalledTimes(2)
   })
 

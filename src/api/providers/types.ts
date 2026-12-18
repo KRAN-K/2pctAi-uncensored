@@ -45,7 +45,7 @@ export interface ProviderConfig {
   // backend, unchanged behavior.
   managed?: boolean
   // GitHub #173: set on an ADDITIONAL OpenAI-compatible entry (LM Studio next
-  // to KoboldCpp next to the LU Engine), never on the four fixed slots. Its
+  // to KoboldCpp next to the 2%Ai Engine), never on the four fixed slots. Its
   // models are named `openai:<entryId>::<model>` (api/providers/model-name.ts)
   // and route to this entry's own address and key. Undefined = the slot itself.
   entryId?: string

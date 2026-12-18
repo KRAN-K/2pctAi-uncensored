@@ -24,7 +24,7 @@ const toasts = vi.hoisted(() => [] as string[])
 vi.mock('../../../ui', async (orig) => ({ ...(await orig<typeof import('../../../ui')>()), toast: (_text: string, options?: { testid?: string }) => { toasts.push(options?.testid ?? '') } }))
 
 const engineName = (id: string) => `openai::${MOBILE_CHAT_MODELS.find((m) => m.id === id)!.filename.replace(/\.gguf$/i, '')}`
-const choose = (name: string | null) => useModelStore.setState({ activeModel: name, models: name ? ([{ name, model: name, size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' }] as never) : [] })
+const choose = (name: string | null) => useModelStore.setState({ activeModel: name, models: name ? ([{ name, model: name, size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' }] as never) : [] })
 
 afterEach(() => {
   cleanup()

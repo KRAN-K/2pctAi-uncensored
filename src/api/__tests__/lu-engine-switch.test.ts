@@ -1,6 +1,6 @@
 /**
  * A14 (2.6.8), der Inhaber: "Use auf einer LU-Engine-Kachel, waehrend Ollama aktiv
- * ist: schaltet den Chat-Provider auf die LU Engine um. Wenn die LU Engine als
+ * ist: schaltet den Chat-Provider auf die 2%Ai Engine um. Wenn die 2%Ai Engine als
  * Provider gar nicht angelegt ist, muss Use sie anlegen."
  *
  * Both halves are one write, because `ProviderId` is a fixed set of four slots
@@ -35,7 +35,7 @@ beforeEach(() => {
   useProviderStore.getState().resetProvidersToDefaults()
 })
 
-describe('a pick on an LU Engine model hands it the chat slot', () => {
+describe('a pick on an 2%Ai Engine model hands it the chat slot', () => {
   it('turns an off slot back into the engine and says the user has to be told', () => {
     // The Mac in the report: Ollama in front, the openai slot parked by
     // onboarding, so Settings shows no engine card at all.
@@ -43,7 +43,7 @@ describe('a pick on an LU Engine model hands it the chat slot', () => {
     expect(ensureLuEngineIsChatProvider()).toBe(true)
     expect(slot().enabled).toBe(true)
     expect(slot().managed).toBe(true)
-    expect(slot().name).toBe('LU Engine')
+    expect(slot().name).toBe('2%Ai Engine')
     expect(slot().baseUrl).toBe('http://127.0.0.1:8127/v1')
   })
 
@@ -51,7 +51,7 @@ describe('a pick on an LU Engine model hands it the chat slot', () => {
     useProviderStore.getState().setProviderConfig('openai', JAN)
     expect(ensureLuEngineIsChatProvider()).toBe(true)
     expect(slot().managed).toBe(true)
-    expect(slot().name).toBe('LU Engine')
+    expect(slot().name).toBe('2%Ai Engine')
     // The displaced backend keeps a standby card with an Enable button, the
     // same route the provider card uses. Without this the user's own entry
     // would vanish without a word, which is the bug R10 exists for.
@@ -65,7 +65,7 @@ describe('a pick on an LU Engine model hands it the chat slot', () => {
   // switch that never happened.
   it('changes nothing and says nothing when the engine already holds the slot', () => {
     useProviderStore.getState().setProviderConfig('openai', {
-      enabled: true, managed: true, name: 'LU Engine',
+      enabled: true, managed: true, name: '2%Ai Engine',
       displaced: { name: 'Jan', baseUrl: 'http://localhost:1337/v1', isLocal: true },
     })
     const before = { ...slot() }
@@ -85,6 +85,6 @@ describe('a pick on an LU Engine model hands it the chat slot', () => {
   })
 
   it('the sentence the user reads names the engine and the reason', () => {
-    expect(LU_ENGINE_SWITCH_NOTE).toBe('Switched your chat provider to the LU Engine for this model.')
+    expect(LU_ENGINE_SWITCH_NOTE).toBe('Switched your chat provider to the 2%Ai Engine for this model.')
   })
 })

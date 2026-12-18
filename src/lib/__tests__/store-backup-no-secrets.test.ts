@@ -62,7 +62,7 @@ function fillStores(): void {
         anthropic: { id: 'anthropic', name: 'Anthropic', enabled: true, baseUrl: 'https://api.anthropic.com', apiKey: obfuscated(PROVIDER_KEY), isLocal: false },
         'openai-groq': { id: 'openai-groq', name: 'Groq', enabled: true, baseUrl: 'https://api.groq.com/openai/v1', apiKey: obfuscated(SLOT_KEY), isLocal: false },
         openai: {
-          id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true,
+          id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true,
           displaced: { name: 'OpenAI', baseUrl: 'https://api.openai.com/v1', apiKey: obfuscated(DISPLACED_KEY), isLocal: false },
         },
       },

@@ -1,6 +1,6 @@
 /**
  * .dan_48 (help chat, 2026-09-05, LU 2.6.7, GTX 1660 Ti with 6 GB): "I see
- * nowhere to delete models on the app", with a screenshot of two LU Engine
+ * nowhere to delete models on the app", with a screenshot of two 2%Ai Engine
  * rows that had Bench and Details and no bin, and Details asked Ollama about
  * a file Ollama has never seen. The row is a file; the file is what the two
  * buttons act on now.
@@ -22,8 +22,8 @@ const slice = (src: string, from: string, to: string) => {
   return src.slice(a, b)
 }
 
-describe('an LU Engine row can be deleted', () => {
-  it('the bin shows on an LU Engine row, next to Ollama and ComfyUI rows', () => {
+describe('an 2%Ai Engine row can be deleted', () => {
+  it('the bin shows on an 2%Ai Engine row, next to Ollama and ComfyUI rows', () => {
     const canDelete = slice(MANAGER, 'canDelete={', '}\n')
     expect(canDelete).toContain('|| luEngineFile(model)')
   })
@@ -56,7 +56,7 @@ describe('an LU Engine row can be deleted', () => {
     expect(plan).toContain('gguf_delete_plan(Path::new(&path), &roots)?')
   })
 
-  it('Details on an LU Engine row is the file, not a question to Ollama', () => {
+  it('Details on an 2%Ai Engine row is the file, not a question to Ollama', () => {
     const info = slice(MANAGER, 'const handleInfo = async', 'const info = await showModel(name)')
     expect(info).toContain('file: model.path')
     expect(info).toContain('size: model.size')
@@ -74,7 +74,7 @@ describe('an LU Engine row can be deleted', () => {
     // C17: the plan command reads, it deletes nothing.
     const readOnly = slice(RUST, 'pub async fn bundled_model_delete_plan', 'pub async fn delete_bundled_model')
     expect(readOnly).not.toContain('remove_file')
-    expect(cmd).toContain('This model is loaded in the LU Engine right now.')
+    expect(cmd).toContain('This model is loaded in the 2%Ai Engine right now.')
     expect(cmd).toContain('gguf_delete_plan(Path::new(&path), &roots)?')
     const plan = slice(RUST, 'pub(crate) fn gguf_delete_plan', 'pub async fn delete_bundled_model')
     expect(plan).toContain('std::fs::canonicalize(path)')

@@ -148,12 +148,12 @@ describe('die Zeile ueber die selbst getauschte Wahl', () => {
     // Die steht, bis jemand sie wegdrueckt oder die naechste sie ersetzt, und
     // daran aendert der Gelesen-Stand nichts: sie verlangt eine Handlung.
     useUIStore.setState({ currentView: 'chat' })
-    useLuEngineSwitchStore.getState().announce('The LU Engine could not start.', 'error')
+    useLuEngineSwitchStore.getState().announce('The 2%Ai Engine could not start.', 'error')
     vi.advanceTimersByTime(20 * LU_ENGINE_SWITCH_NOTE_MS)
-    expect(zeile()).toBe('The LU Engine could not start.')
+    expect(zeile()).toBe('The 2%Ai Engine could not start.')
     menueAufklappen()
     vi.advanceTimersByTime(20 * LU_ENGINE_SWITCH_NOTE_MS)
-    expect(zeile(), 'auch gelesen laeuft ein Fehler nicht ab').toBe('The LU Engine could not start.')
+    expect(zeile(), 'auch gelesen laeuft ein Fehler nicht ab').toBe('The 2%Ai Engine could not start.')
   })
 
   it('das x nimmt Zeile und Gelesen-Stand zusammen', () => {

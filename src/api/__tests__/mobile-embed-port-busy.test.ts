@@ -15,7 +15,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { standOn } from '../../test-support/devices'
 
-const PORT_WORDS = 'The LU Engine could not open the local port 8128: address already in use (os error 48)'
+const PORT_WORDS = 'The 2%Ai Engine could not open the local port 8128: address already in use (os error 48)'
 
 const engine = vi.hoisted(() => ({
   running: false,
@@ -85,7 +85,7 @@ beforeEach(() => {
 describe('N-1: a taken port is named as a taken port', () => {
   it('the words of the shell are recognised, memory words are not', () => {
     expect(isEmbedPortBusy(PORT_WORDS)).toBe(true)
-    expect(isEmbedPortBusy('The LU Engine could not open a local port. Every port it may use between 8128 and 8168 is taken')).toBe(true)
+    expect(isEmbedPortBusy('The 2%Ai Engine could not open a local port. Every port it may use between 8128 and 8168 is taken')).toBe(true)
     expect(isEmbedPortBusy('Address already in use (os error 98)')).toBe(true)
     expect(isEmbedPortBusy('Not enough free memory to load this model')).toBe(false)
     expect(isEmbedPortBusy(null)).toBe(false)

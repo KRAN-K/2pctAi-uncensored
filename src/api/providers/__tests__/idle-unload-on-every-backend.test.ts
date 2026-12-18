@@ -1,9 +1,9 @@
 /**
  * GH #235 (Ducky-94): "free VRAM without restarting", an idle timer that
- * unloads the chat model. LU had it for the LU Engine only (engine_idle.rs).
+ * unloads the chat model. LU had it for the 2%Ai Engine only (engine_idle.rs).
  * The same setting now reaches Ollama as `keep_alive` and LM Studio as its
  * own idle TTL (`lms load --ttl`, `ttl` on a request), and it sits in a
- * section of its own under AI Backends, not inside the LU Engine section that
+ * section of its own under AI Backends, not inside the 2%Ai Engine section that
  * an Ollama user never sees. Unload all was already there.
  *
  * Run: npx vitest run src/api/providers/__tests__/idle-unload-on-every-backend.test.ts
@@ -69,7 +69,7 @@ const local = (name: string, port: number): ProviderConfig => ({
 })
 const LM_STUDIO = local('LM Studio', 1234)
 const KOBOLD = local('KoboldCpp', 5001)
-const ENGINE: ProviderConfig = { ...local('LU Engine', 8127), baseUrl: 'http://127.0.0.1:8127/v1', managed: true }
+const ENGINE: ProviderConfig = { ...local('2%Ai Engine', 8127), baseUrl: 'http://127.0.0.1:8127/v1', managed: true }
 const LMS_FACTS = { '/api/v1/models': { models: [{ type: 'llm', key: 'qwen3-8b' }] } }
 const KOBOLD_FACTS = { '/api/extra/version': { result: 'KoboldCpp', version: '1.123' } }
 
@@ -100,7 +100,7 @@ describe('LM Studio gets the idle time as its own TTL', () => {
     expect(gets.filter((u) => u.endsWith('/api/v1/models'))).toEqual([])
   })
 
-  it('NEGATIVE CONTROL: KoboldCpp and the LU Engine never see the field', async () => {
+  it('NEGATIVE CONTROL: KoboldCpp and the 2%Ai Engine never see the field', async () => {
     let p = await setup(KOBOLD, 15, KOBOLD_FACTS)
     await drain(p.chatStream('m', [{ role: 'user', content: 'hi' }]))
     expect(chatBody()).not.toHaveProperty('ttl')
@@ -148,7 +148,7 @@ describe('every place that keeps a model loaded asks the setting', () => {
     }
   })
 
-  it('the setting is in its own section under AI Backends, no longer only in the LU Engine one', () => {
+  it('the setting is in its own section under AI Backends, no longer only in the 2%Ai Engine one', () => {
     const page = src('components/settings/SettingsPage.tsx')
     expect(page).toMatch(/<Section title="Unused models">\s*<IdleUnloadSetting \/>/)
     expect(src('components/settings/BuiltinEngineSettings.tsx')).not.toMatch(/engine-idle-unload/)

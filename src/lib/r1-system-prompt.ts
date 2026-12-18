@@ -28,7 +28,7 @@ import { CHAT_BASE_ROLE, CHAT_BASE_SYSTEM_PROMPT, HOUSE_CONDUCT, HOUSE_RULES, HO
 
 /**
  * R1 itself and the models built from it, under the names Ollama, Hugging
- * Face, a GGUF file in the LU Engine and the cloud catalogues give them:
+ * Face, a GGUF file in the 2%Ai Engine and the cloud catalogues give them:
  *
  *   deepseek-r1:14b · huihui_ai/deepseek-r1-abliterated:8b
  *   hf.co/bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF:Q4_K_M

@@ -4,7 +4,7 @@
 //
 // Both states have the same build, as David asked for after the mocks:
 //
-//   LU Cloud · Signed in            Local · LU Engine
+//   LU Cloud · Signed in            Local · 2%Ai Engine
 //   ● Hosted Pro plan · active      ● Qwen3 8B · ready
 //   1,240 credits left              Memory 9.2 of 24 GB
 //   Plan & Credits…                 Models…
@@ -71,7 +71,7 @@ export function cloudTrayStatus(c: TrayCloudInput): TrayStatus {
 export type TrayModelState = 'ready' | 'loading' | 'idle' | 'engine-off' | 'unknown'
 
 export interface TrayLocalInput {
-  /** "LU Engine", "Ollama", "LM Studio", … null when no model is selected. */
+  /** "2%Ai Engine", "Ollama", "LM Studio", … null when no model is selected. */
   engine: string | null
   model: string | null
   state: TrayModelState

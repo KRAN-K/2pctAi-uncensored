@@ -93,7 +93,7 @@ export interface ModelMenuHandlers {
   readonly select: () => void
   readonly info: () => void
   readonly remove: () => void
-  /** A14: only on LU Engine rows whose original weights are known. */
+  /** A14: only on 2%Ai Engine rows whose original weights are known. */
   readonly removeRefusals?: () => void
   /** W33: a ComfyUI file (image or video model) shown in its folder. */
   readonly reveal?: () => void

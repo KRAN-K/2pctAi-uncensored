@@ -61,7 +61,7 @@ const OFF = { running: false, port: 1234, lms_present: true, models_detected: tr
 const RUNNING = { ...OFF, running: true }
 
 const slot = (extra: Partial<ProviderConfig>): ProviderConfig => ({
-  id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1',
+  id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1',
   apiKey: '', isLocal: true, managed: true, ...extra,
 })
 const setSlot = (config: ProviderConfig) =>
@@ -104,7 +104,7 @@ describe('the sentence', () => {
   })
 
   it('says what "Start" replaces only in the tooltip, and only when it replaces something', () => {
-    expect(lmStudioStartTitle(true)).toContain('This also makes LM Studio your local chat backend in place of the LU Engine.')
+    expect(lmStudioStartTitle(true)).toContain('This also makes LM Studio your local chat backend in place of the 2%Ai Engine.')
     expect(lmStudioStartTitle(true)).toContain('You can switch back under Settings, AI Backends, Providers.')
     expect(lmStudioStartTitle(false)).toBe('Start the LM Studio server to pick its models here.')
   })
@@ -132,7 +132,7 @@ describe('the line in the local list', () => {
     expect(startButton().getAttribute('title')).toContain('This also makes LM Studio your local chat backend')
   })
 
-  it('does not threaten a takeover when the LU Engine does not hold the slot', async () => {
+  it('does not threaten a takeover when the 2%Ai Engine does not hold the slot', async () => {
     setSlot(slot({ name: 'LM Studio', managed: false, baseUrl: 'http://localhost:1234/v1' }))
     await open(OFF)
     expect(startButton().getAttribute('title')).toBe('Start the LM Studio server to pick its models here.')

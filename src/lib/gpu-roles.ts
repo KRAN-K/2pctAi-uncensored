@@ -4,7 +4,7 @@ import type { ComfySplit, GpuRef, GpuRoles } from '../types/settings'
  * Which card each service runs on (3.0.8, A2, .molot's two-GPU wish).
  *
  * The Hardware tab used to have one pick for everything: the same
- * CUDA_VISIBLE_DEVICES went to Ollama, the LU Engine and ComfyUI, so a video
+ * CUDA_VISIBLE_DEVICES went to Ollama, the 2%Ai Engine and ComfyUI, so a video
  * and the chat always shared a card. A role pins one service to one card. The
  * Rust side does the forwarding (commands/gpu.rs, `selection_for_role`); this
  * file is the part the app itself has to know: whether chat and ComfyUI are

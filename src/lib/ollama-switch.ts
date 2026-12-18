@@ -14,7 +14,7 @@
  *   - Picking a row is never held back by an Ollama switch. A pick of an
  *     Ollama model loads nothing, it only names the model the next message
  *     goes to. Rows are switched off for a pick that is itself a load (LM
- *     Studio, the LU Engine); that rule is `pickInFlight` in the picker and an
+ *     Studio, the 2%Ai Engine); that rule is `pickInFlight` in the picker and an
  *     Ollama switch is deliberately not part of it.
  *   - "Unload all models" stays available during a load and ends it first.
  *

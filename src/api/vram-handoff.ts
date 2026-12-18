@@ -1207,7 +1207,7 @@ async function runHandoff(
         heldByOthersGB: await othersOnCardGB(residentBytes),
       })
       // Two cards, one per service (3.0.8, A2): the chat engine LU starts
-      // (LU Engine, Ollama) is pinned to another card than ComfyUI, so taking
+      // (2%Ai Engine, Ollama) is pinned to another card than ComfyUI, so taking
       // it off its card frees nothing the render can use and only costs the
       // chat its model. LM Studio picks its card itself, LU cannot pin it, so
       // it keeps the old rule.
@@ -1318,7 +1318,7 @@ async function runHandoff(
 
     // ── (b3) HANDOFF-OUT for the built-in engine (GH #85) ──────────
     if (willUnloadBundled && bundledTarget) {
-      emitHandoff('freeing_vram', { kind, detail: 'LU Engine' })
+      emitHandoff('freeing_vram', { kind, detail: '2%Ai Engine' })
       // Carry the conversation across the eviction: serialize the KV cache to
       // disk, then stop the engine. Restore happens in the finally. When
       // either half fails, the next chat turn just re-processes the history,

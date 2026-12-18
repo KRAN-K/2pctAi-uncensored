@@ -1,7 +1,7 @@
 /**
  * D17 (Discord): a GGUF that sits anywhere on the drive becomes a chat model
- * on the LU Engine. The system file dialog picks it (pick_gguf_file), and the
- * same link as the Ollama and LM Studio import puts it into the LU Engine
+ * on the 2%Ai Engine. The system file dialog picks it (pick_gguf_file), and the
+ * same link as the Ollama and LM Studio import puts it into the 2%Ai Engine
  * folder (import_local_model).
  *
  * Run: npx vitest run src/api/__tests__/a-gguf-file-from-the-drive.test.ts
@@ -37,7 +37,7 @@ describe('a GGUF file from the drive', () => {
     })
   })
 
-  it('lands in the LU Engine folder set under Storage', async () => {
+  it('lands in the 2%Ai Engine folder set under Storage', async () => {
     useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: '/Volumes/AI/models' })
     picked.path = '/Volumes/AI/loose/mistral.gguf'
     await addGgufFile()
@@ -63,7 +63,7 @@ describe('a GGUF file from the drive', () => {
   it('a link error from the backend reaches the caller', async () => {
     picked.path = 'D:\\other\\m.gguf'
     backendCall.mockImplementationOnce(async () => 'D:\\other\\m.gguf')
-    backendCall.mockImplementationOnce(async () => { throw new Error('Could not link the model into the LU Engine folder') })
+    backendCall.mockImplementationOnce(async () => { throw new Error('Could not link the model into the 2%Ai Engine folder') })
     await expect(addGgufFile()).rejects.toThrow('Could not link the model')
   })
 })

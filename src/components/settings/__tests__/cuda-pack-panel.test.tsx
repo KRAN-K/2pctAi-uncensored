@@ -81,7 +81,7 @@ describe('CUDA pack panel', () => {
   })
 
   it('shows Remove once installed and passes the mode to Rust', async () => {
-    status = { ...base(), available: true, installed: true, runningOn: 'vulkan', note: 'The LU Engine did not start on CUDA (x), so it runs on Vulkan for this session.' }
+    status = { ...base(), available: true, installed: true, runningOn: 'vulkan', note: 'The 2%Ai Engine did not start on CUDA (x), so it runs on Vulkan for this session.' }
     render(<EngineCudaPack gpus={[]} />)
     await screen.findByTestId('engine-cuda-installed')
     expect(screen.getByText(/runs on Vulkan for this session/)).toBeTruthy()

@@ -24,7 +24,7 @@ const lies = (p: string) => readFileSync(resolve(__dirname, '..', '..', p), 'utf
 
 function slot(over: Partial<ProviderConfig> = {}): ProviderConfig {
   return {
-    id: 'openai', name: 'LU Engine', enabled: true,
+    id: 'openai', name: '2%Ai Engine', enabled: true,
     baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
     ...over,
   }

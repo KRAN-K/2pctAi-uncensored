@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * A16 (A14-2a), Windows counter-check 02.09.: the LU Engine folder was stored
+ * A16 (A14-2a), Windows counter-check 02.09.: the 2%Ai Engine folder was stored
  * on Enter or on blur and on nothing else. Type a path and navigate away, and
  * the value stood in the box while `hfDownloadPathOverride` stayed empty,
  * Installed did not change, and a refresh did not help either. The
@@ -65,7 +65,7 @@ function storedFolder() {
 async function fieldWithTypedPath() {
   render(createElement(HfDownloadPathSetting))
   await act(async () => { await Promise.resolve(); await Promise.resolve() })
-  const box = screen.getByLabelText('LU Engine folder')
+  const box = screen.getByLabelText('2%Ai Engine folder')
   fireEvent.change(box, { target: { value: TYPED } })
   return box
 }
@@ -81,7 +81,7 @@ afterEach(() => {
   useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: '' })
 })
 
-describe('a folder typed into the LU Engine field', () => {
+describe('a folder typed into the 2%Ai Engine field', () => {
   it('is stored when the field goes away with the panel', async () => {
     await fieldWithTypedPath()
     expect(storedFolder(), 'nothing should be stored yet').toBe('')
@@ -98,7 +98,7 @@ describe('a folder typed into the LU Engine field', () => {
     // of being typed, and the trailing space is part of it.
     render(createElement(HfDownloadPathSetting))
     await act(async () => { await Promise.resolve(); await Promise.resolve() })
-    const box = screen.getByLabelText('LU Engine folder')
+    const box = screen.getByLabelText('2%Ai Engine folder')
     const scansBefore = listBundledModels.mock.calls.length
 
     fireEvent.change(box, { target: { value: 'C:\\Program ' } })
@@ -125,7 +125,7 @@ describe('a folder typed into the LU Engine field', () => {
   it('is stored on Enter, trimmed', async () => {
     render(createElement(HfDownloadPathSetting))
     await act(async () => { await Promise.resolve() })
-    const box = screen.getByLabelText('LU Engine folder')
+    const box = screen.getByLabelText('2%Ai Engine folder')
     fireEvent.change(box, { target: { value: `  ${TYPED}  ` } })
     fireEvent.keyDown(box, { key: 'Enter' })
     expect(storedFolder()).toBe(TYPED)
@@ -148,7 +148,7 @@ describe('a folder typed into the LU Engine field', () => {
   it('is not stored mid word, however long the pause', async () => {
     render(createElement(HfDownloadPathSetting))
     await act(async () => { await Promise.resolve() })
-    const box = screen.getByLabelText('LU Engine folder')
+    const box = screen.getByLabelText('2%Ai Engine folder')
     fireEvent.change(box, { target: { value: 'C:\\lu' } })
     await act(async () => { await vi.advanceTimersByTimeAsync(A_PAUSE_MS * 5) })
     expect(storedFolder(), 'a half typed path reached the store').toBe('')
@@ -162,7 +162,7 @@ describe('a folder typed into the LU Engine field', () => {
   it('still saves on blur, trimmed', async () => {
     render(createElement(HfDownloadPathSetting))
     await act(async () => { await Promise.resolve() })
-    const box = screen.getByLabelText('LU Engine folder')
+    const box = screen.getByLabelText('2%Ai Engine folder')
     fireEvent.change(box, { target: { value: `  ${TYPED}  ` } })
     fireEvent.blur(box)
     expect(storedFolder()).toBe(TYPED)
@@ -173,7 +173,7 @@ describe('a folder typed into the LU Engine field', () => {
   it('trims on the way out as well', async () => {
     render(createElement(HfDownloadPathSetting))
     await act(async () => { await Promise.resolve() })
-    const box = screen.getByLabelText('LU Engine folder')
+    const box = screen.getByLabelText('2%Ai Engine folder')
     fireEvent.change(box, { target: { value: `  ${TYPED}  ` } })
     cleanup()
     expect(storedFolder()).toBe(TYPED)

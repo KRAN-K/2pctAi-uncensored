@@ -41,7 +41,7 @@ function App() {
       // launch (lib/download-limit.ts).
       void import('./lib/download-limit').then(({ startDownloadLimitSync }) => startDownloadLimitSync())
 
-      // So does the idle unload of the LU Engine (lib/engine-idle-unload.ts).
+      // So does the idle unload of the 2%Ai Engine (lib/engine-idle-unload.ts).
       void import('./lib/engine-idle-unload').then(({ startEngineIdleUnloadSync }) => startEngineIdleUnloadSync())
 
       // 314: LU's approval guard keeps the terminal level and the rules in Rust
@@ -63,7 +63,7 @@ function App() {
       // Create over the desktop: a paired phone's jobs arrive as an event and
       // run in this window (lib/remote-create-runner.ts).
       void import('./lib/remote-create-runner').then(({ startRemoteCreateRunner }) => startRemoteCreateRunner()).catch(() => {})
-      // W72 (GH #270): a phone that finds the LU Engine unloaded asks this window to load it.
+      // W72 (GH #270): a phone that finds the 2%Ai Engine unloaded asks this window to load it.
       void import('./lib/remote-engine-wake').then(({ startRemoteEngineWake }) => startRemoteEngineWake()).catch(() => {})
       // Shared chats: the phone's actions arrive as an event and run in this
       // window (lib/remote-chats-bridge.ts).

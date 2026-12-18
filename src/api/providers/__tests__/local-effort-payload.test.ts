@@ -69,7 +69,7 @@ async function drain(gen: AsyncGenerator<ChatStreamChunk>) {
 const chatBody = () => sent.filter((s) => s.url.endsWith('/chat/completions')).map((s) => s.body)[0]
 
 const ENGINE: ProviderConfig = {
-  id: 'openai', name: 'LU Engine', apiKey: '', enabled: true,
+  id: 'openai', name: '2%Ai Engine', apiKey: '', enabled: true,
   baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true,
 }
 const local = (name: string, port: number): ProviderConfig => ({
@@ -99,7 +99,7 @@ afterEach(() => {
   vi.resetModules()
 })
 
-describe('LU Engine (llama-server b9949, b11960): template variable plus budget', () => {
+describe('2%Ai Engine (llama-server b9949, b11960): template variable plus budget', () => {
   const levels = ['low', 'medium', 'high']
 
   it('Low goes into the template and sets a 1024 token budget when the Think budget is Auto', async () => {
@@ -270,10 +270,10 @@ describe('a backend we cannot place', () => {
  * ladder, so thinkingEffort answered DEFAULT_EFFORT and chatStream put
  * `reasoning_effort: 'high'` at the top level and `chat_template_kwargs:
  * { enable_thinking: true }` beside it, and nothing else. LM Studio and
- * KoboldCpp read that top-level 'high'; the LU Engine and llama.cpp ignored it,
+ * KoboldCpp read that top-level 'high'; the 2%Ai Engine and llama.cpp ignored it,
  * so gpt-oss ran on the Medium its template sets for itself.
  *
- * E1 (3.0.9): the LU Engine (b11960) reads that top-level field now and puts
+ * E1 (3.0.9): the 2%Ai Engine (b11960) reads that top-level field now and puts
  * it into the template, so for the engine the same result means the field
  * stays off the wire (keepEffortOffEngineTopLevel). The effect is pinned, not
  * the bytes: nothing reaches the template.
@@ -287,7 +287,7 @@ describe('no rung picked for a local model yet: the request from before 3.0.7', 
     budget: 'thinking_budget_tokens' in b,
   })
 
-  it('LU Engine: nothing in the template and no budget, though the global rung says high', async () => {
+  it('2%Ai Engine: nothing in the template and no budget, though the global rung says high', async () => {
     const p = await makeOpenAI(ENGINE)
     await drain(p.chatStream('gpt-oss-20b', [{ role: 'user', content: 'hi' }], {
       thinking: true, reasoningEffort: 'high', effortLevels: ['low', 'medium', 'high'], thinkingBudget: 0,
@@ -297,7 +297,7 @@ describe('no rung picked for a local model yet: the request from before 3.0.7', 
     expect(shape(chatBody())).toEqual({ ...ENGINE_PRE_307, budget: false })
   })
 
-  it('LU Engine: a caller that does not say counts as not picked, Low included', async () => {
+  it('2%Ai Engine: a caller that does not say counts as not picked, Low included', async () => {
     const p = await makeOpenAI(ENGINE)
     await drain(p.chatStream('gpt-oss-20b', [{ role: 'user', content: 'hi' }], {
       thinking: true, reasoningEffort: 'low', effortLevels: ['low', 'medium', 'high'], thinkingBudget: 0,
@@ -305,7 +305,7 @@ describe('no rung picked for a local model yet: the request from before 3.0.7', 
     expect(shape(chatBody())).toEqual({ ...ENGINE_PRE_307, budget: false })
   })
 
-  it('LU Engine, the non-streaming path too', async () => {
+  it('2%Ai Engine, the non-streaming path too', async () => {
     const p = await makeOpenAI(ENGINE)
     await p.chatWithTools('gpt-oss-20b', [{ role: 'user', content: 'hi' }], [], {
       thinking: true, reasoningEffort: 'medium', effortLevels: ['low', 'medium', 'high'],
@@ -313,7 +313,7 @@ describe('no rung picked for a local model yet: the request from before 3.0.7', 
     expect(shape(chatBody())).toEqual({ ...ENGINE_PRE_307, budget: false })
   })
 
-  it('LU Engine: a Think budget of your own still goes out, it is a pick of its own', async () => {
+  it('2%Ai Engine: a Think budget of your own still goes out, it is a pick of its own', async () => {
     const p = await makeOpenAI(ENGINE)
     await drain(p.chatStream('gpt-oss-20b', [{ role: 'user', content: 'hi' }], {
       thinking: true, reasoningEffort: 'high', effortLevels: ['low', 'medium', 'high'], thinkingBudget: 2048,
@@ -322,7 +322,7 @@ describe('no rung picked for a local model yet: the request from before 3.0.7', 
     expect(chatBody().chat_template_kwargs).toEqual({ enable_thinking: true })
   })
 
-  it('LU Engine with a pick: the rung goes into the template', async () => {
+  it('2%Ai Engine with a pick: the rung goes into the template', async () => {
     const p = await makeOpenAI(ENGINE)
     await drain(p.chatStream('gpt-oss-20b', [{ role: 'user', content: 'hi' }], {
       thinking: true, reasoningEffort: 'medium', effortLevels: ['low', 'medium', 'high'], thinkingBudget: 0,

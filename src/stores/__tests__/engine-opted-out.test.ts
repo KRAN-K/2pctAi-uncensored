@@ -4,7 +4,7 @@
  * eviction bug, both of which leave the same `{ managed: false }` shape on
  * the `openai` slot (see lib/builtin-engine-presence.ts). This proves the
  * store half: the setter writes it, and `setProviderConfig` clears it again
- * the moment LU Engine is really back on the slot.
+ * the moment 2%Ai Engine is really back on the slot.
  *
  * The five call sites themselves (Onboarding.tsx, BackendsStep.tsx,
  * BackendSelector.tsx, ModelSelector.tsx) are pinned by source-text
@@ -33,10 +33,10 @@ describe('providerStore.engineOptedOut', () => {
     expect(useProviderStore.getState().engineOptedOut).toBe(true)
   })
 
-  it('setProviderConfig clears a stale opt-out the moment LU Engine is written back onto the slot (managed: true)', () => {
+  it('setProviderConfig clears a stale opt-out the moment 2%Ai Engine is written back onto the slot (managed: true)', () => {
     useProviderStore.getState().setEngineOptedOut(true)
     useProviderStore.getState().setProviderConfig('openai', {
-      enabled: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true,
+      enabled: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true,
     })
     expect(useProviderStore.getState().engineOptedOut).toBe(false)
   })
@@ -62,12 +62,12 @@ describe('providerStore.engineOptedOut', () => {
   // Opus review, round 2, Blocker 7: `resetProvider('openai')` and
   // `resetProvidersToDefaults` write `providers` directly with `set(...)`,
   // never through `setProviderConfig`, so the auto-clear above never ran for
-  // either reset path even though both hand the slot back to LU Engine
+  // either reset path even though both hand the slot back to 2%Ai Engine
   // (managed: true) and the field's own comment promises the mark clears on
   // "a full Reset". Without this a customer who once opted out, then later
   // pressed Reset AI Backends, would keep a stale true forever, silencing a
   // REAL later eviction the notice exists to catch.
-  it('resetProvider("openai") clears a stale opt-out: it hands the slot back to LU Engine (managed: true)', () => {
+  it('resetProvider("openai") clears a stale opt-out: it hands the slot back to 2%Ai Engine (managed: true)', () => {
     useProviderStore.getState().setEngineOptedOut(true)
     useProviderStore.getState().resetProvider('openai')
     expect(useProviderStore.getState().providers.openai.managed).toBe(true)
@@ -82,7 +82,7 @@ describe('providerStore.engineOptedOut', () => {
     expect(useProviderStore.getState().engineOptedOut).toBe(true)
   })
 
-  it('resetProvidersToDefaults clears a stale opt-out: it hands the openai slot back to LU Engine too', () => {
+  it('resetProvidersToDefaults clears a stale opt-out: it hands the openai slot back to 2%Ai Engine too', () => {
     useProviderStore.getState().setEngineOptedOut(true)
     useProviderStore.getState().resetProvidersToDefaults()
     expect(useProviderStore.getState().providers.openai.managed).toBe(true)

@@ -5,7 +5,7 @@
  * der Windows-Box am 11.09.2026.
  *
  * Cloud an: die App haelt Motor und Einbettung an, `16:41:34.858101Z INFO
- * engine: the LU Engine was stopped port=8127`. Cloud aus: die Einbettung auf
+ * engine: the 2%Ai Engine was stopped port=8127`. Cloud aus: die Einbettung auf
  * 8128 kam um 16:47:27 von selbst zurueck, der Chatmotor auf 8127 nicht, und der
  * Waehler stand auf `Select a chat model`. Zwischen 16:41:34 und 17:58:59 UTC
  * war lokaler Chat ohne jeden Hinweis nicht benutzbar, bis der Tester das Modell

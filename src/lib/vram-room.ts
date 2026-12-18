@@ -12,7 +12,7 @@
  *     itself (the agent's render unloads one named model, not everything).
  *   - `makeRoomForChat`: before a chat with an Ollama or LM Studio model that
  *     is not loaded yet. Those two load by themselves, and what does not fit
- *     next to ComfyUI's cached checkpoint or an idle LU Engine went to the
+ *     next to ComfyUI's cached checkpoint or an idle 2%Ai Engine went to the
  *     processor without a word. LU frees the others first, but only when the
  *     model would not fit beside them.
  *
@@ -126,7 +126,7 @@ export async function waitForFreedVram(deps: {
 // ── What a person is told ────────────────────────────────────────────────
 
 const LABEL: Record<string, string> = {
-  'bundled-engine': 'the LU Engine',
+  'bundled-engine': 'the 2%Ai Engine',
   'bundled-embed': 'the embedding helper',
   whisper: 'dictation',
   ollama: 'Ollama',
@@ -223,7 +223,7 @@ function sameName(a: string, b: string): boolean {
 /**
  * Before a chat request to Ollama or LM Studio. When the model is not loaded
  * yet and would not fit into the memory that is free right now, the other
- * holders are asked to let go first: ComfyUI's cache, the LU Engine, and the
+ * holders are asked to let go first: ComfyUI's cache, the 2%Ai Engine, and the
  * other of the two. Loaded already, fits, or nothing known: nothing happens.
  * Dictation stays (it runs on the processor). Never throws.
  *

@@ -1,7 +1,7 @@
 /**
  * Provider slots on a phone.
  *
- * The local engine is the app managed LU Engine in the `openai` slot, and
+ * The local engine is the app managed 2%Ai Engine in the `openai` slot, and
  * nothing else: there is no second local backend on a handheld, so the slot
  * of the desktop's other local backend stays off and the desktop's backend
  * detection is never called. `lu-cloud` follows the account; useCloudAuth

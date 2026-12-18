@@ -107,15 +107,15 @@ describe('Settings, AI Backends, with two OpenAI-compatible backends', () => {
     expect(st.openaiEntries.map((e) => [e.name, e.baseUrl, e.enabled])).toEqual([['LM Studio', 'http://localhost:1234/v1', true]])
   })
 
-  it('with the LU Engine waiting, Run side by side gives it the slot back and keeps the other backend', async () => {
+  it('with the 2%Ai Engine waiting, Run side by side gives it the slot back and keeps the other backend', async () => {
     baseline({
       ...lmStudio,
-      displaced: { name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
+      displaced: { name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
     })
     await open()
     await act(async () => { fireEvent.click(screen.getByTestId('standby-side-by-side')); await new Promise((r) => setTimeout(r, 0)) })
     const st = useProviderStore.getState()
-    expect(st.providers.openai).toMatchObject({ name: 'LU Engine', managed: true, enabled: true })
+    expect(st.providers.openai).toMatchObject({ name: '2%Ai Engine', managed: true, enabled: true })
     expect(st.openaiEntries.map((e) => [e.name, e.baseUrl])).toEqual([['LM Studio', 'http://localhost:1234/v1']])
   })
 

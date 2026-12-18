@@ -122,7 +122,7 @@ export function sttErrorMessage(err: unknown): string {
  * nothing to transcribe with, so it says so instead of calling a local
  * Whisper that does not exist there.
  */
-/** The managed LU Engine's `…/v1` base, or null when the slot is not the LU Engine. */
+/** The managed 2%Ai Engine's `…/v1` base, or null when the slot is not the 2%Ai Engine. */
 function engineBaseUrl(): string | null {
   const slot = useProviderStore.getState().providers.openai;
   return slot?.enabled && slot.managed === true ? slot.baseUrl : null;
@@ -130,7 +130,7 @@ function engineBaseUrl(): string | null {
 
 /**
  * Where dictation goes when it does not use faster-whisper (N1): an external
- * OpenAI-compatible service or the LU Engine. Half filled in is not chosen:
+ * OpenAI-compatible service or the 2%Ai Engine. Half filled in is not chosen:
  * dictation stays on faster-whisper then, as it was before the switch existed.
  */
 export function externalStt(s: Parameters<typeof sttRoute>[0]): SpeechRoute | null {

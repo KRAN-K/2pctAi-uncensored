@@ -2,7 +2,7 @@
 // own in the header; David, 08.11.2026: it belongs in the plugin section,
 // on and off like the others, and it runs in one window with pop-ups. On
 // opens that window right away; "Open" brings it back later. The sliders act
-// inside the LU Engine itself, so Chat, Code and Agent and all their tools
+// inside the 2%Ai Engine itself, so Chat, Code and Agent and all their tools
 // run as before, only with the model steered: nothing goes through MCP.
 
 import { AudioLines, PanelRightOpen } from 'lucide-react'

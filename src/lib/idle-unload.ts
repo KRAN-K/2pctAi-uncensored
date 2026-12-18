@@ -1,5 +1,5 @@
 // GH #235: one setting unloads a chat model nobody uses, on every local
-// backend. The LU Engine's watch lives in Rust (engine-idle-unload.ts); Ollama
+// backend. The 2%Ai Engine's watch lives in Rust (engine-idle-unload.ts); Ollama
 // and LM Studio each have a timer of their own, and LU hands them the minutes:
 // Ollama as `keep_alive` on every request, LM Studio as `--ttl` when LU loads a
 // model and as `ttl` on every request (a model LM Studio loaded by itself).

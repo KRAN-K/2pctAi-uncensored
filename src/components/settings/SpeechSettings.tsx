@@ -314,8 +314,8 @@ export function SpeechSettings() {
       label="Dictation"
       value={voiceSettings.sttMode}
       options={isTauri()
-        ? [['whisper', 'faster-whisper'], ['parakeet', 'Parakeet'], ['external', 'External HTTP'], ['engine', 'LU Engine']]
-        : [['whisper', 'faster-whisper'], ['external', 'External HTTP'], ['engine', 'LU Engine']]}
+        ? [['whisper', 'faster-whisper'], ['parakeet', 'Parakeet'], ['external', 'External HTTP'], ['engine', '2%Ai Engine']]
+        : [['whisper', 'faster-whisper'], ['external', 'External HTTP'], ['engine', '2%Ai Engine']]}
       onPick={(m) => {
         // Leaving Parakeet frees the memory its server holds (#233).
         if (voiceSettings.sttMode === 'parakeet' && m !== 'parakeet') void backendCall('parakeet_stop').catch(() => {})
@@ -433,7 +433,7 @@ export function SpeechSettings() {
                 : 'text-gray-500 border-white/8 hover:text-gray-300')
             }
           >
-            {m === 'pocket' ? 'Voice' : m === 'piper' ? 'Piper neural' : m === 'external' ? 'External HTTP' : 'LU Engine'}
+            {m === 'pocket' ? 'Voice' : m === 'piper' ? 'Piper neural' : m === 'external' ? 'External HTTP' : '2%Ai Engine'}
           </button>
         ))}
       </div>
@@ -527,11 +527,11 @@ function EngineSwitch<T extends string>({ label, value, options, onPick }: { lab
   )
 }
 
-/** N1: what "LU Engine" means for speech. The engine runs one model, the chat model. */
+/** N1: what "2%Ai Engine" means for speech. The engine runs one model, the chat model. */
 function EngineSpeechNote({ what }: { what: 'hears' | 'speaks' }) {
   return (
     <p className="t-micro text-gray-500 leading-snug">
-      The LU Engine {what} with the model it has loaded, so that model must take sound: LFM3 Audio or LFM3 Omni (get them in Models). Chat with it in the LU Engine, and dictation and read-aloud use the same model. Nothing is installed.
+      The 2%Ai Engine {what} with the model it has loaded, so that model must take sound: LFM3 Audio or LFM3 Omni (get them in Models). Chat with it in the 2%Ai Engine, and dictation and read-aloud use the same model. Nothing is installed.
     </p>
   )
 }

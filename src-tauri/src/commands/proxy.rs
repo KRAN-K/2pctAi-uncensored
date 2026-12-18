@@ -985,7 +985,7 @@ pub fn register_openai_host(
     Ok(())
 }
 
-/// The caller's headers, with the key of the LU Engine on a request that goes
+/// The caller's headers, with the key of the 2%Ai Engine on a request that goes
 /// to one (engine_key.rs). The web view never knows the key, so whatever it
 /// sent as `Authorization` for the engine (an empty key from the provider
 /// slot, at most) is replaced, not added to. Every other request keeps the
@@ -1157,7 +1157,7 @@ pub(crate) fn builtin_model_conflict(
         return None;
     }
     Some(format!(
-        "The LU Engine has \"{loaded}\" loaded, but this request asked for \"{asked}\". \
+        "The 2%Ai Engine has \"{loaded}\" loaded, but this request asked for \"{asked}\". \
          The engine answers with the model it was started with, whatever the model field says, \
          so this request was refused instead of being answered by the wrong model. \
          Load \"{asked}\" first (Models, or the chat model picker) and send again."
@@ -1763,7 +1763,7 @@ async fn pump_proxy_stream(
     // as a late answer. Every unreachable local backend read as "The connection
     // dropped before the model finished its answer. Check your network and try
     // again." while the truth was a refused connection on 127.0.0.1 (counter-check
-    // P1, 2026-09-04, LU Engine switched off). A failure with no answer behind it
+    // P1, 2026-09-04, 2%Ai Engine switched off). A failure with no answer behind it
     // must travel as a failure.
     if run.is_ok() || seen_first_chunk {
         sink(Vec::new());
@@ -2602,7 +2602,7 @@ mod tests {
     /// error, which reaches JS one tick later on the rejected invoke, arrives
     /// too late and is dropped: every unreachable local backend came out as
     /// "The connection dropped before the model finished its answer. Check your
-    /// network and try again." (counter-check P1, 2026-09-04, LU Engine
+    /// network and try again." (counter-check P1, 2026-09-04, 2%Ai Engine
     /// switched off; the truth was a refused connection on 127.0.0.1). So the
     /// rule is: end what has an end. A cancel and a finished body have one, and
     /// so does a stream that died after delivering data. A connect failure and

@@ -32,7 +32,7 @@ import { OpenAIProvider } from '../openai-provider'
 import type { ProviderConfig } from '../types'
 
 function engine(port: number, managed = true): ProviderConfig {
-  return { id: 'openai', name: 'LU Engine', enabled: true, baseUrl: `http://127.0.0.1:${port}/v1`, apiKey: '', isLocal: true, managed }
+  return { id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: `http://127.0.0.1:${port}/v1`, apiKey: '', isLocal: true, managed }
 }
 
 const paths = () => localFetch.mock.calls.map(([url]) => new URL(String(url)).pathname)

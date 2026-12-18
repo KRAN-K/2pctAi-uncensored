@@ -72,7 +72,7 @@ beforeEach(() => {
   useProviderStore.setState((s) => ({ providers: { ...s.providers, openai: { ...s.providers.openai, enabled: true, managed: true } } }) as never)
 })
 
-describe('A22: the image part of a vision model on the LU Engine', () => {
+describe('A22: the image part of a vision model on the 2%Ai Engine', () => {
   it('sees that the part is on disk but not loaded, and why', async () => {
     const st = await imagePartState(MODEL)
     expect(st.kind).toBe('not-loaded')
@@ -122,7 +122,7 @@ describe('A22: the image part of a vision model on the LU Engine', () => {
   it('when the part still does not fit, says why and what helps', async () => {
     engine.fitsOnRestart = false
     const msg = await explainImageRefusal(MODEL)
-    expect(msg).toMatch(/can read images, but the LU Engine is running it without its image part \(mmproj\): the graphics memory has no room/)
+    expect(msg).toMatch(/can read images, but the 2%Ai Engine is running it without its image part \(mmproj\): the graphics memory has no room/)
     expect(msg).toMatch(/Lower the context/)
   })
 

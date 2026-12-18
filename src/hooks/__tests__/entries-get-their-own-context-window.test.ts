@@ -7,7 +7,7 @@
  * A model of an additional OpenAI-compatible entry has to be measured on ITS
  * server, not on whatever sits in the `openai` slot:
  *
- *   - the window (resolveModelContext): not the LU Engine's -c when the
+ *   - the window (resolveModelContext): not the 2%Ai Engine's -c when the
  *     engine holds the slot, not the window of a model of the same name in
  *     this machine's LM Studio, and through the entry's own server
  *     (KoboldCpp /api/extra/true_max_context_length, llama.cpp /props);
@@ -68,7 +68,7 @@ vi.mock('../../api/lmstudio', async () => {
   const actual = await vi.importActual<typeof import('../../api/lmstudio')>('../../api/lmstudio')
   return { ...actual, getLmStudioModelContext: vi.fn(async () => ({ loaded: 4096, max: 4096, state: 'loaded' })) }
 })
-// The LU Engine runs with -c 8192.
+// The 2%Ai Engine runs with -c 8192.
 vi.mock('../../api/engine', async () => {
   const actual = await vi.importActual<typeof import('../../api/engine')>('../../api/engine')
   return { ...actual, bundledEngineStatus: vi.fn(async () => ({ running: true, healthy: true, ctx: 8192 })), bundledCtxTrain: () => 0 }
@@ -88,7 +88,7 @@ import type { ProviderConfig } from '../../api/providers/types'
 import type { FileAttachment } from '../../types/chat'
 
 const engineSlot: ProviderConfig = {
-  id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
+  id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
 }
 const paidSlot: ProviderConfig = {
   id: 'openai', name: 'OpenRouter', enabled: true, baseUrl: 'https://openrouter.ai/api/v1', apiKey: '', isLocal: false, managed: false,
@@ -117,7 +117,7 @@ beforeEach(() => {
 afterEach(() => clearProviderCache())
 
 describe('the window of a model on an additional entry', () => {
-  it('is the entry server\'s own, not the LU Engine\'s -c and not the local LM Studio\'s', async () => {
+  it('is the entry server\'s own, not the 2%Ai Engine\'s -c and not the local LM Studio\'s', async () => {
     const ctx = await resolveModelContext(`openai:${kobold}::qwen3-8b`, 'chat', currentContextKnobs())
     expect(ctx.contextWindow).toBe(32768)
     expect(ctx.provider).toBe('custom')

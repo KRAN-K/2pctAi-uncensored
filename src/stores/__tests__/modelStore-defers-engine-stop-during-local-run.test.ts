@@ -44,7 +44,7 @@ import { useGenerationStore } from '../generationStore'
 import type { AIModel } from '../../types/models'
 
 const builtin = (name: string): AIModel =>
-  ({ name: `openai::${name}`, model: name, size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' } as unknown as AIModel)
+  ({ name: `openai::${name}`, model: name, size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' } as unknown as AIModel)
 const cloudModel = (name: string): AIModel =>
   ({ name, model: name, size: 1, type: 'text', provider: 'anthropic', providerName: 'Anthropic' } as unknown as AIModel)
 const lmsModel = (name: string): AIModel =>
@@ -73,7 +73,7 @@ beforeEach(() => {
   useGenerationStore.setState({ runs: {}, generating: {}, aborters: {} })
 })
 
-describe('the LU Engine stop (built-in -> non-built-in)', () => {
+describe('the 2%Ai Engine stop (built-in -> non-built-in)', () => {
   it('does NOT stop the engine while a local run is booked, and fires exactly once after it ends', () => {
     useGenerationStore.getState().bookRun(CONV_ID, 'local', RUN_TOKEN)
     // The mode-switch reselect AppShell.tsx does on entering Cloud.

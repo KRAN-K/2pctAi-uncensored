@@ -116,18 +116,18 @@ describe('resolveTextDownloadTarget: no active model, other setups', () => {
   })
 })
 
-// P11 (David, 30.10.2026): the target is shown on Get, and the LU Engine can
+// P11 (David, 30.10.2026): the target is shown on Get, and the 2%Ai Engine can
 // be chosen for a download without switching the chat model first.
 describe('the target shown and the target chosen', () => {
   it('names each target the way the Get button says it', () => {
-    expect(textDownloadTargetLabel('builtin')).toBe('LU Engine')
+    expect(textDownloadTargetLabel('builtin')).toBe('2%Ai Engine')
     expect(textDownloadTargetLabel('ollama')).toBe('Ollama')
     expect(textDownloadTargetLabel('lmstudio')).toBe('LM Studio')
     expect(textDownloadTargetLabel('openai-compat', 'Jan')).toBe('Jan')
     expect(textDownloadTargetLabel('openai-compat')).toBe('your server')
   })
 
-  it('the LU Engine chosen wins over an Ollama model in the chat; no choice follows the chat', () => {
+  it('the 2%Ai Engine chosen wins over an Ollama model in the chat; no choice follows the chat', () => {
     const input = { activeChatModel: 'llama3:8b', ollamaEnabled: true, openai: { enabled: true, managed: true } }
     expect(chosenTextDownloadTarget(input, null)).toBe('ollama')
     expect(chosenTextDownloadTarget(input, 'builtin')).toBe('builtin')

@@ -395,7 +395,7 @@ describe('Chat', () => {
     expect(await caught(tunnel(answer(530, '<html>Cloudflare Tunnel error</html>')).probe())).toBeInstanceOf(RemoteUnreachableError)
   })
 
-  it('W72 (GH #270): an unloaded LU Engine reads as loading, any other 503 stays a backend error', async () => {
+  it('W72 (GH #270): an unloaded 2%Ai Engine reads as loading, any other 503 stays a backend error', async () => {
     const answer = (status: number, body: string): RemoteFetch => async () => new Response(body, { status })
     const lan = (f: RemoteFetch) => createRemoteClient({ baseUrl: 'http://192.168.1.20:11435', fetch: f, getToken: () => 't' })
     const loading = await caught(lan(answer(503, '{"error":"engine_loading","message":"Your computer is loading its chat model."}')).listModels())

@@ -1,5 +1,5 @@
 /**
- * Security pass of 2026-10-13: the LU Engine answered every web page, and
+ * Security pass of 2026-10-13: the 2%Ai Engine answered every web page, and
  * now answers to its own key only. The voice service talks to the engine
  * itself, so the voice brain asks the Rust side for the key, for the engine's
  * address and for no other server.
@@ -35,7 +35,7 @@ beforeEach(() => {
   strategy.value = { strategy: 'native', modelToUse: 'qwen-9b', modelId: 'qwen-9b', providerId: 'openai' }
 })
 
-describe('voice on the LU Engine', () => {
+describe('voice on the 2%Ai Engine', () => {
   it('carries the engine key the Rust side hands out for the engine address', async () => {
     provider({ baseUrl: 'http://127.0.0.1:8127/v1', managed: true, isLocal: true, apiKey: '' })
     const brain = await resolveVoiceBrain('openai::qwen-9b')

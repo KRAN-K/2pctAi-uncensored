@@ -29,7 +29,7 @@ export interface LmStudioSwitchRun extends LoadSwitchRun {
 
 /**
  * The state of one row's switch. `otherLoadRunning` is a load in the same
- * picker that is not LM Studio's (the LU Engine swapping a model): it has no
+ * picker that is not LM Studio's (the 2%Ai Engine swapping a model): it has no
  * Cancel on an LM Studio row, and no LM Studio switch may start beside it.
  * `ending` are the models whose ended load LM Studio still holds.
  */

@@ -10,7 +10,7 @@
  *       ansonsten aus wie jede gesunde Kachel. "Es gibt keinen Zustand
  *       gestoppt, abgestuerzt oder aehnliches, keinen Fehlertext, keine eigene
  *       Farbe, keinen eigenen Knopf."
- *   A6  Der Punkt neben "LU Engine DEFAULT LOCAL" blieb ueber 150 Sekunden
+ *   A6  Der Punkt neben "2%Ai Engine DEFAULT LOCAL" blieb ueber 150 Sekunden
  *       `bg-green-500`, gemessen im Sekundentakt, waehrend derselbe Bildschirm
  *       zwei Zentimeter tiefer "Engine not running" meldete. Ursache war die
  *       Uhr: der Zustand wurde EINMAL beim Aufbauen geholt und nie wieder.

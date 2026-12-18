@@ -41,13 +41,13 @@ const DESKTOP_PINNED: Record<PlatformTextKey, string> = {
   outsideWorkspaceNotice: "The agent can only work with files in this chat's folder. To let it use another place, click the Sandbox or folder button next to Agent, choose \"Pick a folder\u2026\" and select that folder, then ask again.",
   outsideWorkspaceHint: "Outside this chat's working folder. Ask the user to choose the folder that holds it as the working folder, then try again.",
   attachedFileInWorkspace: "Path in your working folder: {path}\nUse your file and shell tools on that path for anything this summary does not answer.",
-  repeatedQuestionMarks: "Generation stopped because the local model repeated question marks continuously. Try setting GPU Layers to 0 in LU Engine settings, or verify and download the model again.",
-  engineNotAnswering: "The LU Engine is not answering on {host}. It is either still loading a model, failed to start, or was shut down. Wait for the model to finish loading and send again, or open Settings, AI Backends, LU Engine and start it there.",
-  engineSwitchedOff: "The LU Engine is switched off in Settings, AI Backends. Turn it back on there, or pick a model from another provider.",
-  engineModelFileMissing: "The LU Engine has no model file named \"{name}\". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again, then pick it in the chat.",
-  engineModelFileMissingShort: "The LU Engine has no model file named \"{name}\". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again.",
-  engineNoChatModel: "The LU Engine is installed but has no chat model to load yet. Open Models, Get new and install one, then test again.",
-  engineFileGone: "the file behind that row is not in the LU Engine folder any more. Check Settings, AI Backends, Storage.",
+  repeatedQuestionMarks: "Generation stopped because the local model repeated question marks continuously. Try setting GPU Layers to 0 in 2%Ai Engine settings, or verify and download the model again.",
+  engineNotAnswering: "The 2%Ai Engine is not answering on {host}. It is either still loading a model, failed to start, or was shut down. Wait for the model to finish loading and send again, or open Settings, AI Backends, 2%Ai Engine and start it there.",
+  engineSwitchedOff: "The 2%Ai Engine is switched off in Settings, AI Backends. Turn it back on there, or pick a model from another provider.",
+  engineModelFileMissing: "The 2%Ai Engine has no model file named \"{name}\". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again, then pick it in the chat.",
+  engineModelFileMissingShort: "The 2%Ai Engine has no model file named \"{name}\". It may have been deleted, moved, or the download did not finish. Open Models, Get new and download it again.",
+  engineNoChatModel: "The 2%Ai Engine is installed but has no chat model to load yet. Open Models, Get new and install one, then test again.",
+  engineFileGone: "the file behind that row is not in the 2%Ai Engine folder any more. Check Settings, AI Backends, Storage.",
   engineCpuOnly: "Running on the CPU. The GPU start failed; see the log file in Settings > Troubleshoot.",
   localBackendUnreachable: "{name} is not answering on {host}. It is either not running, still starting up, or listening on a different address. Start it and send again, or pick a different backend in Settings, AI Backends.",
   remoteBackendUnreachable: "{name} is not answering on {host}. The request never reached it, so the address may be wrong or the connection may be down. Check the base URL in Settings, AI Backends, and check your network, then send again.",
@@ -55,7 +55,7 @@ const DESKTOP_PINNED: Record<PlatformTextKey, string> = {
   docsTitleCloudLocal: "Document Chat (RAG). Files stay on this computer, only matching passages go to the cloud model.",
   docsTitleNoEmbeddings: "Documents need the local embeddings engine. Click to install it.",
   ragContextSmall: "Your model's context window is only {ctx} tokens. RAG works best with 4096+ tokens \u2014 pick a model with a larger context window (or raise it in your backend's settings).",
-  ragNoEmbedBackend: "No embedding backend is running. Start the LU Engine (or Ollama) and try again.",
+  ragNoEmbedBackend: "No embedding backend is running. Start the 2%Ai Engine (or Ollama) and try again.",
   signOutFailed: "Sign-out failed \u2014 the saved session is still on this computer, so the account stays signed in here. {failure}",
   renderStillRunning: "Still rendering, this is taking longer than expected. When it completes you can view it in your account at lu-labs.ai.",
   renderStillRunningSome: "Still rendering, some images are taking longer than expected. When they complete you can view them in your account at lu-labs.ai.",
@@ -154,7 +154,7 @@ describe('places are filled', () => {
   it('desktop: the filled sentence is the old template', () => {
     standOn('windows')
     expect(platformText('engineNotAnswering', { host: '127.0.0.1:8127' })).toBe(
-      'The LU Engine is not answering on 127.0.0.1:8127. It is either still loading a model, failed to start, or was shut down. Wait for the model to finish loading and send again, or open Settings, AI Backends, LU Engine and start it there.',
+      'The 2%Ai Engine is not answering on 127.0.0.1:8127. It is either still loading a model, failed to start, or was shut down. Wait for the model to finish loading and send again, or open Settings, AI Backends, 2%Ai Engine and start it there.',
     )
     expect(platformText('ragContextSmall', { ctx: 2048 })).toBe(
       "Your model's context window is only 2048 tokens. RAG works best with 4096+ tokens \u2014 pick a model with a larger context window (or raise it in your backend's settings).",

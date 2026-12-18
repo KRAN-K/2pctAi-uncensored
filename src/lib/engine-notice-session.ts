@@ -1,5 +1,5 @@
 /**
- * Ob der Kunde den Hinweis "LU Engine is missing from your providers" in
+ * Ob der Kunde den Hinweis "2%Ai Engine is missing from your providers" in
  * DIESEM Programmlauf schon weggedrueckt hat.
  *
  * Der Hinweis steht an zwei Stellen: oben im Modellmenue des Chats und oben
@@ -23,7 +23,7 @@ export function dismissEngineNoticeForSession(): void {
   weggedrueckt = true
 }
 
-/** Zuruecksetzen, sobald LU Engine wieder da ist: wer den Hinweis von heute
+/** Zuruecksetzen, sobald 2%Ai Engine wieder da ist: wer den Hinweis von heute
  *  weggedrueckt hat, soll den von morgen trotzdem sehen. Auch der Weg, auf dem
  *  Tests zwischen zwei Faellen sauber anfangen. */
 export function resetEngineNoticeDismissal(): void {

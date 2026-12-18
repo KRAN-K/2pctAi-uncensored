@@ -6,7 +6,7 @@ import { cheapestRow, creditsPer1000Words, downloadPercent, priceText, splitMode
 describe('splitModels', () => {
   it('sorts text models into phone, own providers and cloud', () => {
     const rows = [
-      { name: 'openai::qwen', type: 'text', provider: 'openai', providerName: 'LU Engine' },
+      { name: 'openai::qwen', type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
       { name: 'openai::old', type: 'text', provider: 'openai', providerName: LEGACY_ENGINE_NAME },
       { name: 'openai::gpt', type: 'text', provider: 'openai', providerName: 'OpenRouter' },
       { name: 'anthropic::c', type: 'text', provider: 'anthropic', providerName: 'Anthropic' },

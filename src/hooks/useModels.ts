@@ -262,7 +262,7 @@ export function useModels() {
       // A16 (A14-3a): the backend our engine displaced keeps its models on
       // screen while it is on standby.
       //
-      // The openai slot holds one backend at a time, so while the LU Engine
+      // The openai slot holds one backend at a time, so while the 2%Ai Engine
       // has it, `/v1/models` is asked of the engine and LM Studio drops out of
       // the list even though its server is still running on 1234. The trip out
       // was one click on a tile; the trip back was Settings, AI Backends,
@@ -273,9 +273,9 @@ export function useModels() {
       // Only reached when a local backend really was displaced, so on the
       // ordinary machine with nothing on standby this costs no request at all.
       //
-      // Fetched here and appended further down, AFTER the LU Engine rows.
+      // Fetched here and appended further down, AFTER the 2%Ai Engine rows.
       // A16 counter-check 02.09.: pushed straight into `allModels`, these rows
-      // counted as "already listed" when the LU Engine rows were de-duplicated
+      // counted as "already listed" when the 2%Ai Engine rows were de-duplicated
       // against them, so the row that is serving the chat was dropped in
       // favour of the row that is only waiting beside the slot. Precedence
       // belongs to whoever holds the slot (lib/lu-engine-rows), and while our
@@ -299,9 +299,9 @@ export function useModels() {
         }
       }
 
-      // LU Engine model list (the downloaded GGUFs and the user's own folder).
+      // 2%Ai Engine model list (the downloaded GGUFs and the user's own folder).
       //
-      // A14 (2.6.8): asked whether or not the LU Engine is the active chat
+      // A14 (2.6.8): asked whether or not the 2%Ai Engine is the active chat
       // backend. It used to be asked only while it was, so on the owner's Mac with
       // Ollama in front, the GGUF in his own model folder existed on disk,
       // Storage promised in writing that the folder is read, and the
@@ -401,7 +401,7 @@ export function useModels() {
         else void resumeEmbedServer(bundledRaw)
       }
       // The standby backend's rows, minus the ones our engine is already
-      // serving from the same file. Appended after the LU Engine rows on
+      // serving from the same file. Appended after the 2%Ai Engine rows on
       // purpose: see the note where `standbyRows` is filled.
       if (standbyRows.length > 0) {
         const bleiben = dropStandbyRowsServedByLuEngine(standbyRows, allModels)
@@ -639,13 +639,13 @@ export function useModels() {
     return models.filter((m: AIModel) => m.type === filter)
   }
 
-  // Selecting an LU Engine model must also swap the loaded GGUF: the managed
+  // Selecting an 2%Ai Engine model must also swap the loaded GGUF: the managed
   // engine serves one model per process, so activation means swap_bundled_model.
   // Other providers just set the active model as before.
   //
   // A14 second review: this did half the job and the half it skipped was the
   // whole point. The guard was "is the openai slot already ours", so a click
-  // on an LU Engine card under Installed while Ollama held the chat wrote
+  // on an 2%Ai Engine card under Installed while Ollama held the chat wrote
   // openai::<gguf> into the store, unloaded the Ollama model to make room, and
   // then started nothing and switched nothing. The user was left on a model
   // that answered from nowhere. Same route as the picker and the Use button

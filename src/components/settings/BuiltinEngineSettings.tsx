@@ -105,7 +105,7 @@ export function BuiltinEngineSettings() {
           Fuellung und fetter Ueberschrift und sah damit aus wie ein Absturz.
           Jetzt eine Zeile im ruhigen Ton. Regel: lib/hinweis.ts. */}
       <Hinweis icon={<Zap size={11} className="shrink-0 mt-[3px]" />}>
-        Expert settings for the LU Engine. The defaults match what LU shipped with and are right for most machines. Every start of the engine uses these values; a running engine needs Apply &amp; Restart below.
+        Expert settings for the 2%Ai Engine. The defaults match what LU shipped with and are right for most machines. Every start of the engine uses these values; a running engine needs Apply &amp; Restart below.
       </Hinweis>
 
       {/* Live status */}

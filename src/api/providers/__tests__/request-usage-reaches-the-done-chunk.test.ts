@@ -2,7 +2,7 @@
  * Discord 22.10.2026: the tokens under an answer come from the backend's own
  * numbers, and they reach the done chunk on every transport. This pins the
  * shapes the line under the answer reads (lib/request-usage.ts):
- *   - OpenAI compatible (LU Engine, LU Cloud, LM Studio): the include_usage
+ *   - OpenAI compatible (2%Ai Engine, LU Cloud, LM Studio): the include_usage
  *     chunk arrives AFTER finish_reason with an empty choices[], and also on
  *     a stream that ends without [DONE].
  *   - LU Cloud's billing header travels with the done chunk and with a

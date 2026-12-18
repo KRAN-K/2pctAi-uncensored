@@ -2,7 +2,7 @@
 //
 //   set_settings     several settings on one card (settings-tools.ts)
 //   lu_models        list, status, switch the chat model
-//   lu_service       ComfyUI, LU Engine, the local API, the phone remote,
+//   lu_service       ComfyUI, 2%Ai Engine, the local API, the phone remote,
 //                    the graphics memory (3.1.4)
 //   lu_download      the LU model catalog; a link only when the user sent it
 //   lu_open_settings the place in Settings for what only the user changes
@@ -118,7 +118,7 @@ export async function executeLuModels(args: ToolArgs, run?: AgentRunContext, sig
   if (action === 'status') {
     if (!active) return 'No chat model is selected.'
     const provider = getProviderIdFromModel(active)
-    const engine = provider === 'openai' && (await deps()).isManagedBuiltinSlot() ? 'LU Engine' : String(provider)
+    const engine = provider === 'openai' && (await deps()).isManagedBuiltinSlot() ? '2%Ai Engine' : String(provider)
     return `Active chat model: ${active} (${engine}).`
   }
   if (action !== 'switch') return 'Error: action is list, status or switch.'
@@ -197,7 +197,7 @@ async function vramHolders(): Promise<string[]> {
   ])
   const lines: string[] = []
   const engine = await backendCall<{ running?: boolean; model_path?: string | null }>('bundled_engine_status').catch(() => null)
-  if (engine?.running) lines.push(`LU Engine: ${String(engine.model_path ?? 'a model').split(/[\\/]/).pop()}`)
+  if (engine?.running) lines.push(`2%Ai Engine: ${String(engine.model_path ?? 'a model').split(/[\\/]/).pop()}`)
   const ollama = await readLoadedModels().catch(() => [])
   for (const m of ollama) lines.push(`Ollama: ${m.name}${m.sizeVram > 0 ? ` (${gbOf(m.sizeVram / (1024 * 1024))} on the card)` : ''}`)
   const lms = await readLoadedLmStudioModels().catch(() => [])
@@ -225,7 +225,7 @@ async function executeVram(action: string, run?: AgentRunContext, signal?: Abort
   const refused = await confirmAction(run, signal, {
     key: 'lu_service vram free', title, strong: false, what: 'the graphics memory',
     details: [
-      'Unloads the models that are not in use: LU Engine, Ollama, LM Studio, and the model ComfyUI keeps ready.',
+      'Unloads the models that are not in use: 2%Ai Engine, Ollama, LM Studio, and the model ComfyUI keeps ready.',
       keep ? 'The chat model that is answering stays loaded.' : 'Nothing is closed; each loads again when it is next used.',
     ],
     names: (t) => has(t, VRAM_WORDS),
@@ -253,7 +253,7 @@ export async function executeLuService(args: ToolArgs, run?: AgentRunContext, si
 
   if (action === 'status') {
     if (service === 'comfyui') { const r = await comfyRunning(); return r === null ? 'ComfyUI: unknown here.' : `ComfyUI is ${r ? 'running' : 'stopped'}.` }
-    if (service === 'engine') return await luEngineActive() ? `LU Engine serves the chat model ${useModelStore.getState().activeModel}.` : 'LU Engine does not serve the active chat model.'
+    if (service === 'engine') return await luEngineActive() ? `2%Ai Engine serves the chat model ${useModelStore.getState().activeModel}.` : '2%Ai Engine does not serve the active chat model.'
     if (service === 'local_api') { const s = useLocalApiStore.getState(); return `Local API is ${s.laeuft ? 'running' : 'stopped'}${s.lan ? ', LAN access is on' : ', this computer only'}.` }
     const r = useRemoteStore.getState()
     return `Phone remote is ${r.enabled ? 'on' : 'off'}${r.tunnelActive ? ', reachable from the internet' : ''}.`
@@ -279,12 +279,12 @@ export async function executeLuService(args: ToolArgs, run?: AgentRunContext, si
   }
 
   if (service === 'engine') {
-    if (!await luEngineActive()) return 'LU Engine does not serve the active chat model, so there is nothing to restart. Nothing changed.'
-    if (action === 'start') return 'LU Engine starts by itself with the next message. Nothing changed.'
+    if (!await luEngineActive()) return '2%Ai Engine does not serve the active chat model, so there is nothing to restart. Nothing changed.'
+    if (action === 'start') return '2%Ai Engine starts by itself with the next message. Nothing changed.'
     const model = useModelStore.getState().activeModel as string
-    const title = action === 'stop' ? 'Stop LU Engine' : 'Restart LU Engine with the current engine settings'
+    const title = action === 'stop' ? 'Stop 2%Ai Engine' : 'Restart 2%Ai Engine with the current engine settings'
     const refused = await confirmAction(run, signal, {
-      key: `lu_service engine ${action}`, title, strong: false, what: 'LU Engine',
+      key: `lu_service engine ${action}`, title, strong: false, what: '2%Ai Engine',
       details: [`Model: ${model}`, 'Happens when this answer is done; the model then loads again.'],
       names: (t) => has(t, ENGINE_WORDS),
     })

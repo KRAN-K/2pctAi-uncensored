@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * A14 review, point 2: "Switched your chat provider to the LU Engine for this
+ * A14 review, point 2: "Switched your chat provider to the 2%Ai Engine for this
  * model." was written into the model picker's own dropdown, and the pick
  * closes that dropdown. On the success path the line was drawn and unmounted
  * in the same frame, so nobody ever read it; on the failure path it was
@@ -55,7 +55,7 @@ describe('the line survives the pick that caused it', () => {
     expect(screen.queryByTestId('lu-engine-switch-note')).toBeNull()
     await act(async () => { pickAnLuEngineModel() })
     expect(screen.getByTestId('lu-engine-switch-note').textContent)
-      .toContain('Switched your chat provider to the LU Engine for this model.')
+      .toContain('Switched your chat provider to the 2%Ai Engine for this model.')
   })
 
   it('is still there after the dropdown that triggered it is gone', async () => {
@@ -89,7 +89,7 @@ describe('the line survives the pick that caused it', () => {
     render(createElement(LuEngineSwitchBar))
     await act(async () => {
       pickAnLuEngineModel()
-      useLuEngineSwitchStore.getState().announce('Couldn\'t start the LU Engine with "x": boom', 'error')
+      useLuEngineSwitchStore.getState().announce('Couldn\'t start the 2%Ai Engine with "x": boom', 'error')
     })
     const line = screen.getByTestId('lu-engine-switch-note')
     expect(line.getAttribute('data-tone')).toBe('error')
@@ -123,7 +123,7 @@ describe('the line survives the pick that caused it', () => {
   it('leaves a failed start standing past the span the switch line gets', () => {
     vi.useFakeTimers()
     render(createElement(LuEngineSwitchBar))
-    act(() => { useLuEngineSwitchStore.getState().announce('Couldn\'t start the LU Engine with "x": boom', 'error') })
+    act(() => { useLuEngineSwitchStore.getState().announce('Couldn\'t start the 2%Ai Engine with "x": boom', 'error') })
     act(() => { vi.advanceTimersByTime(LU_ENGINE_SWITCH_NOTE_MS * 3) })
     const line = screen.getByTestId('lu-engine-switch-note')
     expect(line, 'the error has to survive its own timeout').toBeTruthy()
@@ -167,7 +167,7 @@ describe('the line survives the pick that caused it', () => {
     expect(region, 'the live region has to already be there').toBeTruthy()
     expect(region?.getAttribute('aria-live')).toBe('polite')
     await act(async () => { pickAnLuEngineModel() })
-    expect(region?.textContent).toContain('Switched your chat provider to the LU Engine')
+    expect(region?.textContent).toContain('Switched your chat provider to the 2%Ai Engine')
   })
 
   it('can be dismissed by hand', async () => {
@@ -177,11 +177,11 @@ describe('the line survives the pick that caused it', () => {
     expect(screen.queryByTestId('lu-engine-switch-note')).toBeNull()
   })
 
-  // NEGATIVE CONTROL: picking a model while the LU Engine ALREADY holds the
+  // NEGATIVE CONTROL: picking a model while the 2%Ai Engine ALREADY holds the
   // chat moved nothing, so there is nothing to announce. A line there would be
   // a claim about a switch that never happened.
   it('says nothing when the engine already held the chat', async () => {
-    useProviderStore.getState().setProviderConfig('openai', { enabled: true, managed: true, name: 'LU Engine' })
+    useProviderStore.getState().setProviderConfig('openai', { enabled: true, managed: true, name: '2%Ai Engine' })
     render(createElement(LuEngineSwitchBar))
     await act(async () => { expect(pickAnLuEngineModel()).toBe(false) })
     expect(screen.queryByTestId('lu-engine-switch-note')).toBeNull()

@@ -7,14 +7,14 @@ import type { Drive, ItemGroup, ItemPlan, ItemReport, PlaceId, StorageApplied, S
 import { formatBytes } from './formatters'
 
 export const PLACE_LABEL: Record<PlaceId, string> = {
-  models: 'Models (LU Engine)',
+  models: 'Models (2%Ai Engine)',
   comfyModels: 'ComfyUI models',
   gallery: 'Gallery',
   runtime: 'Voice engine and Python',
 }
 
 export const GROUP_LABEL: Record<ItemGroup, string> = {
-  models: 'LU Engine models',
+  models: '2%Ai Engine models',
   comfyModels: 'ComfyUI models',
   gallery: 'Gallery pictures and videos',
   runtime: 'Voice engine, read-aloud voices and LU\'s Python',

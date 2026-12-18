@@ -1,9 +1,9 @@
 /**
- * A16 (A14-1a), Windows counter-check 02.09.: the rename to "LU Engine" held
+ * A16 (A14-1a), Windows counter-check 02.09.: the rename to "2%Ai Engine" held
  * everywhere the counter-check looked in 2.6.8, with one leftover it could
  * name: "Cannot reach the built-in embeddings server." That sentence is about
  * the embeddings sidecar rather than the chat engine, so it slipped past the
- * checklist, and standing next to "LU Engine" everywhere else it simply reads
+ * checklist, and standing next to "2%Ai Engine" everywhere else it simply reads
  * as a second product.
  *
  * This is the sweep that keeps the next one from slipping through. It reads

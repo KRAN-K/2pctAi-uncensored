@@ -98,7 +98,7 @@ pub mod mobile_guard;
 pub mod mobile_native;
 pub mod model_sniff;
 pub mod model_verify;
-// The Neuron tweaker (3.0.9, P11): control vectors for the LU Engine.
+// The Neuron tweaker (3.0.9, P11): control vectors for the 2%Ai Engine.
 #[cfg(desktop)]
 pub mod neuron;
 pub mod oauth;
@@ -109,7 +109,7 @@ pub mod lan_address;
 pub mod remote;
 // The pinned cloudflared release the internet tunnel runs on (314-PINS).
 pub mod cloudflared_pin;
-// The CUDA pack for the LU Engine on NVIDIA cards, and its pins (314-CUDA).
+// The CUDA pack for the 2%Ai Engine on NVIDIA cards, and its pins (314-CUDA).
 pub mod cuda_pack_pin;
 pub mod engine_cuda;
 pub mod remote_chats;

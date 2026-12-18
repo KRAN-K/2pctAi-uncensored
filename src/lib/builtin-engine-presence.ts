@@ -1,5 +1,5 @@
 /**
- * Whether the built-in LU Engine provider has fallen out of the provider
+ * Whether the built-in 2%Ai Engine provider has fallen out of the provider
  * list entirely, WITHOUT the customer having chosen that.
  *
  * R13D Nebenfund 1 (3.0.1 box-gruen r13d, 2026-09-21): add two custom local
@@ -9,14 +9,14 @@
  * `lib/openai-slot-handover.ts`: the shared `openai` slot remembers only ONE
  * displaced backend (`ProviderConfig.displaced`, a single object, not a
  * stack). `slotTakeoverUpdate` overwrites that single memory on every
- * takeover, so the SECOND custom provider's takeover discards LU Engine's
+ * takeover, so the SECOND custom provider's takeover discards 2%Ai Engine's
  * `displaced` record, not the later removal. This function does not fix that
  * (see the comment above for the real cause); it only lets the app notice
  * and say so, per the owner's instruction: no rework of the slot logic for
  * 3.0.1, just a clear, dismissible notice with a way back.
  *
  * Opus review, first round (2026-09-21): reading `managed`/`displaced` alone
- * is a false positive for every customer who never had LU Engine in the
+ * is a false positive for every customer who never had 2%Ai Engine in the
  * first place, or who chose a different local backend on purpose. Five
  * pick UIs write `managed: false` with no `displaced` record onto the
  * `openai` slot, the EXACT same shape the silent-eviction bug leaves behind

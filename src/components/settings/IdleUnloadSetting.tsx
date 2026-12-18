@@ -1,5 +1,5 @@
 // GH #235: one setting frees the memory of a chat model nobody uses, on the
-// LU Engine, Ollama and LM Studio alike. It used to sit in the LU Engine
+// 2%Ai Engine, Ollama and LM Studio alike. It used to sit in the 2%Ai Engine
 // section, which only shows when LU runs its own engine.
 import { useSettingsStore } from '../../stores/settingsStore'
 import { ENGINE_IDLE_UNLOAD_CHOICES, idleUnloadLabel, idleUnloadMinutes } from '../../lib/engine-idle-unload'
@@ -9,7 +9,7 @@ const selectCls =
 
 /** The note under the choice, so it says what Never means on each backend. */
 export const IDLE_UNLOAD_NOTE =
-  'LU Engine, Ollama and LM Studio keep a model in memory so answers start at once. With a time set, each frees that memory after the model went unused that long; the next message loads it again, which takes a moment. With Never, the LU Engine and LM Studio keep the model and Ollama frees it after 30 minutes.'
+  '2%Ai Engine, Ollama and LM Studio keep a model in memory so answers start at once. With a time set, each frees that memory after the model went unused that long; the next message loads it again, which takes a moment. With Never, the 2%Ai Engine and LM Studio keep the model and Ollama frees it after 30 minutes.'
 
 export function IdleUnloadSetting() {
   const idleMinutes = useSettingsStore((s) => idleUnloadMinutes(s.settings.engineIdleUnloadMinutes))

@@ -4927,7 +4927,7 @@ pub async fn offload_local_models(
 }
 
 /// 3.1.4: this is `vram_room::make_room` with the switches the callers pass.
-/// Dictation, the LU Engine, its embedding helper and Ollama's models go;
+/// Dictation, the 2%Ai Engine, its embedding helper and Ollama's models go;
 /// ComfyUI's cache unless a local render is the caller; LM Studio's models
 /// when `lmstudio` is set (a render and "Unload all" set it, the switch into
 /// the cloud unloads LM Studio itself). `keep` names holders the run needs

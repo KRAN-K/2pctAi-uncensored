@@ -105,7 +105,7 @@ export function ModelManager() {
     if (stem) await setActiveModel(prefixModelName('openai', stem))
   }
   const ollamaEnabled = useProviderStore(s => s.providers.ollama.enabled)
-  // A14: whether the LU Engine itself is serving the chat. Decides whether its
+  // A14: whether the 2%Ai Engine itself is serving the chat. Decides whether its
   // group needs a heading even when it is the only group (review 7).
   const luEngineHoldsChat = useProviderStore(s => s.providers.openai.enabled && s.providers.openai.managed === true)
   const foldedRows = useModelStore((s) => s.foldedRows)
@@ -125,7 +125,7 @@ export function ModelManager() {
       await stopBundledEngine()
       engineView.setStatus(await bundledEngineStatus())
     } catch (e) {
-      setLoraNotice(e instanceof Error ? e.message : 'The LU Engine did not stop, so its model may still be loaded.')
+      setLoraNotice(e instanceof Error ? e.message : 'The 2%Ai Engine did not stop, so its model may still be loaded.')
     } finally {
       setUnloadingModel(null)
     }
@@ -243,7 +243,7 @@ export function ModelManager() {
     fetchModels()
   }, [fetchModels])
 
-  // An LU Engine row is a file on disk, and the file is what the two buttons
+  // An 2%Ai Engine row is a file on disk, and the file is what the two buttons
   // on the right act on. .dan_48 (help chat, 2026-09-05, 2.6.7): the row had
   // no bin and Details asked Ollama, which knows nothing about it, so a
   // downloaded model could neither be deleted nor found.
@@ -315,7 +315,7 @@ export function ModelManager() {
   const [loraNotice, setLoraNotice] = useState<string | null>(null)
 
   // D17: a GGUF from anywhere on the drive. The dialog picks it, the import
-  // links it into the LU Engine folder, and the Installed list shows it with
+  // links it into the 2%Ai Engine folder, and the Installed list shows it with
   // its Use button. What happened is said in a dialog either way.
   const [ggufNote, setGgufNote] = useState<{ ok: boolean; text: string } | null>(null)
   const handleAddGguf = async () => {
@@ -324,7 +324,7 @@ export function ModelManager() {
       if (!name) return
       await fetchModels()
       setTab('installed')
-      setGgufNote({ ok: true, text: `${name} is now one of your LU Engine models. Find it under Installed and press Use to chat with it.` })
+      setGgufNote({ ok: true, text: `${name} is now one of your 2%Ai Engine models. Find it under Installed and press Use to chat with it.` })
     } catch (e) {
       setGgufNote({ ok: false, text: e instanceof Error ? e.message : String(e) })
     }
@@ -361,7 +361,7 @@ export function ModelManager() {
         return
       }
       // Every other row goes through the uninstall dialog (C17), which knows
-      // the LU Engine's files and Ollama's models; this confirm is the LoRA
+      // the 2%Ai Engine's files and Ollama's models; this confirm is the LoRA
       // lane's, and a LoRA is a ComfyUI file.
       setConfirmDelete(null)
     } catch (e) {
@@ -497,7 +497,7 @@ export function ModelManager() {
         // Pull fetches an Ollama chat model by name. On the media and LoRA
         // rails it has nothing to pull into.
         onPull={ollamaEnabled && rail === 'text' ? () => setPullOpen(true) : undefined}
-        // A GGUF runs on the LU Engine, which serves the chat lane only.
+        // A GGUF runs on the 2%Ai Engine, which serves the chat lane only.
         onAddFile={rail === 'text' ? () => { void handleAddGguf() } : undefined}
       >
           {/* Views */}
@@ -616,7 +616,7 @@ export function ModelManager() {
                     <section className={skin.cls.group}>
                       <skin.Head place="installed" Icon={modeMeta.icon} title={modeMeta.label} count={shown.length} />
                       <div className="space-y-1.5">
-                        {/* A14: a click on an LU Engine card can move the chat
+                        {/* A14: a click on an 2%Ai Engine card can move the chat
                             backend, so the same line the composer shows stands
                             here too, from the same store. */}
                         <LuEngineSwitchBar />
@@ -645,7 +645,7 @@ export function ModelManager() {
                         {(() => {
                           const providerGroups = groupInstalledByProvider(shown as unknown as InstalledModelLike[])
                           // One group normally draws no heading. The exception
-                          // is an LU Engine group while another backend holds
+                          // is an 2%Ai Engine group while another backend holds
                           // the chat: then the heading is not decoration, it is
                           // the warning that a click here moves the backend.
                           const showHeadings = needsBackendSwitchHeading(providerGroups.map((g) => g.label), luEngineHoldsChat ? null : LU_ENGINE_GROUP)
@@ -672,7 +672,7 @@ export function ModelManager() {
                               onSelect={() => { void setActiveModel(model.name) }}
                               // The Use button the 2.6.8 notes promise on this
                               // tile. Only where the word means anything: an
-                              // LU Engine row that is not already active. It
+                              // 2%Ai Engine row that is not already active. It
                               // fires the same call the tile click does.
                               onUse={
                                 isBuiltinEngineEntry(model as unknown as InstalledModelLike)
@@ -722,7 +722,7 @@ export function ModelManager() {
                               canDelete={
                                 // Ollama text models via the Ollama API; image/video
                                 // models are ComfyUI files we can delete from disk;
-                                // an LU Engine row is a GGUF LU can delete itself.
+                                // an 2%Ai Engine row is a GGUF LU can delete itself.
                                 (ollamaEnabled && model.type === 'text' && (!('provider' in model) || model.provider === 'ollama'))
                                 || model.type === 'image' || model.type === 'video'
                                 || luEngineFile(model)

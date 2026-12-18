@@ -58,7 +58,7 @@ export function openaiEntryOfModel(modelName: string): string | null {
 }
 
 /**
- * A model of the ORIGINAL `openai` slot (the one the LU Engine lives in), not
+ * A model of the ORIGINAL `openai` slot (the one the 2%Ai Engine lives in), not
  * of an additional entry. Every "is this our engine's model" question asks
  * this and not `getProviderIdFromModel(...) === 'openai'`, which is true for
  * every entry too.

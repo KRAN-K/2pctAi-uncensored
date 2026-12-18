@@ -1,5 +1,5 @@
 /**
- * Qwen 4 35B-A3B as GGUF for the LU Engine, plain and uncensored.
+ * Qwen 4 35B-A3B as GGUF for the 2%Ai Engine, plain and uncensored.
  *
  * Qwen 4 has one open model so far: Qwen/Qwen4-35B-A3B (35B MoE, 3B active,
  * vision, Apache-2.0), read on the Qwen organisation on 2026-12-07. Every row
@@ -18,7 +18,7 @@
  * vision projector. unsloth/Qwen4-35B-A3B-GGUF splits each quant into two
  * parts, and LU fetches no projector for a split set, so Qwen 4 would lose its
  * image input there. Left out: the split quants (Q6_K_L, Q8_0, bf16), the
- * imatrix file, and the separate MTP draft file (the LU Engine starts no
+ * imatrix file, and the separate MTP draft file (the 2%Ai Engine starts no
  * draft model). Not listed: orcarouter/Qwen4-35B-A3B-abliterated-GGUF, which
  * is gated, so a download without a Hugging Face sign-in fails.
  *

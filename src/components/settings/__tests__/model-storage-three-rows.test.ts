@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * A14 (2.6.8), der Inhaber: "es muss klar sein, ob der Ordner fuer LM Studio, Ollama
- * oder die LU Engine gilt."
+ * oder die 2%Ai Engine gilt."
  *
  * Before this, Storage was one field labelled "(auto-detect)" over a
  * paragraph that named all three backends at once. A user setting that field
@@ -67,12 +67,12 @@ afterEach(() => {
   useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: '' })
 })
 
-describe('row 1: the folder the user sets belongs to the LU Engine and says so', () => {
-  it('is named LU Engine folder and says what runs from it', async () => {
+describe('row 1: the folder the user sets belongs to the 2%Ai Engine and says so', () => {
+  it('is named 2%Ai Engine folder and says what runs from it', async () => {
     render(createElement(HfDownloadPathSetting))
     await settle()
-    expect(screen.getByText('LU Engine folder')).toBeTruthy()
-    expect(screen.getByText(/Models here run on the LU Engine/)).toBeTruthy()
+    expect(screen.getByText('2%Ai Engine folder')).toBeTruthy()
+    expect(screen.getByText(/Models here run on the 2%Ai Engine/)).toBeTruthy()
     expect(screen.getByText(/up to four levels down/)).toBeTruthy()
   })
 
@@ -80,7 +80,7 @@ describe('row 1: the folder the user sets belongs to the LU Engine and says so',
     dirs = [{ path: APP_DIR, status: 'ok' }]
     render(createElement(HfDownloadPathSetting))
     await settle()
-    const field = screen.getByLabelText('LU Engine folder') as HTMLInputElement
+    const field = screen.getByLabelText('2%Ai Engine folder') as HTMLInputElement
     expect(field.placeholder).toBe(`LU's own folder: ${APP_DIR}`)
   })
 
@@ -103,7 +103,7 @@ describe('row 1: the folder the user sets belongs to the LU Engine and says so',
     dirs = []
     render(createElement(HfDownloadPathSetting))
     await settle()
-    const field = screen.getByLabelText('LU Engine folder') as HTMLInputElement
+    const field = screen.getByLabelText('2%Ai Engine folder') as HTMLInputElement
     expect(field.placeholder).toBe("LU's own folder")
     expect(field.placeholder).not.toContain(':')
   })
@@ -111,7 +111,7 @@ describe('row 1: the folder the user sets belongs to the LU Engine and says so',
   // NEGATIVE CONTROL: the sentences that moved to the other two rows are gone
   // from this one. Leaving them would put the same claim on screen twice and
   // the row would still not say whose folder it is.
-  it('no longer explains LM Studio and Ollama in the LU Engine row', async () => {
+  it('no longer explains LM Studio and Ollama in the 2%Ai Engine row', async () => {
     render(createElement(HfDownloadPathSetting))
     await settle()
     expect(screen.queryByText(/auto-detect from your active provider/)).toBeNull()

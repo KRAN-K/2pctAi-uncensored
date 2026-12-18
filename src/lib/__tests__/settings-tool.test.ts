@@ -177,7 +177,7 @@ describe('set_setting', () => {
     expect(await executeSetSetting({ key: 'onboardingDone', value: false }, run())).toMatch(/no setting "onboardingDone"/)
   })
 
-  it('the LU Engine context is set inside builtinEngine and marked as chosen', async () => {
+  it('the 2%Ai Engine context is set inside builtinEngine and marked as chosen', async () => {
     const p = executeSetSetting({ key: 'builtinEngine.ctx', value: 16384 }, run())
     await answerCard(true)
     await p

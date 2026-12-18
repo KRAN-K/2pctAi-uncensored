@@ -1,6 +1,6 @@
 /**
  * A16 counter-check follow-up 02.09.: `listStandbyBackendModels` is awaited in
- * the middle of `fetchModels`, in front of the LU Engine rows, the Ollama rows
+ * the middle of `fetchModels`, in front of the 2%Ai Engine rows, the Ollama rows
  * and the whole ComfyUI inventory. A standby server that accepts the
  * connection and then says nothing held every one of them up, on every
  * refresh, for as long as the platform's own timeout ran.

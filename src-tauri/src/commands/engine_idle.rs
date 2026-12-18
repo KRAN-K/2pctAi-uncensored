@@ -1,4 +1,4 @@
-// Unload the LU Engine's chat model after a while without use.
+// Unload the 2%Ai Engine's chat model after a while without use.
 //
 // Discord (21.10.2026): a large model held most of a 32 GB PC's memory from the
 // start of the app, also while nobody chatted. The engine keeps the model
@@ -125,7 +125,7 @@ fn watch(app: AppHandle) {
         let activity = if minutes == 0 { None } else { read_slots(live.port) };
         let engine = (live.port, live.model_path.clone());
         if clock.look(Instant::now(), engine, activity, minutes) {
-            tracing::info!(target: "engine", model = %live.model_path, minutes, "the LU Engine was idle for the set time and is unloaded; the next message loads it again");
+            tracing::info!(target: "engine", model = %live.model_path, minutes, "the 2%Ai Engine was idle for the set time and is unloaded; the next message loads it again");
             super::engine::stop_engine_on_request(&state);
             clock.forget(Instant::now());
             let _ = app.emit(ENGINE_IDLE_UNLOADED_EVENT, serde_json::json!({ "minutes": minutes, "model": live.model_path }));

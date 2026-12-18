@@ -18,9 +18,11 @@ export const GITHUB_TOOL_DEF: MCPToolDefinition = {
   inputSchema: {
     type: 'object',
     properties: {
-      action: { type: 'string', enum: [...ACTIONS] },
-      repo: { type: 'string' }, path: { type: 'string' }, ref: { type: 'string' }, branch: { type: 'string' },
-      content: { type: 'string' }, message: { type: 'string' }, workflow: { type: 'string' }, run_id: { type: 'number' },
+      action: { type: 'string', enum: [...ACTIONS], description: 'What to do' },
+      repo: { type: 'string', description: 'Repo name' }, path: { type: 'string', description: 'File or folder path' },
+      ref: { type: 'string', description: 'Branch or commit to read' }, branch: { type: 'string', description: 'Branch to write to' },
+      content: { type: 'string', description: 'New file text' }, message: { type: 'string', description: 'Commit message' },
+      workflow: { type: 'string', description: 'Workflow file' }, run_id: { type: 'number', description: 'Run number' },
     },
     required: ['action'],
   },
@@ -45,7 +47,7 @@ export async function runGithubTool(args: Record<string, unknown>, fetchFn: type
     if (!res.ok) {
       let detail = text
       try { detail = (JSON.parse(text) as { detail?: string }).detail ?? text } catch { /* plain text */ }
-      return res.status === 503 ? 'Error: GitHub is not set up on the Pi yet. Doug has to put the GitHub token file on the Pi.' : `Error: ${detail}`
+      return res.status === 503 ? 'Error: GitHub is not set up on the Pi. Doug has to put the GitHub token file on the Pi.' : `Error: ${detail}`
     }
     return text.length > 12000 ? `${text.slice(0, 12000)}\n…(cut)` : text
   } catch {

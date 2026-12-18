@@ -2,13 +2,13 @@
  * @vitest-environment jsdom
  *
  * A16 counter-check follow-up 02.09.: the composer's picker answers a blocked
- * LU Engine pick with one sentence, and one of the three conditions it asks
+ * 2%Ai Engine pick with one sentence, and one of the three conditions it asks
  * about is not about our engine at all.
  *
  *   if (selectingLms || togglingLms || !tryAcquireLuEngineSwap())
  *
  * The first two are the picker's own in-flight state and are also set while LM
- * STUDIO warms a model of its own. "The LU Engine is still switching, one
+ * STUDIO warms a model of its own. "The 2%Ai Engine is still switching, one
  * moment." was then a sentence about something that was not happening, and the
  * person who read it went looking for an engine swap he never started.
  *
@@ -44,7 +44,7 @@ describe('the sentence a blocked pick gets', () => {
   it('names LM Studio when LM Studio is the one loading', () => {
     announceLmStudioLoadBusy()
     expect(note()).toBe('LM Studio is still loading a model, one moment.')
-    expect(note(), 'it still blames the LU Engine').not.toBe(LU_ENGINE_SWAP_BUSY_NOTE)
+    expect(note(), 'it still blames the 2%Ai Engine').not.toBe(LU_ENGINE_SWAP_BUSY_NOTE)
     expect(useLuEngineSwitchStore.getState().tone, 'a wait is not a failure').toBe('info')
   })
 
@@ -53,9 +53,9 @@ describe('the sentence a blocked pick gets', () => {
     expect(LM_STUDIO_LOAD_BUSY_NOTE.toLowerCase()).not.toContain('lu engine')
   })
 
-  // NEGATIVE CONTROL: the LU Engine line is untouched, holdWhile included. It
+  // NEGATIVE CONTROL: the 2%Ai Engine line is untouched, holdWhile included. It
   // is the one that has to outlive a cold GGUF load (A14-6).
-  it('leaves the LU Engine line saying what it always said', () => {
+  it('leaves the 2%Ai Engine line saying what it always said', () => {
     tryAcquireLuEngineSwap()
     announceLuEngineSwapBusy()
     expect(note()).toBe(LU_ENGINE_SWAP_BUSY_NOTE)

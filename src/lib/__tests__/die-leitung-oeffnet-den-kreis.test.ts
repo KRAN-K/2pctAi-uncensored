@@ -83,16 +83,16 @@ const OLLAMA_ROW = 'llama3:8b'
 const LMS_URL = 'http://localhost:1234/v1'
 
 const ROWS = [
-  { name: LU_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+  { name: LU_ROW, model: 'Qwen3-4B-Q4_K_M', size: 2_300_000_000, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
   { name: LMS_ROW, model: 'qwen2.5-0.5b-instruct@q4_k_m', size: 0, type: 'text', provider: 'openai', providerName: 'LM Studio' },
   { name: OLLAMA_ROW, model: OLLAMA_ROW, size: 0, type: 'text', provider: 'ollama', providerName: 'Ollama' },
 ]
 
-/** Der Steckplatz nach einem Wechsel zur LU Engine: unsere Engine drin, LM
+/** Der Steckplatz nach einem Wechsel zur 2%Ai Engine: unsere Engine drin, LM
  *  Studio auf der Standby-Karte. */
 function luEngineImSteckplatz(): void {
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true, displaced: { name: 'LM Studio', baseUrl: LMS_URL, isLocal: true },
   })
 }
@@ -253,7 +253,7 @@ describe('DIE WIRKUNG BLEIBT: Enable auf der Standby-Karte', () => {
     expect(backendCall).toHaveBeenCalledWith('stop_bundled_engine')
 
     // Die Wahl ist mit dem Steckplatz gefallen. Der Nutzer waehlt sie neu, dann
-    // kommt der Steckplatz zurueck (Enable auf der Karte der LU Engine).
+    // kommt der Steckplatz zurueck (Enable auf der Karte der 2%Ai Engine).
     useModelStore.setState({ activeModel: LU_ROW })
     enableAufDerStandbyKarte()
     await durchlassen()

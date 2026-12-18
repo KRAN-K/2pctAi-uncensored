@@ -322,7 +322,7 @@ export function ContextDropdown({ children }: { children?: ReactNode }) {
             ? `Context sent per step: how much of this chat the model sees on every step. More remembers more and costs more per step.${ctx.modelWindow ? ` Model context window: ${formatContextWindow(ctx.modelWindow)}, ${SOURCE_LABEL[ctx.modelWindowSource ?? ctx.source]}.` : ''}`
             : ctx.provider === 'custom'
             ? `Context window: ${SOURCE_LABEL[ctx.source]}. This server decides its own context; pick the value it actually runs with so the counter and the request budget match it.`
-            : `Context window: ${ctx.provider === 'lmstudio' ? "LM Studio's loaded context" : ctx.provider === 'builtin' ? "the LU Engine's loaded context" : 'Ollama num_ctx'}. Changing it reloads the model so it takes effect now.`
+            : `Context window: ${ctx.provider === 'lmstudio' ? "LM Studio's loaded context" : ctx.provider === 'builtin' ? "the 2%Ai Engine's loaded context" : 'Ollama num_ctx'}. Changing it reloads the model so it takes effect now.`
         }
         /* KF-9: der Knopf verdeckte seinen eigenen Messwert.
          *

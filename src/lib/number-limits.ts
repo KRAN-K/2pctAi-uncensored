@@ -2,7 +2,7 @@
  * Upper bounds for the number fields whose value travels straight into a
  * request or a run (Jaeger B, B9 and B13). Before, the Settings fields took
  * any whole number: 999999999 in "Context window (Ollama)" went out as
- * num_ctx, which asks Ollama or the LU Engine to reserve a KV cache of that
+ * num_ctx, which asks Ollama or the 2%Ai Engine to reserve a KV cache of that
  * size, and a sub-agent could get 99999999 tool calls although it runs
  * unattended. The same numbers bound set_setting from the chat
  * (lib/settings-catalog.ts), so the field, the chat command and the request

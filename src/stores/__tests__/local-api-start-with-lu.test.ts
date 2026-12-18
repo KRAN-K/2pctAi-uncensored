@@ -52,7 +52,7 @@ describe('startLocalApiAtLaunch', () => {
     await startLocalApiAtLaunch()
     const start = calls.find((c) => c.cmd === 'start_local_api')
     expect(start?.args).toMatchObject({ port: 8129, lan: true, token: TOKEN, corsOrigins: [], engineDirs: [] })
-    // C57: the API loads LU Engine models itself, with the tuning the chat uses.
+    // C57: the API loads 2%Ai Engine models itself, with the tuning the chat uses.
     expect(start?.args).toHaveProperty('engineTuning')
     expect(useLocalApiStore.getState().laeuft).toBe(true)
   })

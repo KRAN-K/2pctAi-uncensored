@@ -2,7 +2,7 @@
  * @vitest-environment jsdom
  *
  * D17 (Discord): the Model Manager has a button that picks a GGUF file from
- * the drive and makes it a chat model on the LU Engine. It sits next to Pull
+ * the drive and makes it a chat model on the 2%Ai Engine. It sits next to Pull
  * on the chat lane, in both faces of the page, and says what happened.
  *
  * Run: npx vitest run src/components/models/__tests__/a-gguf-file-button.test.tsx
@@ -139,10 +139,10 @@ describe.each(['classic', 'mac'] as const)('face %s', (name) => {
   it('the chat lane has the button, with a hover text that says what it does', () => {
     render(createElement(ModelManager))
     expect(button()).not.toBeNull()
-    expect(button()!.getAttribute('title')).toBe('Use a GGUF file from your drive as a chat model on the LU Engine')
+    expect(button()!.getAttribute('title')).toBe('Use a GGUF file from your drive as a chat model on the 2%Ai Engine')
   })
 
-  it('the image lane has none: a GGUF there would not run on the LU Engine', () => {
+  it('the image lane has none: a GGUF there would not run on the 2%Ai Engine', () => {
     lane.value = 'image'
     render(createElement(ModelManager))
     expect(button()).toBeNull()
@@ -153,7 +153,7 @@ describe.each(['classic', 'mac'] as const)('face %s', (name) => {
     render(createElement(ModelManager))
     fireEvent.click(button()!)
     await waitFor(() => expect(screen.getByText('Model added')).not.toBeNull())
-    expect(screen.getByText('Qwen3-8B-Q4_K_M is now one of your LU Engine models. Find it under Installed and press Use to chat with it.')).not.toBeNull()
+    expect(screen.getByText('Qwen3-8B-Q4_K_M is now one of your 2%Ai Engine models. Find it under Installed and press Use to chat with it.')).not.toBeNull()
     expect(addGgufFile).toHaveBeenCalledTimes(1)
     expect(fetchModels.mock.calls.length).toBeGreaterThanOrEqual(2)
     fireEvent.click(screen.getAllByRole('button', { name: 'Close' }).find((b) => b.textContent?.trim() === 'Close')!)
@@ -170,10 +170,10 @@ describe.each(['classic', 'mac'] as const)('face %s', (name) => {
   })
 
   it('a failure is said in words', async () => {
-    addGgufFile.mockRejectedValue(new Error('Could not link the model into the LU Engine folder.'))
+    addGgufFile.mockRejectedValue(new Error('Could not link the model into the 2%Ai Engine folder.'))
     render(createElement(ModelManager))
     fireEvent.click(button()!)
     await waitFor(() => expect(screen.getByText('Could not add the model')).not.toBeNull())
-    expect(screen.getByText('Could not link the model into the LU Engine folder.')).not.toBeNull()
+    expect(screen.getByText('Could not link the model into the 2%Ai Engine folder.')).not.toBeNull()
   })
 })

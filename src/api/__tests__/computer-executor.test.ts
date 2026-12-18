@@ -10,7 +10,7 @@ vi.mock('../vision-feedback', () => ({
   modelCanSee: vi.fn(async (model: string, _provider: string, declared?: boolean) => declared ?? /gemma|llava|qwen3\.8/.test(model)),
 }))
 
-/** What the LU Engine says about its models right now. Null: it does not answer. */
+/** What the 2%Ai Engine says about its models right now. Null: it does not answer. */
 const engine = vi.hoisted(() => ({ models: null as null | { name: string; path: string; size: number; loaded: boolean; vision?: boolean; imagePart?: boolean }[], asked: 0 }))
 vi.mock('../engine', () => ({
   listBundledModels: vi.fn(async () => {
@@ -70,7 +70,7 @@ describe('resolveExecutor', () => {
   // list), so the engine's word about the part is the whole answer.
   it('hands the chat model the screenshots as soon as its image part is loaded', async () => {
     const name = 'openai::Qwen3.5-9B-abliterated.Q4_K_M'
-    const row = (sees: boolean) => text(name, { provider: 'openai', providerName: 'LU Engine', supportsVision: sees })
+    const row = (sees: boolean) => text(name, { provider: 'openai', providerName: '2%Ai Engine', supportsVision: sees })
     useModelStore.setState({ models: [row(false)], activeModel: name })
     expect(await resolveExecutor()).toMatchObject({ model: name, sees: false })
     useModelStore.setState({ models: [row(true)], activeModel: name })
@@ -101,7 +101,7 @@ describe('resolveExecutor', () => {
 describe('with the picture or from the list: the model decides, in one place', () => {
   const NAME = 'openai::Qwen3.5-9B-abliterated.Q4_K_M'
   const PATH = 'C:\\models\\Qwen3.5-9B-abliterated.Q4_K_M.gguf'
-  const row = (listSays: boolean | undefined) => text(NAME, { provider: 'openai', providerName: 'LU Engine', path: PATH, ...(listSays === undefined ? {} : { supportsVision: listSays }) })
+  const row = (listSays: boolean | undefined) => text(NAME, { provider: 'openai', providerName: '2%Ai Engine', path: PATH, ...(listSays === undefined ? {} : { supportsVision: listSays }) })
   const loaded = (vision: boolean, imagePart: boolean) => [{ name: 'Qwen3.5-9B-abliterated.Q4_K_M', path: PATH, size: 1, loaded: true, vision, imagePart }]
 
   it('a model that is loaded with its image part gets the picture', async () => {

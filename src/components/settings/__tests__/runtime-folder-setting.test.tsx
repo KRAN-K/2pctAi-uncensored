@@ -113,7 +113,7 @@ describe('the Voice and Python folder row', () => {
     await waitFor(() => expect(field().placeholder).toContain(DEFAULT))
     fireEvent.change(field(), { target: { value: 'e:/models/runtime' } })
     fireEvent.blur(field())
-    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('inside the LU Engine folder'))
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toContain('inside the 2%Ai Engine folder'))
     expect(cmds()).not.toContain('set_runtime_folder')
     expect(field().value).toBe('e:/models/runtime')
   })

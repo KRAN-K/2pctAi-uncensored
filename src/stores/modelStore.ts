@@ -57,7 +57,7 @@ import { isBuiltinEngineEntry, type InstalledModelLike } from '../lib/lmstudio-m
  * single switch).
  *
  * `stillWanted` is read at FIRE TIME, not at scheduling time: the user may
- * have switched back to the model (or, for the shared LU Engine, to ANY
+ * have switched back to the model (or, for the shared 2%Ai Engine, to ANY
  * built-in model: the engine serves one at a time regardless of which)
  * while this was waiting for the local lane to free up. Returning true skips
  * the unload entirely.
@@ -403,8 +403,8 @@ export const useModelStore = create<ModelState>()(
         const prevIsLms = isLmStudioProvider(
           (prevModel && 'providerName' in prevModel && prevModel.providerName) as string | undefined,
         )
-        // The LU Engine (llama.cpp sidecar) occupies the `openai::` slot
-        // with providerName 'LU Engine' ('Built-in Engine' before 2.6.8, still
+        // The 2%Ai Engine (llama.cpp sidecar) occupies the `openai::` slot
+        // with providerName '2%Ai Engine' ('Built-in Engine' before 2.6.8, still
         // on disk in older chats) and holds its GGUF in VRAM with
         // -ngl 999. It is NOT caught by the LM-Studio or the bare-Ollama branch
         // below, so before 2.5.7 wired this in, switching away from a built-in
@@ -415,7 +415,7 @@ export const useModelStore = create<ModelState>()(
         if (prevIsLms) {
           const bareKey = prev.replace(/^[^:]+(?::[a-z0-9-]+)?::/, '') // strip LU's routing prefix, an entry's (#173) too
           // B6 (klaerung-n7.md) / Auflage 1.1 (review-offload2.md): this LM
-          // Studio unload sits in the SAME function as the LU Engine stop
+          // Studio unload sits in the SAME function as the 2%Ai Engine stop
           // below and fires on the SAME Cloud-switch click, at a model
           // `run-lane-of-model.ts` counts as local: it used to run
           // unguarded while the built-in-engine branch right next to it
@@ -434,7 +434,7 @@ export const useModelStore = create<ModelState>()(
             !!nextModel && 'providerName' in nextModel && isLuEngineName(nextModel.providerName)
           if (!nextIsBuiltin) {
             // B6 (lu-301/bau/klaerung-n7.md): this reselect is the SECOND,
-            // unguarded path that stops the LU Engine. AppShell's cloud-mode
+            // unguarded path that stops the 2%Ai Engine. AppShell's cloud-mode
             // effect calls setActiveModel(pick.next) on every mode flip
             // BEFORE its own offload effect runs, and this stop used to fire
             // unconditionally, killing llama-server mid-stream for whatever
@@ -466,7 +466,7 @@ export const useModelStore = create<ModelState>()(
                 )
               },
               () => backendCall('stop_bundled_engine').catch((e) =>
-                log.warn('[modelStore] failed to stop the LU Engine on switch-away', { err: e }),
+                log.warn('[modelStore] failed to stop the 2%Ai Engine on switch-away', { err: e }),
               ),
             )
           } else if (name) {
@@ -487,7 +487,7 @@ export const useModelStore = create<ModelState>()(
             // nothing to swap to; nextIsBuiltin is false then anyway, this
             // branch just spells it out for tsc.)
             activateBuiltinModel(name).catch((e) =>
-              log.warn('[modelStore] failed to swap the LU Engine to the picked model', { model: name, err: e }),
+              log.warn('[modelStore] failed to swap the 2%Ai Engine to the picked model', { model: name, err: e }),
             )
           }
         } else if (!prev.includes('::')) {

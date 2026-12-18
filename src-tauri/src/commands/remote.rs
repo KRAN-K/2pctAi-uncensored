@@ -1667,14 +1667,14 @@ fn upstream_failed(status: StatusCode, e: &dyn std::fmt::Display) -> Response {
     (status, "The engine on the computer could not be reached.").into_response()
 }
 
-// ─── W72 (GH #270): the phone wakes the LU Engine ───
+// ─── W72 (GH #270): the phone wakes the 2%Ai Engine ───
 
 /// When the window was last asked to load the engine for a phone, in seconds.
 static ENGINE_WAKE_SENT: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// A phone asks again every few seconds while the model loads; one ask is enough.
 const ENGINE_WAKE_EVERY_SECS: u64 = 10;
 
-/// Pure: a refused connection to the LU Engine's own port on this computer,
+/// Pure: a refused connection to the 2%Ai Engine's own port on this computer,
 /// which LU unloads for a render or after a while (offload_local_models). Not
 /// another server, not a timeout of a running engine.
 fn is_lu_engine_asleep(base: &str, connect_failed: bool) -> bool {
@@ -1701,7 +1701,7 @@ fn engine_loading() -> Response {
         .into_response()
 }
 
-/// The LU Engine did not answer because it is unloaded: ask the window to
+/// The 2%Ai Engine did not answer because it is unloaded: ask the window to
 /// load the dispatched model the way a message on the desktop does
 /// (`ensureBuiltinEngineAlive`, lib/remote-engine-wake.ts), which also
 /// decides not to while a render runs or the engine is switched off. The
@@ -1716,7 +1716,7 @@ async fn engine_asleep(state: &RemoteState, base: &str, e: &reqwest::Error) -> O
         ENGINE_WAKE_SENT.store(now, std::sync::atomic::Ordering::Relaxed);
         let model = state.dispatched_model.lock().await.clone();
         if let Some(app) = state.app_handle.handle() {
-            info!("remote: the LU Engine is unloaded, the window is asked to load it");
+            info!("remote: the 2%Ai Engine is unloaded, the window is asked to load it");
             let _ = app.emit("remote-engine-wake", serde_json::json!({ "model": model }));
         }
     }
@@ -3530,7 +3530,7 @@ async fn start_remote_server_inner(
 ) -> Result<serde_json::Value, String> {
     let backend_kind = backend.kind.unwrap_or_else(|| "ollama".to_string());
     let openai_base = backend.base.unwrap_or_default();
-    // A phone dispatched to the LU Engine reaches it through this server, and
+    // A phone dispatched to the 2%Ai Engine reaches it through this server, and
     // the engine wants its key (engine_key.rs). The desktop's web view does not
     // have it to send, so it is put in here and never leaves this process.
     let openai_key = remote_backend_key(

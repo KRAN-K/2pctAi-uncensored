@@ -52,7 +52,7 @@ describe('Get new: a catalogue entry answers to its file', () => {
 describe('Installed: a file answers to its catalogue name', () => {
   const byFile = catalogNamesByFile(catalog)
 
-  it('the LU Engine row of that file is found by "Gemma 4 12B Abliterated"', () => {
+  it('the 2%Ai Engine row of that file is found by "Gemma 4 12B Abliterated"', () => {
     const row = `openai::${FILE}`
     expect(catalogNamesFor(row, byFile)).toContain('Gemma 4 12B Abliterated')
     expect(installedModelMatchesSearch(row, catalogNamesFor(row, byFile), 'Gemma 4 12B Abliterated')).toBe(true)

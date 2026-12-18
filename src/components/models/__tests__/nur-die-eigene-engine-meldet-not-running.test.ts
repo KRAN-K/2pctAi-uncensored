@@ -3,11 +3,11 @@
  *
  * Zwei Zusagen der Modellkachel, beide am Namen der Zeile haengend.
  *
- * BEFUND 1: "Not running" gehoert der LU Engine, sonst niemandem.
+ * BEFUND 1: "Not running" gehoert der 2%Ai Engine, sonst niemandem.
  *
  * Die Models-Seite fragt EINE Stelle, ob die eingebaute Engine auf Port 8127
  * gerade etwas bedient, und reichte die Antwort an jede Kachel weiter. Wer
- * Ollama oder LM Studio als Backend benutzt und die LU Engine nie gestartet
+ * Ollama oder LM Studio als Backend benutzt und die 2%Ai Engine nie gestartet
  * hat, bekam damit auf seiner aktiven Ollama-Kachel "Not running" zu lesen,
  * waehrend Ollama lief und gerade antwortete. Die Kachel meldete den Tod eines
  * Dienstes, der mit ihrer Zeile nichts zu tun hat.
@@ -17,7 +17,7 @@
  * Das Kontextmenue der Kachel trug `aria-label="Actions for openai::..."`.
  * Text und title daneben gehen laengst durch `displayModelName`, das Label
  * nicht. `openai::` ist unser Steckplatzname, kein Kunde hat ihn gewaehlt, und
- * viele, die die LU Engine benutzen, haben mit OpenAI nichts zu tun.
+ * viele, die die 2%Ai Engine benutzen, haben mit OpenAI nichts zu tun.
  *
  * Run: npx vitest run src/components/models/__tests__/nur-die-eigene-engine-meldet-not-running.test.ts
  */
@@ -39,7 +39,7 @@ const LU_ZEILE: AIModel = {
   size: 1,
   type: 'text',
   provider: 'openai',
-  providerName: 'LU Engine',
+  providerName: '2%Ai Engine',
 }
 
 /** Ollama. Laeuft, antwortet, und weiss von Port 8127 nichts. */
@@ -78,7 +78,7 @@ function zeichne(model: AIModel, extra: Record<string, unknown> = {}) {
 
 afterEach(() => cleanup())
 
-describe('Befund 1: "Not running" gilt nur fuer Zeilen der LU Engine', () => {
+describe('Befund 1: "Not running" gilt nur fuer Zeilen der 2%Ai Engine', () => {
   it('die aktive Ollama-Kachel sagt weiter Active, auch wenn die Engine steht', () => {
     zeichne(OLLAMA_ZEILE)
     expect(
@@ -96,7 +96,7 @@ describe('Befund 1: "Not running" gilt nur fuer Zeilen der LU Engine', () => {
 
   // NEGATIVKONTROLLE: die Meldung selbst bleibt, wo sie hingehoert. Ohne
   // diesen Fall waere der Fix oben mit einem geloeschten Abzeichen zu haben.
-  it('die aktive Zeile der LU Engine sagt Not running', () => {
+  it('die aktive Zeile der 2%Ai Engine sagt Not running', () => {
     zeichne(LU_ZEILE)
     expect(screen.getByTestId('model-card-stopped').textContent).toContain('Not running')
     expect(document.body.textContent).not.toContain('Active')

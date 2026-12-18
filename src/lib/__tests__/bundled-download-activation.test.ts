@@ -21,7 +21,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
 const read = (rel: string) => readFileSync(resolve(root, rel), 'utf8')
 
 describe('the picker id of a downloaded file', () => {
-  it('is the file stem behind the LU Engine prefix, exactly as list_bundled_models names it', () => {
+  it('is the file stem behind the 2%Ai Engine prefix, exactly as list_bundled_models names it', () => {
     expect(bundledPickerIdForFile('Llama-3.2-3B-Instruct-abliterated.Q4_K_M.gguf'))
       .toBe('openai::Llama-3.2-3B-Instruct-abliterated.Q4_K_M')
   })

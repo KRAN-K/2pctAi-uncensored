@@ -40,7 +40,7 @@ const cloud = (name: string) => ({
 }) as AIModel
 const local = (name: string) => ({
   name, model: name, size: 0, type: 'text' as const,
-  provider: 'openai' as const, providerName: 'LU Engine',
+  provider: 'openai' as const, providerName: '2%Ai Engine',
 }) as AIModel
 
 /** The head of the catalogue first, exactly as `/v1/models` answers. */

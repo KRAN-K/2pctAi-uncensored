@@ -4,7 +4,7 @@
  * ── DER AUFTRAG UND DER BEFUND ─────────────────────────────────────────────
  *
  * Auftrag am 02.09.2026: "wir haben GLM 5.3 Flash und das normale in Cloud
- * uebernommen, bau das bitte fuer die Ollama, LM Studio und LU Engine sauber in
+ * uebernommen, bau das bitte fuer die Ollama, LM Studio und 2%Ai Engine sauber in
  * den Model Manager, alle die du finden kannst mit uncensored versionen".
  *
  * Gemessen wurde daraufhin, was ueberhaupt laufen KANN. Aus den GGUF-Kopfbytes

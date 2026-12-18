@@ -140,8 +140,8 @@ describe('D-S26 · was das Raster wirklich kostet', () => {
     // VL 2B, Omni 2B und Audio 2B (je Ollama-Tag plus MLX-Build). Die Kurve
     // oben traegt weiter: 54 liegt am unteren Ende.
     // 54 -> 57 am selben Tag, nach E1 (llama.cpp b11960): LFM3 1.7B, VL 2B
-    // und Omni 2B auch als GGUF-Gruppen fuer LU Engine und LM Studio.
-    // 57 -> 58: LFM3 Audio 2B als GGUF, seit die LU Engine damit hoert und spricht.
+    // und Omni 2B auch als GGUF-Gruppen fuer 2%Ai Engine und LM Studio.
+    // 57 -> 58: LFM3 Audio 2B als GGUF, seit die 2%Ai Engine damit hoert und spricht.
     // 58 -> 59: Inkling 2 Mini ueber Ollama (3.1.3).
     // 59 -> 60: dieselbe Familie als GGUF, 23 Stufen auf einer Kachel.
     // 61 -> 62 am 13.12.2026: DeepSeek R1 0528 Qwen3 8B (eine Kachel, api/discover.ts).

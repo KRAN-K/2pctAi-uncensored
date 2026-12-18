@@ -1254,7 +1254,7 @@ export function useCodex() {
     //
     // Engine boost (29.11.2026): the end of the system prompt is still in
     // front of the whole chat, so a new minute re-read every earlier message
-    // on the next instruction. Measured with the LU Engine, 6 agent turns of
+    // on the next instruction. Measured with the 2%Ai Engine, 6 agent turns of
     // Qwen3.8-27B: 63 s with the cache kept against 169 s with a clock in
     // front (Mac M5 Pro), 14 s against 73 s (RTX 5080). On the desktop the
     // clock and the memories now ride in one note right behind the newest
@@ -1632,7 +1632,7 @@ export function useCodex() {
           sendMessages = fit.messages
           if (fit.shortened) stepPromptEstimate = Math.max(0, fit.tokens - lastToolsEstimate)
         }
-        // W76: the step after image_read carries a picture. The LU Engine may
+        // W76: the step after image_read carries a picture. The 2%Ai Engine may
         // run this model without its image part; load it first, the one way
         // the chat and the agent use (api/image-part-heal, imageFirst).
         if (pictureAttached && (sendMessages as Array<{ images?: unknown[] }>).some((m) => m.images?.length)) {

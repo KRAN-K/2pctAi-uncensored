@@ -181,7 +181,7 @@ describe('local models (issue 176)', () => {
 describe('a local model nobody picked a rung for', () => {
   const oss = {
     model: 'openai::openai/gpt-oss-20b', name: 'openai::openai/gpt-oss-20b', size: 0, type: 'text',
-    provider: 'openai', providerName: 'LU Engine', contextLength: 32768, supportsTools: true,
+    provider: 'openai', providerName: '2%Ai Engine', contextLength: 32768, supportsTools: true,
     thinkMode: 'toggle', effortLevels: ['low', 'medium', 'high'], effortLocal: true,
   } as AIModel
   const mount = () => {

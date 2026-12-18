@@ -39,7 +39,7 @@ import { useSettingsStore } from '../../stores/settingsStore'
 import { useUIStore } from '../../stores/uiStore'
 import type { AIModel } from '../../types/models'
 
-const engineRow = { name: 'openai::Qwen3-8B-Q4_K_M', provider: 'openai', providerName: 'LU Engine', displayName: 'Qwen3 8B' } as unknown as AIModel
+const engineRow = { name: 'openai::Qwen3-8B-Q4_K_M', provider: 'openai', providerName: '2%Ai Engine', displayName: 'Qwen3 8B' } as unknown as AIModel
 const ollamaRow = { name: 'llama3.2:3b', provider: 'ollama', providerName: 'Ollama' } as unknown as AIModel
 
 function setMode(appMode: 'local' | 'cloud') {
@@ -57,12 +57,12 @@ beforeEach(() => {
 
 describe('tray sync (T2)', () => {
   it('names the engine that serves the selected model', () => {
-    expect(trayEngineName(engineRow.name)).toBe('LU Engine')
+    expect(trayEngineName(engineRow.name)).toBe('2%Ai Engine')
     expect(trayEngineName(ollamaRow.name)).toBe('Ollama')
     expect(trayEngineName('unlisted-ollama-model')).toBe('Ollama')
   })
 
-  it('LU Engine: ready only when it holds this model and answers', async () => {
+  it('2%Ai Engine: ready only when it holds this model and answers', async () => {
     engineStatus = { running: true, healthy: true, model_path: '/m/Qwen3-8B-Q4_K_M.gguf' }
     expect(await probeModelState(engineRow.name)).toBe('ready')
     engineStatus = { running: true, healthy: false, model_path: '/m/Qwen3-8B-Q4_K_M.gguf' }
@@ -85,7 +85,7 @@ describe('tray sync (T2)', () => {
   it('local mode shows the engine and the display name, with Models as the action', () => {
     const s = currentTrayStatus()
     expect(s.action).toBe('models')
-    expect(s.lines[0].text).toBe('Local · LU Engine')
+    expect(s.lines[0].text).toBe('Local · 2%Ai Engine')
     expect(s.lines[1].text).toBe('Qwen3 8B')
   })
 

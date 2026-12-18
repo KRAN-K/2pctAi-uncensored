@@ -2,9 +2,9 @@
  * A17 (Windows counter-check 03.09.), the first durchfaller: "Ein Modell, das
  * beide haben, steht zweimal da."
  *
- * After the switch to the LU Engine, Models > Installed showed
+ * After the switch to the 2%Ai Engine, Models > Installed showed
  *
- *     mlabonne_gemma-3-4b-it-abliterated-Q4_K_M   LU Engine
+ *     mlabonne_gemma-3-4b-it-abliterated-Q4_K_M   2%Ai Engine
  *     mlabonne_gemma-3-4b-it-abliterated          LM Studio, standby, OFF
  *
  * one file of 2 489 894 304 bytes under two names, on two different disks
@@ -23,10 +23,10 @@
 import { describe, it, expect } from 'vitest'
 import { dropStandbyRowsServedByLuEngine, dropDuplicateLuEngineRows } from '../lu-engine-rows'
 
-/** A GGUF in the LU Engine folder, as `bundledToAIModels` stamps it. */
+/** A GGUF in the 2%Ai Engine folder, as `bundledToAIModels` stamps it. */
 const ours = (stem: string, dir = 'C:\\Users\\alice\\AppData\\Roaming\\Locally Uncensored\\models') => ({
   name: `openai::${stem}`, model: stem, path: `${dir}\\${stem}.gguf`,
-  provider: 'openai', providerName: 'LU Engine',
+  provider: 'openai', providerName: '2%Ai Engine',
 })
 
 /** A row of the backend waiting beside the slot, as `cloudModelRow` builds it:
@@ -35,7 +35,7 @@ const standbyRow = (id: string) => ({
   name: `openai::${id}`, model: id, provider: 'openai', providerName: 'LM Studio',
 })
 
-describe('the standby twin of a file the LU Engine is serving', () => {
+describe('the standby twin of a file the 2%Ai Engine is serving', () => {
   // THE FINDING, with the pair from the report.
   it('falls even when only our side names the quant', () => {
     const gemma = ours('mlabonne_gemma-3-4b-it-abliterated-Q4_K_M')
@@ -84,7 +84,7 @@ describe('the standby twin of a file the LU Engine is serving', () => {
 describe('the other direction is untouched', () => {
   // THE ASYMMETRY, stated as one pair of assertions. The same two names, the
   // same quant on our side, opposite answers, because a dropped standby row
-  // hides nothing while a dropped LU Engine row hides a file.
+  // hides nothing while a dropped 2%Ai Engine row hides a file.
   it('keeps our named quant behind a collapsed LM Studio row, as it always did', () => {
     const gemma = ours('mlabonne_gemma-3-4b-it-abliterated-Q4_K_M')
     const collapsed = [standbyRow('mlabonne_gemma-3-4b-it-abliterated')]

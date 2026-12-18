@@ -90,7 +90,7 @@ export function createFakeChats(): FakeChats {
     chatModels: {
       models: [
         { name: 'ollama::qwen3:8b', label: 'Qwen3 8B' },
-        { name: 'lu-engine::Qwen3.5-9B-Q4_K_M', label: 'Qwen3.5 9B (LU Engine)' },
+        { name: 'lu-engine::Qwen3.5-9B-Q4_K_M', label: 'Qwen3.5 9B (2%Ai Engine)' },
       ],
       default: 'ollama::qwen3:8b',
     },

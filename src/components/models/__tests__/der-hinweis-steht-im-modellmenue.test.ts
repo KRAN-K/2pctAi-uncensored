@@ -83,14 +83,14 @@ beforeEach(() => {
 })
 afterEach(cleanup)
 
-describe('LU Engine ist aus der Anbieterliste gefallen, Modus Local', () => {
+describe('2%Ai Engine ist aus der Anbieterliste gefallen, Modus Local', () => {
   it('die Zeile steht GANZ OBEN im Menue und sagt genau einen wahren Satz', () => {
     setSlot(slot({ managed: false }))
     openPicker()
     const menue = screen.getByTestId('model-picker-menu')
     const zeile = screen.getByTestId('picker-engine-missing')
     expect(menue.firstElementChild, 'die Zeile ist das erste Kind des Menues').toBe(zeile)
-    expect(zeile.textContent).toContain('LU Engine is missing from your providers.')
+    expect(zeile.textContent).toContain('2%Ai Engine is missing from your providers.')
     expect(zeile.textContent).toContain('Open AI Backends')
     // Nichts behaupten, was nicht stimmt: ein anderes lokales Backend (Jan)
     // kann den Steckplatz halten und der Chat antwortet trotzdem.
@@ -134,8 +134,8 @@ describe('LU Engine ist aus der Anbieterliste gefallen, Modus Local', () => {
 })
 
 describe('NEGATIVKONTROLLEN: die drei Lagen, in denen nichts stehen darf', () => {
-  it('LU Engine haelt den Steckplatz: 0 Zeilen, 0 Punkte', () => {
-    setSlot(slot({ managed: true, name: 'LU Engine' }))
+  it('2%Ai Engine haelt den Steckplatz: 0 Zeilen, 0 Punkte', () => {
+    setSlot(slot({ managed: true, name: '2%Ai Engine' }))
     openPicker()
     expect(screen.queryAllByTestId('picker-engine-missing').length).toBe(0)
     expect(screen.queryAllByTestId('picker-engine-missing-dot').length).toBe(0)
@@ -150,10 +150,10 @@ describe('NEGATIVKONTROLLEN: die drei Lagen, in denen nichts stehen darf', () =>
     expect(screen.queryAllByTestId('picker-engine-missing-dot').length).toBe(0)
   })
 
-  it('LU Engine steht nur auf Abruf (displaced): sie hat eine Karte, 0 Zeilen, 0 Punkte', () => {
+  it('2%Ai Engine steht nur auf Abruf (displaced): sie hat eine Karte, 0 Zeilen, 0 Punkte', () => {
     setSlot(slot({
       managed: false,
-      displaced: { name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
+      displaced: { name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
     }))
     openPicker()
     expect(screen.queryAllByTestId('picker-engine-missing').length).toBe(0)

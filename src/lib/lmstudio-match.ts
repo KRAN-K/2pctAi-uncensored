@@ -97,8 +97,8 @@ export function isRowOfBackend(
 }
 
 /**
- * An LU Engine entry. `bundledToAIModels` stamps every downloaded GGUF with
- * `provider: 'openai'` and `providerName: 'LU Engine'` ('Built-in Engine'
+ * An 2%Ai Engine entry. `bundledToAIModels` stamps every downloaded GGUF with
+ * `provider: 'openai'` and `providerName: '2%Ai Engine'` ('Built-in Engine'
  * before 2.6.8, still on disk in older chats), and its `model` is the file
  * stem, so the same filename matcher fits it exactly.
  */
@@ -115,7 +115,7 @@ export function isBuiltinEngineEntry(m: InstalledModelLike | null | undefined): 
  * Discover badge, where a catalogue row without a quant in its filename means
  * "any quant of this counts as installed", so rule (2) returns a match for a
  * quant-less name against ANY quant on disk. Reused for de-duplication it
- * reads as: `Qwen2.5-0.5B-Instruct.gguf` in the LU Engine folder is the same
+ * reads as: `Qwen2.5-0.5B-Instruct.gguf` in the 2%Ai Engine folder is the same
  * thing as `qwen2.5-0.5b-instruct@q4_k_m` in LM Studio. It is not. It is a
  * different file, a different download and a different answer quality, and
  * hiding it would hide a model the user has.

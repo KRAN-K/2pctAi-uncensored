@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 /**
  * Discord 21.10.2026 ("Is it normal behavior to some models use this much ram
- * even when not doing anything?"): the LU Engine keeps the chat model loaded
- * for as long as the app runs. Settings, LU Engine now offers to unload it
+ * even when not doing anything?"): the 2%Ai Engine keeps the chat model loaded
+ * for as long as the app runs. Settings, 2%Ai Engine now offers to unload it
  * after a while without use. The minutes go to Rust at boot and on every
  * change (the watch itself is tested in engine_idle.rs), and an unload is said
  * in the standing line.
@@ -71,7 +71,7 @@ describe('unloading an unused model', () => {
     await vi.waitFor(() => expect(listeners.has(ENGINE_IDLE_UNLOADED_EVENT)).toBe(true))
     listeners.get(ENGINE_IDLE_UNLOADED_EVENT)!({ payload: { minutes: 60, model: '/m/gemma.gguf' } })
     expect(useLuEngineSwitchStore.getState().note).toBe(idleUnloadedNote(60))
-    expect(idleUnloadedNote(60)).toBe('The LU Engine unloaded the model after 1 hour without use, so its memory is free. The next message loads it again.')
+    expect(idleUnloadedNote(60)).toBe('The 2%Ai Engine unloaded the model after 1 hour without use, so its memory is free. The next message loads it again.')
   })
 
   it('tells a Windows user that mmap is already off with layers on the card', () => {

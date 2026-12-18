@@ -1,5 +1,5 @@
 /**
- * One bolt for the LU Engine model swap, shared by every door that can fire one.
+ * One bolt for the 2%Ai Engine model swap, shared by every door that can fire one.
  *
  * A14 third review put a bolt on the Installed card, because two cards clicked
  * in quick succession sent two `swap_bundled_model` calls at one engine and the

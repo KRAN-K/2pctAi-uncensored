@@ -15,7 +15,7 @@ interface Props {
  * The one click that adds the image part to an installed model.
  *
  * Draws nothing for a model that has its part, has none to offer, or is not a
- * GGUF of the LU Engine. While the part downloads it shows the progress in
+ * GGUF of the 2%Ai Engine. While the part downloads it shows the progress in
  * the place of the button, and the download list carries the full row.
  */
 export function AddImageInput({ model, label, variant = 'row' }: Props) {

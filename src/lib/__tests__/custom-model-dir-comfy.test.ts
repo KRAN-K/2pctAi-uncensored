@@ -71,11 +71,11 @@ describe('the Storage copy tells the truth', () => {
     // The shipped sentence started "Custom location for downloaded GGUFs" and
     // stopped there, which is why two users concluded the setting was broken
     // rather than one-directional. A14 shortened the copy again, because the
-    // row is now labelled "LU Engine folder" and the two other backends have
+    // row is now labelled "2%Ai Engine folder" and the two other backends have
     // rows of their own, but both halves of the claim have to survive that.
     expect(src).toMatch(/LU downloads GGUFs here and reads every/)
     expect(src).toMatch(/up to four levels down/)
-    expect(src).toMatch(/Models here run on the LU Engine/)
+    expect(src).toMatch(/Models here run on the 2%Ai Engine/)
   })
 
   it('is honest that image and video go through ComfyUI', () => {

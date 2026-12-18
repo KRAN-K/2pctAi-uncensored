@@ -117,7 +117,7 @@ describe('der Speicherwert von der Box oeffnet sich geheilt', () => {
         state: {
           providers: {
             ollama: { id: 'ollama', name: 'Ollama', enabled: true, baseUrl: 'http://127.0.0.1:11434', apiKey: '', isLocal: true },
-            openai: { id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true },
+            openai: { id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true },
           },
         },
       }),
@@ -139,7 +139,7 @@ describe('der Speicherwert von der Box oeffnet sich geheilt', () => {
         state: {
           providers: {
             openai: {
-              id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
+              id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true,
               displaced: { name: 'Custom (OpenAI-compat)', baseUrl: 'http://127.0.0.1:8129/v1', isLocal: true, disabledByUser: true },
             },
           },

@@ -1,5 +1,5 @@
 /**
- * A22: the sentences a refused picture gets when the LU Engine's image part
+ * A22: the sentences a refused picture gets when the 2%Ai Engine's image part
  * (mmproj) is the reason. Each starts with a fixed head, so the reader of
  * app-written notes (lib/logic-notes.ts) knows it is not the model's answer.
  * Pure: no engine, no store.
@@ -24,7 +24,7 @@ export function imagePartNotLoadedSentence(model: string, note: string | null): 
   const tried = /no room/i.test(note ?? '')
     ? ' LU unloaded the other models on the graphics card (ComfyUI, Ollama, LM Studio), loaded it again, and it still does not fit.'
     : ' LU tried to load it again and it did not come up.'
-  return `${IMAGE_PART_NOT_LOADED_HEAD} ${model} can read images, but the LU Engine is running it without its image part (mmproj)${why}` +
+  return `${IMAGE_PART_NOT_LOADED_HEAD} ${model} can read images, but the 2%Ai Engine is running it without its image part (mmproj)${why}` +
     `${tried} ${help}`
 }
 

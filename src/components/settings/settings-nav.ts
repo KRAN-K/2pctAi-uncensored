@@ -104,7 +104,7 @@ export function sectionsFor(tab: SettingsTab, flags: SettingsSectionFlags): stri
         'Storage',
         'CivitAI API key',
         'Hugging Face token',
-        ...(flags.builtinExpert ? ['LU Engine (expert)'] : []),
+        ...(flags.builtinExpert ? ['2%Ai Engine (expert)'] : []),
         ...(flags.comfyui ? ['ComfyUI (Image & Video)', 'ComfyUI node packs'] : ['Local Media (Apple MLX)']),
       ]
     case 'agent':

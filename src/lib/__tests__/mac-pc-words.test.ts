@@ -1,7 +1,7 @@
 /**
  * The last Windows words on the Mac (persona walk of the Mac app,
  * 09.10.2026, Fund 24): the Run dialog and administrator windows in computer
- * control, "GPU layers" in the expert settings of the LU Engine, "no GPU
+ * control, "GPU layers" in the expert settings of the 2%Ai Engine, "no GPU
  * needed" in the Cloud panel and the chat model picker.
  *
  * Run: npx vitest run src/lib/__tests__/mac-pc-words.test.ts

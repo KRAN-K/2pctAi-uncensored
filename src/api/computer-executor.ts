@@ -8,7 +8,7 @@
 // chat uses:
 //
 //   - the chat model itself, when it can see images (the default)
-//   - a local model in Ollama or the LU Engine, for example one trained for
+//   - a local model in Ollama or the 2%Ai Engine, for example one trained for
 //     screens
 //   - a model of the LU Cloud catalog that the server lists with image input
 //
@@ -81,7 +81,7 @@ export function executorCandidates(models: readonly AIModel[]): ExecutorCandidat
  * that decides how computer control runs: with the picture, or from the list
  * of buttons and fields. Nobody is asked, and nothing is offered.
  *
- * A model of the LU Engine sees only while it is loaded with its image part.
+ * A model of the 2%Ai Engine sees only while it is loaded with its image part.
  * The part can lie next to the model and still not be loaded: the card had
  * no room for it, or it arrived after the model was started. So the engine
  * is asked now, and its word counts over what the model list remembered.

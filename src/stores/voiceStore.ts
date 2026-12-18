@@ -64,7 +64,7 @@ interface VoiceState {
   ttsPitch: number;
   /** TTS engine of read-aloud: Pocket TTS in the voice of Voice (default
    *  since 3.1.4), Piper, a user-configured external HTTP endpoint
-   *  (OpenAI-compatible, e.g. Kokoro-FastAPI, GitHub #58) or the LU Engine. */
+   *  (OpenAI-compatible, e.g. Kokoro-FastAPI, GitHub #58) or the 2%Ai Engine. */
   ttsMode: TtsMode;
   /** External TTS endpoint URL, e.g. http://localhost:8880/v1/audio/speech. */
   externalTtsUrl: string;
@@ -75,7 +75,7 @@ interface VoiceState {
   externalTtsModel: string;
   /** Speech-to-text engine for dictation: the local faster-whisper, an
    *  OpenAI-compatible /v1/audio/transcriptions endpoint such as Ollama
-   *  serving LFM3 Audio, or the LU Engine with LFM3 Audio/Omni loaded (N1,
+   *  serving LFM3 Audio, or the 2%Ai Engine with LFM3 Audio/Omni loaded (N1,
    *  lib/speech-route.ts). */
   sttMode: SttMode;
   /** External STT endpoint, e.g. http://localhost:11434/v1/audio/transcriptions. */
@@ -176,7 +176,7 @@ export const VOICE_STORE_VERSION = 1;
  * therefore says nothing about a choice, and David's decision of 25.11.2026
  * is that read-aloud uses the voice of Voice: it becomes "pocket". Piper
  * still reads when Pocket TTS cannot (lib/read-aloud.ts). Who picked
- * External HTTP or the LU Engine made a choice, and keeps it.
+ * External HTTP or the 2%Ai Engine made a choice, and keeps it.
  */
 export function migrateVoiceSettings(persisted: unknown, version: number): unknown {
   if (!persisted || typeof persisted !== "object") return persisted;

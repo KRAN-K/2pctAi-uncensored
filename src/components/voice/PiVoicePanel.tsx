@@ -107,14 +107,14 @@ export function PiVoicePanel() {
       </div>
       {error && <p className="t-body text-red-400 text-center max-w-xl">{error}</p>}
       <p className="t-body text-gray-500">{LABEL[phase]}</p>
-      {timing && <p className="text-[0.65rem] text-gray-500">{timing}</p>}
-      <label className="text-[0.7rem] text-gray-500 flex items-center gap-2">
+      {timing && <p className="t-micro text-gray-500">{timing}</p>}
+      <label className="t-micro text-gray-500 flex items-center gap-2">
         <input type="checkbox" checked={lookUp} onChange={(e) => setLookUp(e.target.checked)} /> Look things up on the web first (slower, more accurate for news and scores)
       </label>
       {piModels.length > 1 && (
-        <label className="text-[0.7rem] text-gray-500 flex items-center gap-2">Answering model
+        <label className="t-micro text-gray-500 flex items-center gap-2">Answering model
           <select value={chosen} onChange={(e) => setChosen(e.target.value)} className="bg-transparent border border-gray-600 rounded px-2 py-1">
-            {piModels.map((m) => <option key={m.name} value={m.name}>{m.name}</option>)}
+            {piModels.map((m) => <option key={m.name} value={m.name}>{displayModelName(m.name)}</option>)}
           </select>
         </label>
       )}

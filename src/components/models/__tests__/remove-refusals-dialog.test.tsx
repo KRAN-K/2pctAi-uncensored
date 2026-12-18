@@ -265,7 +265,7 @@ describe('during and after', () => {
 describe('the model row', () => {
   const row = (over: Partial<AIModel> = {}) => ({
     name: 'openai::Qwen2.5-0.5B-Instruct-Q8_0', model: 'Qwen2.5-0.5B-Instruct-Q8_0', size: 531_068_224, type: 'text',
-    provider: 'openai', providerName: 'LU Engine', path: PATH, ...over,
+    provider: 'openai', providerName: '2%Ai Engine', path: PATH, ...over,
   }) as AIModel
 
   it('offers the button only when it was given one, and the menu says the same', () => {

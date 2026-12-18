@@ -451,7 +451,7 @@ export async function generateEmbeddings(
     // of the missing part (measured on the Windows box, 2026-08-15).
     if (!(await bundledEmbedStatus().then((s) => s.running).catch(() => false))) {
       throw new Error(
-        "No embedding model is installed for the LU Engine. Open Document Chat and use the install card to download it (84 MB), then drop the file again."
+        "No embedding model is installed for the 2%Ai Engine. Open Document Chat and use the install card to download it (84 MB), then drop the file again."
       )
     }
     return embedViaBuiltin(texts, model)
@@ -474,7 +474,7 @@ async function embedViaBuiltin(texts: string[], model: string): Promise<number[]
     })
   } catch (err) {
     throw new Error(
-      `Cannot reach the LU Engine embeddings server. (${err instanceof Error ? err.message : String(err)})`
+      `Cannot reach the 2%Ai Engine embeddings server. (${err instanceof Error ? err.message : String(err)})`
     )
   }
 
@@ -487,7 +487,7 @@ async function embedViaBuiltin(texts: string[], model: string): Promise<number[]
       detail = errorText(prop(body, "error"))
     } catch { /* ignore parse errors */ }
     throw new Error(
-      `Embedding failed (HTTP ${res.status}): ${detail || "the LU Engine embeddings server may still be loading"}`
+      `Embedding failed (HTTP ${res.status}): ${detail || "the 2%Ai Engine embeddings server may still be loading"}`
     )
   }
 
@@ -496,7 +496,7 @@ async function embedViaBuiltin(texts: string[], model: string): Promise<number[]
   // the vectors line up with the input order even if the server reorders them.
   const rows = prop(data, "data")
   if (!rows || !Array.isArray(rows)) {
-    throw new Error("Unexpected response from the LU Engine /v1/embeddings endpoint")
+    throw new Error("Unexpected response from the 2%Ai Engine /v1/embeddings endpoint")
   }
   return [...rows]
     .sort((a, b) => (asNumber(prop(a, "index")) ?? 0) - (asNumber(prop(b, "index")) ?? 0))

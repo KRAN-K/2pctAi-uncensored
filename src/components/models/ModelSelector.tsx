@@ -363,11 +363,11 @@ export function lmStudioLineText(modelCount: number, starting: boolean, failed: 
 }
 
 /** The tooltip of "Start". The consequence of the click stands here and
- *  nowhere in the line: with the LU Engine in the local slot, starting LM
+ *  nowhere in the line: with the 2%Ai Engine in the local slot, starting LM
  *  Studio takes that slot over. */
 export function lmStudioStartTitle(replacesBuiltinEngine: boolean): string {
   return replacesBuiltinEngine
-    ? 'Start the LM Studio server to pick its models here. This also makes LM Studio your local chat backend in place of the LU Engine. You can switch back under Settings, AI Backends, Providers.'
+    ? 'Start the LM Studio server to pick its models here. This also makes LM Studio your local chat backend in place of the 2%Ai Engine. You can switch back under Settings, AI Backends, Providers.'
     : 'Start the LM Studio server to pick its models here.'
 }
 
@@ -836,7 +836,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
   const openSettingsAt = useUIStore((s) => s.openSettingsAt)
   /**
    * R13D Nebenfund 1, zweite Runde (Eigner, 21.09.2026): "NICHTS im prompt
-   * fenster". Der Hinweis, dass LU Engine aus der Anbieterliste gefallen ist,
+   * fenster". Der Hinweis, dass 2%Ai Engine aus der Anbieterliste gefallen ist,
    * stand vorher als eigene Leiste ueber der Chat-Eingabe (EngineMissingBar,
    * geloescht). Er steht jetzt ganz oben in diesem Menue, wo der Kunde ohnehin
    * nach einem Modell sucht, plus ein winziger Punkt am Ausloeser, damit er
@@ -932,7 +932,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
   const textModelsEmptyRef = useRef(true)
   const [unloading, setUnloading] = useState(false)
   const [unloadDone, setUnloadDone] = useState(false)
-  // 3.1.3: the GGUF the LU Engine holds right now, and the row being unloaded.
+  // 3.1.3: the GGUF the 2%Ai Engine holds right now, and the row being unloaded.
   const [luLoadedPath, setLuLoadedPath] = useState<string | null>(null)
   const [luUnloading, setLuUnloading] = useState<string | null>(null)
   // B3, per-model LM Studio load/unload state. `lmsLoaded` is the set
@@ -987,7 +987,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
    *
    * Eine Gepflogenheit: der Knopf nennt immer das angeklickte Modell, und
    * solange es noch nicht bedient, dreht sich der Ring daneben. Der Weg ueber
-   * die LU Engine schrieb die Wahl dafuer schon sofort in den Speicher; der
+   * die 2%Ai Engine schrieb die Wahl dafuer schon sofort in den Speicher; der
    * Weg zu einem fremden Backend darf das nicht, weil eine nicht geladene
    * Kennung dort mit 404 antwortet, und deshalb steht der Name hier.
    */
@@ -1299,7 +1299,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
   }
 
   /**
-   * 3.1.3: the On/Off switch of an LU Engine row. Off stops the engine, which
+   * 3.1.3: the On/Off switch of an 2%Ai Engine row. Off stops the engine, which
    * frees its memory; the pick stays, and the next chat loads it again. On is
    * the ordinary pick, because the engine holds one model and that is the one
    * the chat talks to.
@@ -1319,10 +1319,10 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
       await stopBundledEngine()
       const after = await readLuEnginePath()
       setLuLoadedPath(after)
-      if (after) setSelectError('The LU Engine is still running, so its model was not unloaded.')
+      if (after) setSelectError('The 2%Ai Engine is still running, so its model was not unloaded.')
     } catch (e) {
-      log.warn('[picker] LU Engine unload failed', { err: e })
-      setSelectError('The LU Engine did not stop, so its model may still be loaded.')
+      log.warn('[picker] 2%Ai Engine unload failed', { err: e })
+      setSelectError('The 2%Ai Engine did not stop, so its model may still be loaded.')
     } finally {
       setLuUnloading(null)
       releaseLuEngineSwap()
@@ -1397,7 +1397,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
     // A16 (A14-3a): a row belonging to the backend our engine displaced hands
     // the slot back to it. First thing in the function, because everything
     // below asks who holds the slot: the auto-load branch would warm a model
-    // in LM Studio and then route the chat at 8127, and the LU Engine branch
+    // in LM Studio and then route the chat at 8127, and the 2%Ai Engine branch
     // would try to load an LM Studio id as a GGUF.
     const handedBackTo = handBackChatProviderForRow(model as unknown as InstalledModelLike)
     if (handedBackTo) announceChatProviderSwitch(handedBackTo, model.name)
@@ -1443,13 +1443,13 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
       return
     }
 
-    // LU Engine rows (ENG-4): swap the GGUF (await) BEFORE activating, the
+    // 2%Ai Engine rows (ENG-4): swap the GGUF (await) BEFORE activating, the
     // same contract as the LM Studio path above. A failed llama-server start
     // keeps the dropdown open and shows the real reason (Rust appends the
     // stderr tail) instead of activating a model that can't answer. Idempotent
     // when the model is already loaded (the Rust side compares argv + health).
     //
-    // A14: the second half of the condition is the case where the LU Engine is
+    // A14: the second half of the condition is the case where the 2%Ai Engine is
     // listed but not in front. The rows are visible now on a machine where
     // Ollama or LM Studio holds the chat, and a row you can see and cannot use
     // would be worse than the old invisibility, so the pick takes the slot
@@ -1572,7 +1572,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
     // keine Uhr, also war der gewoehnliche Ausgang bisher der einzige Weg aus
     // dem Waehler, der sie stehen liess: kaputte GGUF anklicken, Banner, dann
     // im selben Menue ein Ollama-Modell waehlen, und das Banner stand ueber
-    // einem Chat, der laengst wieder antwortete. Der Weg ueber die LU Engine
+    // einem Chat, der laengst wieder antwortete. Der Weg ueber die 2%Ai Engine
     // raeumt sie seit G3, dieser hier nicht.
     clearEngineErrorAfterSuccess()
     setOpen(false)
@@ -1722,7 +1722,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
     computeModelGroups(textModels, luEngineHoldsChat, standbyName, holderName)
   const hasOllamaModels = textModels.some(m => ('provider' in m && m.provider === 'ollama') || !('provider' in m))
   // GH #235 follow-up: the unload button is there for every local engine, also
-  // when only the LU Engine runs (a managed engine exists on the desktop only).
+  // when only the 2%Ai Engine runs (a managed engine exists on the desktop only).
   const hasLmStudioRows = textModels.some((m) => isLmStudioProvider(m.providerName))
   // 3.1.3: also while the engine holds a model without holding the chat.
   const showUnloadAll = hasOllamaModels || hasLmStudioRows || luEngineHoldsChat || !!luLoadedPath
@@ -1960,7 +1960,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
               </div>
             )}
 
-            {/* Ganz oben, vor allem anderen: LU Engine ist aus der
+            {/* Ganz oben, vor allem anderen: 2%Ai Engine ist aus der
                 Anbieterliste gefallen. Ruhiger Ton statt Rot-Alarm und kein
                 eigener Kasten im Kasten (lib/hinweis.ts), der Akzent traegt
                 nur den Textknopf. Der Knopf nimmt denselben Weg nach Settings,
@@ -1972,7 +1972,7 @@ export function ModelSelector({ openUpward = false, surface = 'chat', answeredBy
               >
                 <AlertTriangle size={10} className="shrink-0 mt-[1px]" />
                 <span className="flex-1 min-w-0">
-                  LU Engine is missing from your providers.{' '}
+                  2%Ai Engine is missing from your providers.{' '}
                   <button
                     data-testid="picker-engine-missing-open"
                     onClick={() => { setOpen(false); openSettingsAt({ tab: 'backends' }) }}

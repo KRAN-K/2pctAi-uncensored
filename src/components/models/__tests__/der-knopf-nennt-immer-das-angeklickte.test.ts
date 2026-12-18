@@ -9,7 +9,7 @@
  *        ab 0,19 s, die Engine bedient Hermes ab 20,69 s. 20,5 s VOR der
  *        Wirklichkeit, davon 20 s lang ueber einem Port, hinter dem gar nichts
  *        laeuft.
- *   E.3  Eine LM-Studio-Zeile anklicken, waehrend die LU Engine bedient. Der
+ *   E.3  Eine LM-Studio-Zeile anklicken, waehrend die 2%Ai Engine bedient. Der
  *        Knopf nennt 12,44 s lang weiter das ALTE Modell, obwohl der
  *        Steckplatz seit 0,17 s uebergeben ist. Der Name laeuft der
  *        Wirklichkeit HINTERHER.
@@ -18,7 +18,7 @@
  * nennt immer das angeklickte Modell, und solange es noch nicht bedient,
  * dreht sich der Ring daneben und `aria-busy` steht.
  *
- * Der Weg ueber die LU Engine schreibt die Wahl dafuer sofort in den Speicher
+ * Der Weg ueber die 2%Ai Engine schreibt die Wahl dafuer sofort in den Speicher
  * (das ist die-wahl-steht-vor-dem-warten). Der Weg zu einem fremden Backend
  * darf das nicht, weil eine dort nicht geladene Kennung mit 404 antwortet,
  * also traegt der Waehler den Namen waehrend des Wechsels selbst.

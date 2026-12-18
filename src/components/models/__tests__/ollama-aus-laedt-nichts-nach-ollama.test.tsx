@@ -9,7 +9,7 @@
  *
  * Hier genau dieser Ablauf am gerenderten Discover: Ollama aus (vom Nutzer
  * ausgeschaltet), Ollama-Modell im Picker, HF-Link angeboten. Die Zeile ueber
- * der Liste und der Dialog nennen die LU Engine, der Download geht in deren
+ * der Liste und der Dialog nennen die 2%Ai Engine, der Download geht in deren
  * Ordner, und kein Pull startet. Gegenprobe: mit Ollama an nennt beides
  * Ollama.
  *
@@ -75,7 +75,7 @@ function asInTheIncident(ollamaOn: boolean) {
     providers: {
       ...p,
       ollama: { ...p.ollama, enabled: ollamaOn, disabledByUser: !ollamaOn },
-      openai: { ...p.openai, enabled: true, managed: true, name: 'LU Engine' },
+      openai: { ...p.openai, enabled: true, managed: true, name: '2%Ai Engine' },
     },
   })
   // Set after the providers: switching Ollama off clears the pick, and the
@@ -102,12 +102,12 @@ describe('Ollama switched off in LU: nothing goes into Ollama', () => {
     expect(resolveTextDownloadTarget({ activeChatModel: OLLAMA_MODEL, openai, ollamaEnabled: true })).toBe('ollama')
   })
 
-  it('the incident: the HF link dialog names the LU Engine and the file goes to its folder, no pull', async () => {
+  it('the incident: the HF link dialog names the 2%Ai Engine and the file goes to its folder, no pull', async () => {
     asInTheIncident(false)
     render(<DiscoverModels category="text" />)
-    await waitFor(() => expect(screen.getByTestId('discover-target-name').textContent).toBe('LU Engine'))
-    await waitFor(() => expect(screen.getByTestId('hf-link-target').textContent).toBe('LU Engine'))
-    const go = screen.getByRole('button', { name: /^Download to LU Engine/ }) as HTMLButtonElement
+    await waitFor(() => expect(screen.getByTestId('discover-target-name').textContent).toBe('2%Ai Engine'))
+    await waitFor(() => expect(screen.getByTestId('hf-link-target').textContent).toBe('2%Ai Engine'))
+    const go = screen.getByRole('button', { name: /^Download to 2%Ai Engine/ }) as HTMLButtonElement
     await waitFor(() => expect(go.disabled).toBe(false), { timeout: 3000 })
     fireEvent.click(go)
     await waitFor(() => expect(started).toEqual([{ dir: '/shared/Models' }]))

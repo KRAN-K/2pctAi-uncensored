@@ -12,7 +12,7 @@
  *   lu-llama-server 049326a   "unknown model architecture: 'lfm3'"
  *   Ollama 0.40.13            laedt lfm3, lfm3-vl, lfm3-omni, lfm3-audio
  *
- * Ein GGUF-Eintrag landet bei der LU Engine oder in LM Studio. Die LU Engine
+ * Ein GGUF-Eintrag landet bei der 2%Ai Engine oder in LM Studio. Die 2%Ai Engine
  * konnte ihn am Pin b9949 nicht oeffnen; LM Studio erst ab llama.cpp-Runtime
  * 2.65.1. Bis E1 stand LFM3 deshalb nur als Ollama-Tag da (die MLX-Builds nur
  * auf dem Mac). E1 hat den Pin am 30.10.2026 auf b11960 gehoben, seitdem
@@ -86,7 +86,7 @@ describe('LFM3 steht im Katalog', () => {
   })
 })
 
-describe('LFM3 als GGUF fuer LU Engine und LM Studio', () => {
+describe('LFM3 als GGUF fuer 2%Ai Engine und LM Studio', () => {
   it('Text, VL und Omni, jede Datei mit Byte-Zahl und SHA-256 aus dem LiquidAI-Repo', () => {
     const g = lfm3Gguf()
     expect(g.map((m) => m.filename).sort()).toEqual([
@@ -97,7 +97,7 @@ describe('LFM3 als GGUF fuer LU Engine und LM Studio', () => {
       expect(m.downloadUrl).toMatch(/^https:\/\/huggingface\.co\/LiquidAI\/LFM3-/)
       expect(m.sha256).toMatch(/^[0-9a-f]{64}$/)
       expect(m.sizeBytes).toBeGreaterThan(1_000_000_000)
-      expect(m.description, m.name).toMatch(/LU Engine|closest to|quantization-aware/)
+      expect(m.description, m.name).toMatch(/2%Ai Engine|closest to|quantization-aware/)
     }
   })
 
@@ -114,9 +114,9 @@ describe('LFM3 als GGUF fuer LU Engine und LM Studio', () => {
     }
   })
 
-  it('Audio und Omni sagen, dass die LU Engine mit ihnen hoert und spricht', () => {
+  it('Audio und Omni sagen, dass die 2%Ai Engine mit ihnen hoert und spricht', () => {
     for (const m of lfm3Gguf().filter((x) => /Audio|Omni/.test(x.name))) {
-      expect(m.description, m.name).toMatch(/LU Engine/)
+      expect(m.description, m.name).toMatch(/2%Ai Engine/)
       expect(m.description, m.name).toMatch(/Settings, Voice/)
     }
   })

@@ -18,7 +18,7 @@
 // Rueckweg aus der Cloud, und der fehlte. Der Weg IN die Cloud haelt Motor und
 // Einbettung an (AppShell, `offload_local_models`), der Weg zurueck brachte nur
 // die Einbettung wieder, weil deren Wiederanlauf keinen Schuss verbraucht.
-// Gemessen am 11.09.2026 auf der Box: `the LU Engine was stopped port=8127` um
+// Gemessen am 11.09.2026 auf der Box: `the 2%Ai Engine was stopped port=8127` um
 // 16:41:34, die Einbettung auf 8128 von selbst zurueck um 16:47:27, der
 // Chatmotor blieb bis 17:58:59 zu, ohne einen Hinweis irgendwo.
 //

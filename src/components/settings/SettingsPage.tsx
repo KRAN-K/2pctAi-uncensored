@@ -327,7 +327,7 @@ export function HfDownloadPathSetting() {
   const [comfy, setComfy] = useState<CustomModelDirResult | null>(null)
   const [scan, setScan] = useState<ScannedDir | null>(null)
   // The folder LU reads while the field is empty. Row 0 of the listing is the
-  // app's own models dir, which is exactly the folder the LU Engine loads
+  // app's own models dir, which is exactly the folder the 2%Ai Engine loads
   // from, so the empty field can name it instead of saying "(auto-detect)"
   // and leaving the user to guess.
   const [autoDir, setAutoDir] = useState('')
@@ -465,9 +465,9 @@ export function HfDownloadPathSetting() {
 
   return (
     <div className="space-y-2 py-1">
-      <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">LU Engine folder</p>
+      <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">2%Ai Engine folder</p>
       <div className="text-[0.6rem] text-gray-500 leading-relaxed">
-        LU downloads GGUFs here and reads every <code className="font-mono">.gguf</code> in a folder you set, up to four levels down. Models here run on the LU Engine. Leave it empty and LU uses its own folder, which it reads two levels down.
+        LU downloads GGUFs here and reads every <code className="font-mono">.gguf</code> in a folder you set, up to four levels down. Models here run on the 2%Ai Engine. Leave it empty and LU uses its own folder, which it reads two levels down.
       </div>
       <div className="flex items-center gap-2">
         <input
@@ -477,7 +477,7 @@ export function HfDownloadPathSetting() {
           onBlur={() => apply(draft.trim())}
           onKeyDown={(e) => { if (e.key === 'Enter') apply(draft.trim()) }}
           placeholder={luEngineFolderPlaceholder(autoDir)}
-          aria-label="LU Engine folder"
+          aria-label="2%Ai Engine folder"
           className="flex-1 px-2 py-1 rounded bg-transparent border border-white/8 text-[0.65rem] text-gray-700 dark:text-gray-300 font-mono focus:outline-none focus:border-white/20"
         />
         <button
@@ -2092,7 +2092,7 @@ export function SettingsPage() {
             <div className="flex items-center justify-between">
               <span
                 className="t-micro text-gray-700 dark:text-gray-400"
-                title="Most tokens a model may spend thinking while Think is on. 0 = auto. Used by the LU Engine and Anthropic; Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud have no token budget and ignore it."
+                title="Most tokens a model may spend thinking while Think is on. 0 = auto. Used by the 2%Ai Engine and Anthropic; Ollama, LM Studio, other OpenAI-compatible servers and LU Cloud have no token budget and ignore it."
               >Think budget</span>
               <input
                 aria-label="Think budget"
@@ -2106,7 +2106,7 @@ export function SettingsPage() {
               />
             </div>
             <div className="t-micro text-gray-500 dark:text-gray-500 leading-relaxed pt-0.5">
-              0 = auto. Only the LU Engine and Anthropic take a thinking budget; other backends do not support one.
+              0 = auto. Only the 2%Ai Engine and Anthropic take a thinking budget; other backends do not support one.
             </div>
             {/* Bug AA v2.5.0, Ollama num_ctx override. 0 = use the provider
                 default (Ollama default = 2048 on most builds, which silently
@@ -2364,7 +2364,7 @@ export function SettingsPage() {
             <ProviderSettings />
           </Section>
 
-          {/* GH #235: for every local backend, so not in the LU Engine section. */}
+          {/* GH #235: for every local backend, so not in the 2%Ai Engine section. */}
           <Section title="Unused models">
             <IdleUnloadSetting />
           </Section>
@@ -2404,7 +2404,7 @@ export function SettingsPage() {
           </Section>
 
           {builtinManaged && (
-            <Section title="LU Engine (expert)">
+            <Section title="2%Ai Engine (expert)">
               <BuiltinEngineSettings />
             </Section>
           )}

@@ -23,7 +23,7 @@ interface Props {
   onCancel: () => void
   /** The user said yes. The entry goes through the same download as a card. */
   onConfirm: (model: DiscoverModel) => void
-  /** Where the file goes, as the line over the list names it ("LU Engine",
+  /** Where the file goes, as the line over the list names it ("2%Ai Engine",
    *  "Ollama", "LM Studio"). Said before the button, not after (3.1.4). */
   target: string
 }

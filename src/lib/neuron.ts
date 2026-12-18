@@ -145,15 +145,15 @@ export function backendNote(kind: BackendKind): string | null {
     case 'lu-engine':
       return null
     case 'ollama':
-      return 'Your chat model runs in Ollama. Ollama takes no control vectors, so the sliders cannot reach it. Load the same model in LU Engine to tweak it.'
+      return 'Your chat model runs in Ollama. Ollama takes no control vectors, so the sliders cannot reach it. Load the same model in 2%Ai Engine to tweak it.'
     case 'lmstudio':
-      return 'Your chat model runs in LM Studio, which takes no control vectors. Load it in LU Engine to tweak it.'
+      return 'Your chat model runs in LM Studio, which takes no control vectors. Load it in 2%Ai Engine to tweak it.'
     case 'cloud':
-      return 'Cloud models run on servers that take no control vectors from LU. The tweaker works with local LU Engine models.'
+      return 'Cloud models run on servers that take no control vectors from LU. The tweaker works with local 2%Ai Engine models.'
     case 'other':
-      return 'Your chat model is answered by another program, which takes no control vectors from LU. The tweaker works with LU Engine models.'
+      return 'Your chat model is answered by another program, which takes no control vectors from LU. The tweaker works with 2%Ai Engine models.'
     case 'none':
-      return 'Pick or download a model for LU Engine to start.'
+      return 'Pick or download a model for 2%Ai Engine to start.'
   }
 }
 

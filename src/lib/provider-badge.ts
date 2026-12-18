@@ -3,7 +3,7 @@
 //
 // They were written for the dark theme: purple 300, green 400 and blue 400 on
 // a faint tint. On white that is a contrast of about 1.9, 1.7 and 2.5 to 1,
-// and "DEFAULT" beside the LU Engine could hardly be read (persona walk,
+// and "DEFAULT" beside the 2%Ai Engine could hardly be read (persona walk,
 // 09.10.2026, Fund 29). In the light theme they are written in the dark step
 // of the same colour, on every platform. The dark theme keeps its colours.
 

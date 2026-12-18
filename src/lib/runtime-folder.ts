@@ -36,7 +36,7 @@ export function runtimeFolderClash(candidate: string, modelFolder: string): bool
 }
 
 export const RUNTIME_FOLDER_CLASH =
-  'This is inside the LU Engine folder, which LU scans for models. Give the voice engine and the Python a folder of their own.'
+  'This is inside the 2%Ai Engine folder, which LU scans for models. Give the voice engine and the Python a folder of their own.'
 
 /** The line under one entry. */
 export function runtimeEntryNote(entry: RuntimeEntry, chosen: string | null): string {

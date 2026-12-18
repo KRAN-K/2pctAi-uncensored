@@ -3,7 +3,7 @@
  * er wahr wird.
  *
  * Gegenprobe G1, 04.09.2026, gemessen im echten Windows-Build. Klick auf eine
- * LM-Studio-Zeile, waehrend die LU Engine mit Phi-4 bedient:
+ * LM-Studio-Zeile, waehrend die 2%Ai Engine mit Phi-4 bedient:
  *
  *     0,17 s   "Switched your chat provider to LM Studio for this model."
  *              Knopf zeigt weiter Phi-4, Port 8127 bedient weiter Phi-4

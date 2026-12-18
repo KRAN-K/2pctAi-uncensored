@@ -361,8 +361,8 @@ describe('a desktop keeps its boot resume and loads nothing else ahead', () => {
 
 describe('the thinking switch of the engine lands on its own row', () => {
   const rows = () => [
-    { name: QWEN, provider: 'openai' as const, providerName: 'LU Engine', type: 'text' as const },
-    { name: GEMMA, provider: 'openai' as const, providerName: 'LU Engine', type: 'text' as const },
+    { name: QWEN, provider: 'openai' as const, providerName: '2%Ai Engine', type: 'text' as const },
+    { name: GEMMA, provider: 'openai' as const, providerName: '2%Ai Engine', type: 'text' as const },
     { name: 'lu-cloud::x', provider: 'lu-cloud' as const, providerName: 'LU Cloud', type: 'text' as const },
   ]
   it('reads lu.thinking, and nothing from a server without that block', () => {

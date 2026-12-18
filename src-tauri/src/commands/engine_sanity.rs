@@ -101,16 +101,16 @@ const NO_USABLE_GPU_LINE: &str = "no usable GPU found, --gpu-layers option will 
 
 /// What a Linux user is told when the engine started without any card.
 ///
-/// fanezeu (Linux server, RX 7900 XTX, 23.10.2026). The Linux LU Engine is the
+/// fanezeu (Linux server, RX 7900 XTX, 23.10.2026). The Linux 2%Ai Engine is the
 /// Vulkan build, and the loader alone (libvulkan1, which the deb pulls in) is
 /// not a driver: a server or minimal install often has no Vulkan driver for
 /// the card, so the engine comes up, serves on the processor and says it in
 /// one line of its log that nobody reads. The package names are the ones that
 /// carry RADV and ANV on each family; NVIDIA brings its own with the driver.
-pub(crate) const NO_GPU_DEVICE_LINUX_NOTE: &str = "Running on the CPU: the LU Engine found no graphics card it can use. On Linux it runs on Vulkan, so install the Vulkan driver for your card (AMD and Intel: mesa-vulkan-drivers on Debian, Ubuntu and Fedora, vulkan-radeon or vulkan-intel on Arch; NVIDIA: the proprietary driver), check that your user is in the render and video groups, then restart LU.";
+pub(crate) const NO_GPU_DEVICE_LINUX_NOTE: &str = "Running on the CPU: the 2%Ai Engine found no graphics card it can use. On Linux it runs on Vulkan, so install the Vulkan driver for your card (AMD and Intel: mesa-vulkan-drivers on Debian, Ubuntu and Fedora, vulkan-radeon or vulkan-intel on Arch; NVIDIA: the proprietary driver), check that your user is in the render and video groups, then restart LU.";
 
 /// The same fact on Windows, where the driver is the one thing to update.
-pub(crate) const NO_GPU_DEVICE_NOTE: &str = "Running on the CPU: the LU Engine found no graphics card it can use. Update your graphics driver, then restart LU.";
+pub(crate) const NO_GPU_DEVICE_NOTE: &str = "Running on the CPU: the 2%Ai Engine found no graphics card it can use. Update your graphics driver, then restart LU.";
 
 /// The note for an engine that asked for the card and found none, or `None`.
 ///

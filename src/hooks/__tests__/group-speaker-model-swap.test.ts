@@ -46,7 +46,7 @@ describe('every speaker gets its own model loaded', () => {
   })
 
   it('says what it is waiting for and clears the line again', () => {
-    expect(groupTurn).toMatch(/Loading \$\{toLoad\} into the LU Engine for this turn/)
+    expect(groupTurn).toMatch(/Loading \$\{toLoad\} into the 2%Ai Engine for this turn/)
     // The announcement is written before the wait, and taken back after it, so
     // a turn that answers normally shows no leftover status line.
     const hint = groupTurn.indexOf('Loading ${toLoad}')

@@ -166,7 +166,7 @@ export function PluginsDropdown({
   // only where its tools go: Agent and Code.
   const reaShown = reaInPlugins(isTauri(), agentTools)
   const reaOn = useSettingsStore((s) => s.settings.reaPluginEnabled === true) && reaShown
-  // Neurons (3.1.0): steers the local LU Engine, so the desktop app only, and
+  // Neurons (3.1.0): steers the local 2%Ai Engine, so the desktop app only, and
   // in every surface: Chat, Agent and Code all talk to the same engine.
   const neuronsShown = isTauri()
   const neuronsOn = useSettingsStore((s) => s.settings.neuronsPluginEnabled === true && s.settings.appMode !== 'cloud') && neuronsShown

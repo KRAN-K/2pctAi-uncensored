@@ -5,7 +5,7 @@
  * Kontextlaenge der laufenden Engine, erschien an fuenf Stellen in vier
  * Schreibweisen, zwei davon auf demselben Bildschirm:
  *
- *   Settings, LU Engine (expert), Statuszeile      ctx 8,192
+ *   Settings, 2%Ai Engine (expert), Statuszeile      ctx 8,192
  *   Settings, dasselbe Feld drei Zeilen tiefer     8192
  *   Settings, Hilfetext daneben                    0 = default (8192)
  *   Chat, Zaehler ueber dem Eingabefeld            1.3k/8.2k

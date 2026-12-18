@@ -1,6 +1,6 @@
 /**
  * N1, 30.10.2026: dictation and read-aloud through LFM3 Audio, in Ollama or
- * in the LU Engine. Measured on the Mac with llama-server b11960 and
+ * in the 2%Ai Engine. Measured on the Mac with llama-server b11960 and
  * LFM3-Audio-2B: /v1/audio/transcriptions answers {"text": ...}, /tts answers
  * a WAV for the body read-aloud sends, /v1/audio/speech is 404 there. A model
  * without sound answers 501 "The current model does not support audio input."
@@ -11,7 +11,7 @@ import { engineSpeechUrls, speechRefusalText, sttRoute, ttsRoute } from '../spee
 
 const leer = { sttMode: 'whisper', externalSttUrl: '', externalSttModel: '', ttsMode: 'piper', externalTtsUrl: '', externalTtsModel: '', externalTtsVoice: '' }
 
-describe('LU Engine', () => {
+describe('2%Ai Engine', () => {
   it('hoert an /v1/audio/transcriptions und spricht an /tts, auf dem Port, auf dem die Engine gerade laeuft', () => {
     expect(engineSpeechUrls('http://127.0.0.1:8129/v1')).toEqual({
       stt: 'http://127.0.0.1:8129/v1/audio/transcriptions',
@@ -21,7 +21,7 @@ describe('LU Engine', () => {
     expect(ttsRoute({ ...leer, ttsMode: 'engine' }, 'http://127.0.0.1:8127/v1')).toMatchObject({ url: 'http://127.0.0.1:8127/tts', engine: true })
   })
 
-  it('ohne LU Engine im Slot gibt es keinen Weg dorthin', () => {
+  it('ohne 2%Ai Engine im Slot gibt es keinen Weg dorthin', () => {
     expect(sttRoute({ ...leer, sttMode: 'engine' }, null)).toBeNull()
     expect(ttsRoute({ ...leer, ttsMode: 'engine' }, '')).toBeNull()
   })
@@ -44,7 +44,7 @@ describe('ein Modell ohne Ton', () => {
   const engine = sttRoute({ ...leer, sttMode: 'engine' }, 'http://127.0.0.1:8127/v1')
   it('die echte Absage von llama-server wird zu einem Satz mit Ausweg', () => {
     const satz = speechRefusalText('speech-to-text HTTP 501 from lu-engine: {"error":{"code":501,"message":"The current model does not support audio input."}}', engine)
-    expect(satz).toContain('LFM3 Audio or LFM3 Omni in the LU Engine')
+    expect(satz).toContain('LFM3 Audio or LFM3 Omni in the 2%Ai Engine')
     expect(speechRefusalText('external TTS HTTP 501: {"error":{"message":"this server does not support audio generation"}}', engine)).toContain('takes no sound')
   })
   it('andere Fehler bleiben, wie sie sind', () => {

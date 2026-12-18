@@ -1,10 +1,10 @@
-//! The LU Engine lane of the local API: which models it offers, and loading
+//! The 2%Ai Engine lane of the local API: which models it offers, and loading
 //! one when a client asks for it.
 //!
 //! ── WHY THIS FILE EXISTS (C57, 3.1.0) ──────────────────────────────────────
 //!
 //! From 3.0.9 on, `GET /v1/models` of the local API listed Ollama and LM Studio
-//! but no LU Engine model (GitHub Discussion #225, Discord: SillyTavern shows
+//! but no 2%Ai Engine model (GitHub Discussion #225, Discord: SillyTavern shows
 //! "no model loaded"). The cause: 3.0.9 moved the engine to llama.cpp b11960,
 //! and b11960 took `/models` and `/v1/models` off its list of addresses that
 //! answer without a key (b9949 `server-http.cpp` had them public, b11960 keeps
@@ -17,7 +17,7 @@
 //! stopped (idle unload, nothing chosen yet). Ollama lists everything that is
 //! installed and loads on the first request. That is the yardstick here:
 //!
-//!   * `/v1/models` lists every installed chat GGUF of the LU Engine (the same
+//!   * `/v1/models` lists every installed chat GGUF of the 2%Ai Engine (the same
 //!     scan the Models page shows) plus the loaded one, under `lu/<name>`.
 //!   * A chat or completion for a model that is not loaded loads it first.
 //!     The request waits for the load, like Ollama's first request. A load
@@ -30,7 +30,7 @@
 use std::sync::Arc;
 use std::time::Duration;
 
-/// One installed LU Engine model.
+/// One installed 2%Ai Engine model.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct EngineModell {
     /// The file name without `.gguf` (first part of a split set: the base).
@@ -39,7 +39,7 @@ pub struct EngineModell {
     pub path: String,
 }
 
-/// What the local API needs from the app to serve the LU Engine lane.
+/// What the local API needs from the app to serve the 2%Ai Engine lane.
 ///
 /// A trait so the tests can stand in a fake engine; the app's implementation
 /// is `AppEngine` below.
@@ -60,7 +60,7 @@ pub fn ist_embedding_name(name: &str) -> bool {
     ["embed", "nomic-embed", "bge-", "e5-", "gte-", "sentence-"].iter().any(|p| n.contains(p))
 }
 
-/// The name an LU Engine model has in the API, from its path.
+/// The name an 2%Ai Engine model has in the API, from its path.
 pub fn name_aus_pfad(path: &str) -> String {
     crate::commands::proxy::builtin_model_name_from_path(path)
 }
@@ -107,7 +107,7 @@ impl LadeFehler {
     pub fn message(&self) -> String {
         match self {
             LadeFehler::Belegt { name, sekunden } => format!(
-                "The LU Engine is still answering with another model, so 'lu/{}' could not be loaded within {} s. Send the request again when that answer is done.",
+                "The 2%Ai Engine is still answering with another model, so 'lu/{}' could not be loaded within {} s. Send the request again when that answer is done.",
                 name, sekunden
             ),
             LadeFehler::Start { name, grund } => {
@@ -115,7 +115,7 @@ impl LadeFehler {
                 // Many engine errors already say where to go (measured: "not a
                 // GGUF at all. Open Models, Get new …"); the hint once is enough.
                 let hinweis = if grund.contains("Models") { "" } else { " Open LU → Models to load it by hand and see the details." };
-                format!("The LU Engine could not load 'lu/{}': {}.{}", name, grund, hinweis)
+                format!("The 2%Ai Engine could not load 'lu/{}': {}.{}", name, grund, hinweis)
             }
         }
     }

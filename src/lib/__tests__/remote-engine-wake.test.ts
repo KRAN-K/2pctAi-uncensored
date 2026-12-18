@@ -1,5 +1,5 @@
 /**
- * W72 (GH #270): the window loads the LU Engine when a phone found it
+ * W72 (GH #270): the window loads the 2%Ai Engine when a phone found it
  * unloaded, the way a desktop message does, and never against the user's
  * own choice or while a render holds the memory.
  */
@@ -24,7 +24,7 @@ beforeEach(() => {
   ensure.mockImplementation(async () => {})
 })
 
-describe('a phone wakes the LU Engine', () => {
+describe('a phone wakes the 2%Ai Engine', () => {
   it('loads the dispatched model as a desktop message would', async () => {
     expect(await wakeForPhone(' qwen3-8b ')).toBe('loading')
     expect(ensure).toHaveBeenCalledWith('qwen3-8b')

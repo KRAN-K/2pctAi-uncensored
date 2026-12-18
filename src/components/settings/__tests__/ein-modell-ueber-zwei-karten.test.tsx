@@ -92,7 +92,7 @@ describe('one big model across two cards', () => {
     cards = [R5080, R4090]
     render(<HardwareSettings />)
     fireEvent.click(await screen.findByLabelText(TOGGLE))
-    fireEvent.change(screen.getByLabelText('Chat (LU Engine, Ollama)'), { target: { value: 'nvidia:0' } })
+    fireEvent.change(screen.getByLabelText('Chat (2%Ai Engine, Ollama)'), { target: { value: 'nvidia:0' } })
     expect(screen.getByText(/still has to make room/)).toBeTruthy()
     expect(screen.queryByText(/no longer takes the chat model off its card/)).toBeNull()
   })
@@ -118,7 +118,7 @@ describe('one big model across two cards', () => {
   it('NEGATIVE: NVIDIA + AMD, Card per task yes, the split no', async () => {
     cards = [R4090, { index: 0, vendor: 'amd', name: 'AMD Radeon RX 7900 XTX', memory_mib: 24560, source: 'rocm-smi' }]
     render(<HardwareSettings />)
-    await screen.findByLabelText('Chat (LU Engine, Ollama)')
+    await screen.findByLabelText('Chat (2%Ai Engine, Ollama)')
     expect(screen.queryByLabelText(TOGGLE)).toBeNull()
   })
 })

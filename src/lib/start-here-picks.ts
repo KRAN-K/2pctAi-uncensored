@@ -2,7 +2,7 @@
 //
 // The three picks are scored from the catalogue's own flags and the fit to
 // this machine. Nothing in the score asked how an entry is fetched, so on a
-// machine that runs the LU Engine alone the first row recommended "Qwen 3.8
+// machine that runs the 2%Ai Engine alone the first row recommended "Qwen 3.8
 // 27B (Ollama)": an entry only Ollama can pull, whose Get answers that Ollama
 // is not set up (persona walk, 09.10.2026, Fund 18). A first recommendation
 // has to be one the machine can act on.

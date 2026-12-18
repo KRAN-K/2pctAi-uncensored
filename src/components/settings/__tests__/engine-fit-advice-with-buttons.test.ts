@@ -8,7 +8,7 @@
  * with the changes that would help, as buttons. These tests hold:
  *
  *   - the sentence and its buttons stand in the model menu's line, on the
- *     Models page and in Settings, LU Engine;
+ *     Models page and in Settings, 2%Ai Engine;
  *   - a button saves the change and restarts the engine with it, through the
  *     same swap Settings' Apply & Restart uses;
  *   - a context from a button is a choice (GH #129), a quantized cache never
@@ -118,13 +118,13 @@ describe('the standing line', () => {
   })
 
   it('has no buttons for a line that is not the fit sentence', () => {
-    useLuEngineSwitchStore.getState().announce('Switched your chat provider to the LU Engine for this model.')
+    useLuEngineSwitchStore.getState().announce('Switched your chat provider to the 2%Ai Engine for this model.')
     render(createElement(LuEngineSwitchBar))
     expect(screen.queryByTestId('fit-actions')).toBeNull()
   })
 })
 
-describe('Settings, LU Engine', () => {
+describe('Settings, 2%Ai Engine', () => {
   it('shows the same sentence and buttons while the engine runs', async () => {
     render(createElement(BuiltinEngineSettings))
     await act(async () => { await Promise.resolve(); await Promise.resolve() })

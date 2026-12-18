@@ -18,7 +18,7 @@ export interface LmStudioModelDir {
 }
 
 /**
- * The placeholder in the LU Engine folder field.
+ * The placeholder in the 2%Ai Engine folder field.
  *
  * "(auto-detect)" on its own answered the wrong question. The user is not
  * asking whether the app detects something, he is asking which folder is being

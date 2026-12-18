@@ -316,7 +316,7 @@ describe('single neurons', () => {
     await waitFor(() => expect(screen.getAllByTestId('neuron-coords-line')).toHaveLength(2))
     expect(screen.getByTestId('neuron-coords-preview').textContent).toMatch(/That is the model you picked/)
     for (const line of screen.getAllByTestId('neuron-coords-line')) expect(line.textContent).toMatch(/Will be prepared$/)
-    expect(screen.queryByText(/next LU Engine update/)).toBeNull()
+    expect(screen.queryByText(/next 2%Ai Engine update/)).toBeNull()
     fireEvent.click(screen.getByTestId('neuron-coords-use'))
     expect(useNeuronStore.getState().profiles['qwen-1']).toEqual({ 'n-L13-N7956': -1, 'n-L14-N8949': 1 })
     await waitFor(() => expect(mlpAdd).toHaveBeenCalledWith('/models/qwen.gguf', 13, 7956))

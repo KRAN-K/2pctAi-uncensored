@@ -706,9 +706,9 @@ function Popup({ title, onClose, testId, children }: { title: string; onClose: (
   )
 }
 
-/** No LU Engine chat model yet: one centred state with the two ways to get
+/** No 2%Ai Engine chat model yet: one centred state with the two ways to get
  *  one (David, 2026-10-30: the line used to sit at the top, "hingeklatscht").
- *  Download opens Discover with the LU Engine as the target whatever the chat
+ *  Download opens Discover with the 2%Ai Engine as the target whatever the chat
  *  model is, so the file lands where the tweaker can read it. */
 function NoModel({ onDownload, onAddFile, onIntro, error, onDismissError }: {
   onDownload: () => void

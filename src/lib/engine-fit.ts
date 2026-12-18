@@ -1,5 +1,5 @@
 /**
- * The buttons under the LU Engine's fit sentence (3.0.8, A25).
+ * The buttons under the 2%Ai Engine's fit sentence (3.0.8, A25).
  *
  * Discord, 22.10.2026 (RTX 5070 Ti 16 GB): gemma-4-31B at a
  * 64K context put 22 of its 60 layers on the card, and nothing on screen said

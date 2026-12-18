@@ -79,7 +79,7 @@ export function reachVerdict(reachable: boolean, models: number | null): SlotSta
  * einmal beim Aufbauen lief.
  *
  * Gegenprobe G2, 04.09.2026, im echten Build gemessen: der Punkt neben
- * "LU Engine DEFAULT LOCAL" blieb 150 Sekunden lang gruen, nachdem der
+ * "2%Ai Engine DEFAULT LOCAL" blieb 150 Sekunden lang gruen, nachdem der
  * Engine-Prozess von aussen getoetet worden war, waehrend derselbe Bildschirm
  * zwei Zentimeter tiefer binnen einer Sekunde "Engine not running" meldete.
  * Der Punkt hat weder `title` noch `aria-label`, es gab also auch keinen Text,

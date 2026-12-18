@@ -28,9 +28,9 @@ const GIB: u64 = 1024 * MIB;
 /// A program that can hold graphics memory.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub(crate) enum Holder {
-    /// The LU Engine's chat model.
+    /// The 2%Ai Engine's chat model.
     Engine,
-    /// The LU Engine's embedding helper.
+    /// The 2%Ai Engine's embedding helper.
     Embed,
     /// The dictation server (Whisper).
     Voice,
@@ -56,7 +56,7 @@ impl Holder {
     /// The name a person reads.
     pub(crate) fn label(self) -> &'static str {
         match self {
-            Holder::Engine => "the LU Engine",
+            Holder::Engine => "the 2%Ai Engine",
             Holder::Embed => "the embedding helper",
             Holder::Voice => "dictation",
             Holder::Ollama => "Ollama",

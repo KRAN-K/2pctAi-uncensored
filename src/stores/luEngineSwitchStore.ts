@@ -1,5 +1,5 @@
 /**
- * "Switched your chat provider to the LU Engine for this model."
+ * "Switched your chat provider to the 2%Ai Engine for this model."
  *
  * A14 review, point 2: the sentence was written into the model picker's own
  * dropdown, and the pick closes that dropdown. So on the one path where it
@@ -112,7 +112,7 @@ export const useLuEngineSwitchStore = create<LuEngineSwitchState>((set, get) => 
     // announcement, and the bar carries a Dismiss button for exactly that.
     if (tone === 'error') return
     // A16 (A14-6): some info lines describe a condition rather than an event,
-    // and "The LU Engine is still switching, one moment." is one of them. A
+    // and "The 2%Ai Engine is still switching, one moment." is one of them. A
     // cold GGUF of a few gigabytes takes longer to load than the twelve
     // seconds this timer allows, so the sentence could walk off the screen
     // while the thing it describes was still going on, and the user who came

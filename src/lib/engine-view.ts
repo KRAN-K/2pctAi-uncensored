@@ -494,10 +494,10 @@ async function resumeOnDesktop(options: PreloadOptions): Promise<PreloadOutcome>
     sleep: wait,
     onError: (attempt, err) => {
       lastError = err
-      log.warn('[useModels] LU Engine resume failed', { attempt, err })
+      log.warn('[useModels] 2%Ai Engine resume failed', { attempt, err })
     },
   })
-  log.info('[useModels] LU Engine resume', outcome)
+  log.info('[useModels] 2%Ai Engine resume', outcome)
   if (outcome.outcome === 'gave-up' && lastError) {
     const chosen = useModelStore.getState().activeModel
     if (chosen) announceLuEngineStartFailure(chosen, lastError, false)

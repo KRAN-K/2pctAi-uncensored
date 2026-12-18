@@ -25,7 +25,7 @@ export const LINE_TEXT: Record<LineKind, string> = {
   internet: 'Connected over the internet',
   reconnecting: 'Reconnecting…',
   unreachable: 'Your computer is not reachable (asleep or LU closed)',
-  // W72 (GH #270): the computer answers, its LU Engine was unloaded.
+  // W72 (GH #270): the computer answers, its 2%Ai Engine was unloaded.
   'engine-loading': 'Your computer is loading its chat model…',
 }
 

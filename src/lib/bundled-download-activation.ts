@@ -2,7 +2,7 @@
  * What happens to a GGUF the moment its download is complete.
  *
  * Measured on the Windows box, 2026-09-05 (build 4070cd91): the download
- * started the LU Engine on the new file, and nothing else followed. The
+ * started the 2%Ai Engine on the new file, and nothing else followed. The
  * picker still named the previous model, the Installed tab still marked it
  * ACTIVE, `list_bundled_models` said `loaded: false` for every row, and the
  * first Use click tore the engine down and started it again on the very same
@@ -22,13 +22,13 @@
 import { prefixModelName } from '../api/providers/model-name'
 import { builtinModelNameFromPath } from './builtin-model-identity'
 
-/** The picker id an LU Engine row gets for this file: `openai::<stem>`. */
+/** The picker id an 2%Ai Engine row gets for this file: `openai::<stem>`. */
 export function bundledPickerIdForFile(filename: string): string {
   return prefixModelName('openai', builtinModelNameFromPath(filename))
 }
 
 export interface DownloadedModelActivation {
-  /** The file that just finished, as it lies in the LU Engine folder. */
+  /** The file that just finished, as it lies in the 2%Ai Engine folder. */
   filename: string
   /** Re-reads the model list so the new row exists before it is picked. */
   refresh: () => Promise<unknown>

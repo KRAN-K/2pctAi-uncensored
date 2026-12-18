@@ -7,7 +7,7 @@
  *
  *   - "External HTTP": any OpenAI-compatible service the user named, e.g.
  *     Ollama 0.40.13+ at /v1/audio/transcriptions and /v1/audio/speech.
- *   - "LU Engine": llama-server b11960 with LFM3 Audio or Omni loaded. It
+ *   - "2%Ai Engine": llama-server b11960 with LFM3 Audio or Omni loaded. It
  *     transcribes at /v1/audio/transcriptions and speaks at /tts, a WAV for
  *     the same JSON body (measured on the Mac with E1's build). Its address is
  *     read at the moment of use from the managed engine slot, because the
@@ -28,7 +28,7 @@ export interface SpeechRoute {
   model: string
   /** Empty: the service speaks in the model's own voice. */
   voice?: string
-  /** True for the LU Engine: the request needs the engine key. */
+  /** True for the 2%Ai Engine: the request needs the engine key. */
   engine: boolean
 }
 
@@ -89,6 +89,6 @@ export function speechRefusalText(message: string, route: SpeechRoute | null): s
   const noAudio = /audio/.test(m) && /(not supported|does not support|no audio|unsupported|not enabled|multimodal)/.test(m)
   if (!noAudio) return null
   return route?.engine
-    ? 'The model in the LU Engine takes no sound. Load LFM3 Audio or LFM3 Omni in the LU Engine, or use LFM3 Audio in Ollama (Settings, Voice).'
+    ? 'The model in the 2%Ai Engine takes no sound. Load LFM3 Audio or LFM3 Omni in the 2%Ai Engine, or use LFM3 Audio in Ollama (Settings, Voice).'
     : 'This model takes no sound. Pick LFM3 Audio or LFM3 Omni for speech (Settings, Voice).'
 }

@@ -48,7 +48,7 @@ describe('tray menu lines (T2)', () => {
       cloudTrayStatus({ ...signedIn, probing: true }),
       cloudTrayStatus({ ...signedIn, pastDue: true, credits: null }),
       localTrayStatus({ engine: null, model: null, state: 'unknown', memory: null }),
-      localTrayStatus({ engine: 'LU Engine', model: 'm', state: 'ready', memory: { label: 'Memory', usedGb: 1, totalGb: 8 } }),
+      localTrayStatus({ engine: '2%Ai Engine', model: 'm', state: 'ready', memory: { label: 'Memory', usedGb: 1, totalGb: 8 } }),
     ]
     for (const s of states) expect(s.lines).toHaveLength(3)
   })
@@ -60,10 +60,10 @@ describe('tray menu lines (T2)', () => {
 
   it('local: engine, model with its state, memory, then Models', () => {
     expect(
-      localTrayStatus({ engine: 'LU Engine', model: 'Qwen3 8B', state: 'ready', memory: { label: 'Memory', usedGb: 9.24, totalGb: 24 } }),
+      localTrayStatus({ engine: '2%Ai Engine', model: 'Qwen3 8B', state: 'ready', memory: { label: 'Memory', usedGb: 9.24, totalGb: 24 } }),
     ).toEqual({
       lines: [
-        { text: 'Local · LU Engine' },
+        { text: 'Local · 2%Ai Engine' },
         { text: 'Qwen3 8B · ready', dot: 'green' },
         { text: 'Memory 9.2 of 24 GB' },
       ],

@@ -31,16 +31,16 @@ interface Props {
    * said that clicking it would move the chat backend and load the model, so
    * the counter-check read the notes as broken and the button as missing.
    *
-   * Passed only for rows where the word means something, an LU Engine row that
+   * Passed only for rows where the word means something, an 2%Ai Engine row that
    * is not already the active one, and it goes through `onSelect`, the same
    * path the tile click takes.
    */
   onUse?: () => void
-  /** 3.1.3: the LU Engine holds this model; frees its memory. */
+  /** 3.1.3: the 2%Ai Engine holds this model; frees its memory. */
   onUnload?: () => void
   unloadBusy?: boolean
   /**
-   * Die LU Engine bedient gerade gar nichts.
+   * Die 2%Ai Engine bedient gerade gar nichts.
    *
    * Persona P2, 04.09.2026: nach einem `Stop-Process` auf den Engine-Prozess
    * behielt genau das Modell, das lief, sein ACTIVE und verlor seinen
@@ -107,7 +107,7 @@ export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTit
   // Sie bedient nur ihre eigenen Zeilen. Ollama und LM Studio antworten
   // weiter, waehrend sie ruht: eine Ollama-Kachel mit "Not running" waere eine
   // Falschmeldung ueber ein laufendes Backend, und sie traf genau den Kunden,
-  // der die LU Engine nie gestartet hat. Wessen Zeile das ist, beantwortet
+  // der die 2%Ai Engine nie gestartet hat. Wessen Zeile das ist, beantwortet
   // dieselbe Funktion, die auf der Models-Seite den Use-Knopf verteilt.
   const engineStopped = luEngineRuht && isBuiltinEngineEntry(model)
 
@@ -127,7 +127,7 @@ export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTit
       {/* Name, grows to fill the row (single-line, LM-Studio style).
           Ohne das `openai::` davor: das ist unser Steckplatzname, kein Name,
           den ein Kunde je gewaehlt hat. Persona P5, 03./04.09.2026: "Fuer
-          einen Kunden, der LU Engine benutzt und mit OpenAI nichts zu tun
+          einen Kunden, der 2%Ai Engine benutzt und mit OpenAI nichts zu tun
           hat, ist das verwirrend."
 
           Auch nicht im title. Da stand er bis zur Nachpruefung G3 am
@@ -157,7 +157,7 @@ export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTit
         engineStopped ? (
           <span
             data-testid="model-card-stopped"
-            title="This is your pick, but the LU Engine is not running. Use starts it."
+            title="This is your pick, but the 2%Ai Engine is not running. Use starts it."
             className={look.stopped}
           >
             Not running
@@ -206,7 +206,7 @@ export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTit
             disabled={useBusy}
             data-testid="model-card-use"
             className={look.use}
-            title="Load this model on the LU Engine and use it for chat"
+            title="Load this model on the 2%Ai Engine and use it for chat"
           >
             {useBusy && <Loader2 size={look.useSpinnerSize} className="animate-spin" />}
             {useBusy ? 'Loading…' : 'Use'}
@@ -218,7 +218,7 @@ export function ModelCard({ model, isActive, onSelect, onDelete, onInfo, infoTit
             disabled={unloadBusy}
             data-testid="model-card-unload"
             className={look.use}
-            title="Stop the LU Engine and free the memory this model holds"
+            title="Stop the 2%Ai Engine and free the memory this model holds"
           >
             {unloadBusy && <Loader2 size={look.useSpinnerSize} className="animate-spin" />}
             {unloadBusy ? 'Unloading…' : 'Unload'}

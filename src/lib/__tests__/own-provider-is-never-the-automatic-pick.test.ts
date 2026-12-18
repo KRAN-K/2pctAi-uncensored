@@ -11,7 +11,7 @@ import { useModelStore } from '../../stores/modelStore'
 import type { AIModel } from '../../types/models'
 
 const hosted = { name: 'openai-groq::llama-3.3-70b', model: 'llama-3.3-70b', type: 'text', provider: 'openai-groq', providerName: 'Groq' }
-const local = { name: 'openai::hermes-3-8b', model: 'hermes-3-8b', type: 'text', provider: 'openai', providerName: 'LU Engine' }
+const local = { name: 'openai::hermes-3-8b', model: 'hermes-3-8b', type: 'text', provider: 'openai', providerName: '2%Ai Engine' }
 
 describe('own provider models and the automatic pick', () => {
   it('a mode change falls back to the local model behind it, not to the hosted head of the list', () => {

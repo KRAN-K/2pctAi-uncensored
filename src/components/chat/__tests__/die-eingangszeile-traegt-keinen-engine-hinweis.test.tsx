@@ -5,7 +5,7 @@
  * wieder im prompt fenster! NICHTS im prompt fenster!"
  *
  * Harte Regel seit diesem Tag: ueber oder in der Eingabezeile des Chats
- * erscheint KEIN Hinweis zur fehlenden LU Engine. Der Satz hat genau zwei
+ * erscheint KEIN Hinweis zur fehlenden 2%Ai Engine. Der Satz hat genau zwei
  * Plaetze, und die Eingabezeile ist keiner davon:
  *   - ganz oben im Modellmenue des Chats (ModelSelector.tsx, belegt in
  *     components/models/__tests__/der-hinweis-steht-im-modellmenue.test.ts),
@@ -56,7 +56,7 @@ describe('WAECHTER: der Chat-Ordner kennt die Frage gar nicht mehr', () => {
   })
 
   it('und keine Datei dort traegt den Satz', () => {
-    const treffer = chatQuellen().filter((d) => d.text.includes('LU Engine is missing'))
+    const treffer = chatQuellen().filter((d) => d.text.includes('2%Ai Engine is missing'))
     expect(treffer.map((d) => d.name)).toEqual([])
   })
 
@@ -68,7 +68,7 @@ describe('WAECHTER: der Chat-Ordner kennt die Frage gar nicht mehr', () => {
       resolve(CHAT_ORDNER, '..', 'models', 'ModelSelector.tsx'),
       resolve(CHAT_ORDNER, '..', 'settings', 'ProviderConfig.tsx'),
     ]
-    const traeger = plaetze.filter((p) => readFileSync(p, 'utf8').includes('LU Engine is missing from your providers'))
+    const traeger = plaetze.filter((p) => readFileSync(p, 'utf8').includes('2%Ai Engine is missing from your providers'))
     expect(traeger.length).toBe(2)
   })
 })
@@ -78,8 +78,8 @@ describe('WAECHTER: der gerenderte Composer sagt nichts dazu', () => {
     render(<ChatInput onSend={() => {}} onStop={() => {}} isGenerating={false} />)
     const composer = screen.getByRole('textbox')
     const wurzel = composer.closest('div[class]')?.parentElement ?? document.body
-    expect(wurzel.textContent?.includes('LU Engine is missing')).toBe(false)
-    expect(document.body.textContent?.match(/LU Engine is missing/g)?.length ?? 0).toBe(0)
+    expect(wurzel.textContent?.includes('2%Ai Engine is missing')).toBe(false)
+    expect(document.body.textContent?.match(/2%Ai Engine is missing/g)?.length ?? 0).toBe(0)
     expect(document.querySelectorAll('[data-testid="engine-missing-bar"]').length).toBe(0)
     expect(document.querySelectorAll('[data-testid="picker-engine-missing"]').length).toBe(0)
     // NEGATIVKONTROLLE: der Composer ist wirklich gerendert, sonst zaehlt

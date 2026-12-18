@@ -33,7 +33,7 @@ export interface ImagePartOffer {
 /**
  * What the app can do about the image part of ONE installed model.
  *
- * Only for a GGUF of the LU Engine: the other local runtimes keep the part
+ * Only for a GGUF of the 2%Ai Engine: the other local runtimes keep the part
  * inside the model they manage. The catalog answers at once; a model the
  * catalog does not know is looked up in the repository it was downloaded
  * from, once per session.

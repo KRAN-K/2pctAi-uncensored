@@ -1,5 +1,5 @@
 /**
- * Which row the LU Engine holds (3.1.3, David on purple): GGUF rows had no
+ * Which row the 2%Ai Engine holds (3.1.3, David on purple): GGUF rows had no
  * way to unload one model, in the picker or on the Models page.
  *
  * `builtinModelMatches` answers "is there a contradiction", so it says yes
@@ -11,7 +11,7 @@ export function luEngineHolds(loadedPath: string | null | undefined, rowName: st
   return !!builtinModelNameFromPath(loadedPath) && builtinModelMatches(loadedPath, rowName)
 }
 
-/** Inside the desktop app, where an LU Engine can run at all. */
+/** Inside the desktop app, where an 2%Ai Engine can run at all. */
 export function inDesktopApp(): boolean {
   return typeof window !== 'undefined' && '__TAURI_INTERNALS__' in window
 }

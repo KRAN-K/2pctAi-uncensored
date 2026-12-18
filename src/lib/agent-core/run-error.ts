@@ -2,7 +2,7 @@
  * What went wrong in a coding run, in words, and which kind it is (CA U7).
  *
  * The Code tab ended every connection failure with "Is `ollama serve` running
- * on localhost:11434?", also for LM Studio, the LU Engine and every cloud
+ * on localhost:11434?", also for LM Studio, the 2%Ai Engine and every cloud
  * provider. It now names the backend the run actually used, and records the
  * error as a field on the message (types/chat.ts MessageError), the way the
  * Agent tab already does, so the transcript can offer Try again.

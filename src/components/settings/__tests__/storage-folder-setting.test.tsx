@@ -144,7 +144,7 @@ describe('Settings, Storage folder', () => {
     await waitFor(() => expect(screen.getByTestId('storage-report')).toBeTruthy())
     expect(calls.find((c) => c.cmd === 'storage_apply')!.args).toEqual({ root: 'D:\\LU', moveFiles: true, skip: ['gallery'], shared: false })
     const report = screen.getByTestId('storage-report').textContent ?? ''
-    expect(report).toContain('LU Engine models: 2 files moved (10.0 GB).')
+    expect(report).toContain('2%Ai Engine models: 2 files moved (10.0 GB).')
     expect(report).toContain('1 file was already there and stays in both places')
     expect(report).toContain('Voice engine: moved to D:\\LU\\Runtime\\voice.')
     expect(report).toContain('ComfyUI starts again the next time you use it.')
@@ -158,7 +158,7 @@ describe('Settings, Storage folder', () => {
     expect((screen.getByTestId('storage-use') as HTMLButtonElement).disabled).toBe(false)
     // Unticking the big parts brings it under the line.
     fireEvent.click(screen.getByLabelText('ComfyUI models'))
-    fireEvent.click(screen.getByLabelText('LU Engine models'))
+    fireEvent.click(screen.getByLabelText('2%Ai Engine models'))
     expect((screen.getByTestId('storage-move') as HTMLButtonElement).disabled).toBe(false)
   })
 

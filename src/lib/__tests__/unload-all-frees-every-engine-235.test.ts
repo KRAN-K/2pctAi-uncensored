@@ -1,7 +1,7 @@
 /**
  * GH #235 follow-up (LU-Admin, 15.11.2026): "Unload all models" in the model
  * picker unloaded Ollama only, said "Ollama did not answer" for any failure,
- * and was missing when only the LU Engine ran. It now frees Ollama, the LU
+ * and was missing when only the 2%Ai Engine ran. It now frees Ollama, the LU
  * Engine, LM Studio and ComfyUI's memory, and names each engine that did not go.
  *
  * Run: npx vitest run src/lib/__tests__/unload-all-frees-every-engine-235.test.ts
@@ -25,22 +25,22 @@ function deps(over: Partial<UnloadDeps> = {}): UnloadDeps & Record<string, Retur
 }
 
 describe('Unload all models frees every engine', () => {
-  it('Ollama, the LU Engine, LM Studio and ComfyUI, and says nothing went wrong', async () => {
+  it('Ollama, the 2%Ai Engine, LM Studio and ComfyUI, and says nothing went wrong', async () => {
     const d = deps()
     const r = await unloadEverything({ ollama: true, lmstudio: true }, d)
     expect(d.unloadOllama).toHaveBeenCalledOnce()
     expect(d.offload).toHaveBeenCalledOnce()
     expect(d.lmsUnloadAll).toHaveBeenCalledOnce()
-    expect(unloadedNames(r.outcomes)).toEqual(['Ollama', 'LU Engine', 'ComfyUI', 'LM Studio'])
+    expect(unloadedNames(r.outcomes)).toEqual(['Ollama', '2%Ai Engine', 'ComfyUI', 'LM Studio'])
     expect(unloadProblems(r.outcomes)).toBeNull()
   })
 
-  it('with only the LU Engine running, Ollama and LM Studio are not asked', async () => {
+  it('with only the 2%Ai Engine running, Ollama and LM Studio are not asked', async () => {
     const d = deps()
     const r = await unloadEverything({ ollama: false, lmstudio: false }, d)
     expect(d.unloadOllama).not.toHaveBeenCalled()
     expect(d.lmsLoaded).not.toHaveBeenCalled()
-    expect(unloadedNames(r.outcomes)).toEqual(['LU Engine', 'ComfyUI'])
+    expect(unloadedNames(r.outcomes)).toEqual(['2%Ai Engine', 'ComfyUI'])
   })
 
   it('a failure names its own engine, the others still go', async () => {
@@ -52,14 +52,14 @@ describe('Unload all models frees every engine', () => {
     const text = unloadProblems(r.outcomes)!
     expect(text).toContain('Ollama did not answer')
     expect(text).toContain('LM Studio did not answer')
-    expect(text).not.toMatch(/LU Engine|ComfyUI/)
-    expect(unloadedNames(r.outcomes)).toEqual(['LU Engine', 'ComfyUI'])
+    expect(text).not.toMatch(/2%Ai Engine|ComfyUI/)
+    expect(unloadedNames(r.outcomes)).toEqual(['2%Ai Engine', 'ComfyUI'])
   })
 
-  it('the LU Engine failing is said as the LU Engine, not as Ollama', async () => {
+  it('the 2%Ai Engine failing is said as the 2%Ai Engine, not as Ollama', async () => {
     const d = deps({ offload: vi.fn(async () => { throw new Error('ipc') }) })
     const text = unloadProblems((await unloadEverything({ ollama: true, lmstudio: false }, d)).outcomes)!
-    expect(text).toContain('The LU Engine did not stop')
+    expect(text).toContain('The 2%Ai Engine did not stop')
     expect(text).not.toContain('Ollama')
   })
 
@@ -75,7 +75,7 @@ describe('Unload all models frees every engine', () => {
     const d = deps({ offload: vi.fn(async () => ({ offloaded: ['bundled-engine'], notOurs: [{ backend: 'comfyui', why }, { backend: 'ollama', why: 'nothing answered /api/ps there' }] })) })
     const r = await unloadEverything({ ollama: false, lmstudio: false }, d)
     expect(unloadProblems(r.outcomes)).toBeNull()
-    expect(unloadedNames(r.outcomes)).toEqual(['LU Engine'])
+    expect(unloadedNames(r.outcomes)).toEqual(['2%Ai Engine'])
   })
 
   it('a ComfyUI that answers with an error is named', async () => {
@@ -99,7 +99,7 @@ describe('Unload all models frees every engine', () => {
 
 describe('the button', () => {
   const src = readFileSync(resolve(__dirname, '../../components/models/ModelSelector.tsx'), 'utf8')
-  it('is there for every local engine, also the LU Engine alone', () => {
+  it('is there for every local engine, also the 2%Ai Engine alone', () => {
     expect(src).toMatch(/const showUnloadAll = hasOllamaModels \|\| hasLmStudioRows \|\| luEngineHoldsChat \|\| !!luLoadedPath\n/)
     expect(src).toMatch(/\{showUnloadAll && \(/)
     expect(src).not.toContain("'Could not unload the models. Ollama did not answer.'")

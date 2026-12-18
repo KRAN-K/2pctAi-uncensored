@@ -59,7 +59,7 @@ describe('the five deliberate-pick call sites mark engineOptedOut', () => {
   // NEGATIVE CONTROL: the Add Provider dropdown (ProviderConfig.tsx's
   // selectPreset/applyPreset) is the path the R13D eviction bug actually
   // runs through, and it must NOT mark engineOptedOut, or a customer who
-  // adds a second custom provider after already losing LU Engine would have
+  // adds a second custom provider after already losing 2%Ai Engine would have
   // that loss wrongly certified as "on purpose" too.
   it('NEGATIVE CONTROL: ProviderConfig.tsx never calls setEngineOptedOut', () => {
     const src = read('../../components/settings/ProviderConfig.tsx')

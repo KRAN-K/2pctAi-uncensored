@@ -372,7 +372,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
   // Maschine dunkel bleibt. Erstlauf und frische Ablage tragen die Marke
   // nicht, dort bleibt alles wie vorher.
   //
-  // Die GGUFs der LU Engine stehen seit 3.0.9 mit in der Liste, aus derselben
+  // Die GGUFs der 2%Ai Engine stehen seit 3.0.9 mit in der Liste, aus derselben
   // Quelle wie Model Manager und Waehler (`list_bundled_models`, App-Ordner
   // plus der eigene Ordner aus Storage). Befund I1 auf der Box, r2 6545eac24:
   // wer nur LU-Engine-Modelle hatte, sah hier nichts davon und bekam den
@@ -476,7 +476,7 @@ export function ModelsStep({ skin, scan, fleet, step, setStep, pulledModels, set
    * dort die PRIMAERE Maschine bestimmt wird, hier ein einzelnes Modell).
    */
   const waehleInstalliertes = (choice: InstalledChoice) => {
-    // Eine GGUF der LU Engine: die Wahl im Store reicht, denn
+    // Eine GGUF der 2%Ai Engine: die Wahl im Store reicht, denn
     // `modelStore.setActiveModel` startet die Engine auf `openai::<name>`
     // selbst um (derselbe Weg wie der Use-Knopf im Model Manager).
     if (choice.engine === 'lu-engine') { setActiveModel(choice.id); return }

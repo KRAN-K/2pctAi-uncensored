@@ -361,7 +361,7 @@ fn transcript_of(answer: &serde_json::Value) -> Option<String> {
 /// `/v1/audio/transcriptions` endpoint, the counterpart of
 /// `synthesize_external` for the microphone. Ollama (0.40.13+) serves it for
 /// models that take audio, such as `lfm3-audio` and `lfm3-omni` (N1), and so
-/// does the LU Engine (llama-server b11960) with one of them loaded; that
+/// does the 2%Ai Engine (llama-server b11960) with one of them loaded; that
 /// request carries the engine key. The take is the WAV `createAudioRecorder`
 /// writes; Ollama accepts WAV only.
 ///
@@ -402,7 +402,7 @@ pub async fn transcribe_external(
         .timeout(std::time::Duration::from_secs(300))
         .build()
         .map_err(|e| e.to_string())?;
-    // The LU Engine (llama-server b11960 with LFM3 Audio or Omni) answers
+    // The 2%Ai Engine (llama-server b11960 with LFM3 Audio or Omni) answers
     // only with its key; any other service never sees it.
     let resp = super::engine_key::authorize(client.post(parsed.as_str()), parsed.as_str(), &ports)
         .multipart(form)

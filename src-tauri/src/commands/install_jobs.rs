@@ -239,7 +239,7 @@ fn collect(state: &AppState) -> Vec<InstallJob> {
             });
         }
     }
-    // 314-CUDA: the CUDA pack for the LU Engine. A stop keeps what arrived,
+    // 314-CUDA: the CUDA pack for the 2%Ai Engine. A stop keeps what arrived,
     // and Download in Settings goes on from there.
     let cuda = crate::commands::engine_cuda::install_view();
     if cuda.running {

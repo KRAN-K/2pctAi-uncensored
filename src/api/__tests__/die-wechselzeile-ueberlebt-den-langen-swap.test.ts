@@ -1,6 +1,6 @@
 /**
  * Nachpruefung G3, 04.09.2026, Build 5, zweimal am echten Windows-Build
- * gemessen: der Satz "Switched your chat provider to the LU Engine for this
+ * gemessen: der Satz "Switched your chat provider to the 2%Ai Engine for this
  * model." erschien nach 15 bzw. 18 ms, verschwand nach 12,3 s, und wahr wurde
  * er erst nach 16,4 bzw. 16,8 s. Er war also rund vier Sekunden VOR seiner
  * eigenen Wahrheit weg.

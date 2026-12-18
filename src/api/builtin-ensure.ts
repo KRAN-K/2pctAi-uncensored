@@ -66,7 +66,7 @@ interface BundledList {
  *
  *  Discord 2026-10-01 (3.0.3, RTX 4090): a group chat of two models
  *  from that folder answered with the loaded one only. The other speaker got
- *  "The LU Engine has X loaded, but this request asked for Y", because the
+ *  "The 2%Ai Engine has X loaded, but this request asked for Y", because the
  *  lookup here walked the app dir alone, found no Y, and called a model the
  *  picker had just offered a missing file. */
 function listEngineModels(): Promise<BundledList> {
@@ -542,7 +542,7 @@ export async function diagnoseBuiltinEngine(
     return {
       ok: false,
       repaired: false,
-      reason: `The LU Engine is not running and its model folder could not be read: ${errText(e)}`,
+      reason: `The 2%Ai Engine is not running and its model folder could not be read: ${errText(e)}`,
     }
   }
 
@@ -560,7 +560,7 @@ export async function diagnoseBuiltinEngine(
     return {
       ok: false,
       repaired: false,
-      reason: `The LU Engine is not running. ${runnable.length} model${runnable.length === 1 ? ' is' : 's are'} installed. Pick one in the chat model picker to start the engine.`,
+      reason: `The 2%Ai Engine is not running. ${runnable.length} model${runnable.length === 1 ? ' is' : 's are'} installed. Pick one in the chat model picker to start the engine.`,
     }
   }
 
@@ -597,7 +597,7 @@ export async function diagnoseBuiltinEngine(
     return {
       ok: false,
       repaired: false,
-      reason: `The LU Engine could not start "${pick.name}": ${errText(e)}`,
+      reason: `The 2%Ai Engine could not start "${pick.name}": ${errText(e)}`,
     }
   }
 }

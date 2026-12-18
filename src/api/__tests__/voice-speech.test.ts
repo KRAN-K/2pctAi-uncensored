@@ -34,7 +34,7 @@ describe('Voice-Sitzung und Spracheinstellung', () => {
     expect(backend.backendCall).not.toHaveBeenCalled()
   })
 
-  it('LU Engine: aktueller Port aus dem Slot und der Engine-Schluessel', async () => {
+  it('2%Ai Engine: aktueller Port aus dem Slot und der Engine-Schluessel', async () => {
     const p = useProviderStore.getState()
     p.setProviderConfig('openai', { enabled: true, managed: true, baseUrl: 'http://127.0.0.1:8129/v1' })
     backend.backendCall.mockImplementation(async (cmd: string, args: { url: string }) => (cmd === 'engine_key_for' && args.url.startsWith('http://127.0.0.1:8129/') ? 'k'.repeat(64) : null))

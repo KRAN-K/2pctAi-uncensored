@@ -36,7 +36,7 @@ beforeEach(() => {
 
 describe('the start of the document reader says why it failed', () => {
   it('a Tauri error (a plain string) comes back word for word', async () => {
-    startError = 'The LU Engine could not open the local port 8128: address already in use (os error 48)'
+    startError = 'The 2%Ai Engine could not open the local port 8128: address already in use (os error 48)'
     expect(await ensureBundledEmbedAlive()).toBe(startError)
   })
 

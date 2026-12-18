@@ -4,12 +4,12 @@
  * A16 counter-check 02.09., the regression the standby listing brought with
  * it: the rows LM Studio reports while it waits beside the slot were pushed
  * into the same array that is then handed to `dropDuplicateLuEngineRows` as
- * "already listed". So a GGUF in the LU Engine folder was measured against a
+ * "already listed". So a GGUF in the 2%Ai Engine folder was measured against a
  * backend that is not serving anything, and lost. The measured pair was
  * bundled `Qwen2.5-0.5B-Instruct-Q4_K_M` against standby
  * `qwen2.5-0.5b-instruct@q4_k_m`, and it left zero rows for that model.
  *
- * What stayed on screen was the worse of the two. The LU Engine was answering
+ * What stayed on screen was the worse of the two. The 2%Ai Engine was answering
  * the chat; the standby row's click hands the slot back and stops the engine,
  * which is the opposite of what someone clicking the model he is already
  * talking to expects.
@@ -94,7 +94,7 @@ beforeEach(() => {
   // The state the counter-check was in: our engine in the slot, LM Studio
   // pushed onto the standby card with its server still up on 1234.
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1',
     isLocal: true,
     displaced: { name: 'LM Studio', baseUrl: 'http://localhost:1234/v1', isLocal: true },
   })
@@ -102,14 +102,14 @@ beforeEach(() => {
 })
 afterEach(() => { vi.clearAllMocks() })
 
-describe('one GGUF known to the LU Engine and to the backend on standby', () => {
+describe('one GGUF known to the 2%Ai Engine and to the backend on standby', () => {
   it('keeps the row that is serving the chat and drops the standby twin', async () => {
     const { result } = renderHook(() => useModels())
     await act(async () => { await result.current.fetchModels() })
 
     const lu = rows().find((m) => m.name === LU_ROW)
     expect(lu, 'the row that is actually answering was dropped').toBeTruthy()
-    expect(lu?.providerName).toBe('LU Engine')
+    expect(lu?.providerName).toBe('2%Ai Engine')
     expect(
       rows().some((m) => m.name === STANDBY_TWIN),
       'the standby twin stayed, so the model stands twice',
@@ -131,9 +131,9 @@ describe('one GGUF known to the LU Engine and to the backend on standby', () => 
     expect(other?.providerName).toBe('LM Studio')
   })
 
-  // NEGATIVE CONTROL: with nothing in the LU Engine folder the standby list
+  // NEGATIVE CONTROL: with nothing in the 2%Ai Engine folder the standby list
   // arrives untouched, exactly as before this fix.
-  it('touches nothing when the LU Engine folder is empty', async () => {
+  it('touches nothing when the 2%Ai Engine folder is empty', async () => {
     listBundledModels.mockResolvedValue([])
     const { result } = renderHook(() => useModels())
     await act(async () => { await result.current.fetchModels() })

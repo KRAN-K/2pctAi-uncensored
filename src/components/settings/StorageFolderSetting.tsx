@@ -125,7 +125,7 @@ export function StorageFolderSetting() {
     const stop = moveFiles ? await onStorageProgress(setProgress) : () => {}
     try {
       const result = await storageApply(plan.root, moveFiles, skippedIds(plan, off), plan.shared)
-      // The model folder lives in the settings store too: the LU Engine scans
+      // The model folder lives in the settings store too: the 2%Ai Engine scans
       // it and downloads into it, and it is handed to ComfyUI from there.
       useSettingsStore.getState().updateSettings({ hfDownloadPathOverride: result.modelsDir })
       await syncCustomModelDir(result.modelsDir)
@@ -155,7 +155,7 @@ export function StorageFolderSetting() {
     <div className="space-y-2 py-1" data-testid="storage-folder-setting">
       <p className="t-micro font-semibold text-gray-700 dark:text-gray-300">Storage folder</p>
       <div className="t-micro text-gray-500 leading-relaxed">
-        One folder for everything LU downloads and makes: the models of the LU Engine{status?.comfyHere ? ' and ComfyUI' : ''}, {status?.comfyHere ? 'the gallery, ' : ''}the voice engine and LU&apos;s own Python. Pick a folder on another drive to keep the system drive free. LU shows what it would move before anything happens.
+        One folder for everything LU downloads and makes: the models of the 2%Ai Engine{status?.comfyHere ? ' and ComfyUI' : ''}, {status?.comfyHere ? 'the gallery, ' : ''}the voice engine and LU&apos;s own Python. Pick a folder on another drive to keep the system drive free. LU shows what it would move before anything happens.
       </div>
 
       {status && sharedWithLine(status.sharedWith) && (

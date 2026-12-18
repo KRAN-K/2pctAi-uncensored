@@ -109,7 +109,7 @@ export interface VoiceThinkingInput {
  *     too little about whether it reasons (a build that reasons inside its
  *     answer reports no capability at all).
  *   - LU Cloud: the same off switch, for a model that can switch.
- *   - A local OpenAI-compatible server (LU Engine, LM Studio, llama.cpp):
+ *   - A local OpenAI-compatible server (2%Ai Engine, LM Studio, llama.cpp):
  *     the off switch plus `enable_thinking: false` for the model's own chat
  *     template, which is the knob such a server really reads.
  *   - Any other endpoint: its cheapest declared rung, else nothing.
@@ -237,7 +237,7 @@ export async function resolveVoiceBrain(activeModel: string | null | undefined, 
   } else if (providerId === 'openai' && openaiEntryOfModel(activeModel)) {
     // GitHub #258 / A42: a model of an additional OpenAI-compatible entry
     // (LM Studio, Unsloth, any second server) lives at THAT entry's address
-    // with THAT entry's key. Reading the fixed slot sent it to the LU Engine.
+    // with THAT entry's key. Reading the fixed slot sent it to the 2%Ai Engine.
     // The app manages no entry's lifecycle, so nothing is woken here.
     const entryId = openaiEntryOfModel(activeModel) as string
     const state = useProviderStore.getState()
@@ -256,7 +256,7 @@ export async function resolveVoiceBrain(activeModel: string | null | undefined, 
       try {
         await ensureBuiltinEngineAlive(modelToUse)
       } catch (error) {
-        throw new VoiceBrainError('model-error', error instanceof Error ? error.message : 'The LU Engine did not start.')
+        throw new VoiceBrainError('model-error', error instanceof Error ? error.message : 'The 2%Ai Engine did not start.')
       }
       // Tool schemas need room. Same lift the agent chat gives the engine
       // before a run with tools. Never throws.
@@ -269,7 +269,7 @@ export async function resolveVoiceBrain(activeModel: string | null | undefined, 
     const state = useProviderStore.getState()
     baseUrl = trimSlashes(state.providers.openai.baseUrl)
     apiKey = state.getProviderApiKey('openai') || undefined
-    // The LU Engine answers to its own key only (src-tauri engine_key.rs), and
+    // The 2%Ai Engine answers to its own key only (src-tauri engine_key.rs), and
     // the voice service talks to it directly. The Rust side hands it out for an
     // address that is one of its engines and for nothing else.
     if (state.providers.openai.managed === true) {

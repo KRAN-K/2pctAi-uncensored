@@ -91,9 +91,9 @@ beforeEach(() => {
   useModelStore.setState({ models: MODELS })
   useUIStore.setState({ currentView: 'chat', settingsFocus: null })
   resetEngineNoticeDismissal()
-  // Die LU Engine haelt den Steckplatz: dann steht der ANDERE Hinweis nicht
+  // Die 2%Ai Engine haelt den Steckplatz: dann steht der ANDERE Hinweis nicht
   // im Weg und dieser Test misst wirklich seine eigene Zeile.
-  setSlot(slot({ managed: true, name: 'LU Engine' }))
+  setSlot(slot({ managed: true, name: '2%Ai Engine' }))
   useLuEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false })
 })
 afterEach(() => { cleanup(); useLuEngineSwitchStore.setState({ note: null, tone: 'info', gesehen: false }) })
@@ -133,7 +133,7 @@ describe('der Satz aus Bild B3 steht jetzt im Modellmenue', () => {
   })
 
   it('ein gescheiterter Start faerbt Zeile und Punkt rot', () => {
-    useLuEngineSwitchStore.getState().announce('The LU Engine could not start.', 'error')
+    useLuEngineSwitchStore.getState().announce('The 2%Ai Engine could not start.', 'error')
     openPicker()
     expect(screen.getByTestId('picker-engine-note').getAttribute('data-tone')).toBe('error')
     expect(screen.getByTestId('picker-engine-note-dot').className).toContain('bg-red-500')
@@ -172,7 +172,7 @@ describe('NEGATIVKONTROLLEN', () => {
   })
 
   it('zwei Punkte gleichzeitig gibt es nicht', () => {
-    // Faellt LU Engine aus der Anbieterliste UND steht ein Satz an, traegt
+    // Faellt 2%Ai Engine aus der Anbieterliste UND steht ein Satz an, traegt
     // der Knopf genau einen Punkt: zwei uebereinander waeren ein Fleck.
     setSlot(slot({ managed: false }))
     useLuEngineSwitchStore.getState().announce(SATZ)

@@ -113,7 +113,7 @@ describe('a row that is switched off because a pick is running', () => {
     expect(setActiveModel, 'the blocked click activated a model').not.toHaveBeenCalled()
   })
 
-  it('names the LU Engine wait instead while a swap of ours is running', async () => {
+  it('names the 2%Ai Engine wait instead while a swap of ours is running', async () => {
     const rows = openPicker()
     await act(async () => { fireEvent.click(rows[0]) })
     // The bolt is the only thing that can tell an LM Studio load from a swap

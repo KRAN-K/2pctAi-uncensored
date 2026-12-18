@@ -29,7 +29,7 @@ const PATH = 'C:\\models\\Qwen3.5-9B-abliterated.Q4_K_M.gguf'
 function activeModel(extra: Record<string, unknown>) {
   useModelStore.setState({
     activeModel: NAME,
-    models: [{ name: NAME, model: 'Qwen3.5-9B-abliterated.Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine', ...extra }],
+    models: [{ name: NAME, model: 'Qwen3.5-9B-abliterated.Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine', ...extra }],
   } as never)
 }
 
@@ -72,7 +72,7 @@ describe('the line under a picture the model cannot see', () => {
   it('keeps the plain sentence for a model without image input', () => {
     useModelStore.setState({
       activeModel: 'openai::glm-4-9b-chat-abliterated-Q4_K_M',
-      models: [{ name: 'openai::glm-4-9b-chat-abliterated-Q4_K_M', model: 'glm-4-9b-chat-abliterated-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine', path: '/m/glm-4-9b-chat-abliterated-Q4_K_M.gguf', supportsVision: false, imagePartInstalled: false }],
+      models: [{ name: 'openai::glm-4-9b-chat-abliterated-Q4_K_M', model: 'glm-4-9b-chat-abliterated-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine', path: '/m/glm-4-9b-chat-abliterated-Q4_K_M.gguf', supportsVision: false, imagePartInstalled: false }],
     } as never)
     render(<ChatNotices />)
     expect(screen.getByTestId('chat-notices').textContent).toContain(COMPOSER_TEXT)

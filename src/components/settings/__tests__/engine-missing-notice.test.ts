@@ -2,13 +2,13 @@
  * @vitest-environment jsdom
  *
  * R13D Nebenfund 1 (3.0.1 box-gruen r13d, 2026-09-21): two custom local
- * OpenAI-compatible providers added and removed again can take LU Engine
+ * OpenAI-compatible providers added and removed again can take 2%Ai Engine
  * out of the provider list entirely, with no card and no restart bringing
  * it back. Root cause lives in the single-slot memory of
  * `lib/openai-slot-handover.ts` and is not reworked here (owner's
  * instruction: notice only, no rebuild of the slot logic for 3.0.1). This
- * proves the notice: it shows exactly when LU Engine is really gone, the X
- * dismisses it, Restore calls the same path Add Provider, LU Engine uses,
+ * proves the notice: it shows exactly when 2%Ai Engine is really gone, the X
+ * dismisses it, Restore calls the same path Add Provider, 2%Ai Engine uses,
  * and the normal state draws nothing at all.
  *
  * Run: npx vitest run src/components/settings/__tests__/engine-missing-notice.test.ts
@@ -79,18 +79,18 @@ async function open() {
   return utils
 }
 
-describe('the LU Engine missing notice in Settings, AI Backends, Providers', () => {
-  it('is drawn when LU Engine occupies the slot and nothing is on standby: NOTHING', async () => {
-    baseline({ id: 'openai', name: 'LU Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true })
+describe('the 2%Ai Engine missing notice in Settings, AI Backends, Providers', () => {
+  it('is drawn when 2%Ai Engine occupies the slot and nothing is on standby: NOTHING', async () => {
+    baseline({ id: 'openai', name: '2%Ai Engine', enabled: true, baseUrl: 'http://127.0.0.1:8127/v1', apiKey: '', isLocal: true, managed: true })
     await open()
     expect(screen.queryByTestId('engine-missing-notice')).toBeNull()
   })
 
-  it('is drawn when LU Engine is entirely gone: no occupant, no standby card', async () => {
+  it('is drawn when 2%Ai Engine is entirely gone: no occupant, no standby card', async () => {
     baseline({ id: 'openai', name: 'Jan', enabled: true, baseUrl: 'http://localhost:1337/v1', apiKey: '', isLocal: true, managed: false })
     await open()
     const notice = screen.getByTestId('engine-missing-notice')
-    expect(notice.textContent).toContain('LU Engine is missing from your providers')
+    expect(notice.textContent).toContain('2%Ai Engine is missing from your providers')
     // 3.0.4 Gegenprobe 02.10.: the line promised a fix "in the next update"
     // since 21.09. and no update carried it. It promises nothing now.
     expect(notice.textContent).not.toMatch(/next update/i)
@@ -111,10 +111,10 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
     expect(screen.queryByTestId('engine-missing-notice')).toBeNull()
   })
 
-  it('is NOT drawn when LU Engine is only parked on standby: it has a way back already', async () => {
+  it('is NOT drawn when 2%Ai Engine is only parked on standby: it has a way back already', async () => {
     baseline({
       id: 'openai', name: 'Jan', enabled: true, baseUrl: 'http://localhost:1337/v1', apiKey: '', isLocal: true, managed: false,
-      displaced: { name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
+      displaced: { name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true },
     })
     await open()
     expect(screen.queryByTestId('engine-missing-notice')).toBeNull()
@@ -128,14 +128,14 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
     expect(screen.queryByTestId('engine-missing-notice')).toBeNull()
   })
 
-  it('Restore LU Engine hands the slot back through the SAME path (selectPreset) the Add Provider dropdown uses, and the notice clears', async () => {
+  it('Restore 2%Ai Engine hands the slot back through the SAME path (selectPreset) the Add Provider dropdown uses, and the notice clears', async () => {
     baseline({ id: 'openai', name: 'Jan', enabled: true, baseUrl: 'http://localhost:1337/v1', apiKey: '', isLocal: true, managed: false })
     await open()
-    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Restore LU Engine' })) })
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Restore 2%Ai Engine' })) })
     expect(screen.queryByTestId('engine-missing-notice')).toBeNull()
     const openai = useProviderStore.getState().providers.openai
     expect(openai.managed).toBe(true)
-    expect(openai.name).toBe('LU Engine')
+    expect(openai.name).toBe('2%Ai Engine')
     expect(openai.baseUrl).toBe('http://127.0.0.1:8127/v1')
     // The backend that was occupying the slot is remembered on standby, the
     // same swap every other takeover does, Jan is not just thrown away.
@@ -147,7 +147,7 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
   // carries an API key that cannot be parked in the OS keychain would lose
   // it on the next restart with nobody asking first. Proven here by reading
   // the wiring: the Restore button must go through the SAME function name
-  // the "Add Provider, LU Engine" dropdown entry uses, not a second path
+  // the "Add Provider, 2%Ai Engine" dropdown entry uses, not a second path
   // that happens to look similar.
   it('the wiring goes through selectPreset, not a second path that skips its key-loss check', async () => {
     const { readFileSync } = await import('node:fs')
@@ -165,7 +165,7 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
 
   /**
    * Windows-Bau t14, Bild 38-lmstudio-added.png: die Zeile war knallrot, mit
-   * rotem Dreieck, rotem X und einem eigenen Kaestchen um "Restore LU Engine".
+   * rotem Dreieck, rotem X und einem eigenen Kaestchen um "Restore 2%Ai Engine".
    * Der Eigner will "unauffaellig, aber so, dass man es sieht", also derselbe
    * ruhige Ton wie die Zeile oben im Modellmenue des Chats.
    */
@@ -187,7 +187,7 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
     // NEGATIVKONTROLLE mit Zahl: der Ausschnitt ist wirklich die Zeile und
     // nicht ein leerer String, sonst waere jede Aussage oben wertlos.
     expect(banner.length).toBeGreaterThan(200)
-    expect((banner.match(/Restore LU Engine/g) ?? []).length).toBe(1)
+    expect((banner.match(/Restore 2%Ai Engine/g) ?? []).length).toBe(1)
   })
 
   it('und die Zeile im Modellmenue sieht genauso aus: gleicher Ton, gleicher Akzent', async () => {
@@ -207,9 +207,9 @@ describe('the LU Engine missing notice in Settings, AI Backends, Providers', () 
   })
 
   // NEGATIVE CONTROL: two providers on the screen, one occupant and one
-  // standby card, and neither one is LU Engine, is the one state where the
+  // standby card, and neither one is 2%Ai Engine, is the one state where the
   // notice really is owed.
-  it('NEGATIVE CONTROL: two custom providers on screen, LU Engine in neither, the notice shows', async () => {
+  it('NEGATIVE CONTROL: two custom providers on screen, 2%Ai Engine in neither, the notice shows', async () => {
     baseline({
       id: 'openai', name: 'LM Studio', enabled: true, baseUrl: 'http://localhost:1234/v1', apiKey: '', isLocal: true, managed: false,
       displaced: { name: 'Jan', baseUrl: 'http://localhost:1337/v1', isLocal: true, managed: false },

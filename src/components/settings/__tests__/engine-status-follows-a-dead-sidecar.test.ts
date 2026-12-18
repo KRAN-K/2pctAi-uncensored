@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * A16, Windows counter-check 02.09. (A15-4a): the LU Engine panel read the
+ * A16, Windows counter-check 02.09. (A15-4a): the 2%Ai Engine panel read the
  * engine status once, on mount. Kill lu-llama-server with the section standing
  * open and the line kept saying "Engine running · Port: 8127" through all
  * sixteen samples the counter-check took over thirty seconds. Folding the
@@ -112,7 +112,7 @@ describe('an engine killed from outside while the panel stands open', () => {
   // of the exit status and the last stderr lines.
   it('names the cause of the death while no engine runs', async () => {
     await panelWithARunningEngine()
-    const why = 'The LU Engine stopped unexpectedly (signal 9, SIGKILL): it was killed from outside.'
+    const why = 'The 2%Ai Engine stopped unexpectedly (signal 9, SIGKILL): it was killed from outside.'
     bundledEngineStatus.mockResolvedValue({ ...DEAD, lastExit: why })
     await fireSidecarGone()
     expect(screen.getByTestId('builtin-engine-last-exit').textContent).toBe(why)

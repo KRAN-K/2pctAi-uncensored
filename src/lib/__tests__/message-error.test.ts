@@ -123,7 +123,7 @@ describe('viewAnswer: a message without the field (older chats, the agent loop)'
     expect(viewAnswer({ content: `Half an answer\n\n${CREDITS_EXHAUSTED_MESSAGE}` }, { cloud: true }).body).toBe('Half an answer')
     expect(viewAnswer({ content: 'Sign in to your LU Cloud account to chat in the cloud.' }, { cloud: true }).error?.kind).toBe('session')
     expect(viewAnswer({ content: 'Part\n\nError: 401 Unauthorized' }, { cloud: true })).toEqual({ body: 'Part', error: { kind: 'session', detail: '' } })
-    expect(viewAnswer({ content: 'Error from LU Engine: out of memory' }).error).toEqual({ kind: 'engine', detail: 'out of memory' })
+    expect(viewAnswer({ content: 'Error from 2%Ai Engine: out of memory' }).error).toEqual({ kind: 'engine', detail: 'out of memory' })
     expect(viewAnswer({ content: 'Error: Something odd' }, { cloud: true }).error).toEqual({ kind: 'generic', detail: 'Something odd' })
   })
   it('knows a run the app cut off and a stream that broke from the finish reason', () => {

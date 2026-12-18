@@ -510,7 +510,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
     groupName: model.group || model.name,
     load: async () => {
       const dir = await luEngineDownloadDir()
-      if (!dir) throw new Error('Could not find the model folder of the LU Engine.')
+      if (!dir) throw new Error('Could not find the model folder of the 2%Ai Engine.')
       return chatModelCheckTargets(model, dir)
     },
   })
@@ -551,7 +551,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
     setUsingModel(name)
     try {
       if (isBuiltinEngineEntry(entry)) {
-        // A14: the LU Engine's GGUFs are listed even while Ollama or LM Studio
+        // A14: the 2%Ai Engine's GGUFs are listed even while Ollama or LM Studio
         // holds the chat, so Use has to hand the slot over first. It has to be
         // FIRST: diagnoseBuiltinEngine answers nothing at all for a slot that
         // is not ours, so the old order would repair nothing and then activate
@@ -564,7 +564,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
       }
       setActiveModel(name)
     } catch (e) {
-      log.warn('[DiscoverModels] LU Engine repair failed', { err: e })
+      log.warn('[DiscoverModels] 2%Ai Engine repair failed', { err: e })
       setActiveModel(name)
     } finally {
       setUsingModel(null)
@@ -583,7 +583,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
   const [installNotice, setInstallNotice] = useState<string | null>(null)
   // Where Get sends a chat model on this visit (P11, David 2026-10-30). Null
   // follows the chat model (resolveTextDownloadTarget); 'builtin' is the
-  // user's choice of the LU Engine for these downloads, without switching the
+  // user's choice of the 2%Ai Engine for these downloads, without switching the
   // chat model first. A button elsewhere (the Neuron tweaker) can hand it in.
   const [targetChoice, setTargetChoice] = useState<'builtin' | null>(() => useUIStore.getState().discoverTarget)
   useEffect(() => { useUIStore.getState().clearDiscoverTarget() }, [])
@@ -868,7 +868,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
     setInstallNotice(null)
 
     // D9: a server of the user's own in the openai slot (vLLM, LiteLLM, a
-    // Custom one) may read no folder LU knows. Its GGUF goes to the LU Engine
+    // Custom one) may read no folder LU knows. Its GGUF goes to the 2%Ai Engine
     // then, and the chat stays on that server, rather than every Get ending
     // in "Could not determine model directory".
     const serverName = providers.openai?.name || 'LM Studio'
@@ -877,7 +877,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
       noFolderOn = serverName
       downloadTarget = 'builtin'
     }
-    // Chosen against the chat model: the file goes to the LU Engine, and the
+    // Chosen against the chat model: the file goes to the 2%Ai Engine, and the
     // chat stays on the model the user is talking to.
     const keepChatModel = downloadTarget === 'builtin' && resolveTextDownloadTarget(targetInput) !== 'builtin'
     const isActiveBuiltin = downloadTarget === 'builtin'
@@ -1043,8 +1043,8 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
       await startPlannedDownload(plan, targetDir, model.group || model.name)
       if (isActiveBuiltin && keepChatModel) {
         setInstallNotice(withFitNote(fitNote, noFolderOn
-          ? `${noFolderOn} reads no model folder LU knows, so ${model.name} is downloading to the LU Engine. Your chat stays on ${noFolderOn}; the model list shows it once it is done.`
-          : `${model.name} is downloading to the LU Engine. Your chat stays on its model; ${NEURONS_ENABLED ? 'the Neuron tweaker and ' : ''}the model list show${NEURONS_ENABLED ? '' : 's'} it once it is done.`))
+          ? `${noFolderOn} reads no model folder LU knows, so ${model.name} is downloading to the 2%Ai Engine. Your chat stays on ${noFolderOn}; the model list shows it once it is done.`
+          : `${model.name} is downloading to the 2%Ai Engine. Your chat stays on its model; ${NEURONS_ENABLED ? 'the Neuron tweaker and ' : ''}the model list show${NEURONS_ENABLED ? '' : 's'} it once it is done.`))
       } else if (isActiveBuiltin) {
         // Built-in engine: await the flat GGUF, then make it the active chat
         // model so the freshly-added model is chat-ready without a manual switch.
@@ -1082,7 +1082,7 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
         try {
           await activateDownloadedBundledModel({ filename: realName, refresh: fetchModels, activate: setActiveModel })
         } catch (e) {
-          setInstallError(`Model downloaded, but the LU Engine failed to start: ${e instanceof Error ? e.message : String(e)}`)
+          setInstallError(`Model downloaded, but the 2%Ai Engine failed to start: ${e instanceof Error ? e.message : String(e)}`)
         }
       }
       // Outside the built-in branch too: an LM Studio or openai-compat download
@@ -1349,9 +1349,9 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
         legend={isText && (uncensoredModels.length > 0 || mainstreamModels.length > 0)}
       />
 
-      {/* Where Get puts a chat model, and the way to choose the LU Engine
+      {/* Where Get puts a chat model, and the way to choose the 2%Ai Engine
           for it (P11). Only where it is a choice: when the chat model already
-          runs on the LU Engine there is nothing to pick. */}
+          runs on the 2%Ai Engine there is nothing to pick. */}
       {isText && (
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 t-body text-gray-600 dark:text-gray-300" data-testid="discover-target">
           <span>Get downloads to <span className="font-semibold text-gray-900 dark:text-white" data-testid="discover-target-name">{targetName(shownTarget)}</span>{targetChoice === 'builtin' && followTarget !== 'builtin' ? ' for now.' : '.'}</span>
@@ -1360,8 +1360,8 @@ export function DiscoverModels({ category, search = '', searchSubmitToken = 0, o
               Back to {targetName(followTarget)}
             </button>
           ) : (
-            <button className="lu-control" onClick={() => setTargetChoice('builtin')} data-testid="discover-target-builtin" title={NEURONS_ENABLED ? 'The Neuron tweaker and the LU Engine only use files in the LU Engine. Your chat model stays as it is.' : 'The LU Engine only uses files in the LU Engine. Your chat model stays as it is.'}>
-              Send to LU Engine instead
+            <button className="lu-control" onClick={() => setTargetChoice('builtin')} data-testid="discover-target-builtin" title={NEURONS_ENABLED ? 'The Neuron tweaker and the 2%Ai Engine only use files in the 2%Ai Engine. Your chat model stays as it is.' : 'The 2%Ai Engine only uses files in the 2%Ai Engine. Your chat model stays as it is.'}>
+              Send to 2%Ai Engine instead
             </button>
           ))}
         </div>

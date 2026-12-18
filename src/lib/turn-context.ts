@@ -5,7 +5,7 @@
  * The finding (box and Mac, 20.10.2026): with the model already loaded, a
  * new chat message with web search sat on "Starting" for 11 to 72 seconds
  * before the first tool call (David's chat on the box, LU 3.0.7, Qwen3.5-9B
- * on the LU Engine). The steps inside the same run took about two seconds
+ * on the 2%Ai Engine). The steps inside the same run took about two seconds
  * each. The first step of every turn was reading the WHOLE conversation again.
  *
  * Why: the clock line ("Date and time at the start of this run: … 17:01")

@@ -233,7 +233,7 @@ interface UIState {
   modelAskSeq: number
   askForModel: () => void
   /** Where Discover's chat downloads go for the next visit, when a button
-   *  elsewhere already knows (the Neuron tweaker needs LU Engine files).
+   *  elsewhere already knows (the Neuron tweaker needs 2%Ai Engine files).
    *  Read once by Discover, then cleared. Never persisted. */
   discoverTarget: 'builtin' | null
   /** What Discover's search starts with on the next visit (N2: Neurons'

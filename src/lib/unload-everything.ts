@@ -1,6 +1,6 @@
 // GH #235 follow-up (LU-Admin, 15.11.2026): "Unload all models" in the model
 // picker unloaded Ollama and nothing else, and it was only there when the list
-// had an Ollama model. It now frees whatever is loaded: Ollama, the LU Engine,
+// had an Ollama model. It now frees whatever is loaded: Ollama, the 2%Ai Engine,
 // LM Studio and ComfyUI's memory, and says per engine what did not go.
 import { unloadAllModels, type UnloadAllResult } from '../api/ollama'
 import { readLoadedLmStudioModels } from '../api/lmstudio'
@@ -23,7 +23,7 @@ export interface UnloadEverythingResult {
 }
 
 /** Which engines to ask. Ollama and LM Studio only when the list has them;
- *  the LU Engine and ComfyUI are freed by the app itself (desktop only). */
+ *  the 2%Ai Engine and ComfyUI are freed by the app itself (desktop only). */
 export interface UnloadScope {
   ollama: boolean
   lmstudio: boolean
@@ -47,7 +47,7 @@ const defaultDeps: UnloadDeps = {
   desktop: () => isTauri(),
 }
 
-const NAME: Record<UnloadEngine, string> = { ollama: 'Ollama', engine: 'The LU Engine', lmstudio: 'LM Studio', comfyui: 'ComfyUI' }
+const NAME: Record<UnloadEngine, string> = { ollama: 'Ollama', engine: 'The 2%Ai Engine', lmstudio: 'LM Studio', comfyui: 'ComfyUI' }
 
 export async function unloadEverything(scope: UnloadScope, deps: UnloadDeps = defaultDeps): Promise<UnloadEverythingResult> {
   const outcomes: UnloadOutcome[] = []
@@ -70,7 +70,7 @@ export async function unloadEverything(scope: UnloadScope, deps: UnloadDeps = de
   }
 
   if (deps.desktop()) {
-    // The LU Engine (with its embedding helper and dictation) and ComfyUI's
+    // The 2%Ai Engine (with its embedding helper and dictation) and ComfyUI's
     // memory, in one call of the app. Ollama was asked above; asked again here
     // it has nothing left.
     try {
@@ -92,7 +92,7 @@ export async function unloadEverything(scope: UnloadScope, deps: UnloadDeps = de
       }
     } catch (err) {
       log.warn('unload_everything.offload_failed', { err })
-      outcomes.push({ engine: 'engine', freed: false, problem: 'The LU Engine did not stop, so its model may still be loaded.' })
+      outcomes.push({ engine: 'engine', freed: false, problem: 'The 2%Ai Engine did not stop, so its model may still be loaded.' })
       outcomes.push({ engine: 'comfyui', freed: false, problem: 'ComfyUI did not answer, so its memory may still be in use.' })
     }
 

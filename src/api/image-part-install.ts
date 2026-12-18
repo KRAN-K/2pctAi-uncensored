@@ -12,7 +12,7 @@
  * engine looks for, and when the model is the one that is loaded, loads it
  * again so that it can see, as soon as no answer is being written.
  *
- * Only the LU Engine's own GGUFs. The other local runtimes keep the image
+ * Only the 2%Ai Engine's own GGUFs. The other local runtimes keep the image
  * part inside the model they manage, so there is nothing to add from here,
  * only to detect.
  */

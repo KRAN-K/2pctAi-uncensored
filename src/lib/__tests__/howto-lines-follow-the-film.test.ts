@@ -99,13 +99,13 @@ describe('how it works', () => {
   })
 
   // P11 (David, 30.10.2026): how a GGUF file the user already has becomes an
-  // LU Engine model, in Help (Settings, Storage) and in the Neuron tweaker.
+  // 2%Ai Engine model, in Help (Settings, Storage) and in the Neuron tweaker.
   it('explains in two or three steps how to add a GGUF file, under Storage too', () => {
     const steps = HOWTO['gguf-file'].films[0].steps
     expect(steps.length).toBeGreaterThanOrEqual(2)
     expect(steps.length).toBeLessThanOrEqual(3)
     expect(steps[0].text).toMatch(/GGUF file/)
-    expect(steps.map((s) => s.text).join(' ')).toMatch(/LU Engine/)
+    expect(steps.map((s) => s.text).join(' ')).toMatch(/2%Ai Engine/)
     const settings = readFileSync(resolve(__dirname, '../../components/settings/SettingsPage.tsx'), 'utf8')
     expect(settings).toContain('<HowtoRow topic="gguf-file" />')
   })

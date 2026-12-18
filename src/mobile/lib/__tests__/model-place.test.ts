@@ -43,7 +43,7 @@ describe('own providers in the screens', () => {
 
   it('the model sheet lists their rows under the providers, not under this phone', () => {
     const split = splitModels([
-      { name: 'openai::gemma', type: 'text', provider: 'openai', providerName: 'LU Engine' },
+      { name: 'openai::gemma', type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
       { name: 'openai-groq::llama', type: 'text', provider: 'openai-groq', providerName: 'Groq' },
       { name: 'lu-cloud::kimi', type: 'text', provider: 'lu-cloud', providerName: '2%Ai Cloud' },
     ])

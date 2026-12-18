@@ -1,4 +1,4 @@
-//! How much memory a start of the LU Engine takes, worked out from the GGUF
+//! How much memory a start of the 2%Ai Engine takes, worked out from the GGUF
 //! head, and how many layers that leaves for the graphics card (3.0.8, A25).
 //!
 //! WHY. Until 3.0.7 the plan in engine.rs priced the KV cache with one number,
@@ -1130,7 +1130,7 @@ pub(crate) struct FitAction {
 
 /// The sentence a person reads about how the model fits, with the buttons
 /// that change it. Shown in the model menu's standing line and in Settings,
-/// LU Engine (`fitNote` in `bundled_engine_status`).
+/// 2%Ai Engine (`fitNote` in `bundled_engine_status`).
 #[derive(Debug, Clone, PartialEq, serde::Serialize)]
 #[serde(rename_all = "camelCase")]
 pub(crate) struct FitAdvice {
@@ -1161,7 +1161,7 @@ pub(crate) struct StartDecision {
     pub advice: Option<FitAdvice>,
 }
 
-/// The default context of the LU Engine (engine.rs `effective_ctx`).
+/// The default context of the 2%Ai Engine (engine.rs `effective_ctx`).
 pub(crate) const DEFAULT_CTX: u32 = 8192;
 
 /// How far the auto default may raise the context when everything fits with

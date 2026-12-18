@@ -70,7 +70,7 @@ describe('AGENT_TOOL_DEFS', () => {
     // Modell, das sehen kann. Ein Bildmodus in file_read haette dessen Vertrag
     // fuer jeden Textzugriff geaendert. Es faehrt nur auf einer Nachricht ueber
     // ein Bild mit (PICTURE_KEYWORDS, Router und Tor).
-    expect(AGENT_TOOL_DEFS).toHaveLength(38 + (browserExistsHere() ? BROWSER_TOOL_NAMES.filter((n) => !isBrowserActTool(n) || browserActsHere()).length : 0))
+    expect(AGENT_TOOL_DEFS).toHaveLength(39 + (browserExistsHere() ? BROWSER_TOOL_NAMES.filter((n) => !isBrowserActTool(n) || browserActsHere()).length : 0))
   })
 
   const expectedTools = [
@@ -135,7 +135,7 @@ describe('AGENT_TOOL_DEFS', () => {
     expect(autoNames).toEqual([
       // C53: the four acting tools are Desktop Control ('confirm') and ask on their own card.
       ...(browserExistsHere() ? BROWSER_TOOL_NAMES.filter((n) => !isBrowserActTool(n)) : []),
-      'check_tasks', 'get_settings', 'lu_download', 'lu_models', 'lu_open_settings', 'lu_service', 'memory', 'message_agent',
+      'check_tasks', 'get_settings', 'github', 'lu_download', 'lu_models', 'lu_open_settings', 'lu_service', 'memory', 'message_agent',
       'session_search', 'set_setting', 'set_settings', 'skill_save', 'skill_view', 'todo_write', 'web_fetch', 'web_research', 'web_search',
       'watcher_create', 'watcher_delete', 'watcher_list', 'watcher_update',
       'workflow_assign', 'workflow_find', 'workflow_inspect', 'workflow_install',

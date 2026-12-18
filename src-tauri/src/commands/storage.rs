@@ -2,9 +2,9 @@
 //!
 //! Discord "Storage Management" (12. and 17.10.2026) and
 //! a report in #bug-reports: choose where the models go, all of them in one
-//! folder (LU Engine, ComfyUI models, voice), choose where the gallery lives,
+//! folder (2%Ai Engine, ComfyUI models, voice), choose where the gallery lives,
 //! and stop filling drive C:. 3.0.7 had the pieces, each in its own row: the
-//! model folder (read, and the LU Engine downloads into it), the voice engine
+//! model folder (read, and the 2%Ai Engine downloads into it), the voice engine
 //! and LU's Python on another drive (`runtime_root`), and ComfyUI downloads
 //! into ComfyUI's own folders. ComfyUI downloads and the gallery could not
 //! leave the ComfyUI install, and nothing that was already there moved.
@@ -433,7 +433,7 @@ fn running(state: &AppState) -> (Vec<String>, Option<String>) {
         blocker = Some("A ComfyUI that LU did not start is running. Close it, then move the files.".to_string());
     }
     if state.bundled_engine.lock().map(|e| e.is_some()).unwrap_or(false) || state.bundled_embed.lock().map(|e| e.is_some()).unwrap_or(false) {
-        stops.push("the LU Engine".to_string());
+        stops.push("the 2%Ai Engine".to_string());
     }
     let downloading = state
         .downloads
@@ -1054,7 +1054,7 @@ mod tests {
         assert!(yaml.contains("checkpoints:") && yaml.contains("loras:") && yaml.contains("vae:"), "{yaml}");
 
         // And back, so the other drive keeps nothing but empty folders. The
-        // ComfyUI folders first: the LU Engine part is the whole Models folder.
+        // ComfyUI folders first: the 2%Ai Engine part is the whole Models folder.
         for item in items.iter().rev() {
             let r = storage_move::move_tree(Path::new(&item.to), Path::new(&item.from), &AtomicBool::new(false), &mut |_, _| {});
             assert_eq!(r.failed_count, 0, "back: {}", item.id);

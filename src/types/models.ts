@@ -56,13 +56,13 @@ export interface CloudModel {
   /** From the server catalogue (LU Cloud /models `limited_capacity`): little
    *  room for all customers together, the picker notes it. */
   limitedCapacity?: boolean
-  /** LU Engine rows only: the model's image part lies next to its GGUF. With
+  /** 2%Ai Engine rows only: the model's image part lies next to its GGUF. With
    *  `supportsVision` false this is a model loaded without its part; absent
    *  or false with a known source, the part can be added (lib/image-part). */
   imagePartInstalled?: boolean
-  /** LU Engine rows only: LU's refusal-removal tool made this file. */
+  /** 2%Ai Engine rows only: LU's refusal-removal tool made this file. */
   refusalsRemoved?: boolean
-  /** LU Engine rows only: the Hugging Face repo of the original weights,
+  /** 2%Ai Engine rows only: the Hugging Face repo of the original weights,
    *  when the file names one. The refusal-removal button needs it. */
   sourceRepo?: string
   thinkMode?: 'toggle' | 'always' | 'never'
@@ -91,7 +91,7 @@ export interface CloudModel {
   /** A quiet line the picker prints after the name, no mark (the gate
    *  pop-up: a model too big to run on this machine). */
   quietNote?: string
-  /** Where the file lies, for a row that IS a file: the LU Engine's GGUFs.
+  /** Where the file lies, for a row that IS a file: the 2%Ai Engine's GGUFs.
    *  Absent for everything served over a network API. Two rows naming one
    *  path are one model however differently the two backends spell its name,
    *  which is what the Installed list uses to stop showing it twice. */

@@ -1277,10 +1277,10 @@ fn launch(kind: Kind, model_path: &str, n_ctx_req: u32, port: u16, gpu_layers: u
     match bind_rx.recv_timeout(BIND_TIMEOUT) {
         Ok(Ok(())) => {}
         Ok(Err(e)) => {
-            return Err(format!("The LU Engine could not open the local port {port}: {e}"));
+            return Err(format!("The 2%Ai Engine could not open the local port {port}: {e}"));
         }
         Err(_) => {
-            return Err("The LU Engine could not start its local server.".to_string());
+            return Err("The 2%Ai Engine could not start its local server.".to_string());
         }
     }
 

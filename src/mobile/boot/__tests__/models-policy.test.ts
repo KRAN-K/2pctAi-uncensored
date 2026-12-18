@@ -14,7 +14,7 @@ type Models = ReturnType<typeof useModelStore.getState>['models']
 type Catalogue = ReturnType<typeof useCloudCatalogStore.getState>['models']
 
 const CHAT = [
-  { name: 'openai::local-3b', provider: 'openai', model: 'local-3b', providerName: 'LU Engine', size: 0, type: 'text' },
+  { name: 'openai::local-3b', provider: 'openai', model: 'local-3b', providerName: '2%Ai Engine', size: 0, type: 'text' },
   { name: 'lu-cloud::plain', provider: 'lu-cloud', model: 'plain', providerName: '2%Ai Cloud', size: 0, type: 'text' },
   { name: 'lu-cloud::marked', provider: 'lu-cloud', model: 'marked', providerName: '2%Ai Cloud', size: 0, type: 'text', unfiltered: 'full' },
 ] as unknown as Models

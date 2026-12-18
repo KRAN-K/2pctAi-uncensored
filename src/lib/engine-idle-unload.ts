@@ -1,4 +1,4 @@
-// Unload the LU Engine's chat model after a while without use (Discord,
+// Unload the 2%Ai Engine's chat model after a while without use (Discord,
 // 21.10.2026: a large model held most of a 32 GB PC's memory while nobody
 // chatted). The watch lives in Rust (commands/engine_idle.rs) and asks the
 // engine itself whether anybody used it; Settings holds the minutes. This hands
@@ -30,7 +30,7 @@ export function idleUnloadLabel(minutes: number): string {
 /** The sentence after an unload. */
 export function idleUnloadedNote(minutes: number): string {
   const span = minutes % 60 === 0 ? (minutes === 60 ? '1 hour' : `${minutes / 60} hours`) : `${minutes} minutes`
-  return `The LU Engine unloaded the model after ${span} without use, so its memory is free. The next message loads it again.`
+  return `The 2%Ai Engine unloaded the model after ${span} without use, so its memory is free. The next message loads it again.`
 }
 
 export async function syncEngineIdleUnload(minutes: number): Promise<void> {

@@ -1,4 +1,4 @@
-//! The CUDA pack for the LU Engine, pinned (314-CUDA).
+//! The CUDA pack for the 2%Ai Engine, pinned (314-CUDA).
 //!
 //! NVIDIA cards can run the local chat on CUDA instead of Vulkan. The engine
 //! the installer ships stays as it is; CUDA is one more loadable ggml module

@@ -216,7 +216,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
     ],
   },
   beginners: one('How the first start works', 'beginners', [
-    { from: 1.38, text: 'LU Engine is already selected. It runs on your machine, nothing to install.' },
+    { from: 1.38, text: '2%Ai Engine is already selected. It runs on your machine, nothing to install.' },
     { from: 4.46, text: 'Image and video are not needed for chat. Skip them now, install them later in Settings.' },
     { from: 6.64, text: 'Recommended marks the strongest starter your graphics card can carry.' },
     { from: 8.9, text: 'Install waits until the file is complete, then starts the engine on it.' },
@@ -229,7 +229,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
       {
         id: 'storage', label: 'Models',
         steps: [
-          { from: 0, text: "The LU Engine folder is where chat models download. Empty means LU's own folder." },
+          { from: 0, text: "The 2%Ai Engine folder is where chat models download. Empty means LU's own folder." },
           { from: 2.2, text: "Browse… picks a folder on another drive. Reset goes back to LU's own folder." },
           { from: 5.06, text: 'Scan for local models finds models you already have in Ollama or LM Studio.' },
           { from: 6.74, text: 'Import links the file in, without a download or a copy. Both must be on one drive.' },
@@ -254,7 +254,7 @@ export const HOWTO: Record<string, HowtoTopic> = {
   // No film is online yet; until it is, the card shows these lines as a list.
   'gguf-file': one('How to add a GGUF file', 'gguf-file', [
     { from: 0, text: 'Press GGUF file and pick a .gguf chat model on your drive.' },
-    { from: 3, text: 'LU links it into the LU Engine folder, without a copy. File and folder must be on one drive.' },
+    { from: 3, text: 'LU links it into the 2%Ai Engine folder, without a copy. File and folder must be on one drive.' },
     { from: 6, text: NEURONS_ENABLED
       ? 'It shows up in Neurons and under Models, Installed, where Use starts a chat with it.'
       : 'It shows up under Models, Installed, where Use starts a chat with it.' },

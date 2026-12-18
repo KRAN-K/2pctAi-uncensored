@@ -34,7 +34,7 @@ vi.mock('../../api/backend', () => ({
 
 describe('the name itself', () => {
   it('is the one the user reads', () => {
-    expect(LU_ENGINE_NAME).toBe('LU Engine')
+    expect(LU_ENGINE_NAME).toBe('2%Ai Engine')
     expect(LEGACY_ENGINE_NAME).toBe('Built-in Engine')
   })
 })
@@ -47,6 +47,9 @@ describe('isLuEngineName answers for both names', () => {
 
   it('the one still sitting in every store written before 2.6.8', () => {
     expect(isLuEngineName('Built-in Engine')).toBe(true)
+    // The name 2.6.8 to the 2%Ai rename wrote is still read, and relabelled.
+    expect(isLuEngineName('LU Engine')).toBe(true)
+    expect(renameLegacyEngine({ name: 'LU Engine' })).toEqual({ name: '2%Ai Engine' })
     expect(isLuEngineName('built-in engine')).toBe(true)
     expect(isLuEngineName('Built in Engine')).toBe(true)
   })
@@ -82,11 +85,11 @@ describe('the INSTALLED badge reads a row under either name', () => {
 
 describe('renameLegacyEngine relabels only the shipped name', () => {
   it('swaps the old label for the new one', () => {
-    expect(renameLegacyEngine({ name: 'Built-in Engine', baseUrl: 'x' })).toEqual({ name: 'LU Engine', baseUrl: 'x' })
+    expect(renameLegacyEngine({ name: 'Built-in Engine', baseUrl: 'x' })).toEqual({ name: '2%Ai Engine', baseUrl: 'x' })
   })
 
   it('leaves a config that already carries the new name alone, object identity included', () => {
-    const cfg = { name: 'LU Engine' }
+    const cfg = { name: '2%Ai Engine' }
     expect(renameLegacyEngine(cfg)).toBe(cfg)
   })
 
@@ -137,7 +140,7 @@ describe('a store written before the rename opens under the new name', () => {
       }),
     })
     const store = await freshStore()
-    expect(store.getState().providers.openai.name).toBe('LU Engine')
+    expect(store.getState().providers.openai.name).toBe('2%Ai Engine')
     // The rename must not switch the engine off or hand the slot away.
     expect(store.getState().providers.openai.enabled).toBe(true)
     expect(store.getState().providers.openai.managed).toBe(true)
@@ -162,14 +165,14 @@ describe('a store written before the rename opens under the new name', () => {
     // NEGATIVE CONTROL in the same frame: Jan is the user's own entry and keeps
     // its name, while the card it owes now says LU Engine.
     expect(slot.name).toBe('Jan')
-    expect(slot.displaced?.name).toBe('LU Engine')
+    expect(slot.displaced?.name).toBe('2%Ai Engine')
     expect(slot.displaced?.managed).toBe(true)
   })
 
   it('a fresh install starts on the new name too', async () => {
     installLocalStorage()
     const store = await freshStore()
-    expect(store.getState().providers.openai.name).toBe('LU Engine')
+    expect(store.getState().providers.openai.name).toBe('2%Ai Engine')
   })
 })
 
@@ -211,6 +214,6 @@ describe('a broken lu-providers blob does not cost the user his keys', () => {
       }),
     })
     const store = await freshStore()
-    expect(store.getState().providers.openai.name).toBe('LU Engine')
+    expect(store.getState().providers.openai.name).toBe('2%Ai Engine')
   })
 })

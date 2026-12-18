@@ -85,7 +85,7 @@ describe('a plain coding turn does not carry the generators', () => {
     // Tor, zusammen sechsundzwanzig.
     // W76: +1, image_read faehrt nur auf einer Nachricht ueber ein Bild mit
     // (PICTURE_KEYWORDS), zusammen siebenundzwanzig.
-    expect(before.length - after.length).toBe(27)
+    expect(before.length - after.length).toBe(28) // 3.1.x: github joined, on demand
     expect(before.filter((n) => !after.includes(n)).sort()).toEqual([...GATE_OPENING_TOOLS].sort())
   })
 
@@ -268,8 +268,8 @@ describe('a run that discovers halfway through that it needs a picture', () => {
     // 3.1.0 (C60): dazu die fuenf Selbststeuerungswerkzeuge.
     const TOR = [...CREATE_TOOLS, 'pr_resume', 'delegate_task', 'check_tasks', 'message_agent', 'get_settings', 'set_setting',
       'set_settings', 'lu_models', 'lu_service', 'lu_download', 'lu_open_settings',
-      // C60-S5
-      'workflow_find', 'workflow_inspect', 'workflow_install', 'workflow_assign',
+      // C60-S5, and the github tool (on demand)
+      'github', 'workflow_find', 'workflow_inspect', 'workflow_install', 'workflow_assign',
       // C59 A6–A8
       'memory', 'session_search', 'skill_view', 'skill_save',
       // Waechter

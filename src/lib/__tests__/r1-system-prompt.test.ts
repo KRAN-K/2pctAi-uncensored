@@ -24,7 +24,7 @@ describe('which models count as R1', () => {
     'huihui_ai/deepseek-r1-abliterated:8b',
     'hf.co/bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF:Q4_K_M',
     'hf.co/unsloth/DeepSeek-R1-0528-Qwen3-8B-GGUF:Q4_K_M',
-    // LU Engine: the GGUF file name, with or without the extension.
+    // 2%Ai Engine: the GGUF file name, with or without the extension.
     'DeepSeek-R1-Distill-Llama-8B-Q4_K_M.gguf',
     'DeepSeek-R1-Distill-Qwen-7B-Q4_K_M',
     'deepseek_r1_distill_qwen_1.5b',
@@ -195,7 +195,7 @@ async function viaEngine(model: string): Promise<OpenAIChatRequest> {
     isManagedBuiltinSlot: () => true,
   }))
   const { OpenAIProvider } = await import('../../api/providers/openai-provider')
-  const cfg: ProviderConfig = { id: 'openai', name: 'LU Engine', enabled: true, apiKey: '', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true }
+  const cfg: ProviderConfig = { id: 'openai', name: '2%Ai Engine', enabled: true, apiKey: '', baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true }
   await new OpenAIProvider(cfg).chatWithTools(model, HI, [])
   if (!sent) throw new Error('no /chat/completions request was captured')
   return sent
@@ -212,13 +212,13 @@ describe('the request that leaves', () => {
     expect(body.messages[0]).toEqual({ role: 'system', content: CHAT_BASE_SYSTEM_PROMPT })
   })
 
-  it('LU Engine with an R1 distill GGUF: no system message', async () => {
+  it('2%Ai Engine with an R1 distill GGUF: no system message', async () => {
     const sent = await viaEngine('DeepSeek-R1-Distill-Qwen-14B-Q4_K_M')
     expect(sent.messages.some((m) => m.role === 'system')).toBe(false)
     expect(sent.messages[0]).toMatchObject({ role: 'user', content: 'hi' })
   })
 
-  it('NEGATIVE CONTROL: LU Engine with another GGUF keeps it', async () => {
+  it('NEGATIVE CONTROL: 2%Ai Engine with another GGUF keeps it', async () => {
     const sent = await viaEngine('Qwen3-8B-Q4_K_M')
     expect(sent.messages[0]).toMatchObject({ role: 'system', content: CHAT_BASE_SYSTEM_PROMPT })
   })

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { isBuiltinEngineMissing } from '../builtin-engine-presence'
 
 describe('isBuiltinEngineMissing', () => {
-  it('is false when LU Engine occupies the slot', () => {
+  it('is false when 2%Ai Engine occupies the slot', () => {
     expect(isBuiltinEngineMissing({ managed: true }, false)).toBe(false)
   })
 
@@ -11,13 +11,13 @@ describe('isBuiltinEngineMissing', () => {
     expect(isBuiltinEngineMissing({ managed: false, displaced: undefined }, false)).toBe(true)
   })
 
-  it('is false when LU Engine is only parked on standby', () => {
+  it('is false when 2%Ai Engine is only parked on standby', () => {
     expect(isBuiltinEngineMissing({ managed: false, displaced: { managed: true } }, false)).toBe(false)
   })
 
-  it('is true when a different backend is parked on standby, not LU Engine', () => {
+  it('is true when a different backend is parked on standby, not 2%Ai Engine', () => {
     // Two custom providers in a row: the second takeover overwrote the
-    // standby memory that used to hold LU Engine (R13D Nebenfund 1), so the
+    // standby memory that used to hold 2%Ai Engine (R13D Nebenfund 1), so the
     // slot now remembers only the first custom provider, e.g. Jan.
     expect(isBuiltinEngineMissing({ managed: false, displaced: { managed: false } }, false)).toBe(true)
     expect(isBuiltinEngineMissing({ managed: false, displaced: {} }, false)).toBe(true)
@@ -70,7 +70,7 @@ describe('isBuiltinEngineMissing, the optedOut parameter (Opus review, first rou
     expect(isBuiltinEngineMissing(r13dSlot, false)).toBe(true)
   })
 
-  it('a stale opt-out does not survive LU Engine actually coming back: the caller reads providerStore.engineOptedOut fresh, this function just trusts what it is given', () => {
+  it('a stale opt-out does not survive 2%Ai Engine actually coming back: the caller reads providerStore.engineOptedOut fresh, this function just trusts what it is given', () => {
     // This function itself has no memory; the reset-on-return behaviour is
     // providerStore.setProviderConfig's job (see its own tests). Documented
     // here so a reader of this file is not surprised the function itself

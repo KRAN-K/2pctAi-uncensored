@@ -146,7 +146,7 @@ describe('the open picker', () => {
   it('says in the footer that the list is the hosted one, and how to get the local one', () => {
     open()
     expect(screen.getByTestId('model-picker-count').getAttribute('title'))
-      .toBe('Cloud mode shows hosted models only. Switch the app to Local mode to use Ollama, LM Studio or the LU Engine.')
+      .toBe('Cloud mode shows hosted models only. Switch the app to Local mode to use Ollama, LM Studio or the 2%Ai Engine.')
   })
 
   it('has no LM Studio line and no unload button: those belong to the local list', async () => {

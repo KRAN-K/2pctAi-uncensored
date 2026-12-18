@@ -1,7 +1,7 @@
 //! Which card each service runs on (3.0.8, A2, .molot's two-GPU wish).
 //!
 //! The Hardware tab had one pick for everything: the same
-//! CUDA_VISIBLE_DEVICES went to Ollama, to the LU Engine and to ComfyUI, so a
+//! CUDA_VISIBLE_DEVICES went to Ollama, to the 2%Ai Engine and to ComfyUI, so a
 //! video and the chat always shared a card. A role pins one service to one
 //! card:
 //!
@@ -9,8 +9,8 @@
 //!     (`apply_gpu_env`), the same way the global pick always was. ComfyUI's
 //!     torch reads it on import, and with a single visible card it calls that
 //!     card `cuda:0`, so nothing else has to know.
-//!   * `chat`: Ollama and the LU Engine. Ollama gets the visibility variable
-//!     like ComfyUI. The LU Engine is a Vulkan build on Windows and Linux
+//!   * `chat`: Ollama and the 2%Ai Engine. Ollama gets the visibility variable
+//!     like ComfyUI. The 2%Ai Engine is a Vulkan build on Windows and Linux
 //!     (scripts/build-llama.sh), and Vulkan does not read CUDA_VISIBLE_DEVICES
 //!     at all. It gets `--device VulkanN` instead, where N is found by asking
 //!     the engine itself (`--list-devices`) and matching the card by name.
@@ -89,7 +89,7 @@ impl ComfySplit {
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum GpuRole {
-    /// Ollama, the LU Engine and its embedding server.
+    /// Ollama, the 2%Ai Engine and its embedding server.
     Chat,
     /// ComfyUI.
     Comfy,
@@ -247,7 +247,7 @@ pub fn get_gpu_roles(state: State<'_, AppState>) -> Result<GpuRoles, String> {
     Ok(r.clone())
 }
 
-// ── The LU Engine's device ─────────────────────────────────────────────
+// ── The 2%Ai Engine's device ─────────────────────────────────────────────
 
 /// One line of `llama-server --list-devices`:
 /// `  Vulkan1: NVIDIA GeForce RTX 3060 (12288 MiB, 11873 MiB free)`.
@@ -386,7 +386,7 @@ pub struct RolePlan {
     pub service: String,
     /// The environment variables the service gets, `NAME=value`.
     pub env: Vec<String>,
-    /// Extra arguments (the LU Engine's `--device`).
+    /// Extra arguments (the 2%Ai Engine's `--device`).
     pub args: Vec<String>,
     /// Set when the pick cannot be applied to this service, said plainly.
     pub note: Option<String>,

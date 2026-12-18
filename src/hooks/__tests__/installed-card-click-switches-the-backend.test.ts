@@ -1,7 +1,7 @@
 /**
  * @vitest-environment jsdom
  *
- * A14 second review, the heavy one: a click on an LU Engine card under
+ * A14 second review, the heavy one: a click on an 2%Ai Engine card under
  * Installed did half the job, and the half it skipped was the point.
  *
  * The guard on the activation path asked "is the openai slot already ours".
@@ -76,15 +76,15 @@ const {
 const GGUF = 'openai::Qwen2.5-0.5B-Instruct-Q8_0'
 const SECOND_GGUF = 'openai::gemma-3-4b-it-Q4_K_M'
 const OLLAMA = 'llama3.2:3b'
-const SWITCH_NOTE = 'Switched your chat provider to the LU Engine for this model.'
+const SWITCH_NOTE = 'Switched your chat provider to the 2%Ai Engine for this model.'
 
 /** The Installed list as the owner's Mac draws it: an Ollama model in front, two
- *  GGUFs from the LU Engine folder beside it. */
+ *  GGUFs from the 2%Ai Engine folder beside it. */
 function installedList() {
   return [
     { name: OLLAMA, model: OLLAMA, size: 1, type: 'text', provider: 'ollama', providerName: 'Ollama' },
-    { name: GGUF, model: 'Qwen2.5-0.5B-Instruct-Q8_0', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
-    { name: SECOND_GGUF, model: 'gemma-3-4b-it-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+    { name: GGUF, model: 'Qwen2.5-0.5B-Instruct-Q8_0', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
+    { name: SECOND_GGUF, model: 'gemma-3-4b-it-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
   ] as never
 }
 
@@ -111,13 +111,13 @@ beforeEach(() => {
   useModelStore.setState({ models: installedList(), activeModel: OLLAMA })
 })
 
-describe('clicking an LU Engine card while Ollama holds the chat', () => {
-  it('hands the chat slot to the LU Engine', async () => {
+describe('clicking an 2%Ai Engine card while Ollama holds the chat', () => {
+  it('hands the chat slot to the 2%Ai Engine', async () => {
     await clickCard(GGUF)
     const slot = useProviderStore.getState().providers.openai
     expect(slot.enabled, 'the slot has to be on for anything to route there').toBe(true)
     expect(slot.managed, 'and it has to be OUR engine in it').toBe(true)
-    expect(slot.name).toBe('LU Engine')
+    expect(slot.name).toBe('2%Ai Engine')
   })
 
   it('starts the engine on that GGUF', async () => {
@@ -147,10 +147,10 @@ describe('clicking an LU Engine card while Ollama holds the chat', () => {
     expect(useLuEngineSwitchStore.getState().note).toBeNull()
   })
 
-  // NEGATIVE CONTROL: with the LU Engine already in front there is no switch,
+  // NEGATIVE CONTROL: with the 2%Ai Engine already in front there is no switch,
   // so no line, but the GGUF swap still has to happen.
   it('swaps without announcing when the engine already held the chat', async () => {
-    useProviderStore.getState().setProviderConfig('openai', { enabled: true, managed: true, name: 'LU Engine' })
+    useProviderStore.getState().setProviderConfig('openai', { enabled: true, managed: true, name: '2%Ai Engine' })
     await clickCard(GGUF)
     expect(activateBuiltinModel).toHaveBeenCalledWith(GGUF)
     expect(useLuEngineSwitchStore.getState().note).toBeNull()
@@ -179,7 +179,7 @@ describe('when the engine does not come up for the card that was clicked', () =>
     await clickCard(GGUF)
     const { note, tone } = useLuEngineSwitchStore.getState()
     // The picker's sentence, word for word, from the shared helper.
-    expect(note).toContain('Couldn\'t start the LU Engine with "Qwen2.5-0.5B-Instruct-Q8_0"')
+    expect(note).toContain('Couldn\'t start the 2%Ai Engine with "Qwen2.5-0.5B-Instruct-Q8_0"')
     // Including the tail Rust appends, which is the whole point of showing it.
     expect(note).toContain('unknown model architecture')
     expect(tone, 'a dead engine is not a quiet grey line').toBe('error')
@@ -229,8 +229,8 @@ describe('when the engine does not come up for the card that was clicked', () =>
     activateBuiltinModel.mockResolvedValue(false)
     await clickCard(GGUF)
     const { note, tone } = useLuEngineSwitchStore.getState()
-    expect(note).toContain('Couldn\'t start the LU Engine with "Qwen2.5-0.5B-Instruct-Q8_0"')
-    expect(note).toContain('not in the LU Engine folder any more')
+    expect(note).toContain('Couldn\'t start the 2%Ai Engine with "Qwen2.5-0.5B-Instruct-Q8_0"')
+    expect(note).toContain('not in the 2%Ai Engine folder any more')
     expect(tone).toBe('error')
   })
 
@@ -245,7 +245,7 @@ describe('when the engine does not come up for the card that was clicked', () =>
 
 // ── A14 third review: one swap at a time, as in the picker ─────────────────
 
-describe('two LU Engine cards clicked in quick succession', () => {
+describe('two 2%Ai Engine cards clicked in quick succession', () => {
   it('send one swap, not two', async () => {
     // Two cards, two clicks, and the first swap still running. Without the
     // bolt this is two swap_bundled_model calls at one engine, the second one
@@ -277,7 +277,7 @@ describe('two LU Engine cards clicked in quick succession', () => {
     await act(async () => { release(true) })
   })
 
-  // NEGATIVE CONTROL: the bolt belongs to the LU Engine path only. An Ollama
+  // NEGATIVE CONTROL: the bolt belongs to the 2%Ai Engine path only. An Ollama
   // card clicked while a swap is running is not blocked by it.
   it('never blocks a click on another backend', async () => {
     let release: (v: boolean) => void = () => {}

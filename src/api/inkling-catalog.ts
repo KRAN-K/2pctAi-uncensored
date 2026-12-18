@@ -1,5 +1,5 @@
 /**
- * Inkling 2 Mini as GGUF for the LU Engine.
+ * Inkling 2 Mini as GGUF for the 2%Ai Engine.
  *
  * Every row comes from the file list of bartowski/thinkingmachines_Inkling-2-Mini-GGUF
  * at revision 76d57028717ed7c63f5e90de75234cae0bc9b360, read on 2026-11-21: file name, exact

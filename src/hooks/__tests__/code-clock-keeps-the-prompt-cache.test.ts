@@ -4,7 +4,7 @@
  * Engine boost (29.11.2026): in the Code tab the clock line closed the system
  * prompt. The system prompt stands in front of the whole chat, and a prefix
  * cache stops at the first byte that differs, so every new instruction a
- * minute later re-read every earlier message. Measured with the LU Engine,
+ * minute later re-read every earlier message. Measured with the 2%Ai Engine,
  * 6 agent turns of Qwen3.8-27B: 63 s with a stable prompt against 169 s with
  * a changing line in front (Mac M5 Pro), 14 s against 73 s (RTX 5080).
  *

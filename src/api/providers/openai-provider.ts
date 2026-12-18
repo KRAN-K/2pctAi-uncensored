@@ -795,7 +795,7 @@ export class OpenAIProvider implements ProviderClient {
 
   /**
    * Which local server sits behind this slot, for the effort form (issue
-   * 176). The managed slot is the LU Engine; anything else is asked once per
+   * 176). The managed slot is the 2%Ai Engine; anything else is asked once per
    * endpoint and five minutes through the same cache as the context probe.
    * Order matters: KoboldCpp answers a llama.cpp style /props too.
    */
@@ -854,7 +854,7 @@ export class OpenAIProvider implements ProviderClient {
   }
 
   /**
-   * E1 (3.0.9): no top-level `reasoning_effort` to the LU Engine. b9949
+   * E1 (3.0.9): no top-level `reasoning_effort` to the 2%Ai Engine. b9949
    * ignored the field; b11960 reads it and writes it over the template
    * variable (tools/server/server-common.cpp: "Parse the OAI
    * reasoning_effort field"), after `chat_template_kwargs`. So the 'high'
@@ -885,7 +885,7 @@ export class OpenAIProvider implements ProviderClient {
    * `reasoning_effort`, and a template that raises on a rung kills the whole
    * request before a token is made: "Unexpected reasoning effort high.
    * Supported types are xhigh (default), medium, and low." (bug report on
-   * 3.0.10, LU Engine). The fixed ladder low, medium, high cannot know such
+   * 3.0.10, 2%Ai Engine). The fixed ladder low, medium, high cannot know such
    * a template; the server does. Runs here, after the engine is up, so
    * /props describes the model this request goes to. The held top-level rung
    * of the retry without kwargs is fitted too. 'none' and 'minimal' are the
@@ -923,7 +923,7 @@ export class OpenAIProvider implements ProviderClient {
 
   /** The template rungs per endpoint and model, five minutes like the other
    *  server facts. Keyed by model as well: /props describes the model that
-   *  is loaded, and the LU Engine swaps models behind one port. */
+   *  is loaded, and the 2%Ai Engine swaps models behind one port. */
   private templateLevels(model: string): Promise<string[] | undefined> {
     const key = `${this.baseUrl}|${model}`
     const now = Date.now()
@@ -941,7 +941,7 @@ export class OpenAIProvider implements ProviderClient {
 
   private static templateLevelsCache = new Map<string, { at: number; levels: Promise<string[] | undefined> }>()
 
-  /** The LU Engine or a server on this machine or the LAN, LU Cloud aside. */
+  /** The 2%Ai Engine or a server on this machine or the LAN, LU Cloud aside. */
   private get isLocalEffortSlot(): boolean {
     return this.config.managed === true || (this.isLanBackend && this.config.id !== 'lu-cloud')
   }
@@ -949,7 +949,7 @@ export class OpenAIProvider implements ProviderClient {
   /**
    * Does this model's ladder wait for the user's own pick (3.0.7, after
    * issue 176)? The global rung defaults to 'high', and before 3.0.7 no local
-   * server ever got it in a form it reads: the LU Engine and llama.cpp
+   * server ever got it in a form it reads: the 2%Ai Engine and llama.cpp
    * ignored the top-level field, so gpt-oss ran on its template's own Medium.
    * Sending the default as a real rung would change speed and behaviour for
    * everyone who never touched the button. So a ladder this client read from

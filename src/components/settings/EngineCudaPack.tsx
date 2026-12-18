@@ -1,4 +1,4 @@
-// 314-CUDA: the LU Engine on CUDA instead of Vulkan, for NVIDIA cards. A pack
+// 314-CUDA: the 2%Ai Engine on CUDA instead of Vulkan, for NVIDIA cards. A pack
 // downloaded on request (NVIDIA's runtime from nvidia.com, LU's module from a
 // LU release) and the choice Auto / CUDA / Vulkan. Everything that decides
 // lives in Rust (commands/engine_cuda.rs); this shows it and passes the
@@ -123,9 +123,9 @@ export function EngineCudaPack({ gpus }: { gpus: { vendor: string }[] }) {
   return (
     <div className="pt-2 border-t border-white/[0.06] space-y-2" data-testid="engine-cuda-pack">
       <div>
-        <div className="t-micro text-gray-700 dark:text-gray-300 font-medium">CUDA for the LU Engine (NVIDIA)</div>
+        <div className="t-micro text-gray-700 dark:text-gray-300 font-medium">CUDA for the 2%Ai Engine (NVIDIA)</div>
         <div className="t-micro text-gray-500 mt-0.5 leading-relaxed">
-          Runs the local chat on CUDA instead of Vulkan. Downloaded on request, {formatBytes(status.downloadBytes)}: NVIDIA&apos;s CUDA {status.cudaVersion} runtime from nvidia.com and the CUDA module of this LU Engine from the LU release. Needs NVIDIA driver {status.minDriver} or newer.
+          Runs the local chat on CUDA instead of Vulkan. Downloaded on request, {formatBytes(status.downloadBytes)}: NVIDIA&apos;s CUDA {status.cudaVersion} runtime from nvidia.com and the CUDA module of this 2%Ai Engine from the LU release. Needs NVIDIA driver {status.minDriver} or newer.
         </div>
         <button type="button" className="t-micro underline text-gray-500 hover:text-gray-300" onClick={() => void openExternal(status.licenseUrl)}>
           NVIDIA CUDA EULA
@@ -168,7 +168,7 @@ export function EngineCudaPack({ gpus }: { gpus: { vendor: string }[] }) {
         <Hinweis key={n}>{n}</Hinweis>
       ))}
 
-      <div className="grid grid-cols-1 gap-1" role="radiogroup" aria-label="LU Engine backend">
+      <div className="grid grid-cols-1 gap-1" role="radiogroup" aria-label="2%Ai Engine backend">
         {MODES.map(([val, label, help]) => (
           <label key={val} className="flex items-start gap-2 cursor-pointer p-1.5 rounded hover:bg-white/[0.04]">
             <input type="radio" name="engine-gpu-backend" checked={status.mode === val} onChange={() => pick(val)} className="mt-0.5" />

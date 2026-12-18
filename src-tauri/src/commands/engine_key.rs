@@ -1,4 +1,4 @@
-//! The key the LU Engine answers to.
+//! The key the 2%Ai Engine answers to.
 //!
 //! Found in the security pass of 2026-10-13: llama-server has no login, and it
 //! writes the origin of every request back into `Access-Control-Allow-Origin`.

@@ -97,18 +97,18 @@ beforeEach(() => {
   useProviderStore.getState().setProviderConfig('ollama', { enabled: false })
 })
 
-describe('the GGUF in the LU Engine folder is listed whoever holds the chat', () => {
+describe('the GGUF in the 2%Ai Engine folder is listed whoever holds the chat', () => {
   it('shows up while Ollama is the chat backend', async () => {
     ollamaHolds('llama3.2:3b')
     const models = await refresh()
     const row = models.find((m) => m.name === 'openai::Qwen2.5-0.5B-Instruct-Q8_0')
     expect(row, 'the GGUF the owner can see on his disk').toBeTruthy()
-    expect((row as { providerName?: string }).providerName).toBe('LU Engine')
+    expect((row as { providerName?: string }).providerName).toBe('2%Ai Engine')
     // The Ollama model it stands beside is untouched.
     expect(models.some((m) => m.name === 'llama3.2:3b')).toBe(true)
   })
 
-  it('still shows up while the LU Engine itself holds the chat', async () => {
+  it('still shows up while the 2%Ai Engine itself holds the chat', async () => {
     managedBuiltin = true
     const models = await refresh()
     expect(models.some((m) => m.name === 'openai::Qwen2.5-0.5B-Instruct-Q8_0')).toBe(true)
@@ -121,14 +121,14 @@ describe('the GGUF in the LU Engine folder is listed whoever holds the chat', ()
     ollamaHolds('llama3.2:3b')
     listBundledModels.mockRejectedValue(new Error('command list_bundled_models not found'))
     const models = await refresh()
-    expect(models.some((m) => m.providerName === 'LU Engine')).toBe(false)
+    expect(models.some((m) => m.providerName === '2%Ai Engine')).toBe(false)
     expect(models.some((m) => m.name === 'llama3.2:3b')).toBe(true)
   })
 })
 
 describe('one file, one row', () => {
-  it('drops the LU Engine row for a GGUF LM Studio already serves', async () => {
-    // The exact collision: the LU Engine folder is set to ~/.lmstudio/models,
+  it('drops the 2%Ai Engine row for a GGUF LM Studio already serves', async () => {
+    // The exact collision: the 2%Ai Engine folder is set to ~/.lmstudio/models,
     // so the folder walk finds the same file LM Studio lists over its API.
     lmStudioHolds('qwen2.5-0.5b-instruct@q8_0')
     const models = await refresh()
@@ -152,7 +152,7 @@ describe('one file, one row', () => {
   it('keeps the GGUF beside a similarly named Ollama model', async () => {
     ollamaHolds('qwen2.5:0.5b-instruct-q8_0')
     const models = await refresh()
-    expect(models.some((m) => m.providerName === 'LU Engine')).toBe(true)
+    expect(models.some((m) => m.providerName === '2%Ai Engine')).toBe(true)
     expect(models.some((m) => m.name === 'qwen2.5:0.5b-instruct-q8_0')).toBe(true)
   })
 })

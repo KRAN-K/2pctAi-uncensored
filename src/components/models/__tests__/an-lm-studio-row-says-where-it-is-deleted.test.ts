@@ -85,7 +85,7 @@ const OLLAMA = 'llama3.2:3b'
 
 function installedList(providerName = 'LM Studio') {
   return [
-    { name: LU, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: 'LU Engine' },
+    { name: LU, model: 'Phi-4-mini-instruct-Q4_K_M', size: 1, type: 'text', provider: 'openai', providerName: '2%Ai Engine' },
     { name: LMS, model: 'gemma-3n-e4b', size: 1, type: 'text', provider: 'openai', providerName },
     { name: ROUTER, model: 'meta-llama/llama-3.3-70b-instruct', size: 1, type: 'text', provider: 'openai', providerName: 'OpenRouter' },
     { name: OLLAMA, model: OLLAMA, size: 1, type: 'text', provider: 'ollama', providerName: 'Ollama' },
@@ -119,7 +119,7 @@ beforeEach(() => {
   __resetLuEngineSwapLockForTests()
   useProviderStore.getState().resetProvidersToDefaults()
   useProviderStore.getState().setProviderConfig('openai', {
-    enabled: true, managed: true, name: 'LU Engine', baseUrl: 'http://127.0.0.1:8127/v1',
+    enabled: true, managed: true, name: '2%Ai Engine', baseUrl: 'http://127.0.0.1:8127/v1',
   })
   useModelStore.setState({ models: installedList(), activeModel: LU, categoryFilter: 'text' })
 })
@@ -152,7 +152,7 @@ describe.each(['classic', 'mac'] as const)('Fassung %s', (fassung) => {
       expect(screen.queryByText(/Delete it/)).toBeNull()
     })
 
-    it('a cloud row and an LU Engine row get no such line', async () => {
+    it('a cloud row and an 2%Ai Engine row get no such line', async () => {
       await openInstalled()
       expect(detailsOf(ROUTER).title).toBe('Details')
       expect(detailsOf(LU).title).toBe('Details')

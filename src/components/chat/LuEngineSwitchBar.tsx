@@ -4,7 +4,7 @@
  * Same shape and same place as RetrievalErrorBar: above the composer, where
  * standing statements live, so it survives the dropdown closing under it. Not
  * an alarm colour, because nothing went wrong: the user asked for this by
- * picking an LU Engine model, he just has to be told what it cost him.
+ * picking an 2%Ai Engine model, he just has to be told what it cost him.
  *
  * A14 third review added the second tone. A start that dies AFTER the slot has
  * been handed over is the one thing that reaches this bar and is not the

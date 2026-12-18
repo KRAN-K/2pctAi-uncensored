@@ -401,7 +401,7 @@ export interface ModelTileProps {
   isInstalled: (m: DiscoverModel) => boolean
   dlState: (m: DiscoverModel) => DownloadProgress | null
   onDownload: (m: DiscoverModel) => void
-  /** Where Get puts THIS row ("LU Engine", "Ollama", …). Shown on the
+  /** Where Get puts THIS row ("2%Ai Engine", "Ollama", …). Shown on the
    *  button, so a download never lands somewhere the user did not see (P11).
    *  Absent: the plain Get. */
   getTarget?: (m: DiscoverModel) => string

@@ -44,7 +44,7 @@ beforeEach(() => {
 afterEach(() => cleanup())
 
 describe('think budget in the sampling popup', () => {
-  it('LU Engine: enabled, auto by default, and a typed count lands in the global setting', () => {
+  it('2%Ai Engine: enabled, auto by default, and a typed count lands in the global setting', () => {
     setBackend('openai::qwen3-8b', true)
     openPopup()
     expect(field().disabled).toBe(false)

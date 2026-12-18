@@ -317,7 +317,7 @@ interface ProviderState {
    * the model picker), not through Add Provider taking the slot from LU
    * Engine. Opus review, R13D Nebenfund 1 follow-up (2026-09-21): the missing
    *-engine notice (lib/builtin-engine-presence.ts) must not fire for a
-   * customer who never had, or never wanted, LU Engine in the first place.
+   * customer who never had, or never wanted, 2%Ai Engine in the first place.
    * Those pick UIs write `managed: false` with no `displaced` record, the
    * exact same shape the silent-eviction bug leaves behind, so the provider
    * config alone cannot tell the two apart; this flag is the difference.
@@ -366,7 +366,7 @@ interface ProviderState {
   setHideBackendSelector: (hide: boolean) => void
   /** Marks (or clears) the deliberate opt-out above. The five pick UIs call
    *  this with `true`; nothing else needs to call it with `false`, since
-   *  `setProviderConfig` clears it on its own the moment LU Engine is back. */
+   *  `setProviderConfig` clears it on its own the moment 2%Ai Engine is back. */
   setEngineOptedOut: (optedOut: boolean) => void
   /** H5: load provider keys from the OS keychain (Win/macOS), migrating any
    * existing localStorage key into the vault. No-op / fallback elsewhere.
@@ -513,7 +513,7 @@ export const useProviderStore = create<ProviderState>()(
         }))
         clearProviderCache() // invalidate cached clients
         dropPicksForDarkenedSlots({ [id]: before }, { [id]: get().providers[id] })
-        // LU Engine is back on the slot on purpose (Built-in chosen again,
+        // 2%Ai Engine is back on the slot on purpose (Built-in chosen again,
         // Restore, a full Reset): whatever opt-out was recorded no longer
         // describes the customer's current choice, so a LATER real eviction
         // is not silently swallowed by a stale flag. Ordered before the
@@ -586,7 +586,7 @@ export const useProviderStore = create<ProviderState>()(
           },
         }))
         // Opus review, round 2, Blocker 7: DEFAULT_PROVIDERS.openai carries
-        // managed: true, so a reset of THIS slot really is "LU Engine chosen
+        // managed: true, so a reset of THIS slot really is "2%Ai Engine chosen
         // again" in every sense but the literal one setProviderConfig checks
         // for (it writes `providers` directly, not through setProviderConfig,
         // so that auto-clear never runs). Without this the field's own
@@ -624,7 +624,7 @@ export const useProviderStore = create<ProviderState>()(
         })
         // Opus review, round 2, Blocker 7: same reasoning as resetProvider
         // above, DEFAULT_PROVIDERS.openai is managed: true, so this hands the
-        // slot back to LU Engine too, and the field's own comment promises
+        // slot back to 2%Ai Engine too, and the field's own comment promises
         // the mark clears on "a full Reset".
         set({ engineOptedOut: false })
         // GitHub #173: the shipped default has no additional entries, so they
@@ -786,7 +786,7 @@ export const useProviderStore = create<ProviderState>()(
         // Opus review, round 2, Blocker 6: `engineOptedOut` is new in 3.0.1.
         // A blob written before it exists has no such key at all, so `...p`
         // below leaves the fresh-install default `false` standing, and that
-        // reads as "LU Engine was evicted" for EVERY pre-3.0.1 customer whose
+        // reads as "2%Ai Engine was evicted" for EVERY pre-3.0.1 customer whose
         // `openai` slot already carried `managed: false` from one of the five
         // deliberate pick UIs, the false positive Blocker 1 was fixed against,
         // now moved from the new customer to the existing one who actually

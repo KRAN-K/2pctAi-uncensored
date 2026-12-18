@@ -1,5 +1,5 @@
 /**
- * Where the LU Engine actually computes, said out loud.
+ * Where the 2%Ai Engine actually computes, said out loud.
  *
  * Commit ccdc2d14 (3.0.0, bugs u and a) taught the engine two things: to
  * measure free graphics memory and buy a layer count with it instead of

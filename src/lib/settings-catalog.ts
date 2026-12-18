@@ -257,8 +257,8 @@ export const CATALOG: readonly CatalogEntry[] = [
   e('chatRecall', 'Recall older messages', 'general', 'After a compaction, send the older messages that relate to the new one along, found by a local embedding model.', bool()),
   e('autoCompactThreshold', 'Auto-compact at', 'general', 'How full the context window gets before auto-compact runs.', compactThreshold),
   e('contextWindowOverride', 'Context window (Ollama)', 'general', 'num_ctx sent to Ollama, in tokens. Other backends ignore it; an API model whose server reports no window gets its own from the context button in the chat.', int(0, CONTEXT_WINDOW_MAX, 'tokens', 'auto')),
-  e('engineIdleUnloadMinutes', 'Unload the chat model when unused', 'backends', 'Minutes without use before LU Engine, Ollama or LM Studio frees the model.', int(0, 1_440, 'min', 'never')),
-  e('builtinEngine.ctx', 'Context window (LU Engine)', 'backends', 'Context size of LU Engine, in tokens. Applies on the next engine start.', int(0, 1_048_576, 'tokens', 'default 8192')),
+  e('engineIdleUnloadMinutes', 'Unload the chat model when unused', 'backends', 'Minutes without use before 2%Ai Engine, Ollama or LM Studio frees the model.', int(0, 1_440, 'min', 'never')),
+  e('builtinEngine.ctx', 'Context window (2%Ai Engine)', 'backends', 'Context size of 2%Ai Engine, in tokens. Applies on the next engine start.', int(0, 1_048_576, 'tokens', 'default 8192')),
   e('attachmentTokenLimit', 'Attachment limit', 'general', 'Most tokens one attached text file may take.', int(0, 1_048_576, 'tokens', 'no limit'), { lockOverride: 'A number of tokens, not a token.' }),
   e('contextDecay', 'Context decay', 'agent', 'Shorten old tool results in long agent runs.', bool()),
   e('codexSendWindowTokens', 'Send window (paid models)', 'agent', 'Most tokens one agent step sends to a paid provider.', int(4_096, 2_000_000, 'tokens'), { lockOverride: 'A number of tokens, not a token.' }),
@@ -306,11 +306,11 @@ export const CATALOG: readonly CatalogEntry[] = [
   e('searchProvider', 'Search provider', 'agent', 'Which web search the chat uses. brave, tavily, exa and you need a key in Settings → Agent; searxng needs a local SearXNG.', oneOf(['auto', 'duckduckgo', 'wikipedia', 'searxng', 'brave', 'tavily', 'exa', 'you'])),
   e('searchUserAgent', 'Search user agent', 'agent', 'User-Agent of web search and web_fetch.', text(200)),
   // Hardware
-  e('builtinEngine.gpuLayers', 'GPU layers (LU Engine)', 'backends', 'Layers offloaded to the GPU, -1 = all. Applies on the next engine start.', int(-1, 999)),
-  e('builtinEngine.threads', 'CPU threads (LU Engine)', 'backends', 'CPU threads, -1 = auto. Applies on the next engine start.', int(-1, 256)),
-  e('builtinEngine.flashAttn', 'Flash attention (LU Engine)', 'backends', 'Applies on the next engine start.', oneOf(['auto', 'on', 'off'])),
-  e('builtinEngine.cacheTypeK', 'KV cache K (LU Engine)', 'backends', 'K cache type, f16 = unquantized.', oneOf(['f16', 'bf16', 'q8_0', 'q4_0'])),
-  e('builtinEngine.cacheTypeV', 'KV cache V (LU Engine)', 'backends', 'V cache type; quantized needs flash attention.', oneOf(['f16', 'bf16', 'q8_0', 'q4_0'])),
+  e('builtinEngine.gpuLayers', 'GPU layers (2%Ai Engine)', 'backends', 'Layers offloaded to the GPU, -1 = all. Applies on the next engine start.', int(-1, 999)),
+  e('builtinEngine.threads', 'CPU threads (2%Ai Engine)', 'backends', 'CPU threads, -1 = auto. Applies on the next engine start.', int(-1, 256)),
+  e('builtinEngine.flashAttn', 'Flash attention (2%Ai Engine)', 'backends', 'Applies on the next engine start.', oneOf(['auto', 'on', 'off'])),
+  e('builtinEngine.cacheTypeK', 'KV cache K (2%Ai Engine)', 'backends', 'K cache type, f16 = unquantized.', oneOf(['f16', 'bf16', 'q8_0', 'q4_0'])),
+  e('builtinEngine.cacheTypeV', 'KV cache V (2%Ai Engine)', 'backends', 'V cache type; quantized needs flash attention.', oneOf(['f16', 'bf16', 'q8_0', 'q4_0'])),
   e('exclusiveVramMode', 'Free VRAM for images', 'backends', 'Unload the chat model while an image or video renders.', oneOf(['auto', 'always', 'never'])),
   e('freeAfterRender', 'Free memory after a render', 'backends', 'Unload the image and video models from VRAM and RAM: idle = after 5 minutes without a new render, now = right after, keep = never.', oneOf(['idle', 'now', 'keep'])),
   e('comfyGpuMode', 'ComfyUI device', 'backends', 'Run ComfyUI on the GPU or the CPU.', oneOf(['auto', 'cpu', 'gpu'])),
@@ -358,8 +358,8 @@ export const CATALOG: readonly CatalogEntry[] = [
   e('voice.sttEnabled', 'Dictation (STT)', 'voice-remote', 'Microphone button in the composer.', bool(), { store: 'voice', area: 'voice' }),
   e('voice.ttsRate', 'Speech rate', 'voice-remote', 'How fast the voice speaks, 1 = normal.', real(0.5, 2), { store: 'voice', area: 'voice' }),
   e('voice.ttsPitch', 'Speech pitch', 'voice-remote', 'Pitch of the browser voice, 1 = normal.', real(0.5, 2), { store: 'voice', area: 'voice' }),
-  e('voice.ttsMode', 'Voice engine', 'voice-remote', 'pocket = the voice of Voice (Kyutai Pocket TTS, default), piper = Piper neural voice, engine = LU Engine audio model. An external endpoint only by hand.', oneOf(['pocket', 'piper', 'engine']), { store: 'voice', area: 'voice' }),
-  e('voice.sttMode', 'Dictation engine', 'voice-remote', 'whisper = local faster-whisper, engine = LU Engine audio model. An external endpoint only by hand.', oneOf(['whisper', 'engine']), { store: 'voice', area: 'voice' }),
+  e('voice.ttsMode', 'Voice engine', 'voice-remote', 'pocket = the voice of Voice (Kyutai Pocket TTS, default), piper = Piper neural voice, engine = 2%Ai Engine audio model. An external endpoint only by hand.', oneOf(['pocket', 'piper', 'engine']), { store: 'voice', area: 'voice' }),
+  e('voice.sttMode', 'Dictation engine', 'voice-remote', 'whisper = local faster-whisper, engine = 2%Ai Engine audio model. An external endpoint only by hand.', oneOf(['whisper', 'engine']), { store: 'voice', area: 'voice' }),
   e('voice.loopThinking', 'Voice: think first', 'voice-remote', 'In a Voice session the model may think before it answers.', bool(), { store: 'voice', area: 'voice' }),
   e('voice.loopTalkMode', 'Voice: how you talk', 'voice-remote', 'hands-free = Voice listens all the time, push-to-talk = only while Space or the microphone button is held.', oneOf(['hands-free', 'push-to-talk']), { store: 'voice', area: 'voice' }),
   e('voice.loopMicThreshold', 'Voice: microphone threshold', 'voice-remote', 'Sound under it is not heard in a Voice session, 0 = off.', int(0, 100, '', 'off'), { store: 'voice', area: 'voice' }),
@@ -415,7 +415,7 @@ export const CATALOG: readonly CatalogEntry[] = [
 
   // GPU per task (Card per task, 3.0.8 A2). The card list comes from the
   // hardware detection; settings-stores.ts loads it before the parse.
-  e('gpuRoles.chat', 'GPU for chat models', 'backends', 'The card Ollama and LU Engine use: auto, or a card by number or name. Applies on the next start of the engine.', gpuCard(), {
+  e('gpuRoles.chat', 'GPU for chat models', 'backends', 'The card Ollama and 2%Ai Engine use: auto, or a card by number or name. Applies on the next start of the engine.', gpuCard(), {
     store: 'gpu', area: 'gpu', applies: 'engine-restart', synonyms: ['grafikkarte', 'karte für den chat', 'card for chat'],
   }),
   e('gpuRoles.comfy', 'GPU for ComfyUI', 'backends', 'The card ComfyUI renders on: auto, or a card by number or name. Applies on the next start of ComfyUI.', gpuCard(), {
@@ -540,7 +540,7 @@ export const SETTINGS_AREAS: Record<SettingsArea, { label: string; words: readon
   code: { label: 'Code tab', words: ['code', 'coding', 'codex', 'repo map', 'review', 'architect', 'architekt', 'befehl', 'command', 'auto-apply', 'edits'] },
   look: { label: 'Look and input', words: ['theme', 'design', 'dark', 'dunkel', 'hell', 'light', 'emoji', 'enter', 'caveman', 'small model', 'kleine modell', 'aussehen', 'farbe', 'teaser'] },
   search: { label: 'Web search', words: ['search', 'such', 'websuche', 'user agent', 'user-agent', 'brave', 'tavily', 'duckduckgo', 'wikipedia', 'searxng'] },
-  engine: { label: 'LU Engine', words: ['engine', 'gpu layers', 'layer', 'threads', 'kerne', 'flash', 'kv cache', 'kv-cache', 'cache', 'vram', 'unload', 'entlad', 'idle', 'llama'] },
+  engine: { label: '2%Ai Engine', words: ['engine', 'gpu layers', 'layer', 'threads', 'kerne', 'flash', 'kv cache', 'kv-cache', 'cache', 'vram', 'unload', 'entlad', 'idle', 'llama'] },
   gpu: { label: 'GPU per task', words: ['gpu', 'grafikkarte', 'karte', 'card', 'vram', 'device', 'cpu'] },
   comfyui: { label: 'ComfyUI and memory', words: ['comfy', 'comfyui', 'render', 'vram', 'speicher frei', 'free memory'] },
   create: { label: 'Create defaults', words: ['create', 'bild', 'image', 'video', 'clip', 'steps', 'schritte', 'cfg', 'sampler', 'scheduler', 'auflösung', 'aufloesung', 'resolution', 'größe', 'groesse', 'size', 'batch', 'frames', 'fps', 'hires'] },

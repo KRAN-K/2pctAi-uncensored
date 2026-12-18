@@ -1,5 +1,5 @@
 /**
- * Was die LU Engine gerade wirklich tut, live.
+ * Was die 2%Ai Engine gerade wirklich tut, live.
  *
  * Bis 04.09.2026 stand diese Schleife nur im Einstellungsfenster, und die
  * Models-Seite hatte davon nichts. Persona P2 hat gemessen, was das kostet:

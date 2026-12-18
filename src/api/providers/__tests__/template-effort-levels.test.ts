@@ -1,7 +1,7 @@
 /**
  * 3.0.11: a chat template with rungs of its own (bug report on 3.0.10).
  *
- * Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ2_M on the LU Engine: every
+ * Qwen3.8-27B-Uncensored-HauhauCS-Aggressive-IQ2_M on the 2%Ai Engine: every
  * message died with
  *
  *   Jinja Exception: Unexpected reasoning effort high. Supported types are
@@ -102,7 +102,7 @@ async function drain(gen: AsyncGenerator<ChatStreamChunk>) {
 }
 
 const ENGINE: ProviderConfig = {
-  id: 'openai', name: 'LU Engine', apiKey: '', enabled: true,
+  id: 'openai', name: '2%Ai Engine', apiKey: '', enabled: true,
   baseUrl: 'http://127.0.0.1:8127/v1', isLocal: true, managed: true,
 }
 const LLAMACPP: ProviderConfig = {
@@ -169,7 +169,7 @@ describe('fitRungToTemplate', () => {
   })
 })
 
-describe('LU Engine with the reported template', () => {
+describe('2%Ai Engine with the reported template', () => {
   it('High picked: the template gets xhigh instead of high and the message goes through', async () => {
     const p = await makeOpenAI(ENGINE, QWEN_PROPS)
     await drain(p.chatStream(MODEL, hi, {
