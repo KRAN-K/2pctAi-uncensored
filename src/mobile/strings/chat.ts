@@ -209,6 +209,15 @@ export const CHAT_STRINGS = {
     plain: 'Code',
   },
   /** The two side bars: chats and projects on the left, details on the right. */
+  /** The version button at the top of the chat list: tap to look for a new app. */
+  versionCheck: {
+    label: (v: string) => `Version ${v}. Tap to check for a new version.`,
+    checking: 'Checking…',
+    current: 'You have the newest version.',
+    failed: 'Could not reach the update server.',
+    newer: (v: string) => `New version ${v}. Tap to download.`,
+    download: 'Download',
+  },
   bars: {
     customize: 'Customize this bar',
     customizeHint: 'Switch a part on to add it, off to remove it.',

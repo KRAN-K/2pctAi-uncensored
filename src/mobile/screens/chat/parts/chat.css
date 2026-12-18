@@ -941,3 +941,21 @@ html.m-kb-open[data-m-room] .m-app .m-chat-editing {
   white-space: pre-wrap;
   text-align: left;
 }
+
+/* The version button at the top of the chat list: red while current, green when a newer app can be downloaded. */
+.m-app .m-version-btn {
+  min-height: var(--m-touch);
+  padding: 0 var(--m-s3);
+  border-radius: var(--m-r-md);
+  font-family: var(--m-mono, monospace);
+  font-size: var(--m-text-caption, 0.75rem);
+  font-weight: 600;
+  color: var(--m-danger, #e24b4a);
+  background: transparent;
+}
+.m-app .m-version-btn[data-update='yes'] {
+  color: var(--m-ok, #2e9e4f);
+}
+.m-app .m-version-btn:disabled {
+  opacity: 0.6;
+}

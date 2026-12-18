@@ -2,6 +2,7 @@
 // provider, using this device's session token as the key. No code to type.
 import { getProvider, prefixModelName } from '../../api/providers'
 import { compatProviderId } from '../../api/providers/compat-id'
+import { usePanelStore } from '../../stores/panelStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useProviderStore } from '../../stores/providerStore'
 
@@ -25,9 +26,12 @@ export async function connectHomeAi(serverUrl: string, token: string, force = fa
   try {
     const models = await getProvider(slot).listModels()
     const models0 = useModelStore.getState()
-    if ((force || !models0.activeModel) && models.length > 0) {
-      const first = (models[0] as { id?: string; name?: string }).id ?? (models[0] as { name?: string }).name
-      if (first) models0.setActiveModel(prefixModelName(slot, first))
+    if (models.length > 0) {
+      const names = models.map((m) => (m as { id?: string; name?: string }).id ?? (m as { name?: string }).name).filter((n): n is string => !!n)
+      // The model the person made the default wins at every start; otherwise the first the Pi offers, when none is active.
+      const wanted = usePanelStore.getState().defaultPiModel
+      if (wanted && names.includes(wanted)) models0.setActiveModel(prefixModelName(slot, wanted))
+      else if ((force || !models0.activeModel) && names[0]) models0.setActiveModel(prefixModelName(slot, names[0]))
     }
     return models.length > 0
   } catch { return false /* offline or the Pi is off: the provider stays, models load when it is back */ }

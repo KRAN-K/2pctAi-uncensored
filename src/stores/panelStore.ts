@@ -34,6 +34,9 @@ interface PanelState {
   notes: Record<string, string>
   /** Your own one-line description of a model (key: the model's name), shown instead of the guessed one. */
   modelNotes: Record<string, string>
+  /** The Pi model that is picked at every start ('' = none chosen). */
+  defaultPiModel: string
+  setDefaultPiModel: (model: string) => void
   setModelNote: (model: string, text: string) => void
   toggleRight: () => void
   setRightOpen: (open: boolean) => void
@@ -54,6 +57,8 @@ export const usePanelStore = create<PanelState>()(
       left: { projects: true, toolbox: true, tips: true },
       notes: {},
       modelNotes: {},
+      defaultPiModel: '',
+      setDefaultPiModel: (model) => set({ defaultPiModel: model }),
       setModelNote: (model, text) => set((s) => {
         const next = { ...s.modelNotes }
         if (text.trim()) next[model] = text.slice(0, 200)
@@ -70,7 +75,7 @@ export const usePanelStore = create<PanelState>()(
     {
       name: 'side-panels',
       storage: safeJSONStorage(),
-      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes, modelNotes: s.modelNotes }),
+      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes, modelNotes: s.modelNotes, defaultPiModel: s.defaultPiModel }),
       // A saved choice from before a section existed must not hide the new one.
       merge: (saved, current) => {
         const p = (saved ?? {}) as Partial<PanelState>

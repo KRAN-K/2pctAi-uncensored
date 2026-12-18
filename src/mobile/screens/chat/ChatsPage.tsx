@@ -18,6 +18,7 @@ import { useFootScrolls } from '../../ui/screen-shape'
 import { Button, EmptyState, ErrorState, Field, IconButton, ListGroup, Notice, RootPage, Row, Segmented, SkeletonRows, Sparse, toast } from '../../ui'
 import { RemoteHome } from '../remote/RemoteHome'
 import { remoteDesktopOffered } from '../../policy/gates'
+import { VersionButton } from './parts/VersionButton'
 import { CloudSwitch } from '../settings/cloud/CloudSwitch'
 import { useChatsUnreadable } from '../../lib/storage-alerts'
 import { useBackupFound } from './parts/adapters/backup-found'
@@ -205,6 +206,7 @@ export default function ChatsPage() {
       flush
       actions={
         <>
+          <VersionButton />
           <CloudSwitch />
           {canStart && chats.length === 0 ? (
             <IconButton icon={Plus} label={S.newChat} onPress={newChat} testid="m-chats-empty-new" el="C1.6" />

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Pencil, RefreshCw, Server, Zap } from 'lucide-react'
+import { Pencil, RefreshCw, Server, Star, Zap } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
 import { usePanelStore } from '../../stores/panelStore'
 import { useModelStore } from '../../stores/modelStore'
@@ -22,6 +22,8 @@ export function PiModelsPanel() {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const modelNotes = usePanelStore((s) => s.modelNotes)
+  const defaultModel = usePanelStore((s) => s.defaultPiModel)
+  const setDefaultModel = usePanelStore((s) => s.setDefaultPiModel)
   const setModelNote = usePanelStore((s) => s.setModelNote)
   const [editing, setEditing] = useState<string | null>(null)
   const [loading, setLoading] = useState<string | null>(null)
@@ -145,6 +147,14 @@ export function PiModelsPanel() {
                 className="shrink-0 t-micro px-2 py-1 rounded border border-gray-200 dark:border-white/10 disabled:opacity-60"
               >
                 {isActive ? 'In use' : 'Use'}
+              </button>
+              <button
+                onClick={() => setDefaultModel(defaultModel === m.name ? '' : m.name)}
+                aria-pressed={defaultModel === m.name}
+                title="The model that is picked every time the app starts"
+                className="t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border border-gray-200 dark:border-white/10"
+              >
+                <Star size={10} fill={defaultModel === m.name ? 'currentColor' : 'none'} /> {defaultModel === m.name ? 'Default' : 'Make default'}
               </button>
               </div>
             </li>
