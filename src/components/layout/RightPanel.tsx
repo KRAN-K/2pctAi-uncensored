@@ -102,6 +102,7 @@ export function RightPanel() {
   const sections = usePanelStore((s) => s.right)
   const toggle = usePanelStore((s) => s.toggleRight)
   const narrow = isNarrowViewport(useUIStore((s) => s.viewportWidth))
+  if (!open && narrow) return null
   if (!open) {
     return (
       <button onClick={toggle} aria-label="Open the right side bar" title="Open the right side bar"

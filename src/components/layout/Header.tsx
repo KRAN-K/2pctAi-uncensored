@@ -1,7 +1,9 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { yieldSilentLocalRuns } from '../../lib/silent-runs'
 import { usePopoverPlatz } from '../../hooks/usePopoverPlatz'
-import { Menu, Loader2, Sun, Moon, RefreshCw, X, MoreVertical } from 'lucide-react'
+import { Menu, Loader2, Sun, Moon, RefreshCw, X, MoreVertical, PanelRight } from 'lucide-react'
+import { usePanelStore } from '../../stores/panelStore'
+import { isNarrowViewport } from '../../stores/uiStore'
 import { useUIStore } from '../../stores/uiStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { useChatStore } from '../../stores/chatStore'
@@ -62,6 +64,8 @@ const NAV_TARGETS: readonly NavTarget[] = [
 
 export function Header() {
   const { currentView, toggleSidebar, setView } = useUIStore()
+  const narrow = isNarrowViewport(useUIStore((s) => s.viewportWidth))
+  const toggleRight = usePanelStore((s) => s.toggleRight)
   const { settings, updateSettings } = useSettingsStore()
   const isComparing = useCompareStore((s) => s.isComparing)
   const activeModel = useModelStore((s) => s.activeModel)
@@ -566,6 +570,19 @@ export function Header() {
         </button>
 
         <UpdateBadge />
+
+        {/* A phone-width window: the right bar opens from here, like the menu button opens the left one. */}
+        {narrow && currentView === 'chat' && (
+          <button
+            onClick={toggleRight}
+            aria-label="Toggle right side bar"
+            title="Details, tasks, notes"
+            data-testid="header-right-bar"
+            className="p-1 rounded-md text-gray-500 hover:text-gray-800 dark:hover:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/5 transition-colors"
+          >
+            <PanelRight size={15} />
+          </button>
+        )}
       </div>
     </header>
   )
