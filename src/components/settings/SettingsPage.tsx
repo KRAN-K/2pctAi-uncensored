@@ -1,3 +1,4 @@
+import { SideBarSettings } from './SideBarSettings'
 import { SkillsSettings } from './SkillsSettings'
 import { DEFAULT_AVATAR_DATA_URL } from '../../lib/default-avatar'
 import { CreditLimitSettings, RunTokenLimitSettings } from './CreditLimitSettings'
@@ -2241,6 +2242,10 @@ export function SettingsPage() {
               RAG-document path stays as the second button. */}
           <Section title="Import from other chatbots">
             <ChatbotImporter />
+          </Section>
+
+          <Section title="Side bars">
+            <SideBarSettings />
           </Section>
 
           <Section title="Sign in and sync">

@@ -1,3 +1,4 @@
+import { usePanelStore } from '../../stores/panelStore'
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Search, Trash2, Edit3, Check, X, MessageSquare, Code, Radio, Copy, RefreshCw, Square, Wifi, Globe, QrCode, PanelLeftOpen, PanelLeftClose, Smartphone } from 'lucide-react'
@@ -55,6 +56,7 @@ export function Sidebar() {
   const renameConversation = useChatStore((s) => s.renameConversation)
   const setActiveConversation = useChatStore((s) => s.setActiveConversation)
   const sidebarOpen = useUIStore((s) => s.sidebarOpen)
+  const leftShow = usePanelStore((s) => s.left)
   const setSidebarOpen = useUIStore((s) => s.setSidebarOpen)
   const storedSidebarWidth = useUIStore((s) => s.sidebarWidth)
   // Issue 309 T1: die gespeicherte Breite gegen das AKTUELLE Fenster, nicht
@@ -966,9 +968,9 @@ export function Sidebar() {
             </div>
           )}
 
-          {!isRemoteMode && <SidebarProjects />}
-          {!isRemoteMode && <SidebarToolbox />}
-          {!isRemoteMode && <SidebarTip />}
+          {!isRemoteMode && leftShow.projects && <SidebarProjects />}
+          {!isRemoteMode && leftShow.toolbox && <SidebarToolbox />}
+          {!isRemoteMode && leftShow.tips && <SidebarTip />}
 
           {/* Search */}
           <div className="px-2.5 pb-1.25">
