@@ -637,7 +637,7 @@ export const SETTINGS_STRINGS = {
     signIn: 'Sign in with Google',
     signInSub: 'Opens your browser',
     waiting: 'Waiting for you to sign in',
-    codeNote: (code: string) => `Your browser opened. Make sure it shows the code ${code} before you sign in.`,
+    codeNote: (_code: string) => 'Your browser opened. Sign in there; this screen finishes by itself.',
     cancel: 'Cancel',
     signedInAs: (email: string) => `Signed in as ${email}`,
     signedIn: (email: string) => `Signed in as ${email}.`,

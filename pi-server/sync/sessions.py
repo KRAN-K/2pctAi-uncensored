@@ -112,8 +112,7 @@ _PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 #msg{margin-top:18px;min-height:1.5em} a{color:#b3261e}
 @media (prefers-color-scheme:dark){body{background:#111;color:#eee}.code{background:#222}}</style></head><body>
 <h1>Sign in to 2%Ai</h1>
-<p>Only continue if this code matches the one shown in your 2%Ai app:</p>
-<div class="code">__CODE__</div>
+<p>Sign in with Google to finish signing in to the 2%Ai app you just opened.</p>
 <div id="btn" style="display:flex;justify-content:center"></div>
 <p id="msg"></p>
 <p style="font-size:.85rem;color:#777"><a href="/privacy">Privacy</a> &middot; <a href="/terms">Terms</a></p>
@@ -143,8 +142,7 @@ window.onload = function(){
 def signin_page(state: str = Query(...)) -> HTMLResponse:
     _check_state(state)
     html = (
-        _PAGE.replace("__CODE__", pairing_code(state))
-        .replace("__STATE__", json.dumps(state))
+        _PAGE.replace("__STATE__", json.dumps(state))
         .replace("__CLIENT__", json.dumps(web_client_id()))
     )
     return HTMLResponse(html, headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})

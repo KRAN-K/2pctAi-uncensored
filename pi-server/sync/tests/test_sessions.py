@@ -81,9 +81,9 @@ def test_direct_session_for_the_web_chat(client):
     assert r["token"].startswith(SESSION_PREFIX)
 
 
-def test_signin_page_shows_the_matching_code_and_the_web_client(client):
+def test_signin_page_has_no_code_to_compare_and_uses_the_web_client(client):
     html = client.get(f"/signin?state={STATE}").text
-    assert sessions.pairing_code(STATE) in html
+    assert sessions.pairing_code(STATE) not in html
     assert "web-id.apps.googleusercontent.com" in html
     assert "desktop-id" not in html
 

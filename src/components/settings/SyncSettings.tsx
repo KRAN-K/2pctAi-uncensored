@@ -111,8 +111,7 @@ export function SyncSettings() {
           </div>
           {busy && code && (
             <div className="text-[0.65rem] text-gray-600 dark:text-gray-300">
-              Your browser opened. Make sure it shows this code before you sign in:{' '}
-              <span className="font-mono font-bold tracking-widest">{code}</span>
+              Your browser opened. Sign in there; this screen finishes by itself.
             </div>
           )}
         </>
