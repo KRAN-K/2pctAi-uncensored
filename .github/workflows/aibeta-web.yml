@@ -1,0 +1,43 @@
+name: AiBeta web build (2pct.app/AiBeta)
+
+# Builds the newest web version of 2%Ai with the base path /AiBeta/ and
+# publishes it as the rolling prerelease "aibeta-latest" (asset aibeta.tar.gz).
+# The 8 GB Pi downloads that file and serves it at 2pct.app/AiBeta.
+# Start it by hand: Actions -> "AiBeta web build" -> Run workflow.
+on:
+  workflow_dispatch:
+  push:
+    branches: [my-build]
+    paths: ['.github/workflows/aibeta-web.yml']
+
+permissions:
+  contents: write
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build with base path /AiBeta/
+        run: npx vite build --base=/AiBeta/ --outDir out/AiBeta
+      - name: Pack
+        run: tar -czf aibeta.tar.gz -C out AiBeta
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aibeta-web
+          path: aibeta.tar.gz
+      - name: Publish as the rolling aibeta-latest release
+        if: github.ref == 'refs/heads/my-build'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view aibeta-latest >/dev/null 2>&1 || \
+            gh release create aibeta-latest --prerelease --title "AiBeta web (latest)" --notes "build: ${GITHUB_SHA}"
+          gh release upload aibeta-latest aibeta.tar.gz --clobber
+          gh release edit aibeta-latest --prerelease --notes "build: ${GITHUB_SHA}"
