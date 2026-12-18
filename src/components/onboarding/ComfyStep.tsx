@@ -180,6 +180,28 @@ export function ComfyStep({ skin, fleet, step, setStep }: ComfyStepProps) {
     // den Effekt nicht nachtriggern.
   }, [step, comfyDo])
 
+  // Auto re-check: while ComfyUI is NOT found and nothing is installing, look
+  // again every few seconds. Without this the card only noticed a finished
+  // install (a second window, a hand copy, an install that ended in the
+  // background) after the user pressed Re-Scan. A miss is silent on purpose —
+  // the screen already says "not found"; only a hit changes anything.
+  const notFoundYet = !!comfyFound && (!comfyFound.found || comfyFound.complete === false) && !comfyReady
+  const busyInstalling = isRunning(comfyInstall) || isRunning(pythonInstall)
+  useEffect(() => {
+    if (step !== 'comfyui' || isMacOS() || comfyDetecting || !notFoundYet || busyInstalling) return
+    let cancelled = false
+    const timer = setInterval(() => {
+      backendCall<{ found: boolean; path?: string; complete?: boolean }>('find_comfyui')
+        .then(result => {
+          if (cancelled || !result?.found || result.complete === false) return
+          setComfyFound(result)
+          setComfyReady(true)
+        })
+        .catch(() => { /* still not there; the next tick looks again */ })
+    }, 5000)
+    return () => { cancelled = true; clearInterval(timer) }
+  }, [step, comfyDetecting, notFoundYet, busyInstalling])
+
   // Pick one of the multiple installs from the disambiguation dialog. The
   // chosen path is persisted via set_comfyui_path so start_comfyui hits it
   // without further user intervention.
