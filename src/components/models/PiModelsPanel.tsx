@@ -64,7 +64,7 @@ export function PiModelsPanel() {
           return (
             <li key={m.name} className="flex items-center justify-between gap-2 text-[0.7rem]">
               <div className="min-w-0">
-                <span className="font-mono truncate">* {m.name}</span>
+                <span className="font-mono truncate">{m.name}</span>
                 <span className="ml-2 text-gray-500">
                   {[m.parameters, m.quantization, formatBytes(m.size)].filter(Boolean).join(' · ')}
                 </span>

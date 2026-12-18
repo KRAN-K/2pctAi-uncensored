@@ -13,13 +13,14 @@ from typing import AsyncIterator, Callable, Optional
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 from auth import User, verify_access
 
 router = APIRouter()
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434").rstrip("/")
+VOICE_URL = os.environ.get("VOICE_URL", "http://voice:8000").rstrip("/")
 DEFAULT_MODEL = os.environ.get("AI_DEFAULT_MODEL", "huihui_ai/qwen3-abliterated:4b")
 # Thinking is off unless the app asks: this model otherwise spends its answer on "thinking" and is slow.
 DEFAULT_REASONING = os.environ.get("AI_REASONING", "none")
@@ -73,6 +74,60 @@ async def installed(user: User = Depends(verify_access)):
         })
     out.sort(key=lambda x: x["name"].lower())
     return {"models": out}
+
+
+MAX_AUDIO = 25 * 1024 * 1024
+
+
+@router.get("/v1/ai/voice-status")
+async def voice_status(user: User = Depends(verify_access)):
+    async with _client_factory() as c:
+        try:
+            r = await c.get(f"{VOICE_URL}/health", timeout=5)
+            return {"available": r.status_code == 200}
+        except httpx.HTTPError:
+            return {"available": False}
+
+
+@router.post("/v1/ai/transcribe")
+async def transcribe(request: Request, user: User = Depends(verify_access)):
+    """Audio in (the body), text out: {"text": "..."}."""
+    body = await request.body()
+    if not body:
+        raise HTTPException(400, "no audio")
+    if len(body) > MAX_AUDIO:
+        raise HTTPException(413, "audio too long")
+    async with _client_factory() as c:
+        try:
+            r = await c.post(f"{VOICE_URL}/stt", content=body)
+        except httpx.HTTPError:
+            raise HTTPException(502, "the voice on the Pi is not answering")
+    if r.status_code != 200:
+        raise HTTPException(502 if r.status_code >= 500 else r.status_code, "the voice could not read that audio")
+    return JSONResponse(r.json())
+
+
+@router.post("/v1/ai/speak")
+async def speak(request: Request, user: User = Depends(verify_access)):
+    """{"text": "...", "voice": "af_heart"} in, a wav out."""
+    try:
+        j = await request.json()
+    except Exception:
+        raise HTTPException(400, "bad request")
+    text = str((j or {}).get("text") or "").strip()
+    if not text:
+        raise HTTPException(400, "no text")
+    payload = {"text": text[:1500]}
+    if (j or {}).get("voice"):
+        payload["voice"] = str(j["voice"])[:40]
+    async with _client_factory() as c:
+        try:
+            r = await c.post(f"{VOICE_URL}/tts", json=payload)
+        except httpx.HTTPError:
+            raise HTTPException(502, "the voice on the Pi is not answering")
+    if r.status_code != 200:
+        raise HTTPException(502, "the voice could not speak that")
+    return Response(r.content, media_type="audio/wav")
 
 
 @router.post("/v1/chat/completions")

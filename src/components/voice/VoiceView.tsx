@@ -7,6 +7,8 @@ import { VoiceSettingsPopup } from './VoiceSettingsPopup'
 import { VoiceSetupPanel } from './VoiceSetupPanel'
 import { VoiceUnloadSwitch } from './VoiceUnloadSwitch'
 import { useVoiceSetup } from './useVoiceSetup'
+import { PiVoicePanel } from './PiVoicePanel'
+import { isHostedWeb } from '../../lib/hosted-web'
 
 /**
  * The Voice surface: talk to the selected chat model and hear it answer.
@@ -15,7 +17,7 @@ import { useVoiceSetup } from './useVoiceSetup'
  * The switches of a session sit in one row next to the title, and so does
  * the light switch that unloads Voice while it is in memory.
  */
-export function VoiceView() {
+function LocalVoiceView() {
   const setup = useVoiceSetup()
   const [settingsOpen, setSettingsOpen] = useState(false)
   const ready = setup.mode === 'ready'
@@ -53,6 +55,19 @@ export function VoiceView() {
       )}
 
       <VoiceSettingsPopup open={settingsOpen} onClose={() => setSettingsOpen(false)} setup={setup} />
+    </div>
+  )
+}
+
+/** On the website the Pi does the listening and speaking; elsewhere the local engine. */
+export function VoiceView() {
+  if (!isHostedWeb()) return <LocalVoiceView />
+  return (
+    <div className="h-full flex flex-col min-w-0" data-testid="voice-view">
+      <header className="shrink-0 flex items-center gap-2 h-10 px-4">
+        <h1 className="t-title text-gray-900 dark:text-white">Voice</h1>
+      </header>
+      <PiVoicePanel />
     </div>
   )
 }

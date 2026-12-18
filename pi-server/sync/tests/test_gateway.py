@@ -210,3 +210,27 @@ def test_installed_when_the_ai_is_down_is_502(client, monkeypatch):
         raise httpx.ConnectError("down")
     monkeypatch.setattr(gateway, "_client_factory", make_client(boom))
     assert client.get("/v1/ai/installed").status_code == 502
+
+
+def test_voice_status_transcribe_speak(client, monkeypatch):
+    def handler(req):
+        p = req.url.path
+        if p == "/health": return httpx.Response(200, json={"ok": True})
+        if p == "/stt": return httpx.Response(200, json={"text": "hi"})
+        if p == "/tts": return httpx.Response(200, content=b"RIFF")
+        return httpx.Response(404)
+    monkeypatch.setattr(gateway, "_client_factory", make_client(handler))
+    assert client.get("/v1/ai/voice-status").json() == {"available": True}
+    assert client.post("/v1/ai/transcribe", content=b"a").json() == {"text": "hi"}
+    assert client.post("/v1/ai/transcribe", content=b"").status_code == 400
+    r = client.post("/v1/ai/speak", json={"text": "yo"})
+    assert r.content == b"RIFF" and r.headers["content-type"] == "audio/wav"
+    assert client.post("/v1/ai/speak", json={"text": " "}).status_code == 400
+
+
+def test_voice_down(client, monkeypatch):
+    def boom(req): raise httpx.ConnectError("x")
+    monkeypatch.setattr(gateway, "_client_factory", make_client(boom))
+    assert client.get("/v1/ai/voice-status").json() == {"available": False}
+    assert client.post("/v1/ai/transcribe", content=b"a").status_code == 502
+    assert client.post("/v1/ai/speak", json={"text": "x"}).status_code == 502

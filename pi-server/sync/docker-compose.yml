@@ -7,6 +7,8 @@ services:
     restart: always
     ports:
       - "8650:8650"
+    depends_on:
+      - voice
     env_file: .env
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -19,3 +21,13 @@ services:
       - ./allowed_emails.txt:/config/allowed_emails.txt:ro
       - ./access_codes.txt:/config/access_codes.txt:ro
       - ./github_token.txt:/config/github_token.txt:ro
+
+  # Listening (Whisper) and speaking (Kokoro). Only the sync server reaches it.
+  voice:
+    build: ../voice
+    container_name: voice
+    restart: always
+    environment:
+      VOICE_MODELS: /models
+    volumes:
+      - /srv/data/voice:/models
