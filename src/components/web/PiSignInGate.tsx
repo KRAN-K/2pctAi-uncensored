@@ -3,6 +3,7 @@ import { useSyncStore } from '../../stores/syncStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { connectHomeAi } from '../../lib/sync/home-ai'
 import { renderGoogleButton } from '../../lib/sync/web-signin'
+import { InstallToHomeScreen } from './InstallToHomeScreen'
 
 /** Signed in on the website: keep the session, connect the Pi AI, mark setup done, refresh the page. */
 export async function finishWebSignIn(serverUrl: string, got: { token: string; email: string }): Promise<void> {
@@ -44,6 +45,7 @@ export function PiSignInGate() {
         </p>
         <div ref={holder} className="flex justify-center min-h-[44px]" />
         {msg && <p className="text-xs text-gray-400">{msg}</p>}
+        <div className="pt-4 border-t border-white/10 text-left"><InstallToHomeScreen /></div>
       </div>
     </div>
   )

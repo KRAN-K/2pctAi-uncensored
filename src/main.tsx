@@ -7,11 +7,16 @@ import { mountFatalError } from './lib/fatal-error'
 import { installMcpShutdown } from './api/mcp/shutdown'
 import { installBackgroundShutdown } from './lib/background-shutdown'
 import { isMobileHost } from './lib/mobile-host'
+import { isHostedWeb } from './lib/hosted-web'
+import { captureInstallPrompt } from './lib/install-prompt'
 
 const rootEl = document.getElementById('root')!
 
 // A phone or tablet gets the mobile shell (src/mobile), everything else the
 // desktop shell. Decided once; see lib/mobile-host.ts.
+// The website can go on a phone's home screen; the browser's install offer comes early, so listen at once.
+if (isHostedWeb()) captureInstallPrompt()
+
 const mobileHost = isMobileHost()
 
 // T-53: external MCP servers are child processes this page owns, and nothing

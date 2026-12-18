@@ -26,6 +26,8 @@ jobs:
       - run: npm ci
       - name: Build with base path /AiBeta/
         run: npx vite build --base=/AiBeta/ --outDir out/AiBeta
+      - name: Make it installable on a phone home screen
+        run: node scripts/aibeta-pwa.mjs out/AiBeta /AiBeta/
       - name: Pack
         run: tar -czf aibeta.tar.gz -C out AiBeta
       - uses: actions/upload-artifact@v4
