@@ -50,6 +50,31 @@ async def models(user: User = Depends(verify_access)):
     return JSONResponse(r.json(), status_code=r.status_code)
 
 
+@router.get("/v1/ai/installed")
+async def installed(user: User = Depends(verify_access)):
+    """What is installed on the Pi (name, size, family, quantization), for the app's Models page."""
+    async with _client_factory() as c:
+        try:
+            r = await c.get(f"{OLLAMA_URL}/api/tags")
+        except httpx.HTTPError:
+            raise HTTPException(502, "the AI on the Pi is not answering")
+    if r.status_code != 200:
+        raise HTTPException(502, "the AI on the Pi is not answering")
+    out = []
+    for m in r.json().get("models", []):
+        d = m.get("details") or {}
+        out.append({
+            "name": m.get("name") or m.get("model") or "",
+            "size": int(m.get("size") or 0),
+            "modified": m.get("modified_at") or "",
+            "family": d.get("family") or "",
+            "parameters": d.get("parameter_size") or "",
+            "quantization": d.get("quantization_level") or "",
+        })
+    out.sort(key=lambda x: x["name"].lower())
+    return {"models": out}
+
+
 @router.post("/v1/chat/completions")
 @router.post("/v1/ai/chat/completions")
 async def chat(request: Request, user: User = Depends(verify_access)):

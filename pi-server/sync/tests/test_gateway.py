@@ -192,3 +192,21 @@ def test_every_module_app_imports_is_copied_into_the_image():
     copied = set(re.search(r"^COPY (.+) \./$", (here / "Dockerfile").read_text(), re.M).group(1).split())
     needed = {p.name for p in here.glob("*.py")}
     assert needed <= copied, needed - copied
+
+
+def test_installed_lists_what_is_on_the_pi(client, monkeypatch):
+    monkeypatch.setattr(gateway, "_client_factory", make_client(lambda req: httpx.Response(200, json={"models": [
+        {"name": "qwen3:8b", "size": 5200000000, "modified_at": "2026-12-17T10:00:00Z",
+         "details": {"family": "qwen3", "parameter_size": "8.2B", "quantization_level": "Q4_K_M"}},
+        {"name": "a:1b", "size": 1, "details": {}}]})))
+    got = client.get("/v1/ai/installed").json()["models"]
+    assert [m["name"] for m in got] == ["a:1b", "qwen3:8b"]
+    assert got[1] == {"name": "qwen3:8b", "size": 5200000000, "modified": "2026-12-17T10:00:00Z",
+                      "family": "qwen3", "parameters": "8.2B", "quantization": "Q4_K_M"}
+
+
+def test_installed_when_the_ai_is_down_is_502(client, monkeypatch):
+    def boom(req):
+        raise httpx.ConnectError("down")
+    monkeypatch.setattr(gateway, "_client_factory", make_client(boom))
+    assert client.get("/v1/ai/installed").status_code == 502

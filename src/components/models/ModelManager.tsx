@@ -29,6 +29,7 @@ import { RenameNoteDialog, type RenameKind } from './RenameNoteDialog'
 import { showModel } from '../../api/ollama'
 import { comfyModelInfo } from '../../api/discover'
 import { ModelFileInfo, type ModelFileInfoState } from './ModelFileInfo'
+import { PiModelsPanel } from './PiModelsPanel'
 import { useModelSourceStore } from '../../stores/modelSourceStore'
 import { comfyKindLabel } from '../../lib/model-source'
 import { checkComfyConnection, refreshComfyModels } from '../../api/comfyui'
@@ -520,6 +521,8 @@ export function ModelManager() {
               onEdit={(name) => setLoraEdit({ name, kind: 'lora' })}
             />
           )}
+
+          {tab === 'installed' && mode === 'text' && rail !== 'lora' && <PiModelsPanel />}
 
           {!showMlxPanel && !showMacLoras && tab === 'installed' && (
             <>
