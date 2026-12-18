@@ -1,5 +1,5 @@
 // Makes the website build installable on a phone's home screen.
-// Usage: node scripts/aibeta-pwa.mjs out/AiBeta /AiBeta/
+// Usage: node scripts/aibeta-pwa.mjs out/Ai /Ai/
 // Writes manifest.webmanifest next to index.html and adds the manifest and the
 // iPhone tags to index.html. Only the website build is touched; the desktop and
 // phone apps keep their own index.html.
@@ -38,7 +38,7 @@ export function patchIndex(html, base) {
   return html.replace('</head>', `    ${tags}\n  </head>`)
 }
 
-const [, , dir, base = '/AiBeta/'] = process.argv
+const [, , dir, base = '/Ai/'] = process.argv
 if (dir && import.meta.url === pathToFileURL(process.argv[1]).href) {
   writeFileSync(join(dir, 'manifest.webmanifest'), JSON.stringify(manifestFor(base), null, 2))
   const p = join(dir, 'index.html')

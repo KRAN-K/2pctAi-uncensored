@@ -23,13 +23,13 @@ describe('the website build is installable', () => {
   it('writes a standalone manifest under the base path and adds the tags once', async () => {
     // @ts-expect-error plain .mjs build script, no types
     const { manifestFor, patchIndex } = await import('../../../scripts/aibeta-pwa.mjs')
-    const m = manifestFor('/AiBeta/')
+    const m = manifestFor('/Ai/')
     expect(m.display).toBe('standalone')
-    expect(m.start_url).toBe('/AiBeta/')
+    expect(m.start_url).toBe('/Ai/')
     expect(m.icons.some((i: { purpose: string }) => i.purpose === 'maskable')).toBe(true)
-    const once = patchIndex('<html><head></head></html>', '/AiBeta/')
-    expect(once).toContain('href="/AiBeta/manifest.webmanifest"')
+    const once = patchIndex('<html><head></head></html>', '/Ai/')
+    expect(once).toContain('href="/Ai/manifest.webmanifest"')
     expect(once).toContain('apple-mobile-web-app-capable')
-    expect(patchIndex(once, '/AiBeta/')).toBe(once)
+    expect(patchIndex(once, '/Ai/')).toBe(once)
   })
 })
