@@ -1,4 +1,5 @@
 import { usePanelStore } from '../../stores/panelStore'
+import { BarCustomize } from './BarCustomize'
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Plus, Search, Trash2, Edit3, Check, X, MessageSquare, Code, Radio, Copy, RefreshCw, Square, Wifi, Globe, QrCode, PanelLeftOpen, PanelLeftClose, Smartphone } from 'lucide-react'
@@ -971,6 +972,7 @@ export function Sidebar() {
           {!isRemoteMode && leftShow.projects && <SidebarProjects />}
           {!isRemoteMode && leftShow.toolbox && <SidebarToolbox />}
           {!isRemoteMode && leftShow.tips && <SidebarTip />}
+          {!isRemoteMode && <BarCustomize side="left" />}
 
           {/* Search */}
           <div className="px-2.5 pb-1.25">

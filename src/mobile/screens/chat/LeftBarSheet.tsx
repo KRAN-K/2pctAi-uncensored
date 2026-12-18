@@ -4,10 +4,11 @@
  */
 import { Plus } from 'lucide-react'
 import { useChatStore } from '../../../stores/chatStore'
+import { usePanelStore } from '../../../stores/panelStore'
 import { useProjectStore } from '../../../stores/projectStore'
 import { nav } from '../../nav'
 import { CHAT_STRINGS } from '../../strings/chat'
-import { Button, Chip, ChipGroup, List, Row, Sheet } from '../../ui'
+import { Button, Chip, ChipGroup, Fold, List, Row, Sheet } from '../../ui'
 import { chatTitleShown } from './parts/logic/chat-list'
 
 const S = CHAT_STRINGS.bars
@@ -17,6 +18,8 @@ export default function LeftBarSheet() {
   const projects = useProjectStore((s) => s.projects)
   const selected = useProjectStore((s) => s.selectedProjectId)
   const selectProject = useProjectStore((s) => s.selectProject)
+  const showProjects = usePanelStore((s) => s.left.projects)
+  const setLeft = usePanelStore((s) => s.setLeftSection)
   const shown = (selected ? chats.filter((c) => c.projectId === selected) : chats)
     .slice()
     .sort((a, b) => b.updatedAt - a.updatedAt)
@@ -37,7 +40,7 @@ export default function LeftBarSheet() {
         </Button>
       }
     >
-      {projects.length > 0 ? (
+      {showProjects && projects.length > 0 ? (
         <ChipGroup label={S.project}>
           <Chip selected={selected === null} onPress={() => selectProject(null)}>{S.allChats}</Chip>
           {projects.map((p) => (
@@ -54,6 +57,11 @@ export default function LeftBarSheet() {
           ))}
         </List>
       )}
+      <Fold title={S.customize}>
+        <List>
+          <Row title={S.partProjects} switch={{ checked: showProjects, onChange: (on) => setLeft('projects', on) }} />
+        </List>
+      </Fold>
     </Sheet>
   )
 }

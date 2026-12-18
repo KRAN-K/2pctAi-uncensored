@@ -9,7 +9,7 @@ import { useProjectStore } from '../../../stores/projectStore'
 import { useTodoStore, type TodoItem } from '../../../stores/todoStore'
 import { nav, useSheet } from '../../nav'
 import { CHAT_STRINGS } from '../../strings/chat'
-import { Heading, Hint, Row, List, Sheet, TextArea } from '../../ui'
+import { Fold, Heading, Hint, Row, List, Sheet, TextArea } from '../../ui'
 import { chatTitleShown } from './parts/logic/chat-list'
 
 const S = CHAT_STRINGS.bars
@@ -27,18 +27,20 @@ export default function RightBarSheet() {
   const todos = useTodoStore((s) => (chatId ? s.byConversation[chatId] : undefined)) ?? NO_TODOS
   const note = usePanelStore((s) => s.notes[projectId] ?? '')
   const setNote = usePanelStore((s) => s.setNote)
+  const show = usePanelStore((s) => s.right)
+  const setRight = usePanelStore((s) => s.setRightSection)
   const model = (chat?.model || activeModel || '').replace(/^[a-z0-9-]+::/, '')
   const inProject = projectId ? chats.filter((c) => c.projectId === projectId).slice(0, 30) : []
 
   return (
     <Sheet side="right" title={S.rightTitle}>
-      <Heading>{S.details}</Heading>
+      {show.chat ? <><Heading>{S.details}</Heading>
       <List>
         <Row title={S.model} value={model || S.noModel} chevron={false} />
         <Row title={S.messages} value={String(chat?.messages.length ?? 0)} chevron={false} />
         <Row title={S.project} value={project?.name ?? S.none} chevron={false} />
-      </List>
-      <Heading>{S.tasks}</Heading>
+      </List></> : null}
+      {show.tasks ? <><Heading>{S.tasks}</Heading>
       {todos.length === 0 ? (
         <Hint>{S.noPlan}</Hint>
       ) : (
@@ -48,9 +50,10 @@ export default function RightBarSheet() {
           ))}
         </List>
       )}
-      <Heading>{S.notes}</Heading>
-      <TextArea label={S.notes} hideLabel value={note} onChange={(v) => setNote(projectId, v)} placeholder={project ? S.notesHint : S.notesHintNone} rows={5} />
-      <Heading>{S.projectChats}</Heading>
+      </> : null}
+      {show.notes ? <><Heading>{S.notes}</Heading>
+      <TextArea label={S.notes} hideLabel value={note} onChange={(v) => setNote(projectId, v)} placeholder={project ? S.notesHint : S.notesHintNone} rows={5} /></> : null}
+      {show.projectChats ? <><Heading>{S.projectChats}</Heading>
       {!projectId ? (
         <Hint>{S.pickProject}</Hint>
       ) : inProject.length === 0 ? (
@@ -70,6 +73,15 @@ export default function RightBarSheet() {
           ))}
         </List>
       )}
+      </> : null}
+      <Fold title={S.customize}>
+        <List>
+          <Row title={S.partChat} switch={{ checked: show.chat, onChange: (on) => setRight('chat', on) }} />
+          <Row title={S.partTasks} switch={{ checked: show.tasks, onChange: (on) => setRight('tasks', on) }} />
+          <Row title={S.partNotes} switch={{ checked: show.notes, onChange: (on) => setRight('notes', on) }} />
+          <Row title={S.partProjectChats} switch={{ checked: show.projectChats, onChange: (on) => setRight('projectChats', on) }} />
+        </List>
+      </Fold>
     </Sheet>
   )
 }

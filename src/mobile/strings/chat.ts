@@ -210,6 +210,13 @@ export const CHAT_STRINGS = {
   },
   /** The two side bars: chats and projects on the left, details on the right. */
   bars: {
+    customize: 'Customize this bar',
+    customizeHint: 'Switch a part on to add it, off to remove it.',
+    partProjects: 'Project filter',
+    partChat: 'Chat details and model',
+    partTasks: 'Tasks',
+    partNotes: 'Project notes',
+    partProjectChats: 'Chats in this project',
     openLeft: 'Chats and projects',
     openRight: 'Details',
     leftTitle: 'Chats and projects',

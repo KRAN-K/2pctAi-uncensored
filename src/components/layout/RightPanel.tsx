@@ -3,6 +3,7 @@ import { useChatStore } from '../../stores/chatStore'
 import { useModelStore } from '../../stores/modelStore'
 import { usePanelStore, type RightSection } from '../../stores/panelStore'
 import { useProjectStore } from '../../stores/projectStore'
+import { BarCustomize } from './BarCustomize'
 import { useTodoStore, type TodoItem } from '../../stores/todoStore'
 
 const NO_TODOS: TodoItem[] = []
@@ -119,6 +120,7 @@ export function RightPanel() {
       <div className="flex-1 space-y-2 overflow-y-auto px-2 pb-2">
         {shown.length === 0 ? <p className="px-1 text-xs text-gray-500">Nothing is switched on. Settings, Side bars.</p>
           : shown.map((id) => { const V = VIEWS[id]; return <V key={id} /> })}
+        <BarCustomize side="right" />
       </div>
     </aside>
   )
