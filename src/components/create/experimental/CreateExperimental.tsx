@@ -1,3 +1,5 @@
+import { isHostedWeb } from '../../../lib/hosted-web'
+import { WebCreateNotice } from '../../web/WebCreateNotice'
 import { Suspense, lazy, useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { AlertTriangle, Cloud, Cpu } from 'lucide-react'
@@ -58,6 +60,7 @@ import { loadImageRef } from './loadImage'
 
 /** The redesigned Create surface. Mounted by AppShell for currentView==='create'. */
 export function CreateExperimental() {
+  if (isHostedWeb()) return <WebCreateNotice />
   return (
     <CreateExpProvider>
       <CreateExperimentalInner />

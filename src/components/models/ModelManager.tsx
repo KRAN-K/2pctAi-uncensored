@@ -1,3 +1,4 @@
+import { isHostedWeb } from '../../lib/hosted-web'
 import { displayModelName } from '../../api/providers/registry'
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { motion } from 'framer-motion'
@@ -87,7 +88,7 @@ const LORA_RAIL = { key: 'lora' as const, label: 'LoRAs', icon: Layers }
  *  music model is a ComfyUI checkpoint of the Image lane. */
 const MUSIC_RAIL = { key: 'music' as const, label: 'Music', icon: Music }
 
-export function ModelManager() {
+function LocalModelManager() {
   const {
     models, activeModel, setActiveModel, fetchModels, removeModel,
     categoryFilter, setCategoryFilter, inventoryLoaded, inventoryRefreshing,
@@ -844,6 +845,18 @@ export function ModelManager() {
           </pre>
         )}
       </Modal>
+    </div>
+  )
+}
+
+/** On the website the models live on the Pi, so there is nothing to download here. */
+export function ModelManager() {
+  if (!isHostedWeb()) return <LocalModelManager />
+  return (
+    <div className="h-full overflow-y-auto p-4 max-w-2xl mx-auto" data-testid="web-models">
+      <h1 className="t-title text-gray-900 dark:text-white mb-3">Models</h1>
+      <PiModelsPanel />
+      <p className="t-body text-gray-500">This page shows what the Pi at home can run. New models are added on the Pi itself, not downloaded to this browser.</p>
     </div>
   )
 }
