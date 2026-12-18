@@ -68,6 +68,8 @@ import { BackendsStep } from './BackendsStep'
 import { ComfyStep } from './ComfyStep'
 import { ModelsStep } from './ModelsStep'
 import { EmbeddingsStep } from './EmbeddingsStep'
+import { isHostedWeb } from '../../lib/hosted-web'
+import { PiSignInGate } from '../web/PiSignInGate'
 
 
 // Bug (h): the dedicated 'theme' onboarding step was removed because users
@@ -84,7 +86,12 @@ import { EmbeddingsStep } from './EmbeddingsStep'
 // Arbeitsschritt, die dieser Datei bisher fehlte. Der Typ wird hier
 // re-exportiert, damit die 60 Fundstellen unten unveraendert bleiben.
 
+/** Website build: the AI is on the Pi, so no setup wizard, just a Google sign-in. */
 export function Onboarding() {
+  return isHostedWeb() ? <PiSignInGate /> : <OnboardingWizard />
+}
+
+function OnboardingWizard() {
   const [step, setStep] = useState<Step>('welcome')
   // Ueberlebt den Modellschritt: der Schlussbildschirm zaehlt, was
   // heruntergeladen wurde. Deshalb steht die Liste hier und nicht dort.
