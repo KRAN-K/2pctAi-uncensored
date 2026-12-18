@@ -55,8 +55,19 @@ def _load_kokoro() -> Any:
     return _kokoro
 
 
+def _decode(path: str):
+    """Any browser recording to 16 kHz mono floats, with ffmpeg (the image has it)."""
+    import subprocess
+    import numpy as np
+    out = subprocess.run(
+        ["ffmpeg", "-nostdin", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+        capture_output=True, timeout=60, check=True,
+    ).stdout
+    return np.frombuffer(out, dtype=np.float32)
+
+
 def transcribe(path: str) -> str:
-    segments, _ = _load_whisper().transcribe(path, language="en", vad_filter=True, beam_size=1)
+    segments, _ = _load_whisper().transcribe(_decode(path), language="en", vad_filter=True, beam_size=1)
     return " ".join(s.text.strip() for s in segments).strip()
 
 
