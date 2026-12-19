@@ -110,7 +110,7 @@ export default function ChatsPage() {
   // Chats and projects are folded every time the page is brought up (back from a chat, another tab, the app).
   const [listOpen, setListOpen] = useState(false)
   const [projectsOpen, setProjectsOpen] = useState(false)
-  const [projectFilter, setProjectFilter] = useState<string | null>(null)
+  const [openProjectId, setOpenProjectId] = useState<string | null>(null)
   const projects = useProjectStore((s) => s.projects)
   const page = useContext(PageContext)
   const place = page?.place ?? 'top'
@@ -119,7 +119,7 @@ export default function ChatsPage() {
     const fold = () => {
       setListOpen(false)
       setProjectsOpen(false)
-      setProjectFilter(null)
+      setOpenProjectId(null)
     }
     fold()
     const onShow = () => {
@@ -137,8 +137,7 @@ export default function ChatsPage() {
   }, [])
 
   const chats = useMemo(() => phoneChats(conversations), [conversations])
-  const filtered = useMemo(() => (projectFilter ? chats.filter((c) => c.projectId === projectFilter) : chats), [chats, projectFilter])
-  const shown = useMemo(() => matchChats(filtered, deferredQuery), [filtered, deferredQuery])
+  const shown = useMemo(() => matchChats(chats, deferredQuery), [chats, deferredQuery])
   // Not read is not empty: no "no chats yet", no restore offer, no new chat that could not be saved (F11).
   const unreadable = useChatsUnreadable()
   const rescue = useRescueHint()
@@ -220,7 +219,7 @@ export default function ChatsPage() {
   } else {
     list = (
       <div className="m-chat-fold">
-      <Fold title={projectFilter ? (projects.find((p) => p.id === projectFilter)?.name ?? S.foldTitle) : S.foldTitle} meta={`${shown.length}`} open={listOpen || searching} onToggle={setListOpen} testid="m-chats-fold">
+      <Fold title={S.foldTitle} meta={`${shown.length}`} open={listOpen || searching} onToggle={setListOpen} testid="m-chats-fold">
         <div className="m-chat-list" data-testid="m-chats-list" data-m-count={shown.length}>
           <ListGroup label={S.groupLabel} flat>
             {shown.map((chat) => (
@@ -309,18 +308,33 @@ export default function ChatsPage() {
               <p className="m-chat-account-sub" data-testid="m-chats-projects-empty">{S.noProjects}</p>
             ) : (
               <ListGroup label={S.projectsTitle} flat>
-                {projectFilter ? <Row title={S.allProjects} chevron={false} onPress={() => setProjectFilter(null)} testid="m-chats-project-all" /> : null}
-                {sortProjects(projects).map((p) => (
-                  <Row
-                    key={p.id}
-                    icon={Folder}
-                    title={p.name}
-                    value={`${conversations.filter((c) => c.projectId === p.id).length}`}
-                    chevron={false}
-                    onPress={() => { setProjectFilter(p.id); setListOpen(true) }}
-                    testid="m-chats-project"
-                  />
-                ))}
+                {sortProjects(projects).map((p) => {
+                  const own = chats.filter((c) => c.projectId === p.id)
+                  const open = openProjectId === p.id
+                  return (
+                    <div key={p.id}>
+                      <Row
+                        icon={Folder}
+                        title={p.name}
+                        value={`${own.length}`}
+                        chevron={false}
+                        onPress={() => setOpenProjectId(open ? null : p.id)}
+                        testid="m-chats-project"
+                      />
+                      {open ? (
+                        <div className="m-chat-sub" data-testid="m-chats-project-chats">
+                          {own.length === 0 ? (
+                            <p className="m-chat-account-sub">{S.projectNoChats}</p>
+                          ) : (
+                            own.map((chat) => (
+                              <ChatRow key={chat.id} chat={chat} answering={!!generating[chat.id]} model={chatModelLabel(models, conversationModel(chat))} now={now} />
+                            ))
+                          )}
+                        </div>
+                      ) : null}
+                    </div>
+                  )
+                })}
               </ListGroup>
             )}
           </Fold>

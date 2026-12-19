@@ -47,7 +47,7 @@ export const CHAT_STRINGS = {
     groupLabel: 'Chats on this phone',
     foldTitle: 'Chats',
     projectsTitle: 'Projects',
-    allProjects: 'All chats',
+    projectNoChats: 'No chats in this project.',
     noProjects: 'No projects here. Projects you make on your computer show up here after a sync.',
     projectCount: (n: number) => `${n}`,
     justNow: 'Just now',

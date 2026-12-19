@@ -11,6 +11,7 @@
  * (C2.10 to C2.12). Opened through their routes: chat options C5, documents
  * C8, preview C11, group chat C13, price G13.
  */
+import { SpaceBackground } from './parts/SpaceBackground'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDown, Ellipsis, PanelLeft, PanelRight, Users, X } from 'lucide-react'
 import type { Conversation, Message } from '../../../types/chat'
@@ -1003,6 +1004,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
       }
     >
       <div className="m-chat-scroll" ref={rootRef} data-m-running={running ? '' : undefined}>
+        <SpaceBackground hole={false} />
         {visible.length === 0 ? (
           incoming ? (
             <EmptyState

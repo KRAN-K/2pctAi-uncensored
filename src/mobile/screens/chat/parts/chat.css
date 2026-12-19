@@ -114,6 +114,7 @@
 /* ---------- C2: transcript ---------- */
 .m-app .m-chat-scroll {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -1004,4 +1005,13 @@ html.m-kb-open[data-m-room] .m-app .m-chat-editing {
 }
 .m-app .m-chat-fold {
   padding: 0 var(--m-gutter);
+}
+
+/* In the chat itself the stars sit behind the messages. */
+.m-app .m-chat-scroll > .m-chat-space-wrap {
+  z-index: -1;
+}
+/* Chats under an opened project. */
+.m-app .m-chat-sub {
+  padding-left: var(--m-s4);
 }

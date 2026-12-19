@@ -16,7 +16,7 @@ const reducedMotion = (): boolean => {
   }
 }
 
-export function SpaceBackground() {
+export function SpaceBackground({ hole: withHole = true }: { hole?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
@@ -67,6 +67,7 @@ export function SpaceBackground() {
         ctx.lineTo(s.x - s.vx * 14, s.y - s.vy * 14)
         ctx.stroke()
       }
+      if (!withHole) return
       // The hole: a dark disc with a thin bright ring and a faint glow around it.
       const glow = ctx.createRadialGradient(hole.x, hole.y, 6, hole.x, hole.y, 38)
       glow.addColorStop(0, 'rgba(140,110,255,0.35)')
@@ -162,7 +163,7 @@ export function SpaceBackground() {
       document.removeEventListener('pointerup', lift)
       document.removeEventListener('pointercancel', lift)
     }
-  }, [])
+  }, [withHole])
 
   return (
     <div className="m-chat-space-wrap" aria-hidden="true">
