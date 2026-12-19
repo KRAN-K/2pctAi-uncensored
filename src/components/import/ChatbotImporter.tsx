@@ -12,8 +12,11 @@
 import { useMemo, useState } from 'react'
 import { Upload, FileText, CheckCircle2, AlertTriangle, Loader2, MessagesSquare } from 'lucide-react'
 import { Hinweis } from '../ui/Hinweis'
-import { conversationToFile, type NormalisedConversation, type ParseProgress } from '../../lib/parsers/chatbot-export'
+import { conversationToFile, type NormalisedConversation, type NormalisedProject, type ParseProgress } from '../../lib/parsers/chatbot-export'
 import { parseExportFileOffThread } from '../../lib/parsers/chatbot-export-offthread'
+import { importClaudeProjects, type ProjectImportResult } from '../../lib/project-import'
+import { useProjectStore } from '../../stores/projectStore'
+import { usePanelStore } from '../../stores/panelStore'
 import { importAsChats, importState, type ImportState, type ImportProgress, type ImportAsChatsResult } from '../../lib/chat-import'
 import { useRAG } from '../../hooks/useRAG'
 import { useChatStore, flushChatPersist } from '../../stores/chatStore'
@@ -48,6 +51,8 @@ export function ChatbotImporter() {
   const [limit, setLimit] = useState(PAGE)
   const [chatResult, setChatResult] = useState<ImportAsChatsResult | null>(null)
   const [ragDone, setRagDone] = useState(0)
+  const [projects, setProjects] = useState<NormalisedProject[]>([])
+  const [projectResult, setProjectResult] = useState<ProjectImportResult | null>(null)
 
   const existing = useMemo(() => new Map(storedChats.map(c => [c.id, c])), [storedChats])
   const states = useMemo(() => {
@@ -69,6 +74,8 @@ export function ChatbotImporter() {
     setParseProgress(null)
     setError(null)
     setConversations([])
+    setProjects([])
+    setProjectResult(null)
     setSelected(new Set())
     setChatResult(null)
     setRagDone(0)
@@ -77,12 +84,13 @@ export function ChatbotImporter() {
     try {
       const result = await parseExportFileOffThread(file, setParseProgress)
       setConversations(result.conversations)
+      setProjects(result.projects ?? [])
       setSkipped(result.skipped)
       // Pre-select what is not in LU yet (or has changed since); the user can
       // narrow it down before importing.
       setSelected(new Set(result.conversations.filter(c => importState(c, existing) !== 'present').map(c => c.id)))
-      if (result.conversations.length === 0) {
-        setError('No conversations found in this file. Choose the .zip from the ChatGPT export, or the conversations.json inside it.')
+      if (result.conversations.length === 0 && !(result.projects && result.projects.length > 0)) {
+        setError('No chats or projects found in this file. Choose the .zip from the export, or the conversations.json or projects.json inside it.')
       }
     } catch (e) {
       setError(`Could not read the file: ${e instanceof Error ? e.message : String(e)}`)
@@ -146,6 +154,31 @@ export function ChatbotImporter() {
     }
   }
 
+  const handleImportProjects = async () => {
+    if (projects.length === 0) return
+    setImporting(true)
+    setError(null)
+    setProjectResult(null)
+    try {
+      const chats = useChatStore.getState()
+      const result = importClaudeProjects(projects, {
+        model: useModelStore.getState().activeModel ?? '',
+        getProjects: () => useProjectStore.getState().projects,
+        getChatIds: () => new Set(chats.conversations.map(c => c.id)),
+        getNote: (id) => usePanelStore.getState().notes[id] ?? '',
+        addProject: (p) => useProjectStore.getState().applyRemote([p], []),
+        setNote: (id, text) => usePanelStore.getState().setNote(id, text),
+        addChats: (list) => { chats.importConversations(list, 'merge') },
+      })
+      await flushChatPersist()
+      setProjectResult(result)
+    } catch (e) {
+      setError(`Project import stopped: ${e instanceof Error ? e.message : String(e)}`)
+    } finally {
+      setImporting(false)
+    }
+  }
+
   // The 2.5.0 path: each picked conversation as a document in the open chat.
   const handleImportDocuments = async () => {
     if (!conversationId) return
@@ -203,7 +236,7 @@ export function ChatbotImporter() {
           </div>
         </label>
         <div className="text-[0.55rem] text-gray-500 mt-1 leading-relaxed">
-          In ChatGPT: Settings, Data controls, Export data. The mail that follows links to a .zip; choose that file, or the <code className="font-mono">conversations.json</code> inside it. Exports from other chatbots in the same form work too.
+          In ChatGPT: Settings, Data controls, Export data. The mail that follows links to a .zip; choose that file, or the <code className="font-mono">conversations.json</code> inside it. Claude projects work too: choose <code className="font-mono">projects.json</code> or the file the Chat Grabber made.
         </div>
       </div>
 
@@ -219,6 +252,41 @@ export function ChatbotImporter() {
         >
           {error}
         </Hinweis>
+      )}
+
+      {projects.length > 0 && (
+        <div className="space-y-2 p-2.5 rounded-lg border border-white/10">
+          <div className="t-micro text-gray-300">
+            {countLabel(projects.length, 'project')} found ·{' '}
+            {countLabel(projects.reduce((n, p) => n + p.docs.length, 0), 'file')}
+          </div>
+          <ul className="t-micro text-gray-400 space-y-0.5 max-h-40 overflow-y-auto">
+            {projects.map(p => (
+              <li key={p.id} className="truncate">{p.name} <span className="text-gray-500">({countLabel(p.docs.length, 'file')})</span></li>
+            ))}
+          </ul>
+          <div className="text-[0.55rem] text-gray-500 leading-relaxed">
+            Each project is added to the project list with its instructions as the project notes. Each file of the project becomes a chat inside it. A project that is already here is left as it is.
+          </div>
+          <button
+            onClick={() => void handleImportProjects()}
+            disabled={importing}
+            className="px-3 py-1.5 rounded text-[0.7rem] font-medium bg-blue-500 hover:bg-blue-600 disabled:opacity-40 disabled:cursor-not-allowed text-white inline-flex items-center gap-1.5"
+          >
+            {importing ? <Loader2 size={12} className="animate-spin" /> : <Upload size={12} />}
+            Import {countLabel(projects.length, 'project')}
+          </button>
+          {projectResult && (
+            <div className="t-micro text-green-400 inline-flex items-start gap-1">
+              <CheckCircle2 size={10} className="mt-0.5 shrink-0" />
+              <span>
+                {countLabel(projectResult.projectsAdded, 'project')} added
+                {projectResult.projectsKept > 0 ? `, ${countLabel(projectResult.projectsKept, 'project')} already here` : ''}
+                {`, ${countLabel(projectResult.filesAdded, 'file')} added as chats.`}
+              </span>
+            </div>
+          )}
+        </div>
       )}
 
       {conversations.length > 0 && (

@@ -48,8 +48,30 @@ export interface NormalisedConversation {
   messages: ImportedMessage[]
 }
 
+/** One file of a Claude project (its "knowledge"). */
+export interface NormalisedProjectDoc {
+  id: string
+  filename: string
+  content: string
+  createdAt?: number
+}
+
+/** A Claude project as the account export (projects.json) or the Chat Grabber holds it. */
+export interface NormalisedProject {
+  id: string
+  name: string
+  description: string
+  /** The project's own instructions (prompt_template). */
+  instructions: string
+  docs: NormalisedProjectDoc[]
+  createdAt?: number
+  updatedAt?: number
+}
+
 export interface ParseResult {
   conversations: NormalisedConversation[]
+  /** Projects found in the file (Claude's projects.json). Absent when there are none. */
+  projects?: NormalisedProject[]
   /** Number of items in the raw export we couldn't map to a conversation. */
   skipped: number
   /** Detected platform across the export (heuristic). */
@@ -624,6 +646,47 @@ function parseGemini(raw: unknown, onProgress?: ParseProgressFn): NormalisedConv
   return out
 }
 
+const asMillis = (v: unknown): number | undefined => {
+  const t = typeof v === 'string' ? Date.parse(v) : typeof v === 'number' ? (v < 1e12 ? v * 1000 : v) : NaN
+  return Number.isFinite(t) ? t : undefined
+}
+
+/**
+ * Claude projects: an array (or { projects: [...] }) of { uuid, name, description,
+ * prompt_template, docs: [{ uuid, filename, content }] }. A chat has `chat_messages`
+ * and is never taken for a project.
+ */
+export function parseClaudeProjects(parsed: unknown): NormalisedProject[] {
+  const list = Array.isArray(parsed) ? parsed : isRecord(parsed) && Array.isArray(parsed.projects) ? parsed.projects : []
+  const out: NormalisedProject[] = []
+  for (const raw of list) {
+    if (!isRecord(raw) || 'chat_messages' in raw || 'mapping' in raw) continue
+    const name = asString(raw.name)
+    const hasProjectShape = Array.isArray(raw.docs) || Array.isArray(raw.files) || 'prompt_template' in raw || 'instructions' in raw
+    if (!name || !hasProjectShape) continue
+    const id = asString(raw.uuid) ?? asString(raw.id) ?? stableHash(name)
+    const rawDocs = Array.isArray(raw.docs) ? raw.docs : Array.isArray(raw.files) ? raw.files : []
+    const docs: NormalisedProjectDoc[] = []
+    for (const d of rawDocs) {
+      if (!isRecord(d)) continue
+      const content = asString(d.content) ?? asString(d.text) ?? ''
+      const filename = asString(d.filename) ?? asString(d.file_name) ?? asString(d.name) ?? 'Untitled'
+      if (!content.trim()) continue
+      docs.push({ id: asString(d.uuid) ?? asString(d.id) ?? stableHash(filename + content.slice(0, 200)), filename, content, createdAt: asMillis(d.created_at) })
+    }
+    out.push({
+      id,
+      name,
+      description: asString(raw.description) ?? '',
+      instructions: asString(raw.prompt_template) ?? asString(raw.instructions) ?? '',
+      docs,
+      createdAt: asMillis(raw.created_at),
+      updatedAt: asMillis(raw.updated_at),
+    })
+  }
+  return out
+}
+
 /** Parse a single JSON blob (already-decoded string). */
 export function parseJsonText(text: string, onProgress?: ParseProgressFn): ParseResult {
   let parsed: unknown
@@ -631,6 +694,10 @@ export function parseJsonText(text: string, onProgress?: ParseProgressFn): Parse
     return { conversations: [], skipped: 0, detectedPlatform: 'unknown' }
   }
   const detected = detectPlatform(parsed)
+  if (detected === 'unknown') {
+    const projects = parseClaudeProjects(parsed)
+    if (projects.length > 0) return { conversations: [], skipped: 0, detectedPlatform: 'claude', projects }
+  }
   let convs: NormalisedConversation[] = []
   switch (detected) {
     case 'chatgpt': convs = parseChatGpt(parsed, onProgress); break
@@ -690,6 +757,13 @@ export async function parseExportFile(file: File, onProgress?: ParseProgressFn):
       const b = basename(p)
       return b === 'conversations.json' || /^conversations-\d+\.json$/.test(b)
     }
+    // Claude's account export also holds projects.json (or the Chat Grabber's claude-projects-DATE.json).
+    const projectFiles = entries.filter(e => /^(claude-)?projects(-[\w.-]*)?\.json$/.test(basename(e.path)))
+    const zipProjects: NormalisedProject[] = []
+    for (const pf of projectFiles) {
+      try { zipProjects.push(...parseClaudeProjects(JSON.parse(await pf.entry.async('string')))) } catch { /* not JSON: skipped */ }
+    }
+    const withProjects = (r: ParseResult): ParseResult => (zipProjects.length > 0 ? { ...r, projects: zipProjects } : r)
     const convFiles = entries
       .filter(e => isConversationsFile(e.path))
       // Deterministic shard order: conversations.json, then -000, -001, …
@@ -710,7 +784,7 @@ export async function parseExportFile(file: File, onProgress?: ParseProgressFn):
       }
       onProgress?.({ stage: 'reading', done: convFiles.length, total: convFiles.length })
       if (merged.length > 0) {
-        return { conversations: uniqueIds(merged), skipped, detectedPlatform: platform }
+        return withProjects({ conversations: uniqueIds(merged), skipped, detectedPlatform: platform })
       }
     }
     // 2) Parse-and-pick: try every JSON file and keep whichever produces the
@@ -728,7 +802,8 @@ export async function parseExportFile(file: File, onProgress?: ParseProgressFn):
         best = res
       }
     }
-    if (best) return best
+    if (best) return withProjects(best)
+    if (zipProjects.length > 0) return { conversations: [], skipped: 0, detectedPlatform: 'claude', projects: zipProjects }
     return { conversations: [], skipped: 0, detectedPlatform: 'unknown' }
   }
   // JSON path
