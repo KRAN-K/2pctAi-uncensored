@@ -37,8 +37,13 @@ export async function repoStatus(t: RepoTarget, f: typeof fetch = fetch): Promis
   }
 }
 
-export async function repoPull(t: RepoTarget, f: typeof fetch = fetch): Promise<void> {
-  const res = await f(`${base(t)}/v1/repos/sync`, { method: 'POST', headers: auth(t) })
+/** Check GitHub and pull what changed: every repo, or only the ones named (full names, owner/name). */
+export async function repoPull(t: RepoTarget, only?: string[], f: typeof fetch = fetch): Promise<void> {
+  const res = await f(`${base(t)}/v1/repos/sync`, {
+    method: 'POST',
+    headers: only ? { ...auth(t), 'Content-Type': 'application/json' } : auth(t),
+    body: only ? JSON.stringify({ repos: only }) : undefined,
+  })
   if (!res.ok) throw failure(res)
 }
 

@@ -188,7 +188,7 @@ def start_scheduler(check_every: int = 3600) -> None:
     threading.Thread(target=loop, daemon=True).start()
 
 
-def _sync_all() -> None:
+def _sync_all(only: Optional[set] = None) -> None:
     tok = _token()
     headers = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "2pctai-pi"}
     try:
@@ -208,7 +208,10 @@ def _sync_all() -> None:
             try:
                 known = {row[0]: (row[1], row[2]) for row in c.execute("SELECT name, pushed_at, files FROM repos")}
                 names = {x["full_name"] for x in repos}
-                for gone in set(known) - names:
+                if only is not None:
+                    # Just the ones asked for: the others are left as they are, nothing is removed.
+                    repos = [x for x in repos if x["full_name"] in only]
+                for gone in (set(known) - names if only is None else set()):
                     with c:
                         c.execute("DELETE FROM chunks WHERE repo = ?", (gone,))
                         c.execute("DELETE FROM repos WHERE name = ?", (gone,))
@@ -239,15 +242,15 @@ def _sync_all() -> None:
         _state["progress"] = ""
 
 
-def start_sync() -> bool:
+def start_sync(only: Optional[set] = None) -> bool:
     with _lock:
         if _state["running"]:
             return False
         _state["running"] = True
     if _run_in_thread:
-        threading.Thread(target=_sync_all, daemon=True).start()
+        threading.Thread(target=_sync_all, args=(only,), daemon=True).start()
     else:
-        _sync_all()
+        _sync_all(only)
     return True
 
 
@@ -340,12 +343,20 @@ def status(user: User = Depends(verify_token)) -> dict:
     }
 
 
+class SyncBody(BaseModel):
+    repos: Optional[list[str]] = None  # full names (owner/name) to check; none = all
+
+
 @router.post("/v1/repos/sync")
-def sync(user: User = Depends(verify_token)) -> dict:
+def sync(body: Optional[SyncBody] = None, user: User = Depends(verify_token)) -> dict:
+    """Check GitHub and pull what changed: every repo, or just the ones named in {"repos": [...]}."""
     _need_allowed(user)
     if _token() is None:
         raise HTTPException(503, "GitHub is not set up on the Pi yet")
-    started = start_sync()
+    only = {n for n in body.repos if isinstance(n, str)} if body and body.repos is not None else None
+    if only is not None and not only:
+        return {"started": False, "running": False}
+    started = start_sync(only)
     return {"started": started, "running": True}
 
 

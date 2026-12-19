@@ -105,3 +105,21 @@ def test_daily_pull_is_due_after_a_day_and_survives_restart(client, monkeypatch)
     assert repos.last_sync_time() > 0 and repos.daily_due() is False
     import time
     assert repos.daily_due(time.time() + 25 * 3600) is True
+
+
+def test_sync_only_the_chosen_repos(client, monkeypatch):
+    seen = []
+
+    def h(req):
+        seen.append(req.url.path)
+        return handler(req)
+
+    monkeypatch.setattr(repos, "_client_factory", lambda: httpx.Client(transport=httpx.MockTransport(h)))
+    assert client.post("/v1/repos/sync", json={"repos": []}).json()["started"] is False
+    assert not any("tarball" in p for p in seen)
+    assert client.post("/v1/repos/sync", json={"repos": ["KRAN-K/x"]}).json()["started"] is True
+    assert any("tarball" in p for p in seen)
+    assert [r["name"] for r in client.get("/v1/repos/status").json()["repos"]] == ["KRAN-K/x"]
+    # Asking for just one never removes the rest.
+    assert client.post("/v1/repos/sync", json={"repos": ["KRAN-K/nope"]}).json()["started"] is True
+    assert [r["name"] for r in client.get("/v1/repos/status").json()["repos"]] == ["KRAN-K/x"]

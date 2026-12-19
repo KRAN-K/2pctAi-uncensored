@@ -16,8 +16,19 @@ describe('repos', () => {
   it('names what went wrong and sends the sign-in, never anything else', async () => {
     let auth = ''
     const f = (async (_u: string, i: RequestInit) => { auth = String((i.headers as Record<string, string>).Authorization); return json({}, 403) }) as unknown as typeof fetch
-    await expect(repoPull(T, f)).rejects.toThrow(/not set up for your repos/)
+    await expect(repoPull(T, undefined, f)).rejects.toThrow(/not set up for your repos/)
     expect(auth).toBe('Bearer t')
     await expect(repoStatus(T, (async () => json({}, 503)) as unknown as typeof fetch)).rejects.toThrow(/GitHub is not set up/)
+  })
+})
+
+describe('repoPull with a list', () => {
+  it('sends only the named repos, and nothing in the body for all', async () => {
+    const f = vi.fn(async () => new Response('{}', { status: 200 })) as unknown as typeof fetch
+    await repoPull(T, ['KRAN-K/a'], f)
+    await repoPull(T, undefined, f)
+    const calls = (f as unknown as { mock: { calls: [string, RequestInit][] } }).mock.calls
+    expect(calls[0][1].body).toBe('{"repos":["KRAN-K/a"]}')
+    expect(calls[1][1].body).toBeUndefined()
   })
 })

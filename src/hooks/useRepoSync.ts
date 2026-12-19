@@ -34,11 +34,11 @@ export function useRepoSync() {
     }
   }, [token, serverUrl, tick])
 
-  const pull = useCallback(async () => {
+  const pull = useCallback(async (only?: string[]) => {
     if (!token) return
     setError('')
     try {
-      await repoPull({ serverUrl, token })
+      await repoPull({ serverUrl, token }, only)
       refresh()
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e))

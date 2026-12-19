@@ -37,6 +37,9 @@ interface PanelState {
   /** Folded-up blocks of the left bar (Projects, Chats). Open by default. */
   folded: Record<FoldBlock, boolean>
   toggleFold: (id: FoldBlock) => void
+  /** The GitHub repos (owner/name) ticked for "Refresh selected". */
+  githubChecked: string[]
+  toggleGithubChecked: (name: string) => void
   /** Your own one-line description of a model (key: the model's name), shown instead of the guessed one. */
   modelNotes: Record<string, string>
   /** The Pi model that is picked at every start ('' = none chosen). */
@@ -62,6 +65,8 @@ export const usePanelStore = create<PanelState>()(
       left: { projects: true, toolbox: true, tips: true },
       notes: {},
       folded: { projects: false, chats: false, github: true },
+      githubChecked: [],
+      toggleGithubChecked: (name) => set((s) => ({ githubChecked: s.githubChecked.includes(name) ? s.githubChecked.filter((n) => n !== name) : [...s.githubChecked, name] })),
       toggleFold: (id) => set((s) => ({ folded: { ...s.folded, [id]: !s.folded[id] } })),
       modelNotes: {},
       defaultPiModel: '',
@@ -82,7 +87,7 @@ export const usePanelStore = create<PanelState>()(
     {
       name: 'side-panels',
       storage: safeJSONStorage(),
-      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes, folded: s.folded, modelNotes: s.modelNotes, defaultPiModel: s.defaultPiModel }),
+      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes, folded: s.folded, githubChecked: s.githubChecked, modelNotes: s.modelNotes, defaultPiModel: s.defaultPiModel }),
       // A saved choice from before a section existed must not hide the new one.
       merge: (saved, current) => {
         const p = (saved ?? {}) as Partial<PanelState>
