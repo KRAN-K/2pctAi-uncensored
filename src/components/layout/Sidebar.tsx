@@ -2,7 +2,7 @@ import { usePanelStore } from '../../stores/panelStore'
 import { BarCustomize } from './BarCustomize'
 import { useDeferredValue, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Plus, Search, Trash2, Edit3, Check, X, MessageSquare, Code, Radio, Copy, RefreshCw, Square, Wifi, Globe, QrCode, PanelLeftOpen, PanelLeftClose, Smartphone } from 'lucide-react'
+import { ChevronDown, ChevronRight, Plus, Search, Trash2, Edit3, Check, X, MessageSquare, Code, Radio, Copy, RefreshCw, Square, Wifi, Globe, QrCode, PanelLeftOpen, PanelLeftClose, Smartphone } from 'lucide-react'
 import { useSearchPanesStore } from '../../stores/searchPanesStore'
 import { useChatStore } from '../../stores/chatStore'
 import { HowItWorks } from '../ui/HowItWorks'
@@ -58,6 +58,8 @@ export function Sidebar() {
   const setActiveConversation = useChatStore((s) => s.setActiveConversation)
   const sidebarOpen = useUIStore((s) => s.sidebarOpen)
   const leftShow = usePanelStore((s) => s.left)
+  const chatsFolded = usePanelStore((s) => s.folded.chats)
+  const toggleFold = usePanelStore((s) => s.toggleFold)
   const setSidebarOpen = useUIStore((s) => s.setSidebarOpen)
   const storedSidebarWidth = useUIStore((s) => s.sidebarWidth)
   // Issue 309 T1: die gespeicherte Breite gegen das AKTUELLE Fenster, nicht
@@ -970,13 +972,30 @@ export function Sidebar() {
             </div>
           )}
 
-          {!isRemoteMode && leftShow.projects && <SidebarProjects />}
-          {!isRemoteMode && leftShow.toolbox && <SidebarToolbox />}
-          {!isRemoteMode && leftShow.tips && <SidebarTip />}
-          {!isRemoteMode && <BarCustomize side="left" />}
+          {/* Projects, toolbox and tips scroll on their own up here, so the chat list below always keeps room. */}
+          <div className="shrink-0 max-h-[45%] overflow-y-auto scrollbar-thin" data-testid="sidebar-upper">
+            {!isRemoteMode && leftShow.projects && <SidebarProjects />}
+            {!isRemoteMode && leftShow.toolbox && <SidebarToolbox />}
+            {!isRemoteMode && leftShow.tips && <SidebarTip />}
+            {!isRemoteMode && <BarCustomize side="left" />}
+          </div>
+
+          {/* The chats fold up and open again, like the projects. */}
+          <div className="px-2.5 pb-1.25 flex items-center justify-between">
+            <button
+              onClick={() => toggleFold('chats')}
+              aria-expanded={!chatsFolded}
+              aria-label={chatsFolded ? 'Show chats' : 'Hide chats'}
+              data-testid="fold-chats"
+              className="flex items-center gap-1 px-1.25 t-micro font-medium tracking-wide uppercase text-gray-500 hover:text-gray-300"
+            >
+              {chatsFolded ? <ChevronRight size={12} /> : <ChevronDown size={12} />}
+              Chats
+            </button>
+          </div>
 
           {/* Search */}
-          <div className="px-2.5 pb-1.25">
+          <div className={`px-2.5 pb-1.25 ${chatsFolded ? 'hidden' : ''}`}>
             <div className="relative">
               <Search size={14} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-gray-600" />
               <input
@@ -996,7 +1015,7 @@ export function Sidebar() {
           </div>
 
           {/* Conversations */}
-          <div className="flex-1 overflow-y-auto px-[7.5px] pt-1.25 scrollbar-thin">
+          <div className={`flex-1 overflow-y-auto min-h-[7rem] px-[7.5px] pt-1.25 scrollbar-thin ${chatsFolded ? 'hidden' : ''}`} data-testid="chat-list-scroll">
             {/**
               * KF-8 — die Liste sagt jetzt, dass sie eine Liste ist.
               *

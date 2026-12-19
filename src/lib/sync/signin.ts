@@ -10,6 +10,7 @@ import { openExternal } from '../../api/backend'
 
 export const SIGNIN_WAIT_MS = 10 * 60 * 1000
 export const POLL_EVERY_MS = 2000
+export const MAX_POLL_FAILURES = 8
 
 export function newState(): string {
   const bytes = new Uint8Array(24)
@@ -44,6 +45,7 @@ export async function signInWithGoogle(opts: SignInOptions): Promise<{ token: st
   opts.onCode?.(await pairingCode(state))
   await open(`${base}/signin?state=${state}`)
 
+  let failures = 0
   const deadline = now() + SIGNIN_WAIT_MS
   while (now() < deadline) {
     if (opts.signal?.aborted) throw new Error('Sign-in cancelled')
@@ -52,8 +54,15 @@ export async function signInWithGoogle(opts: SignInOptions): Promise<{ token: st
     let res: Response
     try {
       res = await doFetch(`${base}/v1/pair/poll?state=${state}`)
-    } catch {
-      continue // a dropped connection must not end the wait
+      failures = 0
+    } catch (e) {
+      // A dropped connection must not end the wait, but a request that never gets through must not
+      // sit on "Waiting for sign-in" forever either (the app is blocked from reaching the server).
+      failures += 1
+      if (failures >= MAX_POLL_FAILURES) {
+        throw new Error(`This app cannot reach ${base} (${e instanceof Error ? e.message : String(e)}). Check the internet connection, then try again.`)
+      }
+      continue
     }
     if (res.status === 429) continue
     if (!res.ok) throw new Error(`Sign-in server answered ${res.status}`)

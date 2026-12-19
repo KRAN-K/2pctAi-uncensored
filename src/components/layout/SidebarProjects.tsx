@@ -1,7 +1,8 @@
 import { useState } from 'react'
-import { Plus, Folder, Code, Pin, PinOff, Edit3, Trash2, Check, X, FolderOpen, Repeat } from 'lucide-react'
+import { ChevronDown, ChevronRight, Plus, Folder, Code, Pin, PinOff, Edit3, Trash2, Check, X, FolderOpen, Repeat } from 'lucide-react'
 import { useProjectStore, sortProjects, type Project } from '../../stores/projectStore'
 import { useChatStore } from '../../stores/chatStore'
+import { usePanelStore } from '../../stores/panelStore'
 import { openProject, switchProjectKind, pickProjectFolder } from '../../lib/projects'
 
 /**
@@ -22,6 +23,8 @@ export function SidebarProjects() {
   const [name, setName] = useState('')
   const [editingId, setEditingId] = useState<string | null>(null)
   const [menuId, setMenuId] = useState<string | null>(null)
+  const folded = usePanelStore((s) => s.folded.projects)
+  const toggleFold = usePanelStore((s) => s.toggleFold)
 
   const sorted = sortProjects(projects)
   const countOf = (id: string) => conversations.filter((c) => c.projectId === id).length
@@ -45,9 +48,19 @@ export function SidebarProjects() {
   return (
     <div className="px-2.5 pb-1.25" aria-label="Projects">
       <div className="flex items-center justify-between px-1.25 pb-1.25">
-        <span className="t-micro font-medium tracking-wide uppercase text-gray-500">Projects</span>
         <button
-          onClick={() => { setAdding(true); setName('') }}
+          onClick={() => toggleFold('projects')}
+          aria-expanded={!folded}
+          aria-label={folded ? 'Show projects' : 'Hide projects'}
+          data-testid="fold-projects"
+          className="flex items-center gap-1 t-micro font-medium tracking-wide uppercase text-gray-500 hover:text-gray-300"
+        >
+          {folded ? <ChevronRight size={12} /> : <ChevronDown size={12} />}
+          Projects
+          {folded && projects.length > 0 && <span className="normal-case text-gray-600">({projects.length})</span>}
+        </button>
+        <button
+          onClick={() => { setAdding(true); setName(''); if (folded) toggleFold('projects') }}
           title="New project"
           aria-label="New project"
           className="p-1.25 rounded-md text-gray-500 hover:text-gray-300 hover:bg-white/5"
@@ -80,7 +93,7 @@ export function SidebarProjects() {
         </button>
       )}
 
-      <div className="space-y-px">
+      <div className={`space-y-px max-h-56 overflow-y-auto scrollbar-thin ${folded ? 'hidden' : ''}`} data-testid="projects-list">
         {sorted.map((p) => {
           const active = p.id === selectedId
           const Icon = p.kind === 'codebase' ? Code : Folder

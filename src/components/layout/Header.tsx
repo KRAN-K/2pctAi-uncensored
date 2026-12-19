@@ -13,6 +13,7 @@ import { useProviderStore } from '../../stores/providerStore'
 import { UpdateBadge } from './UpdateBadge'
 import { UpdateCheckButton } from './UpdateCheckButton'
 import { DownloadBadge } from './DownloadBadge'
+import { AccountChip } from './AccountChip'
 import { CloudSwitch } from '../cloud/CloudSwitch'
 import { loadModel } from '../../api/ollama'
 import { log } from '../../lib/logger'
@@ -510,6 +511,7 @@ export function Header() {
 
         {/* Next to Settings: the version, and a click asks for updates. */}
         <UpdateCheckButton />
+        <AccountChip />
       </nav>
 
       {/* ── Rechts: Dienstprogramme, und nur die ──────────────────────────

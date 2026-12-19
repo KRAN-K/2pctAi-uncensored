@@ -27,7 +27,7 @@ app = FastAPI(title="2%Ai sync", docs_url=None, redoc_url=None)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[o.strip() for o in os.environ.get(
-        "CORS_ORIGINS", "https://2pct.app,tauri://localhost,http://tauri.localhost"
+        "CORS_ORIGINS", "https://2pct.app,tauri://localhost,http://tauri.localhost,https://tauri.localhost"
     ).split(",") if o.strip()],
     allow_methods=["GET", "POST"],
     allow_headers=["Authorization", "Content-Type"],

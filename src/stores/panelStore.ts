@@ -26,12 +26,17 @@ export const LEFT_SECTIONS: ReadonlyArray<{ id: LeftSection; label: string; hint
 export const RIGHT_WIDTH_MIN = 220
 export const RIGHT_WIDTH_MAX = 520
 
+export type FoldBlock = 'projects' | 'chats'
+
 interface PanelState {
   rightOpen: boolean
   rightWidth: number
   right: Record<RightSection, boolean>
   left: Record<LeftSection, boolean>
   notes: Record<string, string>
+  /** Folded-up blocks of the left bar (Projects, Chats). Open by default. */
+  folded: Record<FoldBlock, boolean>
+  toggleFold: (id: FoldBlock) => void
   /** Your own one-line description of a model (key: the model's name), shown instead of the guessed one. */
   modelNotes: Record<string, string>
   /** The Pi model that is picked at every start ('' = none chosen). */
@@ -56,6 +61,8 @@ export const usePanelStore = create<PanelState>()(
       right: { chat: true, tasks: true, notes: true, projectChats: true },
       left: { projects: true, toolbox: true, tips: true },
       notes: {},
+      folded: { projects: false, chats: false },
+      toggleFold: (id) => set((s) => ({ folded: { ...s.folded, [id]: !s.folded[id] } })),
       modelNotes: {},
       defaultPiModel: '',
       setDefaultPiModel: (model) => set({ defaultPiModel: model }),
@@ -75,11 +82,11 @@ export const usePanelStore = create<PanelState>()(
     {
       name: 'side-panels',
       storage: safeJSONStorage(),
-      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes, modelNotes: s.modelNotes, defaultPiModel: s.defaultPiModel }),
+      partialize: (s) => ({ rightOpen: s.rightOpen, rightWidth: s.rightWidth, right: s.right, left: s.left, notes: s.notes, folded: s.folded, modelNotes: s.modelNotes, defaultPiModel: s.defaultPiModel }),
       // A saved choice from before a section existed must not hide the new one.
       merge: (saved, current) => {
         const p = (saved ?? {}) as Partial<PanelState>
-        return { ...current, ...p, right: { ...current.right, ...(p.right ?? {}) }, left: { ...current.left, ...(p.left ?? {}) } }
+        return { ...current, ...p, right: { ...current.right, ...(p.right ?? {}) }, left: { ...current.left, ...(p.left ?? {}) }, folded: { ...current.folded, ...(p.folded ?? {}) } }
       },
     },
   ),
