@@ -15,7 +15,7 @@ import { useModelStore } from '../../../stores/modelStore'
 import { nav, useChatsSegment } from '../../nav'
 import { CHAT_STRINGS } from '../../strings/chat'
 import { useFootScrolls } from '../../ui/screen-shape'
-import { Button, EmptyState, ErrorState, Field, IconButton, ListGroup, Notice, RootPage, Row, Segmented, SkeletonRows, Sparse, toast } from '../../ui'
+import { Button, EmptyState, ErrorState, Field, Fold, IconButton, ListGroup, Notice, RootPage, Row, Segmented, SkeletonRows, Sparse, toast } from '../../ui'
 import { RemoteHome } from '../remote/RemoteHome'
 import { remoteDesktopOffered } from '../../policy/gates'
 import { VersionButton } from './parts/VersionButton'
@@ -103,6 +103,7 @@ export default function ChatsPage() {
   const segment = remoteOffered ? storedSegment : 'phone'
   const setSegment = useChatsSegment((s) => s.setSegment)
   const [query, setQuery] = useState('')
+  const [listOpen, setListOpen] = useState(true)
   const deferredQuery = useDeferredValue(query)
   const [now, setNow] = useState(() => Date.now())
 
@@ -193,13 +194,15 @@ export default function ChatsPage() {
     )
   } else {
     list = (
-      <div className="m-chat-list" data-testid="m-chats-list" data-m-count={shown.length}>
-        <ListGroup label={S.groupLabel} flat>
-          {shown.map((chat) => (
-            <ChatRow key={chat.id} chat={chat} answering={!!generating[chat.id]} model={chatModelLabel(models, conversationModel(chat))} now={now} />
-          ))}
-        </ListGroup>
-      </div>
+      <Fold title={S.foldTitle} meta={`${shown.length}`} open={listOpen} onToggle={setListOpen} testid="m-chats-fold">
+        <div className="m-chat-list" data-testid="m-chats-list" data-m-count={shown.length}>
+          <ListGroup label={S.groupLabel} flat>
+            {shown.map((chat) => (
+              <ChatRow key={chat.id} chat={chat} answering={!!generating[chat.id]} model={chatModelLabel(models, conversationModel(chat))} now={now} />
+            ))}
+          </ListGroup>
+        </div>
+      </Fold>
     )
   }
 

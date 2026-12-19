@@ -45,6 +45,7 @@ export const CHAT_STRINGS = {
     unreadableRetry: 'Try again',
     unreadableStorage: 'Manage storage',
     groupLabel: 'Chats on this phone',
+    foldTitle: 'Chats',
     justNow: 'Just now',
     minutes: (n: number) => `${n} min ago`,
     hours: (n: number) => `${n} h ago`,
