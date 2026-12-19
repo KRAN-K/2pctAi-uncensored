@@ -47,6 +47,8 @@ export const CHAT_STRINGS = {
     groupLabel: 'Chats on this phone',
     foldTitle: 'Chats',
     projectsTitle: 'Projects',
+    githubTitle: 'GitHub',
+    githubDaily: 'The Pi pulls your repos by itself once a day.',
     projectNoChats: 'No chats in this project.',
     noProjects: 'No projects here. Projects you make on your computer show up here after a sync.',
     projectCount: (n: number) => `${n}`,

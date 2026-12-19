@@ -15,6 +15,7 @@ import { useModelStore } from '../../../stores/modelStore'
 import { useProjectStore, sortProjects } from '../../../stores/projectStore'
 import { PageContext } from '../../nav/context'
 import { AccountSync } from './parts/AccountSync'
+import { GithubFold } from './parts/GithubFold'
 import { SpaceBackground } from './parts/SpaceBackground'
 import { nav, useChatsSegment } from '../../nav'
 import { CHAT_STRINGS } from '../../strings/chat'
@@ -110,6 +111,7 @@ export default function ChatsPage() {
   // Chats and projects are folded every time the page is brought up (back from a chat, another tab, the app).
   const [listOpen, setListOpen] = useState(false)
   const [projectsOpen, setProjectsOpen] = useState(false)
+  const [githubOpen, setGithubOpen] = useState(false)
   const [openProjectId, setOpenProjectId] = useState<string | null>(null)
   const projects = useProjectStore((s) => s.projects)
   const page = useContext(PageContext)
@@ -119,6 +121,7 @@ export default function ChatsPage() {
     const fold = () => {
       setListOpen(false)
       setProjectsOpen(false)
+      setGithubOpen(false)
       setOpenProjectId(null)
     }
     fold()
@@ -301,6 +304,7 @@ export default function ChatsPage() {
           {S.rescueText(rescue.count)}
         </Notice>
       ) : null}
+      {segment === 'phone' && hydrated ? <GithubFold open={githubOpen} onToggle={setGithubOpen} /> : null}
       {segment === 'phone' && hydrated ? (
         <div className="m-chat-fold">
           <Fold title={S.projectsTitle} icon={Folder} meta={S.projectCount(projects.length)} open={projectsOpen} onToggle={setProjectsOpen} testid="m-chats-projects-fold">

@@ -126,7 +126,7 @@
   width: 100%;
   max-width: var(--m-measure);
   margin: 0 auto;
-  padding: var(--m-s3) var(--m-gutter) var(--m-s4);
+  padding: var(--m-s3) var(--m-s2) var(--m-s4);
 }
 .m-app .m-chat-msg {
   display: flex;
@@ -143,7 +143,7 @@
   align-items: flex-end;
 }
 .m-app .m-chat-bubble {
-  max-width: 86%;
+  max-width: 96%;
   padding: 10px 14px;
   border: 1px solid var(--m-hair);
   border-radius: 18px 18px 6px 18px;
@@ -165,7 +165,7 @@
   min-width: 0;
 }
 .m-app .m-chat-userline .m-chat-bubble {
-  max-width: calc(86% - 2.25rem);
+  max-width: calc(96% - 2.25rem);
   min-width: 0;
 }
 .m-app .m-chat-thought {

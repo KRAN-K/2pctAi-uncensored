@@ -94,3 +94,14 @@ def test_unchanged_repo_is_skipped_and_errors_hide_token(client, monkeypatch):
     client.post("/v1/repos/sync")
     err = client.get("/v1/repos/status").json()["error"]
     assert "401" in err and "SECRET" not in err
+
+
+def test_daily_pull_is_due_after_a_day_and_survives_restart(client, monkeypatch):
+    monkeypatch.setattr(repos, "_client_factory", lambda: httpx.Client(transport=httpx.MockTransport(handler)))
+    assert repos.daily_due() is True  # never pulled
+    client.post("/v1/repos/sync")
+    assert repos.daily_due() is False
+    repos._state["last_sync"] = 0  # a restart forgets memory, not the index file
+    assert repos.last_sync_time() > 0 and repos.daily_due() is False
+    import time
+    assert repos.daily_due(time.time() + 25 * 3600) is True

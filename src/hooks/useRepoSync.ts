@@ -49,5 +49,6 @@ export function useRepoSync() {
   const line = error || (status ? repoLine(status) : '')
   // Only accounts the Pi has set up for your repos see the button.
   const available = !!token && (status === null ? false : status.allowed)
-  return { available, running, line, pull }
+  const repos = status?.repos ?? []
+  return { available, running, line, pull, repos }
 }

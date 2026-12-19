@@ -40,6 +40,13 @@ app.include_router(repos.router)
 app.include_router(legal.router)
 app.include_router(sessions.router)
 
+
+@app.on_event("startup")
+def _daily_repo_pull() -> None:
+    if os.environ.get("REPOS_DAILY", "1") == "1":
+        repos.start_scheduler()
+
+
 _store: Optional[Store] = None
 
 

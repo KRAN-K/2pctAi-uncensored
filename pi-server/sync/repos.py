@@ -85,6 +85,7 @@ def _db() -> sqlite3.Connection:
     os.makedirs(DATA_DIR, exist_ok=True)
     c = sqlite3.connect(os.path.join(DATA_DIR, "index.db"), timeout=30)
     c.execute("CREATE VIRTUAL TABLE IF NOT EXISTS chunks USING fts5(repo UNINDEXED, path, body, tokenize='porter unicode61')")
+    c.execute("CREATE TABLE IF NOT EXISTS meta(k TEXT PRIMARY KEY, v TEXT)")
     c.execute("CREATE TABLE IF NOT EXISTS repos(name TEXT PRIMARY KEY, description TEXT, private INTEGER, pushed_at TEXT, files INTEGER, synced_at INTEGER)")
     return c
 
@@ -144,6 +145,49 @@ def index_tarball(c: sqlite3.Connection, repo: str, data: bytes) -> int:
     return files
 
 
+def _remember_last_sync(t: int) -> None:
+    c = _db()
+    try:
+        with c:
+            c.execute("INSERT OR REPLACE INTO meta(k, v) VALUES ('last_sync', ?)", (str(t),))
+    finally:
+        c.close()
+
+
+def last_sync_time() -> int:
+    """When the last complete pull finished (kept in the index file, so a restart does not forget it)."""
+    if not os.path.exists(os.path.join(DATA_DIR, "index.db")):
+        return int(_state["last_sync"])
+    c = _db()
+    try:
+        row = c.execute("SELECT v FROM meta WHERE k = 'last_sync'").fetchone()
+    finally:
+        c.close()
+    return max(int(row[0]) if row else 0, int(_state["last_sync"]))
+
+
+DAY = 24 * 3600
+
+
+def daily_due(now: Optional[float] = None) -> bool:
+    return _token() is not None and (now or time.time()) - last_sync_time() >= DAY
+
+
+def start_scheduler(check_every: int = 3600) -> None:
+    """Once a day pull every repo again, on its own. Checks hourly; a pull that failed is tried again the next hour."""
+    def loop() -> None:
+        time.sleep(60)
+        while True:
+            try:
+                if daily_due():
+                    start_sync()
+            except Exception:
+                pass
+            time.sleep(check_every)
+
+    threading.Thread(target=loop, daemon=True).start()
+
+
 def _sync_all() -> None:
     tok = _token()
     headers = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "User-Agent": "2pctai-pi"}
@@ -187,6 +231,7 @@ def _sync_all() -> None:
                 c.close()
         _state["error"] = ""
         _state["last_sync"] = int(time.time())
+        _remember_last_sync(_state["last_sync"])
     except Exception as e:  # never the token: only our own words and GitHub status codes are in messages
         _state["error"] = str(e)[:200] if isinstance(e, RuntimeError) else "The pull stopped: " + type(e).__name__
     finally:
@@ -289,7 +334,8 @@ def status(user: User = Depends(verify_token)) -> dict:
         "running": bool(_state["running"]),
         "progress": _state["progress"],
         "error": _state["error"],
-        "last_sync": _state["last_sync"],
+        "last_sync": last_sync_time(),
+        "daily": True,
         "repos": repo_list() if allowed else [],
     }
 
