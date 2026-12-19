@@ -975,8 +975,8 @@ export function Sidebar() {
 
           {/* Projects, toolbox and tips scroll on their own up here, so the chat list below always keeps room. */}
           <div className="shrink-0 max-h-[45%] overflow-y-auto scrollbar-thin" data-testid="sidebar-upper">
-            {!isRemoteMode && leftShow.projects && <SidebarProjects />}
             {!isRemoteMode && <SidebarGithub />}
+            {!isRemoteMode && leftShow.projects && <SidebarProjects />}
             {!isRemoteMode && leftShow.toolbox && <SidebarToolbox />}
             {!isRemoteMode && leftShow.tips && <SidebarTip />}
             {!isRemoteMode && <BarCustomize side="left" />}
