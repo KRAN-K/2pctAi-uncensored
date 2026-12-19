@@ -646,6 +646,8 @@ export const SETTINGS_STRINGS = {
     never: 'Never synced',
     lastSync: (when: string) => `Last synced ${when}`,
     syncNow: 'Sync now',
+    github: 'Pull GitHub repos',
+    githubPulling: 'Pulling GitHub repos',
     syncing: 'Syncing',
     synced: (pulled: number, pushed: number) => `Synced: ${pulled} received, ${pushed} sent.`,
     signOut: 'Sign out',

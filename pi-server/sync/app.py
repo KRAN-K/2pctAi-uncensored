@@ -15,6 +15,7 @@ import auth
 import gateway
 import github
 import legal
+import repos
 import sessions
 from store import KINDS, MAX_ID_LEN, MAX_ITEM_BYTES, MAX_ITEMS_PER_PUSH, Store, find_secret_key
 
@@ -35,6 +36,7 @@ app.add_middleware(
 
 app.include_router(gateway.router)
 app.include_router(github.router)
+app.include_router(repos.router)
 app.include_router(legal.router)
 app.include_router(sessions.router)
 

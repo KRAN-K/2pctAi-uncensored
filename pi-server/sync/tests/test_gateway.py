@@ -254,3 +254,19 @@ def test_preload_loads_and_keeps(client, monkeypatch):
     assert client.post("/v1/ai/preload", json={"model": "a:7b", "keep_alive": "0"}).status_code == 200
     assert client.post("/v1/ai/preload", json={"model": "a:7b", "keep_alive": "forever"}).status_code == 400
     assert client.post("/v1/ai/preload", json={}).status_code == 400
+
+
+def test_chat_puts_repo_context_first_and_can_skip_it(client, monkeypatch):
+    seen = {}
+
+    def handler(req):
+        seen["body"] = json.loads(req.content)
+        return httpx.Response(200, json={"choices": [{"message": {"content": "ok"}}]})
+
+    monkeypatch.setattr(gateway, "_client_factory", make_client(handler))
+    monkeypatch.setattr(gateway.repos, "context_for", lambda user, messages: "REPO TEXT")
+    client.post("/v1/ai/chat/completions", json={"messages": [{"role": "user", "content": "yo"}]})
+    assert seen["body"]["messages"][0] == {"role": "system", "content": "REPO TEXT"}
+    assert "repo_context" not in seen["body"]
+    client.post("/v1/ai/chat/completions", json={"repo_context": False, "messages": [{"role": "user", "content": "yo"}]})
+    assert seen["body"]["messages"] == [{"role": "user", "content": "yo"}] and "repo_context" not in seen["body"]

@@ -14,8 +14,10 @@ from typing import AsyncIterator, Callable, Optional
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
+import repos
 from auth import User, verify_access
 
 router = APIRouter()
@@ -182,6 +184,16 @@ async def chat(request: Request, user: User = Depends(verify_access)):
     if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
         raise HTTPException(400, "messages required")
     body.setdefault("model", DEFAULT_MODEL)
+    # Your own repos, for the accounts that are set up for them: the best matching pieces go in front of the chat.
+    # An app can switch it off for one request with "repo_context": false. The field never reaches Ollama.
+    use_repos = body.pop("repo_context", True)
+    if use_repos:
+        try:
+            extra = await run_in_threadpool(repos.context_for, user, body["messages"])
+        except Exception:
+            extra = None
+        if extra:
+            body["messages"] = [{"role": "system", "content": extra}] + list(body["messages"])
     if DEFAULT_REASONING and DEFAULT_REASONING != "keep":
         body.setdefault("reasoning_effort", DEFAULT_REASONING)
     # Ollama's pull/delete and everything else is not exposed: this route only chats.

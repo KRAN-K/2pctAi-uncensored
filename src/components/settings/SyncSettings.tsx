@@ -1,6 +1,7 @@
 import { InstallToHomeScreen } from '../web/InstallToHomeScreen'
 import { useEffect, useRef, useState } from 'react'
-import { LogIn, LogOut, RefreshCw } from 'lucide-react'
+import { GitBranch, LogIn, LogOut, RefreshCw } from 'lucide-react'
+import { useRepoSync } from '../../hooks/useRepoSync'
 import { useSyncStore } from '../../stores/syncStore'
 import { connectHomeAi } from '../../lib/sync/home-ai'
 import { signInWithGoogle } from '../../lib/sync/signin'
@@ -22,6 +23,7 @@ export function SyncSettings() {
   const [busy, setBusy] = useState(false)
   const [msg, setMsg] = useState('')
   const abortRef = useRef<AbortController | null>(null)
+  const repos = useRepoSync()
   const signedIn = !!token
   // Website: the Google button sits right here, no other tab, no code.
   const webButton = useRef<HTMLDivElement>(null)
@@ -88,6 +90,16 @@ export function SyncSettings() {
               <LogOut size={12} /> Sign out
             </button>
           </div>
+          {repos.available && (
+            <>
+              <div className="flex gap-2">
+                <button onClick={() => void repos.pull()} disabled={repos.running} className={btn}>
+                  <GitBranch size={12} /> {repos.running ? 'Pulling GitHub repos…' : 'Pull GitHub repos'}
+                </button>
+              </div>
+              {repos.line && <div className="text-[0.6rem] text-gray-500">{repos.line}</div>}
+            </>
+          )}
           <label className="flex items-center gap-2 text-[0.65rem] text-gray-600 dark:text-gray-300">
             <input
               type="checkbox"

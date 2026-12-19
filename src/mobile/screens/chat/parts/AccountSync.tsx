@@ -3,7 +3,8 @@
  * Signed out: one button that opens the browser. Signed in: your account and Sync now.
  */
 import { useRef, useState } from 'react'
-import { LogIn, RefreshCw } from 'lucide-react'
+import { GitBranch, LogIn, RefreshCw } from 'lucide-react'
+import { useRepoSync } from '../../../../hooks/useRepoSync'
 import { connectHomeAi } from '../../../../lib/sync/home-ai'
 import { signInWithGoogle } from '../../../../lib/sync/signin'
 import { syncNow } from '../../../../lib/sync/auto'
@@ -22,6 +23,7 @@ export function AccountSync() {
   const [waiting, setWaiting] = useState(false)
   const [msg, setMsg] = useState('')
   const abortRef = useRef<AbortController | null>(null)
+  const repos = useRepoSync()
 
   const signIn = async () => {
     setMsg('')
@@ -57,6 +59,11 @@ export function AccountSync() {
           <Button compact icon={RefreshCw} busy={busy} onPress={() => void sync()} testid="m-chats-sync" el="C1.9">
             {busy ? T.syncing : T.syncNow}
           </Button>
+          {repos.available ? (
+            <Button compact icon={GitBranch} busy={repos.running} onPress={() => void repos.pull()} testid="m-chats-github" el="C1.9">
+              {repos.running ? T.githubPulling : T.github}
+            </Button>
+          ) : null}
         </>
       ) : waiting ? (
         <>
@@ -71,6 +78,7 @@ export function AccountSync() {
         </Button>
       )}
       {token && !msg && lastSyncAt ? <span className="m-chat-account-sub">{T.lastSync(new Date(lastSyncAt).toLocaleString())}</span> : null}
+      {token && repos.available && repos.line ? <span className="m-chat-account-sub" data-testid="m-chats-github-line">{repos.line}</span> : null}
       {msg ? <span className="m-chat-account-sub" role="status" data-testid="m-chats-account-msg">{msg}</span> : null}
     </div>
   )
