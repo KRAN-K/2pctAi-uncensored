@@ -33,6 +33,9 @@ import { installCatalogueFacts } from './parts/model-name'
 import { installThinkingDefault } from './parts/thinking-default'
 import { useLongPress } from './parts/useLongPress'
 
+/** This build has no Remote desktop tab on the chat list. */
+const REMOTE_TAB_SHOWN = false as boolean
+
 const S = CHAT_STRINGS.list
 
 // The first screen of the app: from here on the logic layer knows how much room this phone has
@@ -95,7 +98,8 @@ export default function ChatsPage() {
   // Kept by the scaffold (nav/chats-segment.ts): it survives leaving the tab, and other pages can lead here.
   const storedSegment = useChatsSegment((s) => s.segment)
   // Store switch remoteDesktop: without it there is no second segment, and the control is not drawn.
-  const remoteOffered = remoteDesktopOffered()
+  // This build has no Remote desktop tab: the phone chats with the Pi at home (Home AI). The segment stays on the phone.
+  const remoteOffered = REMOTE_TAB_SHOWN && remoteDesktopOffered()
   const segment = remoteOffered ? storedSegment : 'phone'
   const setSegment = useChatsSegment((s) => s.setSegment)
   const [query, setQuery] = useState('')

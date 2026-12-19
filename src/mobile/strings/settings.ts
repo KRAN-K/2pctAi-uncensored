@@ -409,6 +409,8 @@ export const SETTINGS_STRINGS = {
     system: 'System',
     dark: 'Dark',
     light: 'Light',
+    colour: 'Colour',
+    palettes: { standard: 'Standard purple', ocean: 'Ocean blue', forest: 'Forest green', sunset: 'Sunset orange', rose: 'Rose pink', black: 'Black (for OLED screens)' },
     themeHint: 'System follows the light or dark setting of this phone.',
     textSize: 'Text size follows your phone settings.',
     picture: 'Profile picture',

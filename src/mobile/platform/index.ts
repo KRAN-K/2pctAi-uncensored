@@ -88,6 +88,10 @@ export { getDeviceInfo, getFitDevice, getFreeStorageBytes, toReportedMemory, typ
 export {
   applyTheme,
   setThemePref,
+  setPalette,
+  getPalette,
+  PALETTES,
+  type Palette,
   getThemePref,
   currentTheme,
   onThemeChange,

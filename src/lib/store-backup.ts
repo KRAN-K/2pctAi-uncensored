@@ -96,12 +96,13 @@ export const STORE_KEYS = [
   // not listed, on purpose). A desktop never has these keys, and a key that
   // holds nothing is left out of the snapshot, so nothing changes there.
   //   lu-mobile-theme                 System, Dark or Light
+  //   lu-mobile-palette               the colour theme on top of it
   //   lu-mobile-settings-prefs        counter opt out, system voice, self test
   //   lu-mobile-remote-desktops       addresses of desktops paired before
   //   lu-mobile-resume-seen           which cut off answers were already announced
   //   lu-mobile-download-wifi-only    model settings: ask before mobile data
   //   lu-mobile-unload-in-background  model settings: free the model in the background
-  'lu-mobile-theme', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops',
+  'lu-mobile-theme', 'lu-mobile-palette', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops',
   'lu-mobile-resume-seen', 'lu-mobile-download-wifi-only', 'lu-mobile-unload-in-background',
   // C46 (3.1.0): the chats deleted on purpose, phone and desktop
   // (lib/chat-deletions.ts). The chat archives of the backup keep them; after
@@ -152,7 +153,7 @@ export const STORE_KEYS = [
 
 /** The phone keys of STORE_KEYS, for the tests that hold the two lists together. */
 export const MOBILE_STORE_KEYS: readonly string[] = [
-  'lu-mobile-theme', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops',
+  'lu-mobile-theme', 'lu-mobile-palette', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops',
   'lu-mobile-resume-seen', 'lu-mobile-download-wifi-only', 'lu-mobile-unload-in-background',
 ]
 

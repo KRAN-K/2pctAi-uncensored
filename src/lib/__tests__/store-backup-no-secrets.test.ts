@@ -81,6 +81,7 @@ function fillStores(): void {
   }))
   localStorage.setItem('locally-uncensored-voice', JSON.stringify({ state: { ttsEnabled: true, cloudTtsVoice: 'Calm_Woman' }, version: 0 }))
   localStorage.setItem('lu-mobile-theme', 'dark')
+  localStorage.setItem('lu-mobile-palette', 'ocean')
   localStorage.setItem('lu-mobile-settings-prefs', JSON.stringify({ state: { switchCounter: false, systemVoiceFallback: true, lastBackupAt: 0, teaserHintShown: true, lastSelfTest: null }, version: 0 }))
   localStorage.setItem('lu-mobile-remote-desktops', JSON.stringify([{ baseUrl: 'http://192.168.1.20:8787', address: '192.168.1.20:8787', route: 'lan', lastConnectedAt: 1 }]))
   localStorage.setItem('lu-mobile-resume-seen', JSON.stringify(['m1', 'm2']))
@@ -221,7 +222,7 @@ describe('withoutSecrets', () => {
 describe('the phone keys', () => {
   it('are all in STORE_KEYS, and the Remote token is not', async () => {
     const { MOBILE_STORE_KEYS, STORE_KEYS, IDB_STORE_KEYS } = await import('../store-backup')
-    for (const key of ['lu-mobile-theme', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops', 'lu-mobile-resume-seen', 'lu-mobile-download-wifi-only', 'lu-mobile-unload-in-background']) {
+    for (const key of ['lu-mobile-theme', 'lu-mobile-palette', 'lu-mobile-settings-prefs', 'lu-mobile-remote-desktops', 'lu-mobile-resume-seen', 'lu-mobile-download-wifi-only', 'lu-mobile-unload-in-background']) {
       expect(STORE_KEYS).toContain(key)
       expect(MOBILE_STORE_KEYS).toContain(key)
       expect(IDB_STORE_KEYS.has(key)).toBe(false)

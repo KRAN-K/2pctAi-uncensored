@@ -8,7 +8,7 @@
 import { useState } from 'react'
 import { ImagePlus, Trash2, UserRound } from 'lucide-react'
 import { useSettingsStore } from '../../../stores/settingsStore'
-import { pickPhotos, setThemePref, type ThemePref } from '../../platform'
+import { PALETTES, pickPhotos, setPalette, setThemePref, type ThemePref } from '../../platform'
 import { SETTINGS_STRINGS } from '../../strings/settings'
 import { Button, Icon, ListGroup, Notice, Page, Row, Segmented, toast } from '../../ui'
 import { fileToAvatar } from './parts/avatar'
@@ -16,7 +16,7 @@ import { DEFAULT_AVATAR_DATA_URL } from '../../../lib/default-avatar'
 import { useUserAvatar } from './parts/UserAvatar'
 import { Block, Hint } from './parts/layout'
 import { useMobilePrefs } from './parts/prefs'
-import { useThemePref } from './parts/theme-pref'
+import { usePalette, useThemePref } from './parts/theme-pref'
 
 const T = SETTINGS_STRINGS.appearance
 
@@ -28,6 +28,7 @@ const THEMES: ReadonlyArray<{ value: ThemePref; label: string; testid: string }>
 
 export default function AppearancePage() {
   const theme = useThemePref()
+  const palette = usePalette()
   // Only a picture that can be drawn counts as "has one": what the cards show and what this page says stay the same.
   const avatar = useUserAvatar()
   const hasOwn = avatar !== DEFAULT_AVATAR_DATA_URL
@@ -71,6 +72,18 @@ export default function AppearancePage() {
         <Hint>{T.themeHint}</Hint>
         <Hint testid="m-settings-appearance-text-size">{T.textSize}</Hint>
       </Block>
+
+      <ListGroup title={T.colour} role="radiogroup" label={T.colour}>
+        {PALETTES.map((p) => (
+          <Row
+            key={p}
+            id={p}
+            title={T.palettes[p]}
+            radio={{ checked: palette === p, onSelect: () => setPalette(p) }}
+            testid={`m-settings-appearance-palette-${p}`}
+          />
+        ))}
+      </ListGroup>
 
       <ListGroup title={T.picture}>
         <div className="m-row" data-testid="m-settings-appearance-picture" data-has={hasOwn ? 'yes' : 'no'}>

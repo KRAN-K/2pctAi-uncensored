@@ -1,0 +1,64 @@
+/* Colour themes: a choice of accent (and, for Black, the canvas) on top of Dark or Light.
+   They override only the accent tokens of tokens.css; the default palette sets nothing.
+   Chosen in Settings, Appearance, Colour (platform/theme.ts puts data-palette on html). */
+
+html[data-shell='mobile'][data-palette='ocean'] {
+  --m-accent: #5eb6f5;
+  --m-accent-press: #7cc6f8;
+  --m-accent-edge: #5eb6f5;
+  --m-accent-text: #7cc6f8;
+  --m-accent-soft: rgba(94, 182, 245, 0.14);
+}
+html[data-shell='mobile'][data-palette='ocean'].light {
+  --m-accent-edge: #38a3e8;
+  --m-accent-text: #0369a1;
+  --m-accent-soft: rgba(3, 105, 161, 0.1);
+}
+
+html[data-shell='mobile'][data-palette='forest'] {
+  --m-accent: #5fcf8a;
+  --m-accent-press: #7fdca2;
+  --m-accent-edge: #5fcf8a;
+  --m-accent-text: #7fdca2;
+  --m-accent-soft: rgba(95, 207, 138, 0.14);
+}
+html[data-shell='mobile'][data-palette='forest'].light {
+  --m-accent-edge: #3fb36d;
+  --m-accent-text: #047857;
+  --m-accent-soft: rgba(4, 120, 87, 0.1);
+}
+
+html[data-shell='mobile'][data-palette='sunset'] {
+  --m-accent: #fb923c;
+  --m-accent-press: #fdab6a;
+  --m-accent-edge: #fb923c;
+  --m-accent-text: #fdab6a;
+  --m-accent-soft: rgba(251, 146, 60, 0.14);
+}
+html[data-shell='mobile'][data-palette='sunset'].light {
+  --m-accent-edge: #ea7a1f;
+  --m-accent-text: #c2410c;
+  --m-accent-soft: rgba(194, 65, 12, 0.1);
+}
+
+html[data-shell='mobile'][data-palette='rose'] {
+  --m-accent: #f472b6;
+  --m-accent-press: #f79ac9;
+  --m-accent-edge: #f472b6;
+  --m-accent-text: #f79ac9;
+  --m-accent-soft: rgba(244, 114, 182, 0.14);
+}
+html[data-shell='mobile'][data-palette='rose'].light {
+  --m-accent-edge: #e0509e;
+  --m-accent-text: #be185d;
+  --m-accent-soft: rgba(190, 24, 93, 0.1);
+}
+
+/* Black: a true black canvas for OLED screens. Dark only; in Light it keeps the standard look. */
+html[data-shell='mobile'][data-palette='black']:not(.light) {
+  --m-canvas: #000000;
+  --m-surface: #0b0b0b;
+  --m-sheet: #0e0e0e;
+  --m-overlay: #1a1a1a;
+  --m-segment: #1a1a1a;
+}

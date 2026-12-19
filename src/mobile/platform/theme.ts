@@ -10,6 +10,23 @@
 export type ThemePref = 'system' | 'dark' | 'light'
 export type ResolvedTheme = 'dark' | 'light'
 
+/** Colour themes on top of Dark or Light (styles/palettes.css). 'standard' changes nothing. */
+export type Palette = 'standard' | 'ocean' | 'forest' | 'sunset' | 'rose' | 'black'
+export const PALETTES: ReadonlyArray<Palette> = ['standard', 'ocean', 'forest', 'sunset', 'rose', 'black']
+export const PALETTE_KEY = 'lu-mobile-palette'
+
+export function parsePalette(value: string | null | undefined): Palette {
+  return PALETTES.includes(value as Palette) ? (value as Palette) : 'standard'
+}
+
+export function getPalette(): Palette {
+  try {
+    return parsePalette(localStorage.getItem(PALETTE_KEY))
+  } catch {
+    return 'standard'
+  }
+}
+
 export const THEME_KEY = 'lu-mobile-theme'
 /** Sent on window after the user chose a theme. */
 export const THEME_EVENT = 'lu-mobile-theme-change'
@@ -48,6 +65,9 @@ export function currentTheme(): ResolvedTheme {
 function paint(): void {
   const resolved = currentTheme()
   const root = document.documentElement
+  const palette = getPalette()
+  if (palette === 'standard') root.removeAttribute('data-palette')
+  else root.setAttribute('data-palette', palette)
   root.classList.toggle('dark', resolved === 'dark')
   root.classList.toggle('light', resolved === 'light')
   // The mark of the first frame (public/first-paint.js) keeps the page behind the shell light. It follows the theme from here on.
@@ -71,6 +91,15 @@ export function applyTheme(override: ResolvedTheme | null = null): ResolvedTheme
     window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', paint)
   }
   return currentTheme()
+}
+
+export function setPalette(palette: Palette): void {
+  try {
+    localStorage.setItem(PALETTE_KEY, palette)
+  } catch {
+    /* storage full or blocked: the colour still applies for this session */
+  }
+  paint()
 }
 
 export function setThemePref(pref: ThemePref): void {
