@@ -1,5 +1,6 @@
 // Built-in tool definitions + executors — replaces hardcoded AGENT_TOOL_DEFS
 
+import { isHostedWeb } from '../../lib/hosted-web'
 import type { JSONSchemaProp, MCPToolDefinition, ToolArgs } from './types'
 import type {
   ShellExecResult, FsReadResult, FsWriteResult, FsListResult, FsSearchResult,
@@ -624,12 +625,31 @@ const BUILTIN_TOOLS: MCPToolDefinition[] = [
 
 // ── Executors ────────────────────────────────────────────────────
 
+/** The signed-in Pi, when this is the hosted website: it searches and reads pages for the browser. */
+async function piWebTarget(): Promise<{ serverUrl: string; token: string } | null> {
+  if (!isHostedWeb()) return null
+  const { useSyncStore } = await import('../../stores/syncStore')
+  const { token, serverUrl } = useSyncStore.getState()
+  return token ? { serverUrl, token } : null
+}
+
 async function executeWebSearch(args: ToolArgs, run?: AgentRunContext): Promise<string> {
   const bad = missingArgs('web_search', args, 'query')
   if (bad) return bad
   const { useSettingsStore } = await import('../../stores/settingsStore')
   const searchSettings = useSettingsStore.getState().settings
   const query = argString(args, 'query')
+  const pi = await piWebTarget()
+  if (pi) {
+    try {
+      const { piWebSearch } = await import('../../lib/sync/pi-web')
+      const hits = await piWebSearch(pi, query, Number(args.maxResults) || 5)
+      if (hits.length) rememberUrls(run?.conversationId, hits.map((h) => h.url))
+      return webSearchResultText(hits.length ? { results: hits, provider: 'duckduckgo' } : { noResults: true }, query)
+    } catch (e) {
+      return `Error: Web search failed: ${e instanceof Error ? e.message : String(e)}`
+    }
+  }
   // Provider and the Brave and Tavily keys come through one door (lib/search-keys.ts): the plain
   // settings field on the desktop, the keychain on a phone, and no key at all
   // when the user chose the free search.
@@ -755,6 +775,24 @@ async function executeWebFetch(args: ToolArgs, run?: AgentRunContext, signal?: A
   // (lib/web-url-provenance.ts, Settings → Ask before unknown web addresses).
   const refused = await guardWebUrl(url, 'web_fetch', run, signal)
   if (refused) return refused
+
+  const pi = await piWebTarget()
+  if (pi) {
+    try {
+      const { piWebFetch } = await import('../../lib/sync/pi-web')
+      const page = await piWebFetch(pi, url, argNumber(args, 'maxLength') || 40000)
+      if (!page.text) return `Error: web_fetch got an empty body from ${url} (status ${page.status})`
+      return [
+        page.title ? `Title: ${page.title}` : '',
+        `URL: ${page.url}`,
+        `Status: ${page.status}`,
+        WEB_PAGE_IS_DATA,
+        webDataBlock(page.text + (page.truncated ? '\n…(truncated)' : '')),
+      ].filter(Boolean).join('\n')
+    } catch (e) {
+      return `Error: ${e instanceof Error ? e.message : String(e)}`
+    }
+  }
 
   // D16: the User-Agent from Settings, empty = the agent's own.
   const { useSettingsStore } = await import('../../stores/settingsStore')
