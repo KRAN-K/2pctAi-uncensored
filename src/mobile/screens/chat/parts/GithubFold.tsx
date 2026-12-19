@@ -8,7 +8,7 @@ import { CHAT_STRINGS } from '../../../strings/chat'
 import { SETTINGS_STRINGS } from '../../../strings/settings'
 import { Button, Fold, ListGroup, Row } from '../../../ui'
 
-const S = CHAT_STRINGS.chats
+const S = CHAT_STRINGS.list
 const T = SETTINGS_STRINGS.sync
 
 export function GithubFold({ open, onToggle }: { open: boolean; onToggle: (open: boolean) => void }) {
