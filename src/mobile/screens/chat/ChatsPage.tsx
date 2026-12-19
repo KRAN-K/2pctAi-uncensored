@@ -5,13 +5,17 @@
  * "On this phone" / "Remote desktop" (the second one shows the slot of strand
  * 6), the search, the list, and the fixed action "New chat".
  */
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { Ellipsis, Plus, Search } from 'lucide-react'
+import { useContext, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
+import { Ellipsis, Folder, Plus, Search } from 'lucide-react'
 import type { Conversation } from '../../../types/chat'
 import { conversationModel } from '../../../lib/conversation-model'
 import { useChatStore } from '../../../stores/chatStore'
 import { useGenerationStore } from '../../../stores/generationStore'
 import { useModelStore } from '../../../stores/modelStore'
+import { useProjectStore, sortProjects } from '../../../stores/projectStore'
+import { PageContext } from '../../nav/context'
+import { AccountSync } from './parts/AccountSync'
+import { SpaceBackground } from './parts/SpaceBackground'
 import { nav, useChatsSegment } from '../../nav'
 import { CHAT_STRINGS } from '../../strings/chat'
 import { useFootScrolls } from '../../ui/screen-shape'
@@ -103,7 +107,27 @@ export default function ChatsPage() {
   const segment = remoteOffered ? storedSegment : 'phone'
   const setSegment = useChatsSegment((s) => s.setSegment)
   const [query, setQuery] = useState('')
-  const [listOpen, setListOpen] = useState(true)
+  // Chats and projects are folded every time the page is brought up (back from a chat, another tab, the app).
+  const [listOpen, setListOpen] = useState(false)
+  const [projectsOpen, setProjectsOpen] = useState(false)
+  const [projectFilter, setProjectFilter] = useState<string | null>(null)
+  const projects = useProjectStore((s) => s.projects)
+  const page = useContext(PageContext)
+  const place = page?.place ?? 'top'
+  useEffect(() => {
+    if (place !== 'top') return
+    const fold = () => {
+      setListOpen(false)
+      setProjectsOpen(false)
+      setProjectFilter(null)
+    }
+    fold()
+    const onShow = () => {
+      if (document.visibilityState === 'visible') fold()
+    }
+    document.addEventListener('visibilitychange', onShow)
+    return () => document.removeEventListener('visibilitychange', onShow)
+  }, [place])
   const deferredQuery = useDeferredValue(query)
   const [now, setNow] = useState(() => Date.now())
 
@@ -113,7 +137,8 @@ export default function ChatsPage() {
   }, [])
 
   const chats = useMemo(() => phoneChats(conversations), [conversations])
-  const shown = useMemo(() => matchChats(chats, deferredQuery), [chats, deferredQuery])
+  const filtered = useMemo(() => (projectFilter ? chats.filter((c) => c.projectId === projectFilter) : chats), [chats, projectFilter])
+  const shown = useMemo(() => matchChats(filtered, deferredQuery), [filtered, deferredQuery])
   // Not read is not empty: no "no chats yet", no restore offer, no new chat that could not be saved (F11).
   const unreadable = useChatsUnreadable()
   const rescue = useRescueHint()
@@ -194,7 +219,8 @@ export default function ChatsPage() {
     )
   } else {
     list = (
-      <Fold title={S.foldTitle} meta={`${shown.length}`} open={listOpen} onToggle={setListOpen} testid="m-chats-fold">
+      <div className="m-chat-fold">
+      <Fold title={projectFilter ? (projects.find((p) => p.id === projectFilter)?.name ?? S.foldTitle) : S.foldTitle} meta={`${shown.length}`} open={listOpen || searching} onToggle={setListOpen} testid="m-chats-fold">
         <div className="m-chat-list" data-testid="m-chats-list" data-m-count={shown.length}>
           <ListGroup label={S.groupLabel} flat>
             {shown.map((chat) => (
@@ -203,6 +229,7 @@ export default function ChatsPage() {
           </ListGroup>
         </div>
       </Fold>
+      </div>
     )
   }
 
@@ -234,6 +261,9 @@ export default function ChatsPage() {
         ) : undefined
       }
     >
+      <SpaceBackground />
+      <div className="m-chat-above">
+      {segment === 'phone' && hydrated ? <AccountSync /> : null}
       {/* On a low phone at large text the bar scrolls sideways (chat.css); the layout check of the tests reads data-m-scroll-x. */}
       <div className="m-chat-tools" data-m-scroll-x="">
         {remoteOffered ? (
@@ -272,8 +302,33 @@ export default function ChatsPage() {
           {S.rescueText(rescue.count)}
         </Notice>
       ) : null}
+      {segment === 'phone' && hydrated ? (
+        <div className="m-chat-fold">
+          <Fold title={S.projectsTitle} icon={Folder} meta={S.projectCount(projects.length)} open={projectsOpen} onToggle={setProjectsOpen} testid="m-chats-projects-fold">
+            {projects.length === 0 ? (
+              <p className="m-chat-account-sub" data-testid="m-chats-projects-empty">{S.noProjects}</p>
+            ) : (
+              <ListGroup label={S.projectsTitle} flat>
+                {projectFilter ? <Row title={S.allProjects} chevron={false} onPress={() => setProjectFilter(null)} testid="m-chats-project-all" /> : null}
+                {sortProjects(projects).map((p) => (
+                  <Row
+                    key={p.id}
+                    icon={Folder}
+                    title={p.name}
+                    value={`${conversations.filter((c) => c.projectId === p.id).length}`}
+                    chevron={false}
+                    onPress={() => { setProjectFilter(p.id); setListOpen(true) }}
+                    testid="m-chats-project"
+                  />
+                ))}
+              </ListGroup>
+            )}
+          </Fold>
+        </div>
+      ) : null}
       {segment === 'phone' ? list : <RemoteHome />}
       {segment === 'phone' && searching && shown.length > 0 ? <span className="m-sr" role="status">{`${shown.length}`}</span> : null}
+      </div>
     </RootPage>
   )
 }
