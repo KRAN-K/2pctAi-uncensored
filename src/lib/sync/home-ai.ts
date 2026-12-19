@@ -1,5 +1,6 @@
 // Signing in also connects the Home AI: the server's models appear as one more
 // provider, using this device's session token as the key. No code to type.
+import { isMobile } from '../device-kind'
 import { getProvider, prefixModelName } from '../../api/providers'
 import { compatProviderId } from '../../api/providers/compat-id'
 import { usePanelStore } from '../../stores/panelStore'
@@ -30,8 +31,10 @@ export async function connectHomeAi(serverUrl: string, token: string, force = fa
       const names = models.map((m) => (m as { id?: string; name?: string }).id ?? (m as { name?: string }).name).filter((n): n is string => !!n)
       // The model the person made the default wins at every start; otherwise the first the Pi offers, when none is active.
       const wanted = usePanelStore.getState().defaultPiModel
+      // On the phone app the Pi's models come first: at every start a model from anywhere else gives way to the Pi's.
+      const phoneElsewhere = isMobile() && !(models0.activeModel ?? '').startsWith(`${slot}::`)
       if (wanted && names.includes(wanted)) models0.setActiveModel(prefixModelName(slot, wanted))
-      else if ((force || !models0.activeModel) && names[0]) models0.setActiveModel(prefixModelName(slot, names[0]))
+      else if ((force || phoneElsewhere || !models0.activeModel) && names[0]) models0.setActiveModel(prefixModelName(slot, names[0]))
     }
     return models.length > 0
   } catch { return false /* offline or the Pi is off: the provider stays, models load when it is back */ }
