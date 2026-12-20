@@ -17,7 +17,7 @@ What we built and how to use it. Saturday, December 19, 2026.
 
 ## Model routes
 
-- Auto starts at the top. A hosted model hands off to the next one at 90% of its daily request budget, or when the host says it is out.
+- Auto starts at the top and skips hosted routes until you mark **Free plan confirmed** on the Models page. Confirm the provider's current plan and billing settings first. A hosted model hands off at 90% of its daily request budget, or when the host says it is out.
 - Change the order with the arrows. Turn a row off with its box.
 - Hosted rows (Uncensored Labs, Venice via OpenRouter) need your own key, pasted on the Models page only. It is stored on the Pi and never shown again.
 - Pi rows must be installed first (Install on the Pi).

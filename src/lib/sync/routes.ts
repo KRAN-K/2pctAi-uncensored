@@ -23,7 +23,7 @@ export const HOSTED_ROUTE_PRESETS = [
 
 export interface RouteTarget { serverUrl: string; token: string }
 
-export type RouteState = 'ready' | 'off' | 'needs-key' | 'not-installed' | 'installing' | 'used-up'
+export type RouteState = 'ready' | 'off' | 'needs-key' | 'not-installed' | 'installing' | 'used-up' | 'manual'
 
 export interface RouteEntry {
   id: string
@@ -35,6 +35,7 @@ export interface RouteEntry {
   enabled: boolean
   note: string
   custom?: boolean
+  free_only?: boolean
   has_key: boolean
   installed: boolean | null
   used: number
@@ -42,7 +43,7 @@ export interface RouteEntry {
   install_error: string
 }
 
-export interface RouteList { routes: RouteEntry[]; threshold: number; day: string }
+export interface RouteList { routes: RouteEntry[]; threshold: number; day: string; auto_free_only?: boolean }
 
 const base = (t: RouteTarget) => t.serverUrl.replace(/\/+$/, '')
 const head = (t: RouteTarget, json = false) => ({ Authorization: `Bearer ${t.token}`, ...(json ? { 'Content-Type': 'application/json' } : {}) })
@@ -64,11 +65,11 @@ async function call(t: RouteTarget, path: string, method: string, body?: unknown
 
 export const listRoutes = (t: RouteTarget, f?: typeof fetch) => call(t, '', 'GET', undefined, f) as Promise<RouteList>
 export const setRouteOrder = (t: RouteTarget, order: string[], f?: typeof fetch) => call(t, '/order', 'PUT', { order }, f)
-export const patchRoute = (t: RouteTarget, id: string, patch: { enabled?: boolean; limit?: number; clear_limit?: boolean; name?: string; model?: string }, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}`, 'PATCH', patch, f)
+export const patchRoute = (t: RouteTarget, id: string, patch: { enabled?: boolean; free_only?: boolean; limit?: number; clear_limit?: boolean; name?: string; model?: string }, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}`, 'PATCH', patch, f)
 export const setRouteKey = (t: RouteTarget, id: string, key: string, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}/key`, 'PUT', { key }, f)
 export const clearRouteKey = (t: RouteTarget, id: string, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}/key`, 'DELETE', undefined, f)
 export const installRoute = (t: RouteTarget, id: string, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}/install`, 'POST', {}, f)
-export const addRoute = (t: RouteTarget, r: { name: string; base_url: string; model: string; limit?: number }, f?: typeof fetch) => call(t, '', 'POST', r, f)
+export const addRoute = (t: RouteTarget, r: { name: string; base_url: string; model: string; limit?: number; free_only?: boolean }, f?: typeof fetch) => call(t, '', 'POST', r, f)
 export const removeRoute = (t: RouteTarget, id: string, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}`, 'DELETE', undefined, f)
 
 /** The list with entry `id` moved one place up (-1) or down (+1): the ids in their new order. */
@@ -88,4 +89,5 @@ export const STATE_TEXT: Record<RouteState, string> = {
   'not-installed': 'Not installed on the Pi',
   installing: 'Installing on the Pi…',
   'used-up': 'Used up for today',
+  manual: 'Manual only · free plan not confirmed',
 }

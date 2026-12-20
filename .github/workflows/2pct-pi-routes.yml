@@ -26,4 +26,4 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt pytest
       - name: Test route ordering and conversation handoffs
-        run: python -m pytest tests/test_routes.py -k 'handoff or auto_starts or limit_error or order_can'
+        run: python -m pytest tests/test_routes.py -k 'handoff or auto_starts or auto_skips or limit_error or order_can or chosen_route or list_shows'

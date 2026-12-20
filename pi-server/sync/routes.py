@@ -161,7 +161,7 @@ def _usable(e: dict, u: dict, keys: dict, installed: Optional[set]) -> bool:
     if not e.get("enabled", True) or _used_up(e, u):
         return False
     if e["kind"] == "hosted":
-        return bool(keys.get(e["id"])) and bool(e.get("base_url"))
+        return bool(e.get("free_only")) and bool(keys.get(e["id"])) and bool(e.get("base_url"))
     return installed is None or e["model"] in installed or e["model"].removesuffix(":latest") in installed
 
 
@@ -179,13 +179,15 @@ async def list_routes(user: User = Depends(verify_token)) -> dict:
             state = "needs-key"
         elif e["kind"] == "pi" and not inst:
             state = "installing" if _installing.get(e["id"]) == "pulling" else "not-installed"
+        elif e["kind"] == "hosted" and not e.get("free_only"):
+            state = "manual"
         elif _used_up(e, u):
             state = "used-up"
         else:
             state = "ready"
         out.append({**e, "has_key": has_key, "installed": inst, "used": u["n"].get(e["id"], 0), "state": state,
                     "install_error": _installing.get(e["id"]) if _installing.get(e["id"]) not in (None, "pulling") else ""})
-    return {"routes": out, "threshold": THRESHOLD, "day": u["day"]}
+    return {"routes": out, "threshold": THRESHOLD, "day": u["day"], "auto_free_only": True}
 
 
 class OrderBody(BaseModel):
@@ -205,6 +207,7 @@ def set_order(body: OrderBody, user: User = Depends(verify_token)) -> dict:
 
 class PatchBody(BaseModel):
     enabled: Optional[bool] = None
+    free_only: Optional[bool] = None
     limit: Optional[int] = None
     name: Optional[str] = None
     model: Optional[str] = None
@@ -226,6 +229,8 @@ def patch(id: str, body: PatchBody, user: User = Depends(verify_token)) -> dict:
     e = _find(entries, id)
     if body.enabled is not None:
         e["enabled"] = body.enabled
+    if e["kind"] == "hosted" and body.free_only is not None:
+        e["free_only"] = body.free_only
     if body.limit is not None and body.limit > 0:
         e["limit"] = body.limit
     if body.clear_limit:
@@ -233,9 +238,14 @@ def patch(id: str, body: PatchBody, user: User = Depends(verify_token)) -> dict:
     if body.name:
         e["name"] = body.name[:80]
     if body.model:
+        if body.model[:200] != e.get("model") and e["kind"] == "hosted":
+            e["free_only"] = False
         e["model"] = body.model[:200]
     if body.base_url is not None and e["kind"] == "hosted":
-        e["base_url"] = body.base_url.strip().rstrip("/")[:300]
+        address = body.base_url.strip().rstrip("/")[:300]
+        if address != e.get("base_url"):
+            e["free_only"] = False
+        e["base_url"] = address
     _save_entries(entries)
     return {"ok": True}
 
@@ -245,6 +255,7 @@ class NewBody(BaseModel):
     base_url: str
     model: str
     limit: Optional[int] = None
+    free_only: bool = False
 
 
 @router.post("/v1/routes")
@@ -257,7 +268,7 @@ def add(body: NewBody, user: User = Depends(verify_token)) -> dict:
     id, n = base, 2
     while any(e["id"] == id for e in entries):
         id, n = f"{base}-{n}", n + 1
-    entries.append({**_hosted(id, body.name[:80], body.base_url.strip().rstrip("/"), body.model.strip(), body.limit if body.limit and body.limit > 0 else None), "custom": True})
+    entries.append({**_hosted(id, body.name[:80], body.base_url.strip().rstrip("/"), body.model.strip(), body.limit if body.limit and body.limit > 0 else None), "custom": True, "free_only": body.free_only})
     _save_entries(entries)
     return {"ok": True, "id": id}
 

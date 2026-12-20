@@ -21,6 +21,7 @@ export function RoutesPanel() {
   const setActiveModel = useModelStore((s) => s.setActiveModel)
   const [routes, setRoutes] = useState<RouteEntry[] | null>(null)
   const [error, setError] = useState('')
+  const [freeOnlySupported, setFreeOnlySupported] = useState(false)
   const [keyFor, setKeyFor] = useState<string | null>(null)
   const [keyText, setKeyText] = useState('')
   const [adding, setAdding] = useState(false)
@@ -39,6 +40,7 @@ export function RoutesPanel() {
       (got) => {
         if (dead) return
         setRoutes(got.routes)
+        setFreeOnlySupported(got.auto_free_only === true)
         setError('')
         if (got.routes.some((r) => r.state === 'installing')) timer.current = window.setTimeout(() => setTick((n) => n + 1), 5000)
       },
@@ -64,13 +66,15 @@ export function RoutesPanel() {
         <div className="flex items-center gap-1.5 t-control font-medium text-gray-200"><RouteIcon size={14} />Model routes</div>
         <button
           onClick={() => choose('auto')}
+          disabled={!freeOnlySupported}
           data-testid="routes-use-auto"
           className={`px-2 py-1 rounded-md t-micro ${isActive('auto') ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`}
         >
           {isActive('auto') ? 'Using Auto' : 'Use Auto (go down the list)'}
         </button>
       </div>
-      <p className="t-micro text-gray-500 pb-2">Auto starts at the top. When a hosted model reaches 90% of its day, or says it is out, the next one takes over. Change the order with the arrows.</p>
+      <p className="t-micro text-gray-500 pb-2">Auto follows the list and skips hosted routes unless you confirm their free plan. At 90% of the daily budget, or when the host is out, the next route takes over.</p>
+      {routes && !freeOnlySupported && <p className="t-micro text-amber-400">Update the Pi gateway to enable free-only Auto. The older gateway may use paid routes.</p>}
       {error && <p className="t-micro text-red-400 pb-2" data-testid="routes-error">{error}</p>}
       {(routes ?? []).map((r, i) => (
         <div key={r.id} className="py-1.5 border-t border-white/5" data-testid="route-row">
@@ -99,6 +103,12 @@ export function RoutesPanel() {
             )}
             {r.kind === 'pi' && r.installed === false && r.state !== 'installing' && (
               <button onClick={() => target && void act(() => installRoute(target, r.id))} data-testid="route-install" className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white"><Download size={11} />Install on the Pi</button>
+            )}
+            {r.kind === 'hosted' && freeOnlySupported && (
+              <label className="flex items-center gap-1 t-micro text-gray-400">
+                <input type="checkbox" checked={!!r.free_only} onChange={() => target && void act(() => patchRoute(target, r.id, { free_only: !r.free_only }))} />
+                Free plan confirmed
+              </label>
             )}
             {r.kind === 'hosted' && (
               <button onClick={() => { setKeyFor(keyFor === r.id ? null : r.id); setKeyText('') }} data-testid="route-key" className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white"><Key size={11} />{r.has_key ? 'Change key' : 'Add key'}</button>

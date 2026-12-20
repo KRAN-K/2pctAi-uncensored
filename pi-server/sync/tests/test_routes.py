@@ -54,13 +54,14 @@ def test_list_shows_state_and_never_the_key(env):
     r = c.get("/v1/routes")
     assert "SECRET" not in r.text
     by = {x["id"]: x for x in r.json()["routes"]}
-    assert by["venice-or"]["state"] == "ready" and by["venice-or"]["has_key"] is True
+    assert by["venice-or"]["state"] == "manual" and by["venice-or"]["has_key"] is True
     assert by["coder-7b"]["state"] == "ready" and by["qwen3-4b"]["state"] == "not-installed"
 
 
 def test_auto_starts_at_the_top_and_hands_off_at_90_percent(env):
     c, calls, _, _ = env
     c.put("/v1/routes/venice-or/key", json={"key": "k1"})
+    c.patch("/v1/routes/venice-or", json={"free_only": True})
     c.patch("/v1/routes/venice-or", json={"limit": 10})
     for _ in range(9):
         assert ask(c).json()["choices"][0]["message"]["content"] == "from openrouter"
@@ -76,6 +77,7 @@ def test_auto_starts_at_the_top_and_hands_off_at_90_percent(env):
 def test_a_limit_error_hands_off_and_stays_off_for_the_day(env):
     c, calls, state, _ = env
     c.put("/v1/routes/venice-or/key", json={"key": "k1"})
+    c.patch("/v1/routes/venice-or", json={"free_only": True})
     state["or_status"] = 429
     assert ask(c).headers["x-route"] == "coder-7b"
     n = len(calls)
@@ -94,6 +96,7 @@ def test_order_can_be_changed_and_off_entries_are_skipped(env):
 def test_a_chosen_route_does_not_hand_off(env):
     c, _, state, _ = env
     c.put("/v1/routes/venice-or/key", json={"key": "k1"})
+    c.patch("/v1/routes/venice-or", json={"free_only": True})
     state["or_status"] = 429
     assert ask(c, "route:venice-or").status_code == 429
     assert ask(c, "route:qwen3-8b").headers["x-route"] == "qwen3-8b"
@@ -102,6 +105,7 @@ def test_a_chosen_route_does_not_hand_off(env):
 def test_hosted_never_gets_repo_context_and_pi_does_not_get_hosted_key(env):
     c, calls, _, _ = env
     c.put("/v1/routes/venice-or/key", json={"key": "k1"})
+    c.patch("/v1/routes/venice-or", json={"free_only": True})
     ask(c)
     url, model, auth, reasoning, roles = calls[-1]
     assert url.startswith(OR) and auth == "Bearer k1" and reasoning is None and roles == ["user"]
@@ -145,3 +149,15 @@ def test_handoff_preserves_tool_and_image_messages():
     assert routes.handoff_messages(messages) == messages
     messages[-1] = {"role": "user", "content": [{"type": "text", "text": "hi"}]}
     assert routes.handoff_messages(messages) == messages
+
+
+def test_auto_skips_unconfirmed_hosted_routes(env):
+    c, calls, _, _ = env
+    c.put("/v1/routes/venice-or/key", json={"key": "k1"})
+    assert ask(c).headers["x-route"] == "coder-7b"
+    assert all("openrouter.ai" not in url for url, *_ in calls)
+    assert ask(c, "route:venice-or").headers["x-route"] == "venice-or"
+    c.patch("/v1/routes/venice-or", json={"free_only": True})
+    assert ask(c).headers["x-route"] == "venice-or"
+    c.patch("/v1/routes/venice-or", json={"model": "another-model"})
+    assert ask(c).headers["x-route"] == "coder-7b"
