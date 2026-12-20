@@ -37,6 +37,7 @@ import { WatcherStrip } from './WatcherStrip'
 import { GroupCostHint } from './GroupCostHint'
 import { GroupRoundBar } from './GroupRoundBar'
 import { MemoryDebugToggle } from './MemoryDebugPanel'
+import { ChatDebugInvestigator } from './ChatDebugInvestigator'
 import { ChatLookButton } from './ChatLookPanel'
 import { TokenCounter } from './TokenCounter'
 import { ContextDropdown } from './ContextDropdown'
@@ -708,6 +709,7 @@ export function ChatView() {
                       {/* Memory, standalone, top-right (moved out of the header model
                           picker; 2026-07-11). View / add / delete injected context. */}
                       <MemoryDebugToggle />
+                      <ChatDebugInvestigator />
 
                       {/* Chat look (3.1.0, C58): colours, font, width,
                           background, text size. */}
