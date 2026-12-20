@@ -7,11 +7,12 @@
  * and "files" (every image, file and artifact of the chat).
  */
 import { useState } from 'react'
-import { Braces, FileDown, FileText, Files, FolderOpen, GitCompareArrows, Image as ImageIcon, ListChecks, Pencil, Trash2 } from 'lucide-react'
+import { Braces, FileDown, FileText, Files, Folder, FolderOpen, GitCompareArrows, Image as ImageIcon, ListChecks, Pencil, Pin, Star, Trash2 } from 'lucide-react'
 import { formatBytes } from '../../../lib/formatters'
 import { subAgentsOffered } from '../../../lib/phone-sub-agents'
 import { useAgentTaskStore } from '../../../stores/agentTaskStore'
 import { useChatStore } from '../../../stores/chatStore'
+import { useProjectStore, sortProjects } from '../../../stores/projectStore'
 import { useModelStore } from '../../../stores/modelStore'
 import { useRAGStore } from '../../../stores/ragStore'
 import { nav, useSheet } from '../../nav'
@@ -38,6 +39,7 @@ export default function ChatMenuSheet() {
   const sheet = useSheet<{ chatId?: string | null } | undefined>()
   const chatId = sheet.props?.chatId ?? null
   const conversation = useChatStore((s) => (chatId ? s.conversations.find((c) => c.id === chatId) : undefined))
+  const projects = useProjectStore((s) => s.projects)
   const documents = useRAGStore((s) => (chatId ? (s.documents[chatId]?.length ?? 0) : 0))
   const tasks = useAgentTaskStore((s) => (chatId ? (s.byConv[chatId] ?? []) : []).filter((t) => t.status === 'running' || t.status === 'queued').length)
   // A model of this phone starts no sub agents (lib/phone-sub-agents.ts). The row stays for a chat that already has tasks from a cloud model.
@@ -206,12 +208,49 @@ export default function ChatMenuSheet() {
   return (
     <Sheet title={chatTitleShown(conversation)}>
       <ListGroup>
+        <Row title={conversation.favorite ? 'Remove from favorites' : 'Add to favorites'} icon={Star} value={conversation.favorite ? 'On' : undefined} chevron={false} onPress={() => useChatStore.getState().toggleConversationFavorite(chatId)} testid="m-chat-menu-favorite" />
+        <Row title={conversation.pinned ? 'Unpin chat' : 'Pin chat to top'} icon={Pin} value={conversation.pinned ? 'Pinned' : undefined} chevron={false} onPress={() => useChatStore.getState().toggleConversationPin(chatId)} testid="m-chat-menu-pin" />
         <Row title={S.rename} icon={Pencil} chevron={false} onPress={rename} testid="m-chat-menu-rename" el="C7.1" />
         <Row title={S.export} subtitle={S.exportSub} icon={FileDown} onPress={() => sheet.pushSub('export')} testid="m-chat-menu-export" el="C7.2" />
         <Row title={S.compare} icon={GitCompareArrows} onPress={() => nav.push('/chat/:id/compare', { id: chatId })} testid="m-chat-menu-compare" el="C7.3" />
         {showTasks ? <Row title={S.tasks} subtitle={S.tasksSub(tasks)} icon={ListChecks} onPress={() => nav.push('/chat/:id/tasks', { id: chatId })} testid="m-chat-menu-tasks" el="C7.4" /> : null}
         <Row title={S.documents} subtitle={S.documentsSub(documents)} icon={Files} onPress={() => nav.push('/chat/:id/documents', { id: chatId })} testid="m-chat-menu-documents" el="C7.5" />
         <Row title={S.files} subtitle={S.filesSub(fileCount)} icon={FolderOpen} onPress={() => sheet.pushSub('files')} testid="m-chat-menu-files" el="C7.6" />
+      </ListGroup>
+      <ListGroup title="Project">
+        {projects.length === 0 ? (
+          <Row title="Create a project first" subtitle="Projects can be created from the Chats page." icon={Folder} chevron={false} disabled testid="m-chat-menu-no-projects" />
+        ) : (
+          sortProjects(projects).map((project) => (
+            <Row
+              key={project.id}
+              title={project.name}
+              subtitle={conversation.projectId === project.id ? 'Current project' : 'Move chat here'}
+              icon={Folder}
+              value={conversation.projectId === project.id ? '✓' : undefined}
+              chevron={false}
+              onPress={() => {
+                useChatStore.getState().setConversationProject(chatId, project.id)
+                toast(`Moved to ${project.name}`, { testid: 'm-chat-project-assigned' })
+                nav.closeSheet()
+              }}
+              testid="m-chat-menu-project"
+            />
+          ))
+        )}
+        {conversation.projectId ? (
+          <Row
+            title="Remove from project"
+            icon={FolderOpen}
+            chevron={false}
+            onPress={() => {
+              useChatStore.getState().setConversationProject(chatId, undefined)
+              toast('Removed from project', { testid: 'm-chat-project-removed' })
+              nav.closeSheet()
+            }}
+            testid="m-chat-menu-project-remove"
+          />
+        ) : null}
       </ListGroup>
       <ListGroup>
         <Row title={S.deleteChat} icon={Trash2} danger chevron={false} risk="destructive" onPress={remove} testid="m-chat-menu-delete" el="C7.7" />

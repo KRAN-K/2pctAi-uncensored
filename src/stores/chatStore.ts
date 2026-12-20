@@ -233,6 +233,8 @@ interface ChatState {
   renameConversation: (id: string, title: string) => void
   /** Put a chat into a sidebar project, or take it out (undefined). */
   setConversationProject: (id: string, projectId?: string) => void
+  toggleConversationFavorite: (id: string) => void
+  toggleConversationPin: (id: string) => void
   /** Move every chat of a project to another mode (lu <-> codex). Used when
    *  the project is switched between normal and code base. */
   setProjectChatsMode: (projectId: string, mode: 'lu' | 'codex') => void
@@ -626,6 +628,20 @@ export const useChatStore = create<ChatState>()(
             const { projectId: _, ...rest } = c
             return projectId ? { ...rest, projectId } : rest
           }),
+        })),
+
+      toggleConversationFavorite: (id) =>
+        set((state) => ({
+          conversations: state.conversations.map((c) =>
+            c.id === id ? { ...c, favorite: !c.favorite, updatedAt: Date.now() } : c
+          ),
+        })),
+
+      toggleConversationPin: (id) =>
+        set((state) => ({
+          conversations: state.conversations.map((c) =>
+            c.id === id ? { ...c, pinned: !c.pinned, updatedAt: Date.now() } : c
+          ),
         })),
 
       setProjectChatsMode: (projectId, mode) =>

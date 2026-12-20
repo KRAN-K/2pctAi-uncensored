@@ -23,6 +23,7 @@ export interface Project {
   /** Working folder for a code base project. Empty until one is picked. */
   folder: string
   pinned: boolean
+  favorite?: boolean
   createdAt: number
   /** Last edit. Sync uses it: the newest edit of a project wins. */
   updatedAt: number
@@ -36,6 +37,7 @@ interface ProjectState {
   renameProject: (id: string, name: string) => void
   deleteProject: (id: string) => void
   togglePin: (id: string) => void
+  toggleFavorite: (id: string) => void
   setKind: (id: string, kind: ProjectKind) => void
   setFolder: (id: string, folder: string) => void
   selectProject: (id: string | null) => void
@@ -52,6 +54,7 @@ function newId(): string {
 export function sortProjects(projects: readonly Project[]): Project[] {
   return [...projects].sort((a, b) => {
     if (a.pinned !== b.pinned) return a.pinned ? -1 : 1
+    if (!!a.favorite !== !!b.favorite) return a.favorite ? -1 : 1
     return a.createdAt - b.createdAt
   })
 }
@@ -85,6 +88,9 @@ export const useProjectStore = create<ProjectState>()(
 
       togglePin: (id) =>
         set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, pinned: !p.pinned, updatedAt: Date.now() } : p)) })),
+
+      toggleFavorite: (id) =>
+        set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, favorite: !p.favorite, updatedAt: Date.now() } : p)) })),
 
       setKind: (id, kind) =>
         set((s) => ({ projects: s.projects.map((p) => (p.id === id ? { ...p, kind, updatedAt: Date.now() } : p)) })),

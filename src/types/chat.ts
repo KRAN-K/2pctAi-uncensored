@@ -280,6 +280,10 @@ export interface Conversation {
   /** The sidebar project this chat belongs to (stores/projectStore.ts).
    *  Absent = in no project. */
   projectId?: string
+  /** User-starred chat, shown ahead of ordinary chats. */
+  favorite?: boolean
+  /** User-pinned chat, kept at the top of chat lists. */
+  pinned?: boolean
   /** GH #255: true = this chat sends no memories. Missing = it does. */
   memoryOff?: boolean
   title: string
