@@ -16,6 +16,16 @@ const row = (id: string, over = {}) => ({ id, name: id, kind: 'pi', model: id, b
 afterEach(() => { cleanup(); vi.clearAllMocks() })
 
 describe('RoutesPanel', () => {
+  it('fills a free provider example without submitting it', async () => {
+    useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
+    listRoutes.mockResolvedValue({ routes: [], threshold: 0.9, day: 'd' })
+    render(<RoutesPanel />)
+    await waitFor(() => expect(listRoutes).toHaveBeenCalled())
+    fireEvent.click(screen.getByTestId('route-add'))
+    fireEvent.change(screen.getByTestId('route-preset'), { target: { value: '0' } })
+    expect((screen.getByPlaceholderText('Model name') as HTMLInputElement).value).toBe('openrouter/free')
+    expect((screen.getByPlaceholderText('Requests per day (blank = no limit)') as HTMLInputElement).value).toBe('50')
+  })
   it('shows the list, reorders, and saves a key without showing it again', async () => {
     useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
     listRoutes.mockResolvedValue({ routes: [row('venice', { kind: 'hosted', limit: 50, used: 12, state: 'needs-key', installed: null }), row('coder')], threshold: 0.9, day: 'd' })

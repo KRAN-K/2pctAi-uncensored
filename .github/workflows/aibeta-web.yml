@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [my-build]
-    paths: ['.github/workflows/aibeta-web.yml']
+    paths: ['.github/workflows/aibeta-web.yml', 'src/**', 'public/**', 'index.html', 'package*.json', 'vite.config.ts', 'scripts/aibeta-pwa.mjs']
 
 permissions:
   contents: write

@@ -1,0 +1,70 @@
+name: 2%Ai Windows installer
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [my-build]
+    paths:
+      - '.github/workflows/2pct-windows.yml'
+      - 'src/**'
+      - 'src-tauri/**'
+      - 'scripts/build-llama.sh'
+      - 'scripts/llama-patches/**'
+      - 'package*.json'
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    if: github.ref == 'refs/heads/my-build'
+    runs-on: windows-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+      - name: Install Vulkan SDK
+        shell: pwsh
+        env:
+          VULKAN_SDK_VERSION: '1.4.357.0'
+          VULKAN_SDK_SHA256: '81f474711e9042f4cd22b31b2f7a8870db2e428b21586fb43dd80150be97310d'
+        run: |
+          $installer = "$env:RUNNER_TEMP\\VulkanSDK-Installer.exe"
+          curl.exe -fL --retry 3 -o $installer "https://sdk.lunarg.com/sdk/download/${env:VULKAN_SDK_VERSION}/windows/vulkansdk-windows-X64-${env:VULKAN_SDK_VERSION}.exe"
+          if ($LASTEXITCODE -ne 0) { throw "Vulkan SDK download failed" }
+          if ((Get-FileHash -Algorithm SHA256 $installer).Hash.ToLower() -ne $env:VULKAN_SDK_SHA256) { throw "Vulkan SDK download did not match expected file" }
+          & $installer --accept-licenses --default-answer --confirm-command install
+          if ($LASTEXITCODE -ne 0) { throw "Vulkan SDK installation failed" }
+          Add-Content $env:GITHUB_ENV "VULKAN_SDK=C:\\VulkanSDK\\${env:VULKAN_SDK_VERSION}"
+      - name: Build model runtime
+        shell: bash
+        env:
+          BUILD_JOBS: 2
+          LLAMA_BUILD_CACHE: D:/lb
+        run: bash scripts/build-llama.sh x86_64-pc-windows-msvc
+      - run: npm ci
+      - name: Test shared interface
+        run: npm test -- src/components/models/__tests__/RoutesPanel.dom.test.tsx
+      - name: Build installer
+        run: npx tauri build --bundles nsis
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 2pct-windows-installer
+          path: src-tauri/target/release/bundle/nsis/*-setup.exe
+          if-no-files-found: error
+      - name: Publish Windows installer
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh release view windows-my-build-latest >/dev/null 2>&1 || gh release create windows-my-build-latest --target "$GITHUB_SHA" --prerelease --title "2%Ai Windows (my-build)" --notes "Windows installer from $GITHUB_SHA"
+          gh release upload windows-my-build-latest src-tauri/target/release/bundle/nsis/*-setup.exe --clobber
+          gh release edit windows-my-build-latest --prerelease --notes "Windows installer from $GITHUB_SHA"

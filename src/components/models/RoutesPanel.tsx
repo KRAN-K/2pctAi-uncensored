@@ -5,7 +5,7 @@ import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
 import {
-  STATE_TEXT, addRoute, clearRouteKey, installRoute, listRoutes, moved, patchRoute, removeRoute, setRouteKey, setRouteOrder,
+  HOSTED_ROUTE_PRESETS, STATE_TEXT, addRoute, clearRouteKey, installRoute, listRoutes, moved, patchRoute, removeRoute, setRouteKey, setRouteOrder,
   type RouteEntry,
 } from '../../lib/sync/routes'
 
@@ -132,6 +132,24 @@ export function RoutesPanel() {
               void act(() => addRoute(target, { name: draft.name, base_url: draft.base_url, model: draft.model, limit: limit > 0 ? limit : undefined }).then(() => { setAdding(false); setDraft({ name: '', base_url: '', model: '', limit: '' }) }))
             }}
           >
+            <label className="grid gap-1 t-micro text-gray-400">
+              Fill from a free API example
+              <select
+                value=""
+                data-testid="route-preset"
+                onChange={(e) => {
+                  const preset = HOSTED_ROUTE_PRESETS[Number(e.target.value)]
+                  if (preset) setDraft({ name: preset.name, base_url: preset.base_url, model: preset.model, limit: String(preset.limit) })
+                }}
+                className="bg-gray-800 rounded-md px-2 py-1 t-control text-white"
+              >
+                <option value="" disabled>Choose a provider</option>
+                {HOSTED_ROUTE_PRESETS.map((p, i) => <option key={p.name} value={String(i)}>{p.name}</option>)}
+              </select>
+            </label>
+            <p className="t-micro text-gray-500">
+              Free allowances can change and may be shared with other apps. Check the provider's plan before adding a key.
+            </p>
             {(['name', 'base_url', 'model', 'limit'] as const).map((f) => (
               <input key={f} value={draft[f]} onChange={(e) => setDraft({ ...draft, [f]: e.target.value })} placeholder={{ name: 'Name', base_url: 'Address, like https://openrouter.ai/api/v1', model: 'Model name', limit: 'Requests per day (blank = no limit)' }[f]} className="bg-white/5 rounded-md px-2 py-1 t-control text-white focus:outline-none" />
             ))}

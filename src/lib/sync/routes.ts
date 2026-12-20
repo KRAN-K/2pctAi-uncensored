@@ -1,6 +1,26 @@
 // Model routes: the ordered list of models the chat can use ("Auto" goes down it), kept on the Pi.
 // Keys for hosted models are typed here and live on the Pi only; the Pi never sends them back.
 
+/** Examples for the free API plans. Limits and availability can change.
+ * These values are only used when the user chooses to add a route.
+ */
+export const HOSTED_ROUTE_PRESETS = [
+  {
+    name: 'OpenRouter Free',
+    base_url: 'https://openrouter.ai/api/v1',
+    model: 'openrouter/free',
+    limit: 50,
+    note: 'Free models share an account-wide daily allowance. Other apps may also use it.',
+  },
+  {
+    name: 'Groq Qwen (free plan)',
+    base_url: 'https://api.groq.com/openai/v1',
+    model: 'qwen/qwen3.8-27b',
+    limit: 100,
+    note: 'Check your Groq plan and model limits. Token and minute limits also apply.',
+  },
+] as const
+
 export interface RouteTarget { serverUrl: string; token: string }
 
 export type RouteState = 'ready' | 'off' | 'needs-key' | 'not-installed' | 'installing' | 'used-up'

@@ -124,3 +124,24 @@ def test_add_and_remove_a_hosted_route(env):
     assert c.delete("/v1/routes/coder-7b").status_code == 400
     assert c.delete(f"/v1/routes/{rid}").status_code == 200
     assert rid not in [x["id"] for x in c.get("/v1/routes").json()["routes"]]
+
+
+def test_long_plain_chat_gets_a_handoff_without_changing_original():
+    messages = [{"role": "system", "content": "Be concise"}] + [
+        {"role": "user" if i % 2 == 0 else "assistant", "content": f"turn {i} " + "x" * 2500}
+        for i in range(20)
+    ]
+    result = routes.handoff_messages(messages)
+    assert result[0] == messages[0]
+    assert result[-10:] == messages[-10:]
+    assert "Earlier conversation excerpts" in result[1]["content"]
+    assert len(messages) == 21
+    assert sum(len(m["content"]) for m in result) < sum(len(m["content"]) for m in messages)
+
+
+def test_handoff_preserves_tool_and_image_messages():
+    messages = [{"role": "user", "content": "x" * 4000} for _ in range(15)]
+    messages.append({"role": "tool", "content": "result"})
+    assert routes.handoff_messages(messages) == messages
+    messages[-1] = {"role": "user", "content": [{"type": "text", "text": "hi"}]}
+    assert routes.handoff_messages(messages) == messages
