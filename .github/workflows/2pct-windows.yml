@@ -115,6 +115,23 @@ jobs:
             printf '%s\\n' "${assets[@]}"
             exit 1
           fi
-          gh release view windows-my-build-latest >/dev/null 2>&1 || gh release create windows-my-build-latest --target "$GITHUB_SHA" --prerelease --title "2%Ai Windows (my-build)" --notes "Signed Windows updater from $GITHUB_SHA"
-          gh release upload windows-my-build-latest "${assets[@]}" --clobber
-          gh release edit windows-my-build-latest --prerelease --notes "Signed Windows updater from $GITHUB_SHA"
+          tag="windows-my-build-latest"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --target "$GITHUB_SHA" --prerelease --title "2%Ai Windows (my-build)" --notes "Signed Windows updater from $GITHUB_SHA"
+          # Upload one asset at a time. gh may report a transient 404 after GitHub
+          # has accepted an upload; verify the remote SHA-256 before treating it
+          # as a failure, and never accept a stale asset with the same filename.
+          for asset in "${assets[@]}"; do
+            name="$(basename "$asset")"
+            local_digest="$(sha256sum "$asset" | awk '{print $1}')"
+            if gh release upload "$tag" "$asset" --clobber; then
+              echo "Uploaded $name"
+            else
+              remote_digest="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq ".assets[] | select(.name == \"$name\") | .digest" | sed 's/^sha256://')"
+              if [[ "$remote_digest" != "$local_digest" ]]; then
+                echo "::error::Upload failed and remote checksum does not match for $name"
+                exit 1
+              fi
+              echo "Verified $name despite upload response error"
+            fi
+          done
+          gh release edit "$tag" --prerelease --notes "Signed Windows updater from $GITHUB_SHA"
