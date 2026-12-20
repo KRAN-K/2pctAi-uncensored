@@ -1,0 +1,29 @@
+name: 2%Ai Pi route tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [my-build]
+    paths:
+      - '.github/workflows/2pct-pi-routes.yml'
+      - 'pi-server/sync/routes.py'
+      - 'pi-server/sync/tests/test_routes.py'
+      - 'pi-server/sync/requirements.txt'
+
+permissions:
+  contents: read
+
+jobs:
+  routes:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pi-server/sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pytest
+      - name: Test route ordering and conversation handoffs
+        run: python -m pytest tests/test_routes.py -k 'handoff or auto_starts or limit_error or order_can'
