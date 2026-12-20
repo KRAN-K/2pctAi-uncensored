@@ -65,6 +65,38 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         run: npx tauri build --bundles nsis --config src-tauri/tauri.release.conf.json
+      - name: Create updater manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="src-tauri/target/release/bundle"
+          mapfile -t archives < <(find "$bundle" -type f -name '*.nsis.zip' | sort)
+          if [[ "${#archives[@]}" -ne 1 ]]; then
+            printf 'Expected exactly one NSIS updater archive; found:\\n'
+            printf '%s\\n' "${archives[@]}"
+            exit 1
+          fi
+          archive="${archives[0]}"
+          signature="${archive}.sig"
+          test -s "$signature"
+          export UPDATE_ARCHIVE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/windows-my-build-latest/$(basename "$archive")"
+          export UPDATE_SIGNATURE="$(cat "$signature")"
+          python - <<'PY'
+          import datetime, json, os
+          manifest = {
+              "version": "3.1.15",
+              "notes": "Windows update 3.1.15. Includes the latest 2%Ai desktop features and updater fixes.",
+              "pub_date": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "platforms": {
+                  "windows-x86_64": {
+                      "url": os.environ["UPDATE_ARCHIVE_URL"],
+                      "signature": os.environ["UPDATE_SIGNATURE"]
+                  }
+              }
+          }
+          with open("src-tauri/target/release/bundle/latest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, indent=2)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: 2pct-windows-installer
