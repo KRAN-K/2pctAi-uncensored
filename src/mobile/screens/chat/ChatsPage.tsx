@@ -6,7 +6,7 @@
  * 6), the search, the list, and the fixed action "New chat".
  */
 import { useContext, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { Ellipsis, Folder, Plus, Search } from 'lucide-react'
+import { Ellipsis, Folder, Pin, Plus, Search, Star } from 'lucide-react'
 import type { Conversation } from '../../../types/chat'
 import { conversationModel } from '../../../lib/conversation-model'
 import { useChatStore } from '../../../stores/chatStore'
@@ -75,6 +75,8 @@ function ChatRow(props: { chat: Conversation; answering: boolean; model: string;
           <>
             <span className="m-chat-row-sub">{previewLine(chat)}</span>
             <span className="m-chat-row-meta">
+              {chat.pinned ? <Pin size={12} aria-label="Pinned" /> : null}
+              {chat.favorite ? <Star size={12} aria-label="Favorite" /> : null}
               {answering ? <span className="m-chat-row-live">{S.answering}</span> : null}
               {model ? <span>{model}</span> : null}
               <span>{relativeTime(chat.updatedAt, now)}</span>
@@ -161,7 +163,11 @@ export default function ChatsPage() {
       .sort((a, b) => b.updatedAt - a.updatedAt)
       .slice(0, 5)
   }, [projects, chats])
-  const shown = useMemo(() => matchChats(chats, deferredQuery), [chats, deferredQuery])
+  const shown = useMemo(() => matchChats(chats, deferredQuery).sort((a, b) => {
+    if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1
+    if (!!a.favorite !== !!b.favorite) return a.favorite ? -1 : 1
+    return b.updatedAt - a.updatedAt
+  }), [chats, deferredQuery])
   // Not read is not empty: no "no chats yet", no restore offer, no new chat that could not be saved (F11).
   const unreadable = useChatsUnreadable()
   const rescue = useRescueHint()
@@ -347,7 +353,11 @@ export default function ChatsPage() {
                       />
                       {open ? (
                         <div className="m-chat-sub" data-testid="m-chats-recent-project-chats">
-                          {projectChats.map((chat) => (
+                          {[...projectChats].sort((a, b) => {
+                  if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1
+                  if (!!a.favorite !== !!b.favorite) return a.favorite ? -1 : 1
+                  return b.updatedAt - a.updatedAt
+                }).map((chat) => (
                             <ChatRow key={chat.id} chat={chat} answering={!!generating[chat.id]} model={chatModelLabel(models, conversationModel(chat))} now={now} />
                           ))}
                         </div>
@@ -372,6 +382,8 @@ export default function ChatsPage() {
                   const open = openProjectId === p.id
                   return (
                     <div key={p.id}>
+                      <div className="flex items-center gap-1">
+                      <div className="min-w-0 flex-1">
                       <Row
                         icon={Folder}
                         title={p.name}
@@ -380,6 +392,10 @@ export default function ChatsPage() {
                         onPress={() => setOpenProjectId(open ? null : p.id)}
                         testid="m-chats-project"
                       />
+                      </div>
+                      <IconButton icon={Star} label={p.favorite ? 'Remove project favorite' : 'Favorite project'} onPress={() => useProjectStore.getState().toggleFavorite(p.id)} testid="m-chats-project-favorite" />
+                      <IconButton icon={Pin} label={p.pinned ? 'Unpin project' : 'Pin project to top'} onPress={() => useProjectStore.getState().togglePin(p.id)} testid="m-chats-project-pin" />
+                      </div>
                       {open ? (
                         <div className="m-chat-sub" data-testid="m-chats-project-chats">
                           {own.length === 0 ? (
