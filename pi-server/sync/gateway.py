@@ -188,6 +188,7 @@ async def chat(request: Request, user: User = Depends(verify_access)):
     if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
         raise HTTPException(400, "messages required")
     body.setdefault("model", DEFAULT_MODEL)
+    print(f"chat model={body['model']} keys={sorted(body)[:20]}", flush=True)
     if routes.wants_route(str(body["model"])):
         async def prepare_pi(b: dict) -> dict:
             b = dict(b)
@@ -227,6 +228,8 @@ async def chat(request: Request, user: User = Depends(verify_access)):
             raise HTTPException(502, "the AI on the Pi is not answering")
         finally:
             await client.aclose()
+        if r.status_code >= 400:
+            print(f"chat upstream {r.status_code}: {r.text[:300]}", flush=True)
         return JSONResponse(r.json(), status_code=r.status_code)
 
     req = client.build_request("POST", f"{OLLAMA_URL}/v1/chat/completions", json=body)
@@ -235,6 +238,13 @@ async def chat(request: Request, user: User = Depends(verify_access)):
     except httpx.HTTPError:
         await client.aclose()
         raise HTTPException(502, "the AI on the Pi is not answering")
+    if upstream.status_code >= 400:
+        data = await upstream.aread()
+        await upstream.aclose()
+        await client.aclose()
+        print(f"chat upstream {upstream.status_code}: {data[:300]!r}", flush=True)
+        return Response(data, status_code=upstream.status_code,
+                        media_type=upstream.headers.get("content-type", "application/json"))
 
     async def pipe() -> AsyncIterator[bytes]:
         try:

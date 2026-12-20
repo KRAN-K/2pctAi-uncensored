@@ -23,7 +23,7 @@ from typing import Awaitable, Callable, Optional
 
 import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import JSONResponse, StreamingResponse
+from fastapi.responses import JSONResponse, Response, StreamingResponse
 from pydantic import BaseModel
 
 import repos
@@ -399,6 +399,13 @@ async def chat(user: User, body: dict, prepare_pi: Prepare):
             await client.aclose()
             tried.append(e["id"])
             continue
+        if up.status_code >= 400:
+            peek = await up.aread()
+            print(f"route {e['id']} upstream {up.status_code}: {peek[:300]!r}", flush=True)
+            await up.aclose()
+            await client.aclose()
+            return Response(peek, status_code=up.status_code, headers={"X-Route": e["id"]},
+                            media_type=up.headers.get("content-type", "application/json"))
         hdr = {"X-Route": e["id"]}
         if stream or up.headers.get("content-type", "").startswith("text/event-stream"):
             async def pipe(up=up, client=client):
