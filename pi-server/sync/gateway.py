@@ -18,6 +18,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
 import repos
+import routes
 from auth import User, verify_access
 
 router = APIRouter()
@@ -51,7 +52,10 @@ async def models(user: User = Depends(verify_access)):
             r = await c.get(f"{OLLAMA_URL}/v1/models")
         except httpx.HTTPError:
             raise HTTPException(502, "the AI on the Pi is not answering")
-    return JSONResponse(r.json(), status_code=r.status_code)
+    data = r.json()
+    if r.status_code == 200 and isinstance(data, dict) and isinstance(data.get("data"), list) and routes._allowed(user):
+        data["data"] = routes.route_models() + data["data"]
+    return JSONResponse(data, status_code=r.status_code)
 
 
 @router.post("/v1/ai/preload")
@@ -184,6 +188,22 @@ async def chat(request: Request, user: User = Depends(verify_access)):
     if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
         raise HTTPException(400, "messages required")
     body.setdefault("model", DEFAULT_MODEL)
+    if routes.wants_route(str(body["model"])):
+        async def prepare_pi(b: dict) -> dict:
+            b = dict(b)
+            b.pop("repo_context", None)
+            if body.get("repo_context", True):
+                try:
+                    extra = await run_in_threadpool(repos.context_for, user, b["messages"])
+                except Exception:
+                    extra = None
+                if extra:
+                    b["messages"] = [{"role": "system", "content": extra}] + list(b["messages"])
+            if DEFAULT_REASONING and DEFAULT_REASONING != "keep":
+                b.setdefault("reasoning_effort", DEFAULT_REASONING)
+            return b
+
+        return await routes.chat(user, body, prepare_pi)
     # Your own repos, for the accounts that are set up for them: the best matching pieces go in front of the chat.
     # An app can switch it off for one request with "repo_context": false. The field never reaches Ollama.
     use_repos = body.pop("repo_context", True)

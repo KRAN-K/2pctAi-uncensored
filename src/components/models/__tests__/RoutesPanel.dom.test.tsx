@@ -1,0 +1,34 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+const { listRoutes, setRouteOrder, setRouteKey } = vi.hoisted(() => ({
+  listRoutes: vi.fn(),
+  setRouteOrder: vi.fn(async () => ({})),
+  setRouteKey: vi.fn(async () => ({})),
+}))
+vi.mock('../../../lib/sync/routes', async (orig) => ({ ...(await orig<typeof import('../../../lib/sync/routes')>()), listRoutes, setRouteOrder, setRouteKey }))
+import { useSyncStore } from '../../../stores/syncStore'
+import { RoutesPanel } from '../RoutesPanel'
+
+const row = (id: string, over = {}) => ({ id, name: id, kind: 'pi', model: id, base_url: '', limit: null, enabled: true, note: '', has_key: false, installed: true, used: 0, state: 'ready', install_error: '', ...over })
+
+afterEach(() => { cleanup(); vi.clearAllMocks() })
+
+describe('RoutesPanel', () => {
+  it('shows the list, reorders, and saves a key without showing it again', async () => {
+    useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
+    listRoutes.mockResolvedValue({ routes: [row('venice', { kind: 'hosted', limit: 50, used: 12, state: 'needs-key', installed: null }), row('coder')], threshold: 0.9, day: 'd' })
+    render(<RoutesPanel />)
+    await waitFor(() => expect(screen.getAllByTestId('route-row')).toHaveLength(2))
+    expect(screen.getByText(/12\/50 today/)).toBeTruthy()
+    fireEvent.click(screen.getAllByTestId('route-down')[0])
+    await waitFor(() => expect(setRouteOrder).toHaveBeenCalledWith({ serverUrl: 'https://x', token: 't' }, ['coder', 'venice']))
+    fireEvent.click(screen.getByTestId('route-key'))
+    const input = screen.getByTestId('route-key-input') as HTMLInputElement
+    expect(input.type).toBe('password')
+    fireEvent.change(input, { target: { value: 'sk-test' } })
+    fireEvent.submit(input.closest('form') as HTMLFormElement)
+    await waitFor(() => expect(setRouteKey).toHaveBeenCalledWith({ serverUrl: 'https://x', token: 't' }, 'venice', 'sk-test'))
+  })
+})

@@ -1,0 +1,142 @@
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowUp, Download, Key, Route as RouteIcon, Trash2 } from 'lucide-react'
+import { useSyncStore } from '../../stores/syncStore'
+import { useModelStore } from '../../stores/modelStore'
+import { prefixModelName } from '../../api/providers/model-name'
+import { homeAiSlot } from '../../lib/sync/home-ai'
+import {
+  STATE_TEXT, addRoute, clearRouteKey, installRoute, listRoutes, moved, patchRoute, removeRoute, setRouteKey, setRouteOrder,
+  type RouteEntry,
+} from '../../lib/sync/routes'
+
+/**
+ * "Model routes": the models the chat can use, in the order Auto goes down them. A hosted model has a daily request
+ * budget; at 90% of it (or when the host says it is out) the next one on the list takes over. Pick Auto to use the
+ * whole list, or "Use this one" to stay on a single model. Keys are typed here and kept on the Pi only.
+ */
+export function RoutesPanel() {
+  const token = useSyncStore((s) => s.token)
+  const serverUrl = useSyncStore((s) => s.serverUrl)
+  const active = useModelStore((s) => s.activeModel)
+  const setActiveModel = useModelStore((s) => s.setActiveModel)
+  const [routes, setRoutes] = useState<RouteEntry[] | null>(null)
+  const [error, setError] = useState('')
+  const [keyFor, setKeyFor] = useState<string | null>(null)
+  const [keyText, setKeyText] = useState('')
+  const [adding, setAdding] = useState(false)
+  const [draft, setDraft] = useState({ name: '', base_url: '', model: '', limit: '' })
+  const timer = useRef<number | undefined>(undefined)
+  const target = token ? { serverUrl, token } : null
+
+  const [tick, setTick] = useState(0)
+  const load = useCallback(() => setTick((n) => n + 1), [])
+
+  // Read the list now, and again every 5 s while a download is running on the Pi.
+  useEffect(() => {
+    if (!token) return
+    let dead = false
+    void listRoutes({ serverUrl, token }).then(
+      (got) => {
+        if (dead) return
+        setRoutes(got.routes)
+        setError('')
+        if (got.routes.some((r) => r.state === 'installing')) timer.current = window.setTimeout(() => setTick((n) => n + 1), 5000)
+      },
+      (e: unknown) => { if (!dead) setError(e instanceof Error ? e.message : String(e)) },
+    )
+    return () => { dead = true; window.clearTimeout(timer.current) }
+  }, [serverUrl, token, tick])
+
+  if (!token || (error.includes('not set up for model routes') && !routes)) return null
+
+  const act = async (fn: () => Promise<unknown>) => {
+    try { await fn(); setError('') } catch (e) { setError(e instanceof Error ? e.message : String(e)) }
+    load()
+  }
+  const slot = homeAiSlot()
+  const choose = (name: string) => { if (slot) setActiveModel(prefixModelName(slot, name)) }
+  const isActive = (name: string) => !!slot && active === prefixModelName(slot, name)
+  const ids = (routes ?? []).map((r) => r.id)
+
+  return (
+    <div className="mb-4 rounded-lg border border-white/10 p-3" data-testid="routes-panel">
+      <div className="flex items-center justify-between pb-2">
+        <div className="flex items-center gap-1.5 t-control font-medium text-gray-200"><RouteIcon size={14} />Model routes</div>
+        <button
+          onClick={() => choose('auto')}
+          data-testid="routes-use-auto"
+          className={`px-2 py-1 rounded-md t-micro ${isActive('auto') ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`}
+        >
+          {isActive('auto') ? 'Using Auto' : 'Use Auto (go down the list)'}
+        </button>
+      </div>
+      <p className="t-micro text-gray-500 pb-2">Auto starts at the top. When a hosted model reaches 90% of its day, or says it is out, the next one takes over. Change the order with the arrows.</p>
+      {error && <p className="t-micro text-red-400 pb-2" data-testid="routes-error">{error}</p>}
+      {(routes ?? []).map((r, i) => (
+        <div key={r.id} className="py-1.5 border-t border-white/5" data-testid="route-row">
+          <div className="flex items-center gap-2">
+            <span className="w-4 text-right text-gray-600 t-micro">{i + 1}</span>
+            <input type="checkbox" checked={r.enabled} onChange={() => target && void act(() => patchRoute(target, r.id, { enabled: !r.enabled }))} aria-label={`Use ${r.name}`} data-testid="route-enabled" className="accent-violet-400" />
+            <div className="flex-1 min-w-0">
+              <div className="truncate t-control text-gray-200">{r.name}</div>
+              <div className="t-micro text-gray-500">
+                {STATE_TEXT[r.state]}
+                {r.kind === 'hosted' && r.limit ? ` · ${r.used}/${r.limit} today` : ''}
+                {r.install_error ? ` · ${r.install_error}` : ''}
+                {r.note ? ` · ${r.note}` : ''}
+              </div>
+            </div>
+            <button onClick={() => target && void act(() => setRouteOrder(target, moved(ids, r.id, -1)))} disabled={i === 0} aria-label="Move up" data-testid="route-up" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowUp size={12} /></button>
+            <button onClick={() => target && void act(() => setRouteOrder(target, moved(ids, r.id, 1)))} disabled={i === ids.length - 1} aria-label="Move down" data-testid="route-down" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowDown size={12} /></button>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 pl-6 pt-1">
+            <button onClick={() => choose(`route:${r.id}`)} data-testid="route-use" className={`px-1.5 py-0.5 rounded t-micro ${isActive(`route:${r.id}`) ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
+              {isActive(`route:${r.id}`) ? 'Using this one' : 'Use this one'}
+            </button>
+            {r.kind === 'pi' && r.installed === false && r.state !== 'installing' && (
+              <button onClick={() => target && void act(() => installRoute(target, r.id))} data-testid="route-install" className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white"><Download size={11} />Install on the Pi</button>
+            )}
+            {r.kind === 'hosted' && (
+              <button onClick={() => { setKeyFor(keyFor === r.id ? null : r.id); setKeyText('') }} data-testid="route-key" className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white"><Key size={11} />{r.has_key ? 'Change key' : 'Add key'}</button>
+            )}
+            {r.kind === 'hosted' && r.has_key && (
+              <button onClick={() => target && void act(() => clearRouteKey(target, r.id))} className="px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white">Remove key</button>
+            )}
+            {r.custom && (
+              <button onClick={() => target && void act(() => removeRoute(target, r.id))} aria-label="Remove this route" className="p-1 text-gray-500 hover:text-red-400"><Trash2 size={11} /></button>
+            )}
+          </div>
+          {keyFor === r.id && (
+            <form
+              className="flex items-center gap-2 pl-6 pt-1.5"
+              onSubmit={(e) => { e.preventDefault(); if (target && keyText.trim()) void act(() => setRouteKey(target, r.id, keyText.trim()).then(() => { setKeyFor(null); setKeyText('') })) }}
+            >
+              <input type="password" autoComplete="off" value={keyText} onChange={(e) => setKeyText(e.target.value)} placeholder="Paste the key here" data-testid="route-key-input" className="flex-1 min-w-0 bg-white/5 rounded-md px-2 py-1 t-control text-white focus:outline-none" />
+              <button type="submit" className="px-2 py-1 rounded-md bg-violet-500/30 t-micro text-white">Save on the Pi</button>
+            </form>
+          )}
+        </div>
+      ))}
+      <div className="pt-2 border-t border-white/5">
+        {adding ? (
+          <form
+            className="grid gap-1.5"
+            onSubmit={(e) => {
+              e.preventDefault()
+              if (!target) return
+              const limit = Number(draft.limit)
+              void act(() => addRoute(target, { name: draft.name, base_url: draft.base_url, model: draft.model, limit: limit > 0 ? limit : undefined }).then(() => { setAdding(false); setDraft({ name: '', base_url: '', model: '', limit: '' }) }))
+            }}
+          >
+            {(['name', 'base_url', 'model', 'limit'] as const).map((f) => (
+              <input key={f} value={draft[f]} onChange={(e) => setDraft({ ...draft, [f]: e.target.value })} placeholder={{ name: 'Name', base_url: 'Address, like https://openrouter.ai/api/v1', model: 'Model name', limit: 'Requests per day (blank = no limit)' }[f]} className="bg-white/5 rounded-md px-2 py-1 t-control text-white focus:outline-none" />
+            ))}
+            <div className="flex gap-2"><button type="submit" className="px-2 py-1 rounded-md bg-violet-500/30 t-micro text-white">Add to the list</button><button type="button" onClick={() => setAdding(false)} className="px-2 py-1 t-micro text-gray-500">Cancel</button></div>
+          </form>
+        ) : (
+          <button onClick={() => setAdding(true)} data-testid="route-add" className="t-micro text-gray-400 hover:text-white">+ Add another hosted model</button>
+        )}
+      </div>
+    </div>
+  )
+}

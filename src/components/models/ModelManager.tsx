@@ -31,6 +31,7 @@ import { showModel } from '../../api/ollama'
 import { comfyModelInfo } from '../../api/discover'
 import { ModelFileInfo, type ModelFileInfoState } from './ModelFileInfo'
 import { PiModelsPanel } from './PiModelsPanel'
+import { RoutesPanel } from './RoutesPanel'
 import { useModelSourceStore } from '../../stores/modelSourceStore'
 import { comfyKindLabel } from '../../lib/model-source'
 import { checkComfyConnection, refreshComfyModels } from '../../api/comfyui'
@@ -523,7 +524,7 @@ function LocalModelManager() {
             />
           )}
 
-          {tab === 'installed' && mode === 'text' && rail !== 'lora' && <PiModelsPanel />}
+          {tab === 'installed' && mode === 'text' && rail !== 'lora' && <><RoutesPanel /><PiModelsPanel /></>}
 
           {!showMlxPanel && !showMacLoras && tab === 'installed' && (
             <>
@@ -855,6 +856,7 @@ export function ModelManager() {
   return (
     <div className="h-full overflow-y-auto p-4 max-w-2xl mx-auto" data-testid="web-models">
       <h1 className="t-title text-gray-900 dark:text-white mb-3">Models</h1>
+      <RoutesPanel />
       <PiModelsPanel />
       <p className="t-body text-gray-500">This page shows what the Pi at home can run. New models are added on the Pi itself, not downloaded to this browser.</p>
     </div>

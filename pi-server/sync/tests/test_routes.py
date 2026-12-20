@@ -1,0 +1,126 @@
+import json
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+
+import app as app_module
+import gateway
+import repos
+import routes
+from auth import User, verify_access, verify_token
+from store import Store
+
+OR = "https://openrouter.ai/api/v1"
+
+
+@pytest.fixture()
+def env(tmp_path, monkeypatch):
+    monkeypatch.setattr(app_module, "_store", Store(str(tmp_path / "g.db")))
+    monkeypatch.setattr(routes, "DATA_DIR", str(tmp_path / "routes"))
+    monkeypatch.setattr(repos, "DATA_DIR", str(tmp_path / "repos"))
+    monkeypatch.setenv("REPOS_ALLOWED_EMAILS", "doug@example.com")
+    routes._installing.clear()
+    user = {"u": User("u1", "doug@example.com")}
+    app_module.app.dependency_overrides[verify_token] = lambda: user["u"]
+    app_module.app.dependency_overrides[verify_access] = lambda: user["u"]
+    calls = []
+    state = {"or_status": 200, "installed": ["huihui_ai/qwen2.5-coder-abliterate:7b", "huihui_ai/qwen3-abliterated:8b"]}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        if req.url.path == "/api/tags":
+            return httpx.Response(200, json={"models": [{"name": n} for n in state["installed"]]})
+        body = json.loads(req.content or b"{}")
+        calls.append((str(req.url), body.get("model"), req.headers.get("authorization"), body.get("reasoning_effort"), [m["role"] for m in body.get("messages", [])]))
+        if req.url.host == "openrouter.ai":
+            if state["or_status"] != 200:
+                return httpx.Response(state["or_status"], json={"error": "limit"})
+            return httpx.Response(200, json={"choices": [{"message": {"content": "from openrouter"}}]})
+        return httpx.Response(200, json={"choices": [{"message": {"content": "from pi"}}]})
+
+    monkeypatch.setattr(routes, "_client_factory", lambda: httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    monkeypatch.setattr(gateway, "_client_factory", lambda: httpx.AsyncClient(transport=httpx.MockTransport(handler)))
+    yield TestClient(app_module.app), calls, state, user
+    app_module.app.dependency_overrides.clear()
+
+
+def ask(c, model="auto"):
+    return c.post("/v1/ai/chat/completions", json={"model": model, "messages": [{"role": "user", "content": "hi"}]})
+
+
+def test_list_shows_state_and_never_the_key(env):
+    c, _, _, _ = env
+    assert c.put("/v1/routes/venice-free/key", json={"key": "sk-or-SECRET"}).status_code == 200
+    r = c.get("/v1/routes")
+    assert "SECRET" not in r.text
+    by = {x["id"]: x for x in r.json()["routes"]}
+    assert by["venice-free"]["state"] == "ready" and by["venice-free"]["has_key"] is True
+    assert by["coder-7b"]["state"] == "ready" and by["qwen3-4b"]["state"] == "not-installed"
+
+
+def test_auto_starts_at_the_top_and_hands_off_at_90_percent(env):
+    c, calls, _, _ = env
+    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
+    c.patch("/v1/routes/venice-free", json={"limit": 10})
+    for _ in range(9):
+        assert ask(c).json()["choices"][0]["message"]["content"] == "from openrouter"
+    # 9 of 10 used: 90%, the next one goes to the Pi
+    r = ask(c)
+    assert r.json()["choices"][0]["message"]["content"] == "from pi"
+    assert r.headers["x-route"] == "coder-7b"
+    assert calls[-1][1] == "huihui_ai/qwen2.5-coder-abliterate:7b"
+    st = {x["id"]: x for x in c.get("/v1/routes").json()["routes"]}
+    assert st["venice-free"]["state"] == "used-up" and st["venice-free"]["used"] == 9
+
+
+def test_a_limit_error_hands_off_and_stays_off_for_the_day(env):
+    c, calls, state, _ = env
+    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
+    state["or_status"] = 429
+    assert ask(c).headers["x-route"] == "coder-7b"
+    n = len(calls)
+    assert ask(c).headers["x-route"] == "coder-7b"
+    assert len(calls) == n + 1  # the hosted one was not asked again
+
+
+def test_order_can_be_changed_and_off_entries_are_skipped(env):
+    c, _, _, _ = env
+    c.put("/v1/routes/order", json={"order": ["qwen3-8b", "coder-7b"]})
+    assert ask(c).headers["x-route"] == "qwen3-8b"
+    c.patch("/v1/routes/qwen3-8b", json={"enabled": False})
+    assert ask(c).headers["x-route"] == "coder-7b"
+
+
+def test_a_chosen_route_does_not_hand_off(env):
+    c, _, state, _ = env
+    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
+    state["or_status"] = 429
+    assert ask(c, "route:venice-free").status_code == 429
+    assert ask(c, "route:qwen3-8b").headers["x-route"] == "qwen3-8b"
+
+
+def test_hosted_never_gets_repo_context_and_pi_does_not_get_hosted_key(env):
+    c, calls, _, _ = env
+    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
+    ask(c)
+    url, model, auth, reasoning, roles = calls[-1]
+    assert url.startswith(OR) and auth == "Bearer k1" and reasoning is None and roles == ["user"]
+    c.patch("/v1/routes/venice-free", json={"enabled": False})
+    ask(c)
+    assert calls[-1][2] is None and calls[-1][3] == "none"
+
+
+def test_only_the_owner_account_can_use_routes_and_models_list(env):
+    c, _, _, user = env
+    user["u"] = User("u2", "other@example.com")
+    assert c.get("/v1/routes").status_code == 403
+    assert ask(c).status_code == 403
+
+
+def test_add_and_remove_a_hosted_route(env):
+    c, _, _, _ = env
+    assert c.post("/v1/routes", json={"name": "My Host", "base_url": "http://x", "model": "m"}).status_code == 400
+    rid = c.post("/v1/routes", json={"name": "My Host", "base_url": "https://h.example/v1", "model": "m", "limit": 100}).json()["id"]
+    assert c.delete("/v1/routes/coder-7b").status_code == 400
+    assert c.delete(f"/v1/routes/{rid}").status_code == 200
+    assert rid not in [x["id"] for x in c.get("/v1/routes").json()["routes"]]
