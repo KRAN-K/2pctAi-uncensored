@@ -14,10 +14,10 @@ describe('routes', () => {
     const seen: [string, RequestInit][] = []
     const f = (async (u: string, init: RequestInit) => { seen.push([u, init]); return new Response('{}', { status: 200 }) }) as unknown as typeof fetch
     await setRouteOrder(T, ['b', 'a'], f)
-    await setRouteKey(T, 'venice-free', 'k', f)
+    await setRouteKey(T, 'venice-or', 'k', f)
     expect(seen[0][0]).toBe('https://x/v1/routes/order')
     expect(seen[0][1].body).toBe('{"order":["b","a"]}')
-    expect(seen[1][0]).toBe('https://x/v1/routes/venice-free/key')
+    expect(seen[1][0]).toBe('https://x/v1/routes/venice-or/key')
     expect((seen[1][1].headers as Record<string, string>).Authorization).toBe('Bearer t')
   })
 })

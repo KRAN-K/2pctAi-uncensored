@@ -51,7 +51,8 @@ def _hosted(id: str, name: str, base: str, model: str, limit: Optional[int], not
 
 # The starting list. Hosted free models change often: use Test (or just chat) to see whether one still answers.
 DEFAULTS = [
-    _hosted("venice-free", "Venice Uncensored (OpenRouter, free)", OPENROUTER, "venice/uncensored:free", 50, "Free: 50 requests a day with an OpenRouter key"),
+    _hosted("uncensoredlabs", "Uncensored Labs (abliterated DeepSeek)", "https://uncensoredlabs.dev/v1", "deepseek-v4.1-flash-1017-abliterated", None, "Free trial credit of $0.10 on a new account, no card; then paid"),
+    _hosted("venice-or", "Venice Uncensored (OpenRouter, paid)", OPENROUTER, "venice/uncensored", None, "No longer free; about 20 cents per million words in. Skipped until you add a key"),
     _pi("coder-7b", "Qwen2.5 Coder abliterated 7B", "huihui_ai/qwen2.5-coder-abliterate:7b", "Installed first"),
     _pi("qwen3-8b", "Qwen3 abliterated 8B", "huihui_ai/qwen3-abliterated:8b"),
     _pi("qwen3-4b", "Qwen3 abliterated 4B", "huihui_ai/qwen3-abliterated:4b", "Small and quick"),

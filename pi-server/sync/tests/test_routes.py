@@ -50,18 +50,18 @@ def ask(c, model="auto"):
 
 def test_list_shows_state_and_never_the_key(env):
     c, _, _, _ = env
-    assert c.put("/v1/routes/venice-free/key", json={"key": "sk-or-SECRET"}).status_code == 200
+    assert c.put("/v1/routes/venice-or/key", json={"key": "sk-or-SECRET"}).status_code == 200
     r = c.get("/v1/routes")
     assert "SECRET" not in r.text
     by = {x["id"]: x for x in r.json()["routes"]}
-    assert by["venice-free"]["state"] == "ready" and by["venice-free"]["has_key"] is True
+    assert by["venice-or"]["state"] == "ready" and by["venice-or"]["has_key"] is True
     assert by["coder-7b"]["state"] == "ready" and by["qwen3-4b"]["state"] == "not-installed"
 
 
 def test_auto_starts_at_the_top_and_hands_off_at_90_percent(env):
     c, calls, _, _ = env
-    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
-    c.patch("/v1/routes/venice-free", json={"limit": 10})
+    c.put("/v1/routes/venice-or/key", json={"key": "k1"})
+    c.patch("/v1/routes/venice-or", json={"limit": 10})
     for _ in range(9):
         assert ask(c).json()["choices"][0]["message"]["content"] == "from openrouter"
     # 9 of 10 used: 90%, the next one goes to the Pi
@@ -70,12 +70,12 @@ def test_auto_starts_at_the_top_and_hands_off_at_90_percent(env):
     assert r.headers["x-route"] == "coder-7b"
     assert calls[-1][1] == "huihui_ai/qwen2.5-coder-abliterate:7b"
     st = {x["id"]: x for x in c.get("/v1/routes").json()["routes"]}
-    assert st["venice-free"]["state"] == "used-up" and st["venice-free"]["used"] == 9
+    assert st["venice-or"]["state"] == "used-up" and st["venice-or"]["used"] == 9
 
 
 def test_a_limit_error_hands_off_and_stays_off_for_the_day(env):
     c, calls, state, _ = env
-    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
+    c.put("/v1/routes/venice-or/key", json={"key": "k1"})
     state["or_status"] = 429
     assert ask(c).headers["x-route"] == "coder-7b"
     n = len(calls)
@@ -93,19 +93,19 @@ def test_order_can_be_changed_and_off_entries_are_skipped(env):
 
 def test_a_chosen_route_does_not_hand_off(env):
     c, _, state, _ = env
-    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
+    c.put("/v1/routes/venice-or/key", json={"key": "k1"})
     state["or_status"] = 429
-    assert ask(c, "route:venice-free").status_code == 429
+    assert ask(c, "route:venice-or").status_code == 429
     assert ask(c, "route:qwen3-8b").headers["x-route"] == "qwen3-8b"
 
 
 def test_hosted_never_gets_repo_context_and_pi_does_not_get_hosted_key(env):
     c, calls, _, _ = env
-    c.put("/v1/routes/venice-free/key", json={"key": "k1"})
+    c.put("/v1/routes/venice-or/key", json={"key": "k1"})
     ask(c)
     url, model, auth, reasoning, roles = calls[-1]
     assert url.startswith(OR) and auth == "Bearer k1" and reasoning is None and roles == ["user"]
-    c.patch("/v1/routes/venice-free", json={"enabled": False})
+    c.patch("/v1/routes/venice-or", json={"enabled": False})
     ask(c)
     assert calls[-1][2] is None and calls[-1][3] == "none"
 
