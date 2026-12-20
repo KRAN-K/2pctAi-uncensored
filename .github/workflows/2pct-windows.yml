@@ -109,7 +109,7 @@ jobs:
         run: |
           set -euo pipefail
           bundle="src-tauri/target/release/bundle"
-          mapfile -t assets < <(find "$bundle" -type f \\( -name 'latest.json' -o -name '*.sig' -o -name '*.nsis.zip' -o -name '*-setup.exe' \\) | sort)
+          mapfile -t assets < <(find "$bundle" -type f \( -name 'latest.json' -o -name '*.sig' -o -name '*.nsis.zip' -o -name '*-setup.exe' \) | sort)
           if [[ "${#assets[@]}" -lt 4 ]]; then
             printf 'Expected installer, updater archive, signature, and latest.json; found:\\n'
             printf '%s\\n' "${assets[@]}"
