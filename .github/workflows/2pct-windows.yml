@@ -52,19 +52,69 @@ jobs:
       - run: npm ci
       - name: Test shared interface
         run: npm test -- src/components/models/__tests__/RoutesPanel.dom.test.tsx
-      - name: Build installer
-        run: npx tauri build --bundles nsis
+      - name: Verify updater signing key is configured
+        shell: pwsh
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+        run: |
+          if ([string]::IsNullOrWhiteSpace($env:TAURI_SIGNING_PRIVATE_KEY)) {
+            throw "TAURI_SIGNING_PRIVATE_KEY is not configured in GitHub Actions secrets. The signed Windows updater cannot be published."
+          }
+      - name: Build signed installer and updater bundle
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        run: npx tauri build --bundles nsis --config src-tauri/tauri.release.conf.json
+      - name: Create updater manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          bundle="src-tauri/target/release/bundle"
+          mapfile -t archives < <(find "$bundle" -type f -name '*.nsis.zip' | sort)
+          if [[ "${#archives[@]}" -ne 1 ]]; then
+            printf 'Expected exactly one NSIS updater archive; found:\\n'
+            printf '%s\\n' "${archives[@]}"
+            exit 1
+          fi
+          archive="${archives[0]}"
+          signature="${archive}.sig"
+          test -s "$signature"
+          export UPDATE_ARCHIVE_URL="https://github.com/${GITHUB_REPOSITORY}/releases/download/windows-my-build-latest/$(basename "$archive")"
+          export UPDATE_SIGNATURE="$(cat "$signature")"
+          python - <<'PY'
+          import datetime, json, os
+          manifest = {
+              "version": "3.1.15",
+              "notes": "Windows update 3.1.15. Includes the latest 2%Ai desktop features and updater fixes.",
+              "pub_date": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              "platforms": {
+                  "windows-x86_64": {
+                      "url": os.environ["UPDATE_ARCHIVE_URL"],
+                      "signature": os.environ["UPDATE_SIGNATURE"]
+                  }
+              }
+          }
+          with open("src-tauri/target/release/bundle/latest.json", "w", encoding="utf-8") as f:
+              json.dump(manifest, f, indent=2)
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: 2pct-windows-installer
           path: src-tauri/target/release/bundle/nsis/*-setup.exe
           if-no-files-found: error
-      - name: Publish Windows installer
+      - name: Publish signed Windows updater and installer
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          gh release view windows-my-build-latest >/dev/null 2>&1 || gh release create windows-my-build-latest --target "$GITHUB_SHA" --prerelease --title "2%Ai Windows (my-build)" --notes "Windows installer from $GITHUB_SHA"
-          gh release upload windows-my-build-latest src-tauri/target/release/bundle/nsis/*-setup.exe --clobber
-          gh release edit windows-my-build-latest --prerelease --notes "Windows installer from $GITHUB_SHA"
+          bundle="src-tauri/target/release/bundle"
+          mapfile -t assets < <(find "$bundle" -type f \\( -name 'latest.json' -o -name '*.sig' -o -name '*.nsis.zip' -o -name '*-setup.exe' \\) | sort)
+          if [[ "${#assets[@]}" -lt 4 ]]; then
+            printf 'Expected installer, updater archive, signature, and latest.json; found:\\n'
+            printf '%s\\n' "${assets[@]}"
+            exit 1
+          fi
+          gh release view windows-my-build-latest >/dev/null 2>&1 || gh release create windows-my-build-latest --target "$GITHUB_SHA" --prerelease --title "2%Ai Windows (my-build)" --notes "Signed Windows updater from $GITHUB_SHA"
+          gh release upload windows-my-build-latest "${assets[@]}" --clobber
+          gh release edit windows-my-build-latest --prerelease --notes "Signed Windows updater from $GITHUB_SHA"
