@@ -111,6 +111,7 @@ export default function ChatsPage() {
   // Chats and projects are folded every time the page is brought up (back from a chat, another tab, the app).
   const [listOpen, setListOpen] = useState(false)
   const [projectsOpen, setProjectsOpen] = useState(false)
+  const [recentProjectsOpen, setRecentProjectsOpen] = useState(false)
   const [githubOpen, setGithubOpen] = useState(false)
   const [openProjectId, setOpenProjectId] = useState<string | null>(null)
   const projects = useProjectStore((s) => s.projects)
@@ -121,6 +122,7 @@ export default function ChatsPage() {
     const fold = () => {
       setListOpen(false)
       setProjectsOpen(false)
+      setRecentProjectsOpen(false)
       setGithubOpen(false)
       setOpenProjectId(null)
     }
@@ -140,6 +142,25 @@ export default function ChatsPage() {
   }, [])
 
   const chats = useMemo(() => phoneChats(conversations), [conversations])
+  // Recent projects are ranked by their most recently updated chat, not creation
+  // order, so active work is always one tap away. Empty projects stay in Projects.
+  const recentProjects = useMemo(() => {
+    const activity = new Map<string, { chats: Conversation[]; updatedAt: number }>()
+    for (const chat of chats) {
+      if (!chat.projectId) continue
+      const entry = activity.get(chat.projectId) ?? { chats: [], updatedAt: 0 }
+      entry.chats.push(chat)
+      entry.updatedAt = Math.max(entry.updatedAt, chat.updatedAt)
+      activity.set(chat.projectId, entry)
+    }
+    return projects
+      .flatMap((project) => {
+        const recent = activity.get(project.id)
+        return recent ? [{ project, chats: recent.chats, updatedAt: recent.updatedAt }] : []
+      })
+      .sort((a, b) => b.updatedAt - a.updatedAt)
+      .slice(0, 5)
+  }, [projects, chats])
   const shown = useMemo(() => matchChats(chats, deferredQuery), [chats, deferredQuery])
   // Not read is not empty: no "no chats yet", no restore offer, no new chat that could not be saved (F11).
   const unreadable = useChatsUnreadable()
@@ -305,6 +326,40 @@ export default function ChatsPage() {
         </Notice>
       ) : null}
       {segment === 'phone' && hydrated ? <GithubFold open={githubOpen} onToggle={setGithubOpen} /> : null}
+      {segment === 'phone' && hydrated ? (
+        <div className="m-chat-fold">
+          <Fold title="Recent projects" icon={Folder} meta={`${recentProjects.length}`} open={recentProjectsOpen} onToggle={setRecentProjectsOpen} testid="m-chats-recent-projects-fold">
+            {recentProjects.length === 0 ? (
+              <p className="m-chat-account-sub" data-testid="m-chats-recent-projects-empty">Projects with chats will appear here as you work on them.</p>
+            ) : (
+              <ListGroup label="Recent projects" flat>
+                {recentProjects.map(({ project, chats: projectChats, updatedAt }) => {
+                  const open = openProjectId === `recent:${project.id}`
+                  return (
+                    <div key={project.id}>
+                      <Row
+                        icon={Folder}
+                        title={project.name}
+                        value={relativeTime(updatedAt, now)}
+                        chevron={false}
+                        onPress={() => setOpenProjectId(open ? null : `recent:${project.id}`)}
+                        testid="m-chats-recent-project"
+                      />
+                      {open ? (
+                        <div className="m-chat-sub" data-testid="m-chats-recent-project-chats">
+                          {projectChats.map((chat) => (
+                            <ChatRow key={chat.id} chat={chat} answering={!!generating[chat.id]} model={chatModelLabel(models, conversationModel(chat))} now={now} />
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+                  )
+                })}
+              </ListGroup>
+            )}
+          </Fold>
+        </div>
+      ) : null}
       {segment === 'phone' && hydrated ? (
         <div className="m-chat-fold">
           <Fold title={S.projectsTitle} icon={Folder} meta={S.projectCount(projects.length)} open={projectsOpen} onToggle={setProjectsOpen} testid="m-chats-projects-fold">
