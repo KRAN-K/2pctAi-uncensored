@@ -110,6 +110,8 @@ export default function ChatsPage() {
   const segment = remoteOffered ? storedSegment : 'phone'
   const setSegment = useChatsSegment((s) => s.setSegment)
   const [query, setQuery] = useState('')
+  const [searchChats, setSearchChats] = useState(true)
+  const [searchProjects, setSearchProjects] = useState(true)
   // Chats and projects are folded every time the page is brought up (back from a chat, another tab, the app).
   const [listOpen, setListOpen] = useState(false)
   const [projectsOpen, setProjectsOpen] = useState(false)
@@ -167,11 +169,16 @@ export default function ChatsPage() {
       })
       .slice(0, 5)
   }, [projects, chats])
-  const shown = useMemo(() => matchChats(chats, deferredQuery).sort((a, b) => {
+  const shown = useMemo(() => (searchChats ? matchChats(chats, deferredQuery) : []).sort((a, b) => {
     if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1
     if (!!a.favorite !== !!b.favorite) return a.favorite ? -1 : 1
     return b.updatedAt - a.updatedAt
-  }), [chats, deferredQuery])
+  }), [chats, deferredQuery, searchChats])
+  const shownProjects = useMemo(() => {
+    const words = deferredQuery.toLowerCase().split(/\\s+/).filter(Boolean)
+    if (!searchProjects || words.length === 0) return []
+    return sortProjects(projects).filter((project) => words.every((word) => project.name.toLowerCase().includes(word)))
+  }, [projects, deferredQuery, searchProjects])
   // Not read is not empty: no "no chats yet", no restore offer, no new chat that could not be saved (F11).
   const unreadable = useChatsUnreadable()
   const rescue = useRescueHint()
@@ -237,7 +244,7 @@ export default function ChatsPage() {
         {S.emptyText}
       </EmptyState>
     )
-  } else if (shown.length === 0) {
+  } else if (shown.length === 0 && shownProjects.length === 0) {
     list = (
       <EmptyState
         title={S.noMatch(query.trim())}
@@ -253,7 +260,27 @@ export default function ChatsPage() {
   } else {
     list = (
       <div className="m-chat-fold">
-      <Fold title={S.foldTitle} meta={`${shown.length}`} open={listOpen || searching} onToggle={setListOpen} testid="m-chats-fold">
+      {searching && shownProjects.length > 0 ? (
+        <ListGroup label="Projects" flat>
+          {shownProjects.map((project) => (
+            <Row
+              key={project.id}
+              icon={Folder}
+              title={project.name}
+              subtitle="Project"
+              chevron={false}
+              onPress={() => {
+                setProjectsOpen(true)
+                setRecentProjectsOpen(false)
+                setOpenProjectId(project.id)
+                setQuery('')
+              }}
+              testid="m-chats-search-project-result"
+            />
+          ))}
+        </ListGroup>
+      ) : null}
+      {shown.length > 0 ? <Fold title={S.foldTitle} meta={`${shown.length}`} open={listOpen || searching} onToggle={setListOpen} testid="m-chats-fold">
         <div className="m-chat-list" data-testid="m-chats-list" data-m-count={shown.length}>
           <ListGroup label={S.groupLabel} flat>
             {shown.map((chat) => (
@@ -261,7 +288,7 @@ export default function ChatsPage() {
             ))}
           </ListGroup>
         </div>
-      </Fold>
+      </Fold> : null}
       </div>
     )
   }
@@ -313,8 +340,20 @@ export default function ChatsPage() {
             el="C1.2"
           />
         ) : null}
-        {segment === 'phone' && hydrated && chats.length > 0 ? (
-          <Field label={S.search} hideLabel placeholder={S.search} type="search" icon={Search} clearable value={query} onChange={setQuery} testid="m-chats-search" el="C1.3" />
+        {segment === 'phone' && hydrated && (chats.length > 0 || projects.length > 0) ? (
+          <div className="min-w-0 flex-1">
+            <Field label={S.search} hideLabel placeholder={S.search} type="search" icon={Search} clearable value={query} onChange={setQuery} testid="m-chats-search" el="C1.3" />
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 pt-2 text-xs" role="group" aria-label="Search in">
+              <label className="inline-flex items-center gap-1.5">
+                <input type="checkbox" checked={searchChats} onChange={(event) => setSearchChats(event.target.checked)} data-testid="m-chats-search-scope-chats" />
+                Chats
+              </label>
+              <label className="inline-flex items-center gap-1.5">
+                <input type="checkbox" checked={searchProjects} onChange={(event) => setSearchProjects(event.target.checked)} data-testid="m-chats-search-scope-projects" />
+                Projects
+              </label>
+            </div>
+          </div>
         ) : null}
       </div>
       {showRescue ? (
@@ -420,7 +459,7 @@ export default function ChatsPage() {
         </div>
       ) : null}
       {segment === 'phone' ? list : <RemoteHome />}
-      {segment === 'phone' && searching && shown.length > 0 ? <span className="m-sr" role="status">{`${shown.length}`}</span> : null}
+      {segment === 'phone' && searching && (shown.length > 0 || shownProjects.length > 0) ? <span className="m-sr" role="status">{`${shown.length}`}</span> : null}
       </div>
     </RootPage>
   )
