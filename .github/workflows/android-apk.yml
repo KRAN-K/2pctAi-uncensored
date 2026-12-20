@@ -92,3 +92,4 @@ jobs:
           gh release upload android-latest out/2pctAi-debug.apk --clobber
           gh release edit android-latest --prerelease --notes "build: ${GITHUB_SHA}"
 # build 1797215054
+# Rebuild trigger: include the latest mobile Chats recent-projects UI.
