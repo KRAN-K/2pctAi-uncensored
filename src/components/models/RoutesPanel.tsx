@@ -90,9 +90,13 @@ export function RoutesPanel() {
             <button onClick={() => target && void act(() => setRouteOrder(target, moved(ids, r.id, 1)))} disabled={i === ids.length - 1} aria-label="Move down" data-testid="route-down" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowDown size={12} /></button>
           </div>
           <div className="flex flex-wrap items-center gap-2 pl-6 pt-1">
-            <button onClick={() => choose(`route:${r.id}`)} data-testid="route-use" className={`px-1.5 py-0.5 rounded t-micro ${isActive(`route:${r.id}`) ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
-              {isActive(`route:${r.id}`) ? 'Using this one' : 'Use this one'}
-            </button>
+            {(r.kind === 'hosted' && !r.has_key) || (r.kind === 'pi' && r.installed === false) ? (
+              <span className="px-1.5 py-0.5 t-micro text-gray-600" data-testid="route-not-ready">{r.kind === 'hosted' ? 'Add a key to use this one' : 'Install it to use this one'}</span>
+            ) : (
+              <button onClick={() => choose(`route:${r.id}`)} data-testid="route-use" className={`px-1.5 py-0.5 rounded t-micro ${isActive(`route:${r.id}`) ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-400 hover:text-white'}`}>
+                {isActive(`route:${r.id}`) ? 'Using this one' : 'Use this one'}
+              </button>
+            )}
             {r.kind === 'pi' && r.installed === false && r.state !== 'installing' && (
               <button onClick={() => target && void act(() => installRoute(target, r.id))} data-testid="route-install" className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white"><Download size={11} />Install on the Pi</button>
             )}
