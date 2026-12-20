@@ -340,16 +340,16 @@ export default function ChatsPage() {
             el="C1.2"
           />
         ) : null}
-        {segment === 'phone' && hydrated && chats.length > 0 ? (
+        {segment === 'phone' && hydrated && (chats.length > 0 || projects.length > 0) ? (
           <div className="min-w-0 flex-1">
             <Field label={S.search} hideLabel placeholder={S.search} type="search" icon={Search} clearable value={query} onChange={setQuery} testid="m-chats-search" el="C1.3" />
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 px-2 pt-2 text-xs" role="group" aria-label="Search in">
               <label className="inline-flex items-center gap-1.5">
-                <input type="checkbox" checked={searchChats} onChange={(event) => setSearchChats(event.target.checked || !searchProjects)} data-testid="m-chats-search-scope-chats" />
+                <input type="checkbox" checked={searchChats} onChange={(event) => setSearchChats(event.target.checked)} data-testid="m-chats-search-scope-chats" />
                 Chats
               </label>
               <label className="inline-flex items-center gap-1.5">
-                <input type="checkbox" checked={searchProjects} onChange={(event) => setSearchProjects(event.target.checked || !searchChats)} data-testid="m-chats-search-scope-projects" />
+                <input type="checkbox" checked={searchProjects} onChange={(event) => setSearchProjects(event.target.checked)} data-testid="m-chats-search-scope-projects" />
                 Projects
               </label>
             </div>
