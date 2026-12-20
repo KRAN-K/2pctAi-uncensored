@@ -160,7 +160,11 @@ export default function ChatsPage() {
         const recent = activity.get(project.id)
         return recent ? [{ project, chats: recent.chats, updatedAt: recent.updatedAt }] : []
       })
-      .sort((a, b) => b.updatedAt - a.updatedAt)
+      .sort((a, b) => {
+        if (!!a.project.pinned !== !!b.project.pinned) return a.project.pinned ? -1 : 1
+        if (!!a.project.favorite !== !!b.project.favorite) return a.project.favorite ? -1 : 1
+        return b.updatedAt - a.updatedAt
+      })
       .slice(0, 5)
   }, [projects, chats])
   const shown = useMemo(() => matchChats(chats, deferredQuery).sort((a, b) => {
