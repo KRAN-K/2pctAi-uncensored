@@ -129,7 +129,7 @@ export function ChatDebugInvestigator() {
         selected,
         provider: providerName,
         modelId,
-        inLocalInventory: selected ? models.some((m) => m.name === selected || m.filename === selected || m.id === selected) : null,
+        inLocalInventory: selected ? models.some((m) => m.name === selected || m.model === selected || m.model === modelId) : null,
       },
       checks,
       notes: [
