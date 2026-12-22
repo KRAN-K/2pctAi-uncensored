@@ -54,7 +54,8 @@ async def models(user: User = Depends(verify_access)):
             raise HTTPException(502, "the AI on the Pi is not answering")
     data = r.json()
     if r.status_code == 200 and isinstance(data, dict) and isinstance(data.get("data"), list) and routes._allowed(user):
-        data["data"] = routes.route_models() + data["data"]
+        have = {str(m.get("id")) for m in data["data"] if isinstance(m, dict)}
+        data["data"] = routes.route_models(have) + data["data"]
     return JSONResponse(data, status_code=r.status_code)
 
 

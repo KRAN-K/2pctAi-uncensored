@@ -337,10 +337,19 @@ async def install(id: str, user: User = Depends(verify_token)) -> dict:
     return {"started": True}
 
 
-def route_models() -> list:
-    """What the model picker shows: Auto, then each entry that is switched on."""
+def route_models(installed: Optional[set] = None) -> list:
+    """What the model picker shows: Auto, then each entry that is switched on and could answer
+    (a hosted one needs its key, a Pi one needs to be installed)."""
+    keys = _keys()
     out = [{"id": "auto", "object": "model", "owned_by": "route"}]
-    out += [{"id": f"route:{e['id']}", "object": "model", "owned_by": "route"} for e in load_entries() if e.get("enabled", True)]
+    for e in load_entries():
+        if not e.get("enabled", True):
+            continue
+        if e["kind"] == "hosted" and not keys.get(e["id"]):
+            continue
+        if e["kind"] == "pi" and installed is not None and e["model"] not in installed and e["model"].removesuffix(":latest") not in installed:
+            continue
+        out.append({"id": f"route:{e['id']}", "object": "model", "owned_by": "route"})
     return out
 
 
@@ -398,6 +407,8 @@ async def chat(user: User, body: dict, prepare_pi: Prepare):
         if single:
             if e["kind"] == "hosted" and not keys.get(e["id"]):
                 raise HTTPException(400, "this route needs its key first")
+            if e["kind"] == "pi" and installed is not None and e["model"] not in installed and e["model"].removesuffix(":latest") not in installed:
+                raise HTTPException(400, "this model is not installed on the Pi yet; use Install on the Models page")
         elif not _usable(e, u, keys, installed):
             continue
         send = dict(body)
