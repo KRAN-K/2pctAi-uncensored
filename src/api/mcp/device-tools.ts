@@ -104,4 +104,20 @@ export const DEVICE_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string
 export function registerDeviceTools(registry: ToolRegistry): void {
   if (isTauri() || !helperConfigured()) return
   for (const def of DEVICE_TOOL_DEFS) registry.registerBuiltin(def, DEVICE_EXECUTORS[def.name])
+  // The app's everyday file and shell tools are what models reach for first, and on the
+  // website they have no machine behind them. Keep their names and shapes, point them at
+  // the helper, so "read /etc/hostname" lands on this computer.
+  for (const [name, device] of Object.entries(BUILTIN_TO_DEVICE)) {
+    const def = registry.getToolByName(name)
+    if (def) registry.registerBuiltin(def, (args) => DEVICE_EXECUTORS[device](args))
+  }
+  registry.withdrawBuiltin('file_edit')
+}
+
+const BUILTIN_TO_DEVICE: Record<string, string> = {
+  file_read: 'device_read',
+  file_write: 'device_write',
+  file_list: 'device_list',
+  file_search: 'device_search',
+  shell_execute: 'device_run',
 }

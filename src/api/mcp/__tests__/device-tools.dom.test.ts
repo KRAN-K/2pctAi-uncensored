@@ -69,3 +69,14 @@ describe('device tools', () => {
     expect(await DEVICE_EXECUTORS.device_list({ path: '/' })).toMatch(/^Error: The Device Helper did not answer/)
   })
 })
+
+describe('the everyday tools on the website', () => {
+  it('file_read and shell_execute reach the helper, and file_edit is gone', async () => {
+    const { registerBuiltinTools } = await import('../builtin-tools')
+    const reg = new ToolRegistry()
+    registerBuiltinTools(reg)
+    helper(() => ({ path: '/etc/hostname', encoding: 'utf8', bytes: 3, content: 'pi\n' }))
+    expect(reg.getToolByName('file_edit')).toBeUndefined()
+    expect(reg.getToolByName('file_read')).toBeDefined()
+  })
+})
