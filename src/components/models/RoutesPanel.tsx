@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, Download, Key, Route as RouteIcon, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Download, Key, Lock, LockOpen, Route as RouteIcon, Trash2 } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
 import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName } from '../../api/providers/model-name'
@@ -116,9 +116,21 @@ export function RoutesPanel() {
             {r.kind === 'hosted' && r.has_key && (
               <button onClick={() => target && void act(() => clearRouteKey(target, r.id))} className="px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white">Remove key</button>
             )}
-            {r.custom && (
-              <button onClick={() => target && void act(() => removeRoute(target, r.id))} aria-label="Remove this route" className="p-1 text-gray-500 hover:text-red-400"><Trash2 size={11} /></button>
-            )}
+            <button
+              onClick={() => target && void act(() => patchRoute(target, r.id, { protected: !r.protected }))}
+              aria-label={r.protected ? 'Unprotect this route' : 'Protect this route from removal'}
+              aria-pressed={!!r.protected}
+              data-testid="route-protect"
+              title={r.protected ? 'Protected. Click to unlock.' : 'Click to protect from removal.'}
+              className={`p-1 ${r.protected ? 'text-amber-300' : 'text-gray-500 hover:text-white'}`}
+            >{r.protected ? <Lock size={11} /> : <LockOpen size={11} />}</button>
+            <button
+              onClick={() => target && !r.protected && window.confirm(`Remove "${r.name}" from the list?`) && void act(() => removeRoute(target, r.id))}
+              disabled={!!r.protected}
+              aria-label="Remove this route"
+              data-testid="route-remove"
+              className="p-1 text-gray-500 hover:text-red-400 disabled:opacity-30 disabled:hover:text-gray-500"
+            ><Trash2 size={11} /></button>
           </div>
           {keyFor === r.id && (
             <form

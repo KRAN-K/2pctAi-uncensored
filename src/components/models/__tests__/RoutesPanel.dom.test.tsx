@@ -2,13 +2,14 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-const { listRoutes, setRouteOrder, setRouteKey, patchRoute } = vi.hoisted(() => ({
+const { listRoutes, setRouteOrder, setRouteKey, patchRoute, removeRoute } = vi.hoisted(() => ({
+  removeRoute: vi.fn(async () => ({})),
   listRoutes: vi.fn(),
   setRouteOrder: vi.fn(async () => ({})),
   setRouteKey: vi.fn(async () => ({})),
   patchRoute: vi.fn(async () => ({})),
 }))
-vi.mock('../../../lib/sync/routes', async (orig) => ({ ...(await orig<typeof import('../../../lib/sync/routes')>()), listRoutes, setRouteOrder, setRouteKey, patchRoute }))
+vi.mock('../../../lib/sync/routes', async (orig) => ({ ...(await orig<typeof import('../../../lib/sync/routes')>()), listRoutes, setRouteOrder, setRouteKey, patchRoute, removeRoute }))
 import { useSyncStore } from '../../../stores/syncStore'
 import { RoutesPanel } from '../RoutesPanel'
 
@@ -49,5 +50,21 @@ describe('RoutesPanel', () => {
     fireEvent.change(input, { target: { value: 'sk-test' } })
     fireEvent.submit(input.closest('form') as HTMLFormElement)
     await waitFor(() => expect(setRouteKey).toHaveBeenCalledWith({ serverUrl: 'https://x', token: 't' }, 'venice', 'sk-test'))
+  })
+
+  it('has a lock that stops removal, and removes only after you confirm', async () => {
+    useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
+    listRoutes.mockResolvedValue({ routes: [row('a'), row('b', { protected: true })], threshold: 0.9, day: 'd', auto_free_only: true })
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(false).mockReturnValueOnce(true)
+    render(<RoutesPanel />)
+    await screen.findAllByTestId('route-remove')
+    const [removeA, removeB] = screen.getAllByTestId('route-remove') as HTMLButtonElement[]
+    expect(removeB.disabled).toBe(true)
+    fireEvent.click(removeA)
+    expect(removeRoute).not.toHaveBeenCalled()
+    fireEvent.click(removeA)
+    await waitFor(() => expect(removeRoute).toHaveBeenCalledTimes(1))
+    fireEvent.click(screen.getAllByTestId('route-protect')[0])
+    await waitFor(() => expect(patchRoute).toHaveBeenCalledWith(expect.anything(), 'a', { protected: true }))
   })
 })

@@ -35,6 +35,7 @@ export interface RouteEntry {
   enabled: boolean
   note: string
   custom?: boolean
+  protected?: boolean
   free_only?: boolean
   has_key: boolean
   installed: boolean | null
@@ -65,7 +66,7 @@ async function call(t: RouteTarget, path: string, method: string, body?: unknown
 
 export const listRoutes = (t: RouteTarget, f?: typeof fetch) => call(t, '', 'GET', undefined, f) as Promise<RouteList>
 export const setRouteOrder = (t: RouteTarget, order: string[], f?: typeof fetch) => call(t, '/order', 'PUT', { order }, f)
-export const patchRoute = (t: RouteTarget, id: string, patch: { enabled?: boolean; free_only?: boolean; limit?: number; clear_limit?: boolean; name?: string; model?: string }, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}`, 'PATCH', patch, f)
+export const patchRoute = (t: RouteTarget, id: string, patch: { enabled?: boolean; protected?: boolean; free_only?: boolean; limit?: number; clear_limit?: boolean; name?: string; model?: string }, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}`, 'PATCH', patch, f)
 export const setRouteKey = (t: RouteTarget, id: string, key: string, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}/key`, 'PUT', { key }, f)
 export const clearRouteKey = (t: RouteTarget, id: string, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}/key`, 'DELETE', undefined, f)
 export const installRoute = (t: RouteTarget, id: string, f?: typeof fetch) => call(t, `/${encodeURIComponent(id)}/install`, 'POST', {}, f)

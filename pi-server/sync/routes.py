@@ -2,9 +2,9 @@
 
   GET    /v1/routes                 -> the list, each with usage today, key present, installed, state
   PUT    /v1/routes/order           -> {"order": [id, ...]}  the order the handoff goes in
-  PATCH  /v1/routes/{id}            -> {"enabled", "limit", "name", "model", "base_url"}
+  PATCH  /v1/routes/{id}            -> {"enabled", "protected", "limit", "name", "model", "base_url"}
   POST   /v1/routes                 -> add a hosted model {"name", "base_url", "model", "limit"}
-  DELETE /v1/routes/{id}            -> remove one you added
+  DELETE /v1/routes/{id}            -> remove one (refused while it is protected)
   PUT    /v1/routes/{id}/key        -> {"key": "..."}  kept on the Pi, never sent back
   DELETE /v1/routes/{id}/key
   POST   /v1/routes/{id}/install    -> pull a Pi model into Ollama (background)
@@ -92,7 +92,7 @@ def _write(name: str, data, private: bool = False) -> None:
 
 def load_entries() -> list:
     got = _read("routes.json", None)
-    if isinstance(got, list) and got:
+    if isinstance(got, list):  # an empty list is a list you emptied on purpose
         return got
     return [dict(e) for e in DEFAULTS]
 
@@ -213,6 +213,7 @@ class PatchBody(BaseModel):
     model: Optional[str] = None
     base_url: Optional[str] = None
     clear_limit: bool = False
+    protected: Optional[bool] = None
 
 
 def _find(entries: list, id: str) -> dict:
@@ -229,6 +230,8 @@ def patch(id: str, body: PatchBody, user: User = Depends(verify_token)) -> dict:
     e = _find(entries, id)
     if body.enabled is not None:
         e["enabled"] = body.enabled
+    if body.protected is not None:
+        e["protected"] = body.protected
     if e["kind"] == "hosted" and body.free_only is not None:
         e["free_only"] = body.free_only
     if body.limit is not None and body.limit > 0:
@@ -278,8 +281,8 @@ def remove(id: str, user: User = Depends(verify_token)) -> dict:
     _need(user)
     entries = load_entries()
     e = _find(entries, id)
-    if not e.get("custom"):
-        raise HTTPException(400, "only the ones you added can be removed; switch the others off")
+    if e.get("protected"):
+        raise HTTPException(409, "this one is protected; unlock it first")
     _save_entries([x for x in entries if x["id"] != id])
     k = _keys()
     if k.pop(id, None) is not None:

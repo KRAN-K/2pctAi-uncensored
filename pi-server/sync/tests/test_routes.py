@@ -125,9 +125,14 @@ def test_add_and_remove_a_hosted_route(env):
     c, _, _, _ = env
     assert c.post("/v1/routes", json={"name": "My Host", "base_url": "http://x", "model": "m"}).status_code == 400
     rid = c.post("/v1/routes", json={"name": "My Host", "base_url": "https://h.example/v1", "model": "m", "limit": 100}).json()["id"]
-    assert c.delete("/v1/routes/coder-7b").status_code == 400
+    assert c.patch("/v1/routes/coder-7b", json={"protected": True}).status_code == 200
+    assert c.delete("/v1/routes/coder-7b").status_code == 409
     assert c.delete(f"/v1/routes/{rid}").status_code == 200
     assert rid not in [x["id"] for x in c.get("/v1/routes").json()["routes"]]
+    assert c.patch("/v1/routes/coder-7b", json={"protected": False}).status_code == 200
+    assert c.delete("/v1/routes/coder-7b").status_code == 200
+    ids = [x["id"] for x in c.get("/v1/routes").json()["routes"]]
+    assert "coder-7b" not in ids and "qwen3-8b" in ids
 
 
 def test_long_plain_chat_gets_a_handoff_without_changing_original():
