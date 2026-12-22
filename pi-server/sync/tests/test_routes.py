@@ -161,3 +161,14 @@ def test_auto_skips_unconfirmed_hosted_routes(env):
     assert ask(c).headers["x-route"] == "venice-or"
     c.patch("/v1/routes/venice-or", json={"model": "another-model"})
     assert ask(c).headers["x-route"] == "coder-7b"
+
+
+def test_browser_may_reorder_routes_cors():
+    from fastapi.testclient import TestClient
+    import app as appmod
+    r = TestClient(appmod.app).options(
+        "/v1/routes/order",
+        headers={"Origin": "https://2pct.app", "Access-Control-Request-Method": "PUT",
+                 "Access-Control-Request-Headers": "authorization,content-type"})
+    assert r.status_code == 200
+    assert "PUT" in r.headers["access-control-allow-methods"]

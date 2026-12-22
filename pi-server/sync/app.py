@@ -32,7 +32,7 @@ app.add_middleware(
     allow_origins=[o.strip() for o in os.environ.get(
         "CORS_ORIGINS", "https://2pct.app,tauri://localhost,http://tauri.localhost,https://tauri.localhost"
     ).split(",") if o.strip()],
-    allow_methods=["GET", "POST"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Authorization", "Content-Type"],
 )
 
