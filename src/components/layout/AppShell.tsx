@@ -75,6 +75,7 @@ import { useNeuronFollowsPersona } from '../../hooks/useNeuronFollowsPersona'
 import { startGalleryStore } from '../../lib/gallery-persist-wiring'
 import { useNeuronPluginSync } from '../../hooks/useNeuronPlugin'
 import { NeuronWindowHost } from '../neuron/NeuronWindowHost'
+import { DeviceApprovalDialog } from '../settings/DeviceApproval'
 
 // Aus der Komponente herausgezogen: `new Set(STORE_KEYS)` entstand bei jedem
 // Render neu und war damit die instabile Referenz, wegen der der Restore-Effekt
@@ -1232,6 +1233,7 @@ export function AppShell() {
 
       {/* Neurons (3.1.0): its window floats over Chat, Code and Agent. */}
       {neuronsOn && currentView === 'chat' && <NeuronWindowHost />}
+      <DeviceApprovalDialog />
 
       {/* Backend selection dialog (shown when multiple local backends detected) */}
       <BackendSelector

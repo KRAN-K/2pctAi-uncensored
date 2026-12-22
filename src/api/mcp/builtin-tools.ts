@@ -20,6 +20,7 @@ import { backendCall, isTauri } from '../backend'
 import { getActiveChatId, getActiveConversationId, getActiveWorkspace, isChatArtifactMode, captureChatArtifact, isReadOnlyShellTurn } from '../agent-context'
 import type { AgentRunContext } from '../agent-context'
 import { withApproval } from '../agents/command-approval'
+import { registerDeviceTools } from './device-tools'
 import type { CommandCaller } from '../agents/command-approval'
 import {
   BLIND_MODEL_TEXT, IMAGE_READ_MAX_BYTES, IMAGE_READ_MAX_EDGE, IMAGE_READ_TOOL, NO_WEB_TEXT,
@@ -2813,6 +2814,8 @@ export function registerBuiltinTools(registry: ToolRegistry) {
   // Muster, das M7 anprangert. Die Richtung stimmt jetzt: die konkreten Tools
   // kennen die Registry, nicht umgekehrt.
   registry.setRetiredRunner(runRetiredTool)
+  // The website, with a Device Helper set up on this computer: the chat's hands on its files.
+  registerDeviceTools(registry)
   // Create in chat: the two names are the app's from the start, and off until
   // the chat switches them on for a turn (hooks/useChat.ts). They live in
   // create-tools.ts: they are not part of the agent's catalogue above.

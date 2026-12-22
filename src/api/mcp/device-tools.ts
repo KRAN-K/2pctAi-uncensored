@@ -1,0 +1,107 @@
+// The chat's hands on the computer it runs on, through the Device Helper (lib/device-helper.ts).
+// Only registered on the website when a helper is set up. Reads are free; changes ask first.
+import { askToChange, helperCall, helperConfigured } from '../../lib/device-helper'
+import { isTauri } from '../in-tauri'
+import type { MCPToolDefinition, ToolArgs } from './types'
+import type { ToolRegistry } from './tool-registry'
+
+const str = (v: unknown): string => (typeof v === 'string' ? v : '')
+
+export const DEVICE_TOOL_DEFS: MCPToolDefinition[] = [
+  {
+    name: 'device_read',
+    description: 'Read a text file anywhere on THIS computer (the one the chat runs on). Absolute path or ~/path. Optional offset (1-based line) and limit (lines).',
+    inputSchema: { type: 'object', properties: { path: { type: 'string', description: 'File path' }, offset: { type: 'number', description: 'First line' }, limit: { type: 'number', description: 'Number of lines' } }, required: ['path'] },
+    category: 'filesystem', source: 'builtin',
+  },
+  {
+    name: 'device_list',
+    description: 'List a folder on THIS computer: name, size, full path. recursive=true and a pattern like "*.py" are optional.',
+    inputSchema: { type: 'object', properties: { path: { type: 'string', description: 'Folder path' }, recursive: { type: 'boolean', description: 'Go into subfolders' }, pattern: { type: 'string', description: 'Name pattern' } }, required: ['path'] },
+    category: 'filesystem', source: 'builtin',
+  },
+  {
+    name: 'device_search',
+    description: 'Regex search inside the text files of a folder on THIS computer. Returns file, line and text.',
+    inputSchema: { type: 'object', properties: { path: { type: 'string', description: 'Folder to search' }, pattern: { type: 'string', description: 'Regex' }, maxResults: { type: 'number', description: 'Most files to return' } }, required: ['path', 'pattern'] },
+    category: 'filesystem', source: 'builtin',
+  },
+  {
+    name: 'device_write',
+    description: 'Create or fully replace a file on THIS computer with the given text. Makes missing folders. The person is asked first.',
+    inputSchema: { type: 'object', properties: { path: { type: 'string', description: 'File path' }, content: { type: 'string', description: 'The whole new text' } }, required: ['path', 'content'] },
+    category: 'filesystem', source: 'builtin',
+  },
+  {
+    name: 'device_mkdir',
+    description: 'Create a folder (and any missing parents) on THIS computer. The person is asked first.',
+    inputSchema: { type: 'object', properties: { path: { type: 'string', description: 'Folder path' } }, required: ['path'] },
+    category: 'filesystem', source: 'builtin',
+  },
+  {
+    name: 'device_run',
+    description: 'Run a shell command (bash) on THIS computer and return its output. Use it to move, copy or delete files, install things, check the system. The person is asked first. At most 120 s.',
+    inputSchema: { type: 'object', properties: { command: { type: 'string', description: 'The command' }, cwd: { type: 'string', description: 'Folder to run in (default: home)' }, timeout: { type: 'number', description: 'Seconds, at most 120' } }, required: ['command'] },
+    category: 'terminal', source: 'builtin',
+  },
+]
+
+const DENIED = 'The person said no, so nothing was changed. Ask what they want instead.'
+
+interface ReadRes { path: string; encoding: string; bytes: number; truncated?: boolean; totalLines?: number; content: string }
+interface ListRes { entries: { name: string; isDir: boolean; size: number; path: string }[]; truncated: boolean }
+interface SearchRes { results: { file: string; matches: { line: number; text: string }[] }[]; truncated: boolean }
+interface RunRes { exitCode: number; stdout: string; stderr: string; timedOut: boolean; cwd: string }
+
+async function guarded(fn: () => Promise<string>): Promise<string> {
+  try { return await fn() } catch (e) { return `Error: ${e instanceof Error ? e.message : String(e)}` }
+}
+
+export const DEVICE_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string>> = {
+  device_read: (a) => guarded(async () => {
+    if (!str(a.path)) return 'device_read: `path` is required.'
+    const r = await helperCall<ReadRes>('/v1/read', { path: a.path, offset: a.offset, limit: a.limit })
+    if (r.encoding === 'binary') return `[binary file, ${r.bytes} bytes, not shown. This tool reads text only.]`
+    const note = r.truncated ? `\n\n[only the first part of a ${r.bytes}-byte file is shown; use offset and limit to page]` : ''
+    return r.content + note
+  }),
+  device_list: (a) => guarded(async () => {
+    if (!str(a.path)) return 'device_list: `path` is required.'
+    const r = await helperCall<ListRes>('/v1/list', { path: a.path, recursive: !!a.recursive, pattern: a.pattern || null })
+    if (!r.entries.length) return 'Nothing there.'
+    const lines = r.entries.map((e) => `${e.isDir ? '[DIR] ' : ''}${e.name} (${e.size} bytes)  ${e.path}`)
+    return lines.join('\n') + (r.truncated ? '\n[list cut off; narrow the folder or pattern]' : '')
+  }),
+  device_search: (a) => guarded(async () => {
+    if (!str(a.path) || !str(a.pattern)) return 'device_search: `path` and `pattern` are required.'
+    const r = await helperCall<SearchRes>('/v1/search', { path: a.path, pattern: a.pattern, max_results: a.maxResults || 50 })
+    if (!r.results.length) return 'No matches.'
+    return r.results.map((x) => `${x.file}\n${x.matches.map((m) => `  L${m.line}: ${m.text}`).join('\n')}`).join('\n\n')
+  }),
+  device_write: (a) => guarded(async () => {
+    if (!str(a.path)) return 'device_write: `path` is required.'
+    if (typeof a.content !== 'string') return 'device_write: `content` must be the complete text of the file. Nothing was written.'
+    if (!(await askToChange(`Write the file ${a.path}`, a.content.slice(0, 1200)))) return DENIED
+    const r = await helperCall<{ path: string; bytes: number; created: boolean }>('/v1/write', { path: a.path, content: a.content })
+    return `${r.created ? 'Created' : 'Replaced'} ${r.path} (${r.bytes} bytes).`
+  }),
+  device_mkdir: (a) => guarded(async () => {
+    if (!str(a.path)) return 'device_mkdir: `path` is required.'
+    if (!(await askToChange(`Create the folder ${a.path}`, ''))) return DENIED
+    const r = await helperCall<{ path: string }>('/v1/mkdir', { path: a.path })
+    return `Folder ready: ${r.path}`
+  }),
+  device_run: (a) => guarded(async () => {
+    if (!str(a.command)) return 'device_run: `command` is required.'
+    if (!(await askToChange('Run a command on this computer', `${str(a.cwd) ? `in ${a.cwd}\n` : ''}${a.command}`))) return DENIED
+    const r = await helperCall<RunRes>('/v1/run', { command: a.command, cwd: a.cwd, timeout: a.timeout })
+    const head = r.timedOut ? 'Timed out; stopped.' : `Exit code ${r.exitCode}.`
+    return [head, r.stdout && `stdout:\n${r.stdout}`, r.stderr && `stderr:\n${r.stderr}`].filter(Boolean).join('\n')
+  }),
+}
+
+/** Only on the website, only once a helper is set up. Safe to call again after the setting changes. */
+export function registerDeviceTools(registry: ToolRegistry): void {
+  if (isTauri() || !helperConfigured()) return
+  for (const def of DEVICE_TOOL_DEFS) registry.registerBuiltin(def, DEVICE_EXECUTORS[def.name])
+}
