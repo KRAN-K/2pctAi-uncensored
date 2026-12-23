@@ -12,3 +12,5 @@ services:
     environment:
       OLLAMA_KEEP_ALIVE: "-1"
       OLLAMA_MAX_LOADED_MODELS: "1"
+      # The agent sends about 5k tokens; the default window of 4096 cut off the start of it and the model answered nothing.
+      OLLAMA_CONTEXT_LENGTH: "12288"
