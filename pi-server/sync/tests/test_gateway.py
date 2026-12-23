@@ -46,7 +46,7 @@ def test_chat_streams(client, monkeypatch):
     monkeypatch.setattr(gateway, "_client_factory", make_client(
         lambda req: httpx.Response(200, stream=Body(), headers={"content-type": "text/event-stream"})))
     r = client.post("/v1/ai/chat/completions", json={"stream": True, "messages": [{"role": "user", "content": "x"}]})
-    assert r.status_code == 200 and r.content == sse
+    assert r.status_code == 200 and r.content.startswith(b": still working") and r.content.endswith(sse)
 
 
 def test_chat_rejects_bad_requests(client):

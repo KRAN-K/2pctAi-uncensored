@@ -17,6 +17,7 @@ from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response, StreamingResponse
 
+import keepalive
 import repos
 import routes
 from auth import User, verify_access
@@ -179,6 +180,16 @@ async def speak(request: Request, user: User = Depends(verify_access)):
 @router.post("/v1/chat/completions")
 @router.post("/v1/ai/chat/completions")
 async def chat(request: Request, user: User = Depends(verify_access)):
+    try:
+        wants_stream = bool((await request.json()).get("stream"))
+    except Exception:
+        wants_stream = False
+    if wants_stream:
+        return keepalive.streamed(_chat(request, user))
+    return await _chat(request, user)
+
+
+async def _chat(request: Request, user: User):
     raw = await request.body()
     if len(raw) > MAX_BODY:
         raise HTTPException(413, "request too big")
