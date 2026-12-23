@@ -29,6 +29,17 @@ export function DeviceHelperSettings() {
       setMsg(e instanceof Error ? e.message : String(e))
     }
   }
+  const test = async () => {
+    setMsg('Testing...')
+    try {
+      const direct = await helperCall<{ content: string }>('/v1/read', { path: '/etc/hostname' })
+      const viaChat = await toolRegistry.execute('file_read', { path: '/etc/hostname' }, 0)
+      const hasDevice = !!toolRegistry.getToolByName('device_read')
+      setMsg(`Helper read /etc/hostname: ${direct.content.trim()}. The chat's file_read tool says: ${viaChat.trim().slice(0, 120)}. device tools in this page: ${hasDevice ? 'yes' : 'no'}.`)
+    } catch (e) {
+      setMsg(e instanceof Error ? e.message : String(e))
+    }
+  }
   const disconnect = () => {
     saveHelperConfig(null)
     setConnected(false)
@@ -44,6 +55,7 @@ export function DeviceHelperSettings() {
       <input type="password" autoComplete="off" value={token} onChange={(e) => setToken(e.target.value)} placeholder={connected ? 'Token saved. Paste a new one to replace it.' : 'Paste the token here'} aria-label="Device Helper token" data-testid="device-token" className="w-full bg-white/5 rounded-md px-2 py-1 t-control text-white focus:outline-none" />
       <div className="flex flex-wrap items-center gap-2">
         <button onClick={() => void connect()} data-testid="device-connect" className="px-2 py-1 rounded-md bg-violet-500/30 t-micro text-white">{connected ? 'Test and save' : 'Connect'}</button>
+        {connected && <button onClick={() => void test()} data-testid="device-test" className="px-2 py-1 rounded-md bg-white/10 t-micro text-white">Test reading a file</button>}
         {connected && <button onClick={disconnect} className="px-2 py-1 rounded-md bg-white/5 t-micro text-gray-300">Disconnect</button>}
         {connected && (
           <label className="flex items-center gap-1.5 t-micro text-gray-300">
