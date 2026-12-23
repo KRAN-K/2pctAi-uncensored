@@ -16,17 +16,20 @@ export function DeviceHelperSettings() {
   const connect = async () => {
     const t = token.trim() || saved?.token || ''
     if (!t) { setMsg('Paste the token first.'); return }
+    const before = getHelperConfig()
+    // Try the new details first, without keeping them. Only a success is saved, and a failure never touches what was saved before.
     saveHelperConfig({ url, token: t })
     try {
       const r = await helperCall<{ host: string; user: string }>('/v1/info')
       registerDeviceTools(toolRegistry)
       setConnected(true)
       setToken('')
+      void navigator.storage?.persist?.().catch(() => undefined)
       setMsg(`Connected to ${r.host} as ${r.user}. The chat can read this computer now and asks before it changes anything.`)
     } catch (e) {
-      saveHelperConfig(null)
-      setConnected(false)
-      setMsg(e instanceof Error ? e.message : String(e))
+      saveHelperConfig(before)
+      setConnected(!!before)
+      setMsg(`${e instanceof Error ? e.message : String(e)}${before ? ' Your saved token was kept.' : ''}`)
     }
   }
   const test = async () => {
