@@ -53,11 +53,23 @@ interface ListRes { entries: { name: string; isDir: boolean; size: number; path:
 interface SearchRes { results: { file: string; matches: { line: number; text: string }[] }[]; truncated: boolean }
 interface RunRes { exitCode: number; stdout: string; stderr: string; timedOut: boolean; cwd: string }
 
+let homeCache: string | null = null
+/** Models guess the home folder ("/home/user/..."). Point a guessed one at the real home folder of this computer. */
+async function fixPath(p: unknown): Promise<unknown> {
+  if (typeof p !== 'string') return p
+  const m = /^(?:\/home\/(?:user|username|ubuntu|pi|your_username|yourusername)|\/Users\/(?:user|username))(\/.*)?$/.exec(p.trim())
+  if (!m) return p
+  if (!homeCache) {
+    try { homeCache = (await helperCall<{ home: string }>('/v1/info')).home } catch { return p }
+  }
+  return `${homeCache}${m[1] ?? ''}`
+}
+
 async function guarded(fn: () => Promise<string>): Promise<string> {
   try { return await fn() } catch (e) { return `Error: ${e instanceof Error ? e.message : String(e)}` }
 }
 
-export const DEVICE_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string>> = {
+const RAW_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string>> = {
   device_read: (a) => guarded(async () => {
     if (!str(a.path)) return 'device_read: `path` is required.'
     const r = await helperCall<ReadRes>('/v1/read', { path: a.path, offset: a.offset, limit: a.limit })
@@ -100,6 +112,10 @@ export const DEVICE_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string
   }),
 }
 
+export const DEVICE_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string>> = Object.fromEntries(
+  Object.entries(RAW_EXECUTORS).map(([name, run]) => [name, async (a: ToolArgs) => run({ ...a, path: await fixPath(a.path), cwd: await fixPath(a.cwd) })]),
+)
+
 /** Only on the website, only once a helper is set up. Safe to call again after the setting changes. */
 export function registerDeviceTools(registry: ToolRegistry): void {
   if (isTauri() || !helperConfigured()) return
@@ -109,7 +125,11 @@ export function registerDeviceTools(registry: ToolRegistry): void {
   // the helper, so "read /etc/hostname" lands on this computer.
   for (const [name, device] of Object.entries(BUILTIN_TO_DEVICE)) {
     const def = registry.getToolByName(name)
-    if (def) registry.registerBuiltin(def, (args) => DEVICE_EXECUTORS[device](args))
+    if (def) registry.registerBuiltin(def, (args) => {
+      // A small model with no "make a folder" tool calls file_write with a folder path and no text: that means a folder.
+      if (name === 'file_write' && typeof args.content !== 'string' && typeof args.path === 'string' && !/\.[A-Za-z0-9]{1,8}$/.test(args.path)) return DEVICE_EXECUTORS.device_mkdir(args)
+      return DEVICE_EXECUTORS[device](args)
+    })
   }
   registry.withdrawBuiltin('file_edit')
 }

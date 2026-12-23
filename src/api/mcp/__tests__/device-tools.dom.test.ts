@@ -80,3 +80,24 @@ describe('the everyday tools on the website', () => {
     expect(reg.getToolByName('file_read')).toBeDefined()
   })
 })
+
+describe('what small models get wrong', () => {
+  it('a guessed /home/user path lands in the real home folder', async () => {
+    helper((path) => (path === '/v1/info' ? { home: '/home/white' } : { path: '/home/white/a', encoding: 'utf8', bytes: 1, content: 'x' }))
+    await DEVICE_EXECUTORS.device_read({ path: '/home/user/a' })
+    const read = calls.find((c) => c.url === '/v1/read')
+    expect(read?.body.path).toBe('/home/white/a')
+  })
+
+  it('file_write on a folder path with no text makes the folder', async () => {
+    const { registerBuiltinTools } = await import('../builtin-tools')
+    const reg = new ToolRegistry()
+    registerBuiltinTools(reg)
+    helper((path) => (path === '/v1/info' ? { home: '/home/white' } : { path: '/home/white/ClaudeTest' }))
+    const run = reg.execute('file_write', { path: '/home/user/ClaudeTest' }, 0)
+    await vi.waitFor(() => expect(useDeviceApprovals.getState().queue).toHaveLength(1))
+    answerApproval(useDeviceApprovals.getState().queue[0].id, true)
+    expect(await run).toBe('Folder ready: /home/white/ClaudeTest')
+    expect(calls.map((c) => c.url)).toContain('/v1/mkdir')
+  })
+})
