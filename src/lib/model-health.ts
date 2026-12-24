@@ -29,7 +29,12 @@ export function healthText(h: Health): string {
 }
 
 /** Ask a route one tiny question and time the first word. Never throws. */
-export async function checkRoute(target: RouteTarget, routeId: string, fetchImpl: typeof fetch = fetch, now: () => number = Date.now): Promise<Health> {
+export function checkRoute(target: RouteTarget, routeId: string, fetchImpl: typeof fetch = fetch, now: () => number = Date.now): Promise<Health> {
+  return checkModel(target, `route:${routeId}`, fetchImpl, now)
+}
+
+/** The same test for any model name the Pi gateway knows, such as an installed Ollama model. */
+export async function checkModel(target: RouteTarget, model: string, fetchImpl: typeof fetch = fetch, now: () => number = Date.now): Promise<Health> {
   const start = now()
   const ctl = new AbortController()
   const timer = setTimeout(() => ctl.abort(), LIMIT_MS)
@@ -38,7 +43,7 @@ export async function checkRoute(target: RouteTarget, routeId: string, fetchImpl
     const res = await fetchImpl(`${target.serverUrl.replace(/\/+$/, '')}/v1/chat/completions`, {
       method: 'POST',
       headers: { Authorization: `Bearer ${target.token}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ model: `route:${routeId}`, stream: true, max_tokens: 1, messages: [{ role: 'user', content: 'Say hi.' }] }),
+      body: JSON.stringify({ model, stream: true, max_tokens: 1, messages: [{ role: 'user', content: 'Say hi.' }] }),
       signal: ctl.signal,
     })
     if (!res.ok || !res.body) return done('fail', `The Pi answered ${res.status}.`)

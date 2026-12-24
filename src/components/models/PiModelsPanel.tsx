@@ -8,6 +8,8 @@ import { homeAiSlot } from '../../lib/sync/home-ai'
 import { fetchPiModels, preloadPiModel, type PiModel } from '../../lib/sync/pi-models'
 import { modelNote, type Specialty } from '../../lib/sync/model-specialty'
 import { formatBytes } from '../../lib/formatters'
+import { LIMIT_MS, healthText } from '../../lib/model-health'
+import { useHealthCheck } from '../../hooks/useHealthCheck'
 
 /**
  * "Installed on the Pi at home": the models the sync server's AI has, with
@@ -29,6 +31,7 @@ export function PiModelsPanel() {
   const [loading, setLoading] = useState<string | null>(null)
   const [loadMsg, setLoadMsg] = useState('')
   const [filter, setFilter] = useState<Specialty | null>(null)
+  const hc = useHealthCheck(token ? { serverUrl, token } : null)
 
   const load = useCallback(async () => {
     if (!token) return
@@ -113,11 +116,24 @@ export function PiModelsPanel() {
               }`}
             >
               <div className="min-w-0">
+                <span
+                  data-testid="pi-model-health"
+                  data-state={hc.checking === `pi:${m.name}` ? 'checking' : hc.health[`pi:${m.name}`]?.state ?? 'unknown'}
+                  title={hc.health[`pi:${m.name}`] ? healthText(hc.health[`pi:${m.name}`]) : 'Not checked on this device yet.'}
+                  className={`mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle ${hc.checking === `pi:${m.name}` ? 'animate-pulse bg-gray-400' : hc.health[`pi:${m.name}`]?.state === 'ok' ? 'bg-green-500' : hc.health[`pi:${m.name}`]?.state === 'slow' ? 'bg-amber-400' : hc.health[`pi:${m.name}`]?.state === 'fail' ? 'bg-red-500' : 'bg-gray-600'}`}
+                />
                 <span className="font-mono truncate">{displayModelName(m.name)}</span>
                 {isDefault && <span className="ml-2 rounded bg-green-500/25 px-1 text-green-300" data-testid="pi-default-chip">Default</span>}
                 <span className="ml-2 text-gray-500">
                   {[m.parameters, m.quantization, formatBytes(m.size)].filter(Boolean).join(' · ')}
                 </span>
+                {hc.checking === `pi:${m.name}` && (
+                  <div className="py-1" data-testid="pi-model-progress">
+                    <div className="h-1.5 w-full overflow-hidden rounded bg-white/10"><div className="h-full rounded bg-violet-400 transition-all duration-1000" style={{ width: `${Math.min(100, (hc.elapsed * 1000 / LIMIT_MS) * 100)}%` }} /></div>
+                    <div className="pt-0.5 text-violet-300">Checking… {hc.elapsed} s so far. Gives up at {LIMIT_MS / 1000} s. A model that was not loaded takes longer the first time.</div>
+                  </div>
+                )}
+                {hc.health[`pi:${m.name}`] && hc.checking !== m.name && <div className="text-gray-500">{healthText(hc.health[`pi:${m.name}`])}</div>}
                 <div className="flex flex-wrap items-center gap-1 mt-0.5">
                   {note.tags.map((t) => (
                     <span key={t} className="px-1.5 rounded bg-black/[0.05] dark:bg-white/[0.08]">{t}</span>
@@ -144,6 +160,15 @@ export function PiModelsPanel() {
                 </div>
               </div>
               <div className="flex shrink-0 flex-col gap-1">
+              <button
+                onClick={() => void hc.run(`pi:${m.name}`, m.name)}
+                disabled={hc.checking !== null}
+                data-testid="pi-model-check"
+                title="Ask it one tiny question on this device and time the answer"
+                className="t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border border-gray-200 dark:border-white/10 disabled:opacity-60"
+              >
+                {hc.checking === `pi:${m.name}` ? 'Checking…' : 'Check here'}
+              </button>
               <button
                 onClick={() => void keepLoaded(m.name)}
                 disabled={loading !== null}

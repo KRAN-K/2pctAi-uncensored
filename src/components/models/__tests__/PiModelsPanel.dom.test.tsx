@@ -1,0 +1,23 @@
+// @vitest-environment jsdom
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { afterEach, describe, expect, it, vi } from 'vitest'
+
+const { fetchPiModels } = vi.hoisted(() => ({ fetchPiModels: vi.fn() }))
+vi.mock('../../../lib/sync/pi-models', async (orig) => ({ ...(await orig<typeof import('../../../lib/sync/pi-models')>()), fetchPiModels }))
+import { useSyncStore } from '../../../stores/syncStore'
+import { PiModelsPanel } from '../PiModelsPanel'
+
+afterEach(() => { cleanup(); vi.unstubAllGlobals(); localStorage.clear() })
+
+describe('PiModelsPanel health check', () => {
+  it('checks an installed model on this device and shows a green dot', async () => {
+    useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
+    fetchPiModels.mockResolvedValue([{ name: 'huihui_ai/qwen3-abliterated:4b', size: 1, parameters: '4B', quantization: 'Q4' }])
+    const f = vi.fn(async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('data: {"a":1}\n\n')); c.close() } }), { status: 200 }))
+    vi.stubGlobal('fetch', f)
+    render(<PiModelsPanel />)
+    fireEvent.click(await screen.findByTestId('pi-model-check'))
+    await waitFor(() => expect(screen.getByTestId('pi-model-health').getAttribute('data-state')).toBe('ok'))
+    expect(JSON.parse(String((f.mock.calls[0] as unknown as [string, RequestInit])[1].body)).model).toBe('huihui_ai/qwen3-abliterated:4b')
+  })
+})
