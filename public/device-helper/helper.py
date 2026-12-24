@@ -161,6 +161,21 @@ def do_mkdir(b: dict) -> dict:
     return {"path": path}
 
 
+IS_WINDOWS = os.name == "nt"
+# Commands run in the shell people use on this system: PowerShell on Windows, bash elsewhere.
+SHELL = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command"] if IS_WINDOWS else ["/bin/bash", "-c"]
+
+
+def running_as_admin() -> bool:
+    if IS_WINDOWS:
+        try:
+            import ctypes
+            return bool(ctypes.windll.shell32.IsUserAnAdmin())
+        except Exception:
+            return False
+    return os.geteuid() == 0
+
+
 def do_run(b: dict) -> dict:
     command = b.get("command")
     if not isinstance(command, str) or not command.strip():
@@ -169,7 +184,7 @@ def do_run(b: dict) -> dict:
     timeout = max(1, min(int(b.get("timeout") or 60), MAX_TIMEOUT))
     audit(f"RUN in {cwd}: {command}")
     try:
-        p = subprocess.run(["/bin/bash", "-c", command], cwd=cwd, input=b.get("stdin") or None, text=True,
+        p = subprocess.run(SHELL + [command], cwd=cwd, input=b.get("stdin") or None, text=True,
                            capture_output=True, timeout=timeout, env={**os.environ, "TERM": "dumb"})
         code, out, err, timed_out = p.returncode, p.stdout, p.stderr, False
     except subprocess.TimeoutExpired as e:
@@ -282,8 +297,8 @@ def main() -> int:
     ap.add_argument("--origin", action="append", help="website allowed to call the helper (default https://2pct.app)")
     ap.add_argument("--audit-log", default=os.path.expanduser("~/.local/share/2pct-device/audit.log"))
     a = ap.parse_args()
-    if os.geteuid() == 0:
-        print("Refusing to run as root. Start it as your normal user.", file=sys.stderr)
+    if running_as_admin():
+        print("Refusing to run as root or administrator. Start it as your normal user.", file=sys.stderr)
         return 2
     with open(a.token_file) as f:
         token = f.read().strip()
