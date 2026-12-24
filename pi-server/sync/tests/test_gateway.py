@@ -285,3 +285,7 @@ def test_loaded_says_which_models_are_kept(client, monkeypatch):
     monkeypatch.setattr(gateway, "_client_factory", make_client(handler))
     got = {m["name"]: m["kept"] for m in client.get("/v1/ai/loaded").json()["models"]}
     assert got == {"a:4b": True, "b:7b": False, "c:1b": True}
+
+
+def test_default_model_is_offered(client):
+    assert client.get("/v1/ai/default").json()["model"] == gateway.DEFAULT_MODEL

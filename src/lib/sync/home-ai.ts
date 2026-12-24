@@ -30,7 +30,8 @@ export async function connectHomeAi(serverUrl: string, token: string, force = fa
     if (models.length > 0) {
       const names = models.map((m) => (m as { id?: string; name?: string }).id ?? (m as { name?: string }).name).filter((n): n is string => !!n)
       // The model the person made the default wins at every start; otherwise the first the Pi offers, when none is active.
-      const wanted = usePanelStore.getState().defaultPiModel
+      let wanted = usePanelStore.getState().defaultPiModel
+      if (!wanted) wanted = await fetchServerDefault(serverUrl, token) // nobody's own pick: the Pi's default for everyone
       // On the phone app the Pi's models come first: at every start a model from anywhere else gives way to the Pi's.
       const phoneElsewhere = isMobile() && !(models0.activeModel ?? '').startsWith(`${slot}::`)
       if (wanted && names.includes(wanted)) models0.setActiveModel(prefixModelName(slot, wanted))
@@ -38,6 +39,16 @@ export async function connectHomeAi(serverUrl: string, token: string, force = fa
     }
     return models.length > 0
   } catch { return false /* offline or the Pi is off: the provider stays, models load when it is back */ }
+}
+
+/** The model the Pi offers everyone who has not chosen their own ('' when the Pi has none or is an older version). */
+async function fetchServerDefault(serverUrl: string, token: string): Promise<string> {
+  try {
+    const res = await fetch(`${serverUrl.replace(/\/+$/, '')}/v1/ai/default`, { headers: { Authorization: `Bearer ${token}` } })
+    if (!res.ok) return ''
+    const j = (await res.json()) as { model?: string }
+    return typeof j.model === 'string' ? j.model : ''
+  } catch { return '' }
 }
 
 /** Sign out: the key goes with the session. */

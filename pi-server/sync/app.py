@@ -51,6 +51,13 @@ def _daily_repo_pull() -> None:
         repos.start_scheduler()
 
 
+@app.on_event("startup")
+async def _warm_default_model() -> None:
+    import asyncio
+
+    asyncio.get_event_loop().create_task(gateway.warm_default())
+
+
 _store: Optional[Store] = None
 
 

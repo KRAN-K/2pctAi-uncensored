@@ -119,6 +119,29 @@ async def loaded(user: User = Depends(verify_access)):
     return {"models": out}
 
 
+@router.get("/v1/ai/default")
+async def default_model(user: User = Depends(verify_access)):
+    """The model the Pi offers everyone who has not picked their own."""
+    return {"model": DEFAULT_MODEL}
+
+
+async def warm_default() -> None:
+    """At start, load the default model and keep it (keep_alive -1), so the first question of the day is quick. Best effort."""
+    if os.environ.get("AI_WARM_DEFAULT", "1") != "1":
+        return
+    import asyncio
+
+    for _ in range(12):  # Ollama may still be starting
+        try:
+            async with _client_factory() as c:
+                r = await c.post(f"{OLLAMA_URL}/api/generate", json={"model": DEFAULT_MODEL, "keep_alive": -1}, timeout=600)
+            if r.status_code == 200:
+                return
+        except httpx.HTTPError:
+            pass
+        await asyncio.sleep(20)
+
+
 @router.get("/v1/ai/installed")
 async def installed(user: User = Depends(verify_access)):
     """What is installed on the Pi (name, size, family, quantization), for the app's Models page."""
