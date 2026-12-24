@@ -20,7 +20,7 @@ import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DEFAULT_PORT = 8799
-DEFAULT_ORIGINS = ["https://2pct.app"]
+DEFAULT_ORIGINS = ["https://2pct.app", "http://tauri.localhost", "https://tauri.localhost", "tauri://localhost"]  # the website and the 2%Ai desktop app
 MAX_READ = 400_000        # bytes returned for one read
 MAX_LIST = 500            # entries returned for one listing
 MAX_SEARCH_FILES = 5000

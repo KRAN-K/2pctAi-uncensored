@@ -3,7 +3,7 @@ import { DEFAULT_HELPER_URL, getHelperConfig, helperCall, saveHelperConfig, useD
 import { toolRegistry } from '../../api/mcp/tool-registry'
 import { registerDeviceTools } from '../../api/mcp/device-tools'
 
-/** Settings, website only: connect the chat to the Device Helper running on this computer. */
+/** Settings (website and desktop app): connect the chat to the Device Helper running on this computer. */
 export function DeviceHelperSettings() {
   const saved = getHelperConfig()
   const [url, setUrl] = useState(saved?.url ?? DEFAULT_HELPER_URL)

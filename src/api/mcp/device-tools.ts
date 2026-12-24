@@ -1,7 +1,6 @@
 // The chat's hands on the computer it runs on, through the Device Helper (lib/device-helper.ts).
-// Only registered on the website when a helper is set up. Reads are free; changes ask first.
+// Registered on the website and in the desktop app once a helper is set up. Reads are free; changes ask first.
 import { askToChange, helperCall, helperConfigured } from '../../lib/device-helper'
-import { isTauri } from '../in-tauri'
 import type { MCPToolDefinition, ToolArgs } from './types'
 import type { ToolRegistry } from './tool-registry'
 
@@ -141,7 +140,7 @@ export const DEVICE_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string
 
 /** Only on the website, only once a helper is set up. Safe to call again after the setting changes. */
 export function registerDeviceTools(registry: ToolRegistry): void {
-  if (isTauri() || !helperConfigured()) return
+  if (!helperConfigured()) return
   for (const def of DEVICE_TOOL_DEFS) registry.registerBuiltin(def, DEVICE_EXECUTORS[def.name])
   // The app's everyday file and shell tools are what models reach for first, and on the
   // website they have no machine behind them. Keep their names and shapes, point them at

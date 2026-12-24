@@ -135,7 +135,7 @@ export function SyncSettings() {
         <div className="text-[0.6rem] text-gray-500 dark:text-gray-400">{msg || lastError}</div>
       )}
       {isHostedWeb() && <div className="pt-3 mt-2 border-t border-white/10"><InstallToHomeScreen /></div>}
-      {isHostedWeb() && <DeviceHelperSettings />}
+      <DeviceHelperSettings />
     </div>
   )
 }
