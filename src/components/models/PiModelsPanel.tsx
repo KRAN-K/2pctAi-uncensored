@@ -109,11 +109,12 @@ export function PiModelsPanel() {
               className={`flex items-center justify-between gap-2 t-micro rounded-lg border p-2 ${
                 isDefault
                   ? 'border-green-500 bg-green-500/15'
-                  : 'border-red-500/60 bg-red-500/10'
+                  : 'border-gray-200 dark:border-white/10'
               }`}
             >
               <div className="min-w-0">
                 <span className="font-mono truncate">{displayModelName(m.name)}</span>
+                {isDefault && <span className="ml-2 rounded bg-green-500/25 px-1 text-green-300" data-testid="pi-default-chip">Default</span>}
                 <span className="ml-2 text-gray-500">
                   {[m.parameters, m.quantization, formatBytes(m.size)].filter(Boolean).join(' · ')}
                 </span>
