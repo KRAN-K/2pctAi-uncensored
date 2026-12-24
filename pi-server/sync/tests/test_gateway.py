@@ -270,3 +270,18 @@ def test_chat_puts_repo_context_first_and_can_skip_it(client, monkeypatch):
     assert "repo_context" not in seen["body"]
     client.post("/v1/ai/chat/completions", json={"repo_context": False, "messages": [{"role": "user", "content": "yo"}]})
     assert seen["body"]["messages"] == [{"role": "user", "content": "yo"}] and "repo_context" not in seen["body"]
+
+
+def test_loaded_says_which_models_are_kept(client, monkeypatch):
+    far = "2318-01-01T00:00:00Z"
+    soon = "2099-01-01T00:00:00Z"
+    def handler(req):
+        assert req.url.path == "/api/ps"
+        return httpx.Response(200, json={"models": [
+            {"name": "a:4b", "expires_at": far},
+            {"name": "b:7b", "expires_at": "2000-01-01T00:00:00Z"},
+            {"name": "c:1b", "expires_at": "0001-01-01T00:00:00Z"},
+        ]})
+    monkeypatch.setattr(gateway, "_client_factory", make_client(handler))
+    got = {m["name"]: m["kept"] for m in client.get("/v1/ai/loaded").json()["models"]}
+    assert got == {"a:4b": True, "b:7b": False, "c:1b": True}

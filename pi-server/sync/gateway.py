@@ -86,6 +86,39 @@ async def preload(request: Request, user: User = Depends(verify_access)):
     return {"ok": True, "model": model, "keep_alive": keep}
 
 
+def _kept(expires_at: object) -> bool:
+    """Ollama marks a model kept with keep_alive -1 by a zero or far-away expiry time."""
+    from datetime import datetime, timedelta, timezone
+
+    if not isinstance(expires_at, str) or not expires_at:
+        return True
+    try:
+        t = datetime.fromisoformat(expires_at.replace("Z", "+00:00"))
+    except ValueError:
+        return False
+    if t.year <= 1:
+        return True
+    return t.astimezone(timezone.utc) - datetime.now(timezone.utc) > timedelta(days=30)
+
+
+@router.get("/v1/ai/loaded")
+async def loaded(user: User = Depends(verify_access)):
+    """Which models are in the Pi's memory right now, and which of them are kept there (not just warm for a few minutes)."""
+    async with _client_factory() as c:
+        try:
+            r = await c.get(f"{OLLAMA_URL}/api/ps")
+        except httpx.HTTPError:
+            raise HTTPException(502, "the AI on the Pi is not answering")
+    if r.status_code != 200:
+        raise HTTPException(502, "the AI on the Pi is not answering")
+    out = [
+        {"name": str(m.get("name") or m.get("model") or ""), "kept": _kept(m.get("expires_at"))}
+        for m in r.json().get("models", [])
+        if isinstance(m, dict)
+    ]
+    return {"models": out}
+
+
 @router.get("/v1/ai/installed")
 async def installed(user: User = Depends(verify_access)):
     """What is installed on the Pi (name, size, family, quantization), for the app's Models page."""

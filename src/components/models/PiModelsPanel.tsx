@@ -5,7 +5,7 @@ import { usePanelStore } from '../../stores/panelStore'
 import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName, displayModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
-import { fetchPiModels, preloadPiModel, type PiModel } from '../../lib/sync/pi-models'
+import { fetchLoadedModels, fetchPiModels, preloadPiModel, type LoadedModel, type PiModel } from '../../lib/sync/pi-models'
 import { modelNote, type Specialty } from '../../lib/sync/model-specialty'
 import { formatBytes } from '../../lib/formatters'
 import { LIMIT_MS, healthText } from '../../lib/model-health'
@@ -31,6 +31,7 @@ export function PiModelsPanel() {
   const [loading, setLoading] = useState<string | null>(null)
   const [loadMsg, setLoadMsg] = useState('')
   const [filter, setFilter] = useState<Specialty | null>(null)
+  const [loadedNow, setLoadedNow] = useState<LoadedModel[]>([])
   const hc = useHealthCheck(token ? { serverUrl, token } : null)
 
   const load = useCallback(async () => {
@@ -48,17 +49,28 @@ export function PiModelsPanel() {
 
   useEffect(() => { void load() }, [load])
 
-  const keepLoaded = async (name: string) => {
+  const refreshLoaded = useCallback(async () => {
+    if (!token) return
+    try { setLoadedNow(await fetchLoadedModels(serverUrl, token)) } catch { /* the Pi is busy or off: keep what was shown */ }
+  }, [serverUrl, token])
+  useEffect(() => {
+    void refreshLoaded()
+    const t = window.setInterval(() => void refreshLoaded(), 15000)
+    return () => window.clearInterval(t)
+  }, [refreshLoaded])
+
+  const keepLoaded = async (name: string, release = false) => {
     if (!token) return
     setLoading(name)
     setLoadMsg('')
     try {
-      await preloadPiModel(serverUrl, token, name)
-      setLoadMsg(`${displayModelName(name)} is loaded and will stay in memory.`)
+      await preloadPiModel(serverUrl, token, name, release ? '0' : '-1')
+      setLoadMsg(release ? `${displayModelName(name)} was let go from memory.` : `${displayModelName(name)} is loaded and will stay in memory.`)
     } catch (e) {
       setLoadMsg(e instanceof Error ? e.message : String(e))
     } finally {
       setLoading(null)
+      void refreshLoaded()
     }
   }
 
@@ -169,14 +181,23 @@ export function PiModelsPanel() {
               >
                 {hc.checking === `pi:${m.name}` ? 'Checking…' : 'Check here'}
               </button>
-              <button
-                onClick={() => void keepLoaded(m.name)}
-                disabled={loading !== null}
-                title="Load it into memory now and keep it there"
-                className="t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border border-gray-200 dark:border-white/10 disabled:opacity-60"
-              >
-                <Zap size={10} /> {loading === m.name ? 'Loading…' : 'Keep loaded'}
-              </button>
+              {(() => {
+                const state = loadedNow.find((l) => l.name === m.name)
+                const kept = !!state?.kept
+                return (
+                  <button
+                    onClick={() => void keepLoaded(m.name, kept)}
+                    disabled={loading !== null}
+                    data-testid="pi-keep-loaded"
+                    data-state={kept ? 'kept' : state ? 'warm' : 'off'}
+                    aria-pressed={kept}
+                    title={kept ? 'Kept in memory. Click to let it go.' : state ? 'In memory for now, but it will unload when idle. Click to keep it.' : 'Load it into memory now and keep it there'}
+                    className={`t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border disabled:opacity-60 ${kept ? 'border-green-500 bg-green-500/20 font-medium' : state ? 'border-amber-400/60' : 'border-gray-200 dark:border-white/10'}`}
+                  >
+                    <Zap size={10} className={kept ? 'text-green-500' : state ? 'text-amber-400' : ''} fill={kept ? 'currentColor' : 'none'} /> {loading === m.name ? 'Working…' : kept ? 'Kept loaded' : state ? 'Loaded' : 'Keep loaded'}
+                  </button>
+                )
+              })()}
               <button
                 onClick={() => setActiveModel(full)}
                 disabled={isActive}

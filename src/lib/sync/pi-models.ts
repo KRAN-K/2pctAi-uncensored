@@ -41,3 +41,13 @@ export async function preloadPiModel(
   if (res.status === 401) throw new Error('Your sign-in ran out. Sign in again in Settings.')
   if (!res.ok) throw new Error('The Pi could not load that model.')
 }
+
+export interface LoadedModel { name: string; kept: boolean }
+
+/** Which models are in the Pi's memory right now, and which are kept there for good. */
+export async function fetchLoadedModels(serverUrl: string, token: string, fetchFn: typeof fetch = fetch): Promise<LoadedModel[]> {
+  const res = await fetchFn(`${serverUrl.replace(/\/+$/, '')}/v1/ai/loaded`, { headers: { Authorization: `Bearer ${token}` } })
+  if (!res.ok) return [] // an older gateway has no such page: show nothing rather than an error
+  const j = (await res.json()) as { models?: LoadedModel[] }
+  return Array.isArray(j.models) ? j.models : []
+}
