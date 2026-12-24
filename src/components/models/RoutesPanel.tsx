@@ -4,6 +4,7 @@ import { useSyncStore } from '../../stores/syncStore'
 import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
+import { checkRoute, healthText, loadHealth, rememberHealth, type Health } from '../../lib/model-health'
 import {
   HOSTED_ROUTE_PRESETS, STATE_TEXT, addRoute, clearRouteKey, installRoute, listRoutes, moved, patchRoute, removeRoute, setRouteKey, setRouteOrder,
   type RouteEntry,
@@ -27,6 +28,8 @@ export function RoutesPanel() {
   const [adding, setAdding] = useState(false)
   const [draft, setDraft] = useState({ name: '', base_url: '', model: '', limit: '' })
   const timer = useRef<number | undefined>(undefined)
+  const [health, setHealth] = useState<Record<string, Health>>(() => loadHealth())
+  const [checking, setChecking] = useState<string | null>(null)
   const target = token ? { serverUrl, token } : null
 
   const [tick, setTick] = useState(0)
@@ -55,6 +58,16 @@ export function RoutesPanel() {
     try { await fn(); setError('') } catch (e) { setError(e instanceof Error ? e.message : String(e)) }
     load()
   }
+  const check = async (id: string) => {
+    if (!target) return
+    setChecking(id)
+    const h = await checkRoute(target, id)
+    setHealth(rememberHealth(id, h))
+    setChecking(null)
+  }
+  const checkAll = async () => {
+    for (const r of routes ?? []) if (r.enabled && r.state === 'ready') await check(r.id)
+  }
   const slot = homeAiSlot()
   const choose = (name: string) => { if (slot) setActiveModel(prefixModelName(slot, name)) }
   const isActive = (name: string) => !!slot && active === prefixModelName(slot, name)
@@ -64,6 +77,7 @@ export function RoutesPanel() {
     <div className="mb-4 rounded-lg border border-white/10 p-3" data-testid="routes-panel">
       <div className="flex items-center justify-between pb-2">
         <div className="flex items-center gap-1.5 t-control font-medium text-gray-200"><RouteIcon size={14} />Model routes</div>
+        <button onClick={() => void checkAll()} disabled={checking !== null} data-testid="routes-check-all" className="px-2 py-1 rounded-md bg-white/5 t-micro text-gray-300 hover:bg-white/10 disabled:opacity-40">{checking ? 'Checking…' : 'Check all on this device'}</button>
         <button
           onClick={() => choose('auto')}
           disabled={!freeOnlySupported}
@@ -82,12 +96,21 @@ export function RoutesPanel() {
             <span className="w-4 text-right text-gray-600 t-micro">{i + 1}</span>
             <input type="checkbox" checked={r.enabled} onChange={() => target && void act(() => patchRoute(target, r.id, { enabled: !r.enabled }))} aria-label={`Use ${r.name}`} data-testid="route-enabled" className="accent-violet-400" />
             <div className="flex-1 min-w-0">
-              <div className="truncate t-control text-gray-200">{r.name}</div>
+              <div className="flex items-center gap-1.5 truncate t-control text-gray-200">
+                <span
+                  data-testid="route-health"
+                  data-state={checking === r.id ? 'checking' : health[r.id]?.state ?? 'unknown'}
+                  title={checking === r.id ? 'Checking…' : health[r.id] ? healthText(health[r.id]) : 'Not checked on this device yet.'}
+                  className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${checking === r.id ? 'animate-pulse bg-gray-400' : health[r.id]?.state === 'ok' ? 'bg-green-500' : health[r.id]?.state === 'slow' ? 'bg-amber-400' : health[r.id]?.state === 'fail' ? 'bg-red-500' : 'bg-gray-600'}`}
+                />
+                {r.name}
+              </div>
               <div className="t-micro text-gray-500">
                 {STATE_TEXT[r.state]}
                 {r.kind === 'hosted' && r.limit ? ` · ${r.used}/${r.limit} today` : ''}
                 {r.install_error ? ` · ${r.install_error}` : ''}
                 {r.note ? ` · ${r.note}` : ''}
+                {health[r.id] ? ` · ${healthText(health[r.id])}` : ''}
               </div>
             </div>
             <button onClick={() => target && void act(() => setRouteOrder(target, moved(ids, r.id, -1)))} disabled={i === 0} aria-label="Move up" data-testid="route-up" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowUp size={12} /></button>
@@ -116,6 +139,7 @@ export function RoutesPanel() {
             {r.kind === 'hosted' && r.has_key && (
               <button onClick={() => target && void act(() => clearRouteKey(target, r.id))} className="px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white">Remove key</button>
             )}
+            <button onClick={() => void check(r.id)} disabled={checking !== null} data-testid="route-check" className="px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white disabled:opacity-40">Check here</button>
             <button
               onClick={() => target && void act(() => patchRoute(target, r.id, { protected: !r.protected }))}
               aria-label={r.protected ? 'Unprotect this route' : 'Protect this route from removal'}

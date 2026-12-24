@@ -18,6 +18,16 @@ const row = (id: string, over = {}) => ({ id, name: id, kind: 'pi', model: id, b
 afterEach(() => { cleanup(); vi.clearAllMocks() })
 
 describe('RoutesPanel', () => {
+  it('checks a model on this device and shows a green dot', async () => {
+    useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
+    listRoutes.mockResolvedValue({ routes: [row('a')], threshold: 0.9, day: 'd' })
+    localStorage.clear()
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(new ReadableStream({ start(c) { c.enqueue(new TextEncoder().encode('data: {"a":1}\n\n')); c.close() } }), { status: 200 })))
+    render(<RoutesPanel />)
+    fireEvent.click(await screen.findByTestId('route-check'))
+    await waitFor(() => expect(screen.getByTestId('route-health').getAttribute('data-state')).toBe('ok'))
+    vi.unstubAllGlobals()
+  })
   it('requires confirmation before a hosted route enters Auto', async () => {
     useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
     listRoutes.mockResolvedValue({ routes: [row('host', { kind: 'hosted', has_key: true, state: 'manual' })], threshold: 0.9, day: 'd', auto_free_only: true })
