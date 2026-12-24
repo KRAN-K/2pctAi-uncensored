@@ -64,6 +64,18 @@ describe('device tools', () => {
     expect(await p).toBe('Exit code 0.\nstdout:\nok\n')
   })
 
+  it('builds an APK after asking, and reports the file it found', async () => {
+    helper((path) => path === '/v1/info' ? { os: 'Linux', home: '/h' }
+      : path === '/v1/run' ? { exitCode: 0, stdout: 'BUILD SUCCESSFUL', stderr: '', timedOut: false, cwd: '/p' }
+      : { entries: [{ name: 'app-debug.apk', isDir: false, size: 5, path: '/p/app/build/outputs/apk/debug/app-debug.apk' }], truncated: false })
+    const p = DEVICE_EXECUTORS.device_apk_build({ project: '/p' })
+    await vi.waitFor(() => expect(useDeviceApprovals.getState().queue).toHaveLength(1))
+    answerApproval(useDeviceApprovals.getState().queue[0].id, true)
+    const out = await p
+    expect(out).toContain('/p/app/build/outputs/apk/debug/app-debug.apk')
+    expect(calls.find((c) => c.url === '/v1/run')?.body).toMatchObject({ cwd: '/p', timeout: 900 })
+  })
+
   it('turns a helper error into a sentence instead of throwing', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('x') }))
     expect(await DEVICE_EXECUTORS.device_list({ path: '/' })).toMatch(/^Error: The Device Helper did not answer/)

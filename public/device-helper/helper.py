@@ -27,7 +27,7 @@ MAX_SEARCH_FILES = 5000
 MAX_SEARCH_FILE_SIZE = 1_000_000
 MAX_OUTPUT = 100_000      # bytes of command output returned
 MAX_BODY = 5_000_000
-MAX_TIMEOUT = 120
+MAX_TIMEOUT = 900
 
 CONFIG = {"token": "", "origins": list(DEFAULT_ORIGINS), "port": DEFAULT_PORT, "audit": ""}
 

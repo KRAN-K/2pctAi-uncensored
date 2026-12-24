@@ -40,8 +40,14 @@ export const DEVICE_TOOL_DEFS: MCPToolDefinition[] = [
   },
   {
     name: 'device_run',
-    description: 'Run a shell command (bash) on THIS computer and return its output. Use it to move, copy or delete files, install things, check the system. The person is asked first. At most 120 s.',
-    inputSchema: { type: 'object', properties: { command: { type: 'string', description: 'The command' }, cwd: { type: 'string', description: 'Folder to run in (default: home)' }, timeout: { type: 'number', description: 'Seconds, at most 120' } }, required: ['command'] },
+    description: 'Run a shell command (bash) on THIS computer and return its output. Use it to move, copy or delete files, install things, check the system. The person is asked first. At most 900 s.',
+    inputSchema: { type: 'object', properties: { command: { type: 'string', description: 'The command' }, cwd: { type: 'string', description: 'Folder to run in (default: home)' }, timeout: { type: 'number', description: 'Seconds, at most 900' } }, required: ['command'] },
+    category: 'terminal', source: 'builtin',
+  },
+  {
+    name: 'device_apk_build',
+    description: 'Build an Android app (a Gradle project) on THIS computer and return the path of the finished APK. Needs the Android tools installed (see the android-tools script). project = the folder with gradlew in it. variant = debug (default) or release. The person is asked first. Takes a few minutes.',
+    inputSchema: { type: 'object', properties: { project: { type: 'string', description: 'Folder of the Android project (has gradlew)' }, variant: { type: 'string', description: 'debug or release' } }, required: ['project'] },
     category: 'terminal', source: 'builtin',
   },
 ]
@@ -109,6 +115,23 @@ const RAW_EXECUTORS: Record<string, (args: ToolArgs) => Promise<string>> = {
     const r = await helperCall<RunRes>('/v1/run', { command: a.command, cwd: a.cwd, timeout: a.timeout })
     const head = r.timedOut ? 'Timed out; stopped.' : `Exit code ${r.exitCode}.`
     return [head, r.stdout && `stdout:\n${r.stdout}`, r.stderr && `stderr:\n${r.stderr}`].filter(Boolean).join('\n')
+  }),
+  device_apk_build: (a) => guarded(async () => {
+    const project = str(a.project)
+    if (!project) return 'device_apk_build: `project` is required.'
+    const variant = str(a.variant).toLowerCase() === 'release' ? 'Release' : 'Debug'
+    const info = await helperCall<{ os: string }>('/v1/info')
+    const win = /windows/i.test(info.os)
+    if (!(await askToChange(`Build the Android app in ${project} (${variant.toLowerCase()})`, 'This runs Gradle in that folder and can take several minutes.'))) return DENIED
+    const command = win
+      ? `if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = Join-Path $env:LOCALAPPDATA 'Android\\Sdk' }; .\\gradlew.bat assemble${variant} --console=plain 2>&1 | Select-Object -Last 40`
+      : `export ANDROID_HOME="\${ANDROID_HOME:-$HOME/Android/Sdk}"; chmod +x ./gradlew; ./gradlew assemble${variant} --console=plain 2>&1 | tail -40`
+    const r = await helperCall<RunRes>('/v1/run', { command, cwd: project, timeout: 900 })
+    const log = [r.stdout, r.stderr].filter(Boolean).join('\n')
+    if (r.timedOut) return `The build ran out of time (15 minutes) and was stopped.\n${log}`
+    const found = await helperCall<ListRes>('/v1/list', { path: project, recursive: true, pattern: '*.apk' }).catch(() => ({ entries: [] as ListRes['entries'] }))
+    const apks = found.entries.filter((e) => /build[\\/]outputs[\\/]apk/.test(e.path)).map((e) => `${e.path} (${e.size} bytes)`)
+    return apks.length ? `Build finished. APK:\n${apks.join('\n')}\n\n${log}` : `No APK was produced. Build output:\n${log}`
   }),
 }
 
