@@ -4,7 +4,7 @@ import { useSyncStore } from '../../stores/syncStore'
 import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
-import { checkRoute, healthText, loadHealth, rememberHealth, type Health } from '../../lib/model-health'
+import { LIMIT_MS, checkRoute, healthText, loadHealth, rememberHealth, type Health } from '../../lib/model-health'
 import {
   HOSTED_ROUTE_PRESETS, STATE_TEXT, addRoute, clearRouteKey, installRoute, listRoutes, moved, patchRoute, removeRoute, setRouteKey, setRouteOrder,
   type RouteEntry,
@@ -30,6 +30,16 @@ export function RoutesPanel() {
   const timer = useRef<number | undefined>(undefined)
   const [health, setHealth] = useState<Record<string, Health>>(() => loadHealth())
   const [checking, setChecking] = useState<string | null>(null)
+  const [startedAt, setStartedAt] = useState(0)
+  const [clock, setClock] = useState(0)
+  const [batch, setBatch] = useState<{ at: number; of: number } | null>(null)
+  // Tick once a second while a check runs so the person can see it is still going.
+  useEffect(() => {
+    if (checking === null) return
+    const t = window.setInterval(() => setClock(Date.now()), 1000)
+    return () => window.clearInterval(t)
+  }, [checking])
+  const elapsed = checking !== null ? Math.max(0, Math.round((clock - startedAt) / 1000)) : 0
   const target = token ? { serverUrl, token } : null
 
   const [tick, setTick] = useState(0)
@@ -60,13 +70,20 @@ export function RoutesPanel() {
   }
   const check = async (id: string) => {
     if (!target) return
+    setStartedAt(Date.now())
+    setClock(Date.now())
     setChecking(id)
     const h = await checkRoute(target, id)
     setHealth(rememberHealth(id, h))
     setChecking(null)
   }
   const checkAll = async () => {
-    for (const r of routes ?? []) if (r.enabled && r.state === 'ready') await check(r.id)
+    const list = (routes ?? []).filter((r) => r.enabled && r.state === 'ready')
+    for (let i = 0; i < list.length; i++) {
+      setBatch({ at: i + 1, of: list.length })
+      await check(list[i].id)
+    }
+    setBatch(null)
   }
   const slot = homeAiSlot()
   const choose = (name: string) => { if (slot) setActiveModel(prefixModelName(slot, name)) }
@@ -77,7 +94,7 @@ export function RoutesPanel() {
     <div className="mb-4 rounded-lg border border-white/10 p-3" data-testid="routes-panel">
       <div className="flex items-center justify-between pb-2">
         <div className="flex items-center gap-1.5 t-control font-medium text-gray-200"><RouteIcon size={14} />Model routes</div>
-        <button onClick={() => void checkAll()} disabled={checking !== null} data-testid="routes-check-all" className="px-2 py-1 rounded-md bg-white/5 t-micro text-gray-300 hover:bg-white/10 disabled:opacity-40">{checking ? 'Checking…' : 'Check all on this device'}</button>
+        <button onClick={() => void checkAll()} disabled={checking !== null} data-testid="routes-check-all" className="px-2 py-1 rounded-md bg-white/5 t-micro text-gray-300 hover:bg-white/10 disabled:opacity-40">{batch ? `Checking ${batch.at} of ${batch.of}…` : checking ? 'Checking…' : 'Check all on this device'}</button>
         <button
           onClick={() => choose('auto')}
           disabled={!freeOnlySupported}
@@ -112,6 +129,12 @@ export function RoutesPanel() {
                 />
                 {r.name}
               </div>
+              {checking === r.id && (
+                <div className="py-1" data-testid="route-progress">
+                  <div className="h-1.5 w-full overflow-hidden rounded bg-white/10"><div className="h-full rounded bg-violet-400 transition-all duration-1000" style={{ width: `${Math.min(100, (elapsed * 1000 / LIMIT_MS) * 100)}%` }} /></div>
+                  <div className="pt-0.5 t-micro text-violet-300">Checking… {elapsed} s so far. Gives up at {LIMIT_MS / 1000} s. A model that was not loaded takes longer the first time.</div>
+                </div>
+              )}
               <div className="t-micro text-gray-500">
                 {STATE_TEXT[r.state]}
                 {r.kind === 'hosted' && r.limit ? ` · ${r.used}/${r.limit} today` : ''}
