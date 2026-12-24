@@ -87,6 +87,13 @@ export function RoutesPanel() {
           {isActive('auto') ? 'Using Auto' : 'Use Auto (go down the list)'}
         </button>
       </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-2 t-micro text-gray-400" data-testid="health-legend">
+        <span className="text-gray-500">Works on this device?</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" />Works, quick</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-400" />Works, slow</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" />Did not work</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-gray-600" />Not checked</span>
+      </div>
       <p className="t-micro text-gray-500 pb-2">Auto follows the list and skips hosted routes unless you confirm their free plan. At 90% of the daily budget, or when the host is out, the next route takes over.</p>
       {routes && !freeOnlySupported && <p className="t-micro text-amber-400">Update the Pi gateway to enable free-only Auto. The older gateway may use paid routes.</p>}
       {error && <p className="t-micro text-red-400 pb-2" data-testid="routes-error">{error}</p>}
