@@ -19,9 +19,15 @@ if (-not (Test-Path $tokenFile) -or (Get-Item $tokenFile).Length -lt 24) {
 }
 $args = "`"$dir\helper.py`" --token-file `"$tokenFile`" --audit-log `"$dir\audit.log`""
 $action = New-ScheduledTaskAction -Execute $py -Argument $args
-$trigger = New-ScheduledTaskTrigger -AtLogOn -User $env:USERNAME
+$me = [Security.Principal.WindowsIdentity]::GetCurrent().Name  # DOMAIN\user, as Windows wants it
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User $me
 $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit ([TimeSpan]::Zero)
-Register-ScheduledTask -TaskName '2pct-device-helper' -Action $action -Trigger $trigger -Settings $settings -Force | Out-Null
+try { Register-ScheduledTask -TaskName '2pct-device-helper' -Action $action -Trigger $trigger -Settings $settings -Force -ErrorAction Stop | Out-Null }
+catch {
+  # Windows refused the new task: keep the one that is there (it runs the helper file we just replaced) or say so.
+  if (-not (Get-ScheduledTask -TaskName '2pct-device-helper' -ErrorAction SilentlyContinue)) { Write-Host 'Could not set up the start-at-sign-in task.'; exit 1 }
+  Write-Host 'Kept the existing start-at-sign-in task.'
+}
 Stop-ScheduledTask -TaskName '2pct-device-helper' -ErrorAction SilentlyContinue
 Start-ScheduledTask -TaskName '2pct-device-helper'
 Start-Sleep -Seconds 3
