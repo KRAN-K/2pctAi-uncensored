@@ -17,6 +17,7 @@ Your own repos (the context the Pi adds to a chat) go only to Pi entries, never 
 import asyncio
 import json
 import os
+import re
 import threading
 import time
 from typing import Awaitable, Callable, Optional
@@ -88,6 +89,25 @@ def _write(name: str, data, private: bool = False) -> None:
     with os.fdopen(fd, "w") as f:
         json.dump(data, f)
     os.replace(tmp, p)
+
+
+def read_default() -> str:
+    """The default model for everyone, picked in the app ('' = none, the Pi's own applies)."""
+    d = _read("default.json", {})
+    m = d.get("model", "") if isinstance(d, dict) else ""
+    return m if isinstance(m, str) else ""
+
+
+def write_default(model: str) -> None:
+    _write("default.json", {"model": model})
+
+
+def valid_default(model: str) -> bool:
+    if model == "" or model == "auto":
+        return True
+    if model.startswith("route:"):
+        return any(e["id"] == model[6:] for e in load_entries())
+    return bool(re.fullmatch(r"[A-Za-z0-9._:/@-]{1,200}", model))
 
 
 def load_entries() -> list:

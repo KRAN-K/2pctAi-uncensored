@@ -48,18 +48,33 @@ describe('RoutesPanel', () => {
   })
   it('shows the list, reorders, and saves a key without showing it again', async () => {
     useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
-    listRoutes.mockResolvedValue({ routes: [row('venice', { kind: 'hosted', limit: 50, used: 12, state: 'needs-key', installed: null }), row('coder')], threshold: 0.9, day: 'd' })
+    listRoutes.mockResolvedValue({ routes: [row('venice', { kind: 'hosted', limit: 50, used: 12, state: 'needs-key', installed: null }), row('coder'), row('other', { kind: 'hosted', state: 'needs-key', installed: null })], threshold: 0.9, day: 'd' })
     render(<RoutesPanel />)
-    await waitFor(() => expect(screen.getAllByTestId('route-row')).toHaveLength(2))
+    await waitFor(() => expect(screen.getAllByTestId('route-row')).toHaveLength(3))
     expect(screen.getByText(/12\/50 today/)).toBeTruthy()
     fireEvent.click(screen.getAllByTestId('route-down')[0])
-    await waitFor(() => expect(setRouteOrder).toHaveBeenCalledWith({ serverUrl: 'https://x', token: 't' }, ['coder', 'venice']))
-    fireEvent.click(screen.getByTestId('route-key'))
+    await waitFor(() => expect(setRouteOrder).toHaveBeenCalledWith({ serverUrl: 'https://x', token: 't' }, ['other', 'coder', 'venice']))
+    fireEvent.click(screen.getAllByTestId('route-key')[0])
     const input = screen.getByTestId('route-key-input') as HTMLInputElement
     expect(input.type).toBe('password')
     fireEvent.change(input, { target: { value: 'sk-test' } })
     fireEvent.submit(input.closest('form') as HTMLFormElement)
     await waitFor(() => expect(setRouteKey).toHaveBeenCalledWith({ serverUrl: 'https://x', token: 't' }, 'venice', 'sk-test'))
+  })
+
+  it('keeps the models that need a key in their own section, and makes any of them the default for everyone', async () => {
+    useSyncStore.setState({ token: 't', serverUrl: 'https://x' })
+    listRoutes.mockResolvedValue({ routes: [row('coder'), row('venice', { kind: 'hosted', has_key: true, state: 'ready', installed: null })], threshold: 0.9, day: 'd' })
+    const f = vi.fn(async (_u: string, init?: RequestInit) => new Response(init?.method === 'PUT' ? '{"model":"route:venice"}' : '{"model":""}', { status: 200 }))
+    vi.stubGlobal('fetch', f)
+    render(<RoutesPanel />)
+    await screen.findAllByTestId('route-row')
+    expect(screen.getByText(/Hosted models \(need an API key\)/)).toBeTruthy()
+    expect(screen.getByText(/Pi models in the Auto list/)).toBeTruthy()
+    const hosted = screen.getByText(/Hosted models \(need an API key\)/).closest('div')!.parentElement!
+    expect(hosted.textContent).toContain('venice')
+    fireEvent.click(screen.getAllByTestId('route-default-everyone')[0])
+    await waitFor(() => expect(f.mock.calls.some((c) => (c[1] as RequestInit | undefined)?.method === 'PUT' && String((c[1] as RequestInit).body).includes('route:venice'))).toBe(true))
   })
 
   it('has a lock that stops removal, and removes only after you confirm', async () => {

@@ -18,7 +18,7 @@ describe('PiModelsPanel health check', () => {
     render(<PiModelsPanel />)
     fireEvent.click(await screen.findByTestId('pi-model-check'))
     await waitFor(() => expect(screen.getByTestId('pi-model-health').getAttribute('data-state')).toBe('ok'))
-    expect(JSON.parse(String((f.mock.calls[0] as unknown as [string, RequestInit])[1].body)).model).toBe('huihui_ai/qwen3-abliterated:4b')
+    expect(JSON.parse(String((f.mock.calls.find((c) => String((c as unknown as [string])[0]).includes('/chat')) as unknown as [string, RequestInit])[1].body)).model).toBe('huihui_ai/qwen3-abliterated:4b')
   })
   it('shows a green kept-loaded button for a model the Pi keeps in memory', async () => {
     useSyncStore.setState({ token: 't', serverUrl: 'https://x' })

@@ -42,13 +42,27 @@ export async function connectHomeAi(serverUrl: string, token: string, force = fa
 }
 
 /** The model the Pi offers everyone who has not chosen their own ('' when the Pi has none or is an older version). */
-async function fetchServerDefault(serverUrl: string, token: string): Promise<string> {
+export async function fetchServerDefault(serverUrl: string, token: string): Promise<string> {
   try {
     const res = await fetch(`${serverUrl.replace(/\/+$/, '')}/v1/ai/default`, { headers: { Authorization: `Bearer ${token}` } })
     if (!res.ok) return ''
     const j = (await res.json()) as { model?: string }
     return typeof j.model === 'string' ? j.model : ''
   } catch { return '' }
+}
+
+/** Make a model the default for everyone ('' puts the Pi's own back). Throws the Pi's sentence when it says no. */
+export async function setServerDefault(serverUrl: string, token: string, model: string): Promise<string> {
+  const res = await fetch(`${serverUrl.replace(/\/+$/, '')}/v1/ai/default`, {
+    method: 'PUT', headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }, body: JSON.stringify({ model }),
+  })
+  const text = await res.text()
+  if (!res.ok) {
+    let detail = text
+    try { detail = (JSON.parse(text) as { detail?: string }).detail ?? text } catch { /* plain text */ }
+    throw new Error(detail || 'The Pi did not accept that.')
+  }
+  return (JSON.parse(text) as { model?: string }).model ?? model
 }
 
 /** Sign out: the key goes with the session. */

@@ -16,6 +16,7 @@ import httpx
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse, Response, StreamingResponse
+from pydantic import BaseModel, Field
 
 import keepalive
 import repos
@@ -119,10 +120,31 @@ async def loaded(user: User = Depends(verify_access)):
     return {"models": out}
 
 
+def current_default() -> str:
+    """The default everyone gets: the one picked in the app (kept on the Pi), else AI_DEFAULT_MODEL."""
+    return routes.read_default() or DEFAULT_MODEL
+
+
 @router.get("/v1/ai/default")
 async def default_model(user: User = Depends(verify_access)):
     """The model the Pi offers everyone who has not picked their own."""
-    return {"model": DEFAULT_MODEL}
+    return {"model": current_default()}
+
+
+class SetDefault(BaseModel):
+    model: str = Field(default="", max_length=200)
+
+
+@router.put("/v1/ai/default")
+async def set_default_model(body: SetDefault, user: User = Depends(verify_access)):
+    """Make any model the default for everyone: a Pi model, "auto", or "route:<id>" (a hosted one too). Empty puts back the Pi's own."""
+    if not routes._allowed(user):
+        raise HTTPException(403, "This account may not change the default for everyone.")
+    m = body.model.strip()
+    if not routes.valid_default(m):
+        raise HTTPException(400, "That is not a model the Pi knows.")
+    routes.write_default(m)
+    return {"model": current_default()}
 
 
 async def warm_default() -> None:
@@ -131,10 +153,12 @@ async def warm_default() -> None:
         return
     import asyncio
 
+    if routes.wants_route(current_default()):
+        return  # a route is not one Ollama model to load
     for _ in range(12):  # Ollama may still be starting
         try:
             async with _client_factory() as c:
-                r = await c.post(f"{OLLAMA_URL}/api/generate", json={"model": DEFAULT_MODEL, "keep_alive": -1}, timeout=600)
+                r = await c.post(f"{OLLAMA_URL}/api/generate", json={"model": current_default(), "keep_alive": -1}, timeout=600)
             if r.status_code == 200:
                 return
         except httpx.HTTPError:
@@ -255,7 +279,7 @@ async def _chat(request: Request, user: User):
         raise HTTPException(400, "bad JSON")
     if not isinstance(body, dict) or not isinstance(body.get("messages"), list):
         raise HTTPException(400, "messages required")
-    body.setdefault("model", DEFAULT_MODEL)
+    body.setdefault("model", current_default())
     print(f"chat model={body['model']} keys={sorted(body)[:20]}", flush=True)
     if routes.wants_route(str(body["model"])):
         async def prepare_pi(b: dict) -> dict:

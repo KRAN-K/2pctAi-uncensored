@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Pencil, RefreshCw, Server, Star, Zap } from 'lucide-react'
+import { Globe, Pencil, RefreshCw, Server, Star, Zap } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
 import { usePanelStore } from '../../stores/panelStore'
 import { useModelStore } from '../../stores/modelStore'
@@ -10,6 +10,7 @@ import { modelNote, type Specialty } from '../../lib/sync/model-specialty'
 import { formatBytes } from '../../lib/formatters'
 import { LIMIT_MS, healthText } from '../../lib/model-health'
 import { useHealthCheck } from '../../hooks/useHealthCheck'
+import { useServerDefault } from '../../hooks/useServerDefault'
 
 /**
  * "Installed on the Pi at home": the models the sync server's AI has, with
@@ -33,6 +34,7 @@ export function PiModelsPanel() {
   const [filter, setFilter] = useState<Specialty | null>(null)
   const [loadedNow, setLoadedNow] = useState<LoadedModel[]>([])
   const hc = useHealthCheck(token ? { serverUrl, token } : null)
+  const everyone = useServerDefault()
 
   const load = useCallback(async () => {
     if (!token) return
@@ -116,6 +118,7 @@ export function PiModelsPanel() {
           const full = slot ? prefixModelName(slot, m.name) : m.name
           const isActive = active === full
           const isDefault = defaultModel === m.name
+          const isEveryones = everyone.value === m.name
           return (
             <li
               key={m.name}
@@ -136,6 +139,7 @@ export function PiModelsPanel() {
                 />
                 <span className="font-mono truncate">{displayModelName(m.name)}</span>
                 {isDefault && <span className="ml-2 rounded bg-green-500/25 px-1 text-green-300" data-testid="pi-default-chip">Default</span>}
+                {isEveryones && <span className="ml-2 rounded bg-violet-500/25 px-1 text-violet-300" data-testid="pi-everyone-chip">Default for everyone</span>}
                 <span className="ml-2 text-gray-500">
                   {[m.parameters, m.quantization, formatBytes(m.size)].filter(Boolean).join(' · ')}
                 </span>
@@ -215,12 +219,25 @@ export function PiModelsPanel() {
               >
                 <Star size={10} className={isDefault ? 'text-green-500' : ''} fill={isDefault ? 'currentColor' : 'none'} /> {defaultModel === m.name ? 'Default' : 'Make default'}
               </button>
+              <button
+                onClick={() => void everyone.make(m.name)}
+                disabled={everyone.busy}
+                aria-pressed={isEveryones}
+                data-testid="pi-default-everyone"
+                title="Every account that has not picked its own model starts on this one"
+                className={`t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border disabled:opacity-60 ${
+                  isEveryones ? 'border-violet-400 bg-violet-500/20 font-medium' : 'border-gray-200 dark:border-white/10'
+                }`}
+              >
+                <Globe size={10} className={isEveryones ? 'text-violet-300' : ''} /> {isEveryones ? 'Default for everyone' : 'Default for all'}
+              </button>
               </div>
             </li>
           )
         })}
       </ul>
       {loadMsg && <p className="mt-2 t-micro text-gray-500">{loadMsg}</p>}
+      {everyone.error && <p className="mt-2 t-micro text-red-400" data-testid="pi-everyone-error">{everyone.error}</p>}
       <p className="mt-2 t-micro text-gray-500">New models are added on the Pi itself, then they show up here.</p>
     </section>
   )

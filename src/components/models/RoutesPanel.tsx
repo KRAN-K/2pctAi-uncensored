@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, Download, Key, Lock, LockOpen, Route as RouteIcon, Trash2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Download, Globe, Key, Lock, LockOpen, Route as RouteIcon, Trash2 } from 'lucide-react'
 import { useSyncStore } from '../../stores/syncStore'
 import { useModelStore } from '../../stores/modelStore'
 import { prefixModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
+import { useServerDefault } from '../../hooks/useServerDefault'
 import { LIMIT_MS, checkRoute, healthText, loadHealth, rememberHealth, type Health } from '../../lib/model-health'
 import {
   HOSTED_ROUTE_PRESETS, STATE_TEXT, addRoute, clearRouteKey, installRoute, listRoutes, moved, patchRoute, removeRoute, setRouteKey, setRouteOrder,
@@ -41,6 +42,7 @@ export function RoutesPanel() {
   }, [checking])
   const elapsed = checking !== null ? Math.max(0, Math.round((clock - startedAt) / 1000)) : 0
   const target = token ? { serverUrl, token } : null
+  const everyone = useServerDefault()
 
   const [tick, setTick] = useState(0)
   const load = useCallback(() => setTick((n) => n + 1), [])
@@ -89,32 +91,17 @@ export function RoutesPanel() {
   const choose = (name: string) => { if (slot) setActiveModel(prefixModelName(slot, name)) }
   const isActive = (name: string) => !!slot && active === prefixModelName(slot, name)
   const ids = (routes ?? []).map((r) => r.id)
+  const hosted = (routes ?? []).filter((r) => r.kind === 'hosted')
+  const onPi = (routes ?? []).filter((r) => r.kind !== 'hosted')
+  // Move one entry inside its own section; the other section keeps its places in the full order.
+  const moveInGroup = (group: RouteEntry[], id: string, by: -1 | 1): string[] => {
+    const inGroup = new Set(group.map((g) => g.id))
+    const reordered = moved(group.map((g) => g.id), id, by)
+    let n = 0
+    return ids.map((x) => (inGroup.has(x) ? reordered[n++] : x))
+  }
 
-  return (
-    <div className="mb-4 rounded-lg border border-white/10 p-3" data-testid="routes-panel">
-      <div className="flex items-center justify-between pb-2">
-        <div className="flex items-center gap-1.5 t-control font-medium text-gray-200"><RouteIcon size={14} />Model routes</div>
-        <button onClick={() => void checkAll()} disabled={checking !== null} data-testid="routes-check-all" className="px-2 py-1 rounded-md bg-white/5 t-micro text-gray-300 hover:bg-white/10 disabled:opacity-40">{batch ? `Checking ${batch.at} of ${batch.of}…` : checking ? 'Checking…' : 'Check all on this device'}</button>
-        <button
-          onClick={() => choose('auto')}
-          disabled={!freeOnlySupported}
-          data-testid="routes-use-auto"
-          className={`px-2 py-1 rounded-md t-micro ${isActive('auto') ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`}
-        >
-          {isActive('auto') ? 'Using Auto' : 'Use Auto (go down the list)'}
-        </button>
-      </div>
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-2 t-micro text-gray-400" data-testid="health-legend">
-        <span className="text-gray-500">Works on this device?</span>
-        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" />Works, quick</span>
-        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-400" />Works, slow</span>
-        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" />Did not work</span>
-        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-gray-600" />Not checked</span>
-      </div>
-      <p className="t-micro text-gray-500 pb-2">Auto follows the list and skips hosted routes unless you confirm their free plan. At 90% of the daily budget, or when the host is out, the next route takes over.</p>
-      {routes && !freeOnlySupported && <p className="t-micro text-amber-400">Update the Pi gateway to enable free-only Auto. The older gateway may use paid routes.</p>}
-      {error && <p className="t-micro text-red-400 pb-2" data-testid="routes-error">{error}</p>}
-      {(routes ?? []).map((r, i) => (
+  const row = (r: RouteEntry, i: number, group: RouteEntry[]) => (
         <div key={r.id} className="py-1.5 border-t border-white/5" data-testid="route-row">
           <div className="flex items-center gap-2">
             <span className="w-4 text-right text-gray-600 t-micro">{i + 1}</span>
@@ -143,8 +130,8 @@ export function RoutesPanel() {
                 {health[r.id] ? ` · ${healthText(health[r.id])}` : ''}
               </div>
             </div>
-            <button onClick={() => target && void act(() => setRouteOrder(target, moved(ids, r.id, -1)))} disabled={i === 0} aria-label="Move up" data-testid="route-up" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowUp size={12} /></button>
-            <button onClick={() => target && void act(() => setRouteOrder(target, moved(ids, r.id, 1)))} disabled={i === ids.length - 1} aria-label="Move down" data-testid="route-down" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowDown size={12} /></button>
+            <button onClick={() => target && void act(() => setRouteOrder(target, moveInGroup(group, r.id, -1)))} disabled={i === 0} aria-label="Move up" data-testid="route-up" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowUp size={12} /></button>
+            <button onClick={() => target && void act(() => setRouteOrder(target, moveInGroup(group, r.id, 1)))} disabled={i === group.length - 1} aria-label="Move down" data-testid="route-down" className="p-1 text-gray-500 hover:text-white disabled:opacity-30"><ArrowDown size={12} /></button>
           </div>
           <div className="flex flex-wrap items-center gap-2 pl-6 pt-1">
             {(r.kind === 'hosted' && !r.has_key) || (r.kind === 'pi' && r.installed === false) ? (
@@ -168,6 +155,16 @@ export function RoutesPanel() {
             )}
             {r.kind === 'hosted' && r.has_key && (
               <button onClick={() => target && void act(() => clearRouteKey(target, r.id))} className="px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white">Remove key</button>
+            )}
+            {!((r.kind === 'hosted' && !r.has_key) || (r.kind === 'pi' && r.installed === false)) && (
+              <button
+                onClick={() => void everyone.make(`route:${r.id}`)}
+                disabled={everyone.busy}
+                aria-pressed={everyone.value === `route:${r.id}`}
+                data-testid="route-default-everyone"
+                title="Every account that has not picked its own model starts on this one"
+                className={`flex items-center gap-1 px-1.5 py-0.5 rounded t-micro ${everyone.value === `route:${r.id}` ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-400 hover:text-white'}`}
+              ><Globe size={11} />{everyone.value === `route:${r.id}` ? 'Default for everyone' : 'Default for all'}</button>
             )}
             <button onClick={() => void check(r.id)} disabled={checking !== null} data-testid="route-check" className="px-1.5 py-0.5 rounded bg-white/5 t-micro text-gray-400 hover:text-white disabled:opacity-40">Check here</button>
             <button
@@ -196,7 +193,48 @@ export function RoutesPanel() {
             </form>
           )}
         </div>
-      ))}
+  )
+
+  return (
+    <div className="mb-4 rounded-lg border border-white/10 p-3" data-testid="routes-panel">
+      <div className="flex items-center justify-between pb-2">
+        <div className="flex items-center gap-1.5 t-control font-medium text-gray-200"><RouteIcon size={14} />Model routes</div>
+        <button onClick={() => void checkAll()} disabled={checking !== null} data-testid="routes-check-all" className="px-2 py-1 rounded-md bg-white/5 t-micro text-gray-300 hover:bg-white/10 disabled:opacity-40">{batch ? `Checking ${batch.at} of ${batch.of}…` : checking ? 'Checking…' : 'Check all on this device'}</button>
+        <button
+          onClick={() => choose('auto')}
+          disabled={!freeOnlySupported}
+          data-testid="routes-use-auto"
+          className={`px-2 py-1 rounded-md t-micro ${isActive('auto') ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`}
+        >
+          {isActive('auto') ? 'Using Auto' : 'Use Auto (go down the list)'}
+        </button>
+        <button
+          onClick={() => void everyone.make('auto')}
+          disabled={!freeOnlySupported || everyone.busy}
+          aria-pressed={everyone.value === 'auto'}
+          data-testid="routes-default-auto"
+          title="Every account that has not picked its own model starts on Auto"
+          className={`px-2 py-1 rounded-md t-micro ${everyone.value === 'auto' ? 'bg-violet-500/30 text-white' : 'bg-white/5 text-gray-300 hover:bg-white/10'}`}
+        >
+          {everyone.value === 'auto' ? 'Auto is the default for everyone' : 'Auto: default for all'}
+        </button>
+      </div>
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-2 t-micro text-gray-400" data-testid="health-legend">
+        <span className="text-gray-500">Works on this device?</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" />Works, quick</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-400" />Works, slow</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" />Did not work</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-gray-600" />Not checked</span>
+      </div>
+      <p className="t-micro text-gray-500 pb-2">Auto follows the list and skips hosted routes unless you confirm their free plan. At 90% of the daily budget, or when the host is out, the next route takes over.</p>
+      {routes && !freeOnlySupported && <p className="t-micro text-amber-400">Update the Pi gateway to enable free-only Auto. The older gateway may use paid routes.</p>}
+      {error && <p className="t-micro text-red-400 pb-2" data-testid="routes-error">{error}</p>}
+      <div className="flex items-center justify-between pt-1 pb-1">
+        <h4 className="t-control font-medium text-gray-200 flex items-center gap-1.5"><Key size={12} />Hosted models (need an API key)</h4>
+      </div>
+      <p className="t-micro text-gray-500 pb-1">Every model you add a key for lives here. Keys are typed in this box and kept on the Pi only.</p>
+      {hosted.length === 0 && <p className="t-micro text-gray-500 pb-1">None yet. Add one below.</p>}
+      {hosted.map((r, i) => row(r, i, hosted))}
       <div className="pt-2 border-t border-white/5">
         {adding ? (
           <form
@@ -235,6 +273,12 @@ export function RoutesPanel() {
           <button onClick={() => setAdding(true)} data-testid="route-add" className="t-micro text-gray-400 hover:text-white">+ Add another hosted model</button>
         )}
       </div>
+      <div className="pt-3 pb-1 border-t border-white/5">
+        <h4 className="t-control font-medium text-gray-200 flex items-center gap-1.5"><RouteIcon size={12} />Pi models in the Auto list</h4>
+        <p className="t-micro text-gray-500">These run on your Pi and need no key.</p>
+      </div>
+      {onPi.map((r, i) => row(r, i, onPi))}
+      {everyone.error && <p className="t-micro text-red-400 pt-1" data-testid="routes-everyone-error">{everyone.error}</p>}
     </div>
   )
 }

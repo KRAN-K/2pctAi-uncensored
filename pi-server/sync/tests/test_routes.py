@@ -177,3 +177,27 @@ def test_browser_may_reorder_routes_cors():
                  "Access-Control-Request-Headers": "authorization,content-type"})
     assert r.status_code == 200
     assert "PUT" in r.headers["access-control-allow-methods"]
+
+
+def test_default_for_everyone_can_be_set_and_cleared(tmp_path, monkeypatch):
+    import app as app_module
+    import gateway
+    from auth import User, verify_access
+    from fastapi.testclient import TestClient
+
+    monkeypatch.setattr(routes, "DATA_DIR", str(tmp_path / "r"))
+    monkeypatch.setattr(routes, "_allowed", lambda u: u.email == "doug@example.com")
+    app_module.app.dependency_overrides[verify_access] = lambda: User("u1", "doug@example.com")
+    try:
+        c = TestClient(app_module.app)
+        assert c.get("/v1/ai/default").json()["model"] == gateway.DEFAULT_MODEL
+        assert c.put("/v1/ai/default", json={"model": "route:uncensoredlabs"}).json()["model"] == "route:uncensoredlabs"
+        assert c.get("/v1/ai/default").json()["model"] == "route:uncensoredlabs"
+        assert c.put("/v1/ai/default", json={"model": "route:nope"}).status_code == 400
+        assert c.put("/v1/ai/default", json={"model": "a b;rm"}).status_code == 400
+        assert c.put("/v1/ai/default", json={"model": "huihui_ai/qwen3-abliterated:8b"}).status_code == 200
+        assert c.put("/v1/ai/default", json={"model": ""}).json()["model"] == gateway.DEFAULT_MODEL
+        app_module.app.dependency_overrides[verify_access] = lambda: User("u2", "other@example.com")
+        assert c.put("/v1/ai/default", json={"model": "auto"}).status_code == 403
+    finally:
+        app_module.app.dependency_overrides.clear()
