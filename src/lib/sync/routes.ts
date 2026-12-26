@@ -19,6 +19,13 @@ export const HOSTED_ROUTE_PRESETS = [
     limit: 100,
     note: 'Check your Groq plan and model limits. Token and minute limits also apply.',
   },
+  {
+    name: 'Inferway Qwen 35B uncensored',
+    base_url: 'https://api.inferway.ai/v1',
+    model: 'qwen/qwen4-35b-a3b-uncensored',
+    limit: 0,
+    note: 'Paid hosted model. No daily limit set here (0 = none). Your key is typed only into Add key.',
+  },
 ] as const
 
 export interface RouteTarget { serverUrl: string; token: string }
