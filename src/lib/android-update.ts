@@ -56,3 +56,15 @@ export async function fetchAndroidRelease(): Promise<AndroidRelease | null> {
   if (!res.ok) return null
   return parseAndroidRelease(await res.json())
 }
+
+/** The commit a rolling release was built from (its note "build: <commit>"), or '' when it cannot be read.
+ *  Used for the website (`aibeta-latest`) too, which has no APK. */
+export async function fetchLatestBuild(tag: string): Promise<string> {
+  const res = await fetch(`https://api.github.com/repos/${ANDROID_REPO}/releases/tags/${tag}`, {
+    headers: { Accept: 'application/vnd.github+json' },
+  })
+  if (!res.ok) return ''
+  const body = ((await res.json()) as { body?: unknown }).body
+  const m = /build:\s*([0-9a-f]{7,40})/i.exec(typeof body === 'string' ? body : '')
+  return m ? m[1].toLowerCase() : ''
+}

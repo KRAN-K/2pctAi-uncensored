@@ -25,6 +25,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Build with base path /Ai/
+        env:
+          VITE_LU_BUILD_ID: ${{ github.sha }}
         run: npx vite build --base=/Ai/ --outDir out/Ai
       - name: Make it installable on a phone home screen
         run: node scripts/aibeta-pwa.mjs out/Ai /Ai/
