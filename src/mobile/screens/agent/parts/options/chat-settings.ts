@@ -31,7 +31,7 @@ export interface ChatSettings {
 export function useChatSettings(key: string): ChatSettings {
   const conversation = useConversation(key)
   const saved = key !== NEW_CHAT && !!conversation
-  const agentOn = useAgentModeStore((s) => s.agentModeActive[key] ?? false)
+  const agentOn = useAgentModeStore((s) => s.agentModeActive[key] ?? s.agentModeDefault)
   const pendingPersona = useNewChatPending((s) => s.personaEnabled)
   const pendingSampling = useNewChatPending((s) => s.sampling)
   const temperature = useSettingsStore((s) => s.settings.temperature)

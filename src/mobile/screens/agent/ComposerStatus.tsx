@@ -42,7 +42,7 @@ function openOptions(props: ChatOptionsProps): void {
  * chat now, under the key a new chat has (parts/chat-ref.ts, chatKey).
  */
 export function AgentToolGuard({ chatKey }: { chatKey: string }) {
-  const agentOn = useAgentModeStore((s) => s.agentModeActive[chatKey] ?? false)
+  const agentOn = useAgentModeStore((s) => s.agentModeActive[chatKey] ?? s.agentModeDefault)
   const tools = useAgentToolSupport()
   const turnOff = agentMustTurnOff(agentOn, tools.modelName)
   useEffect(() => {
@@ -59,7 +59,7 @@ export function AgentToolGuard({ chatKey }: { chatKey: string }) {
  * `changed`: something differs from a plain chat (the dot at the button).
  */
 export function useComposerStatusParts(chatId: string | null, agentKey: string): { parts: string[]; changed: boolean } {
-  const agentOn = useAgentModeStore((s) => s.agentModeActive[agentKey] ?? false)
+  const agentOn = useAgentModeStore((s) => s.agentModeActive[agentKey] ?? s.agentModeDefault)
   const docCount = useRAGStore((s) => (chatId ? (s.documents[chatId]?.length ?? 0) : 0))
   const thinking = useThinkingState()
   const caveman = useSettingsStore((s) => s.settings.cavemanMode)
@@ -89,7 +89,7 @@ export function useComposerStatusParts(chatId: string | null, agentKey: string):
  * Everything else that was a chip here is in the summary of the settings button.
  */
 export function ComposerAlerts({ chatKey: key }: { chatKey: string }) {
-  const agentOn = useAgentModeStore((s) => s.agentModeActive[key] ?? false)
+  const agentOn = useAgentModeStore((s) => s.agentModeActive[key] ?? s.agentModeDefault)
   const tools = useAgentToolSupport()
   if (!agentOn || tools.canUseTools) return null
   return (
@@ -100,7 +100,7 @@ export function ComposerAlerts({ chatKey: key }: { chatKey: string }) {
 }
 
 export function ComposerStatus({ chatId }: ComposerStatusProps) {
-  const agentOn = useAgentModeStore((s) => s.agentModeActive[chatId] ?? false)
+  const agentOn = useAgentModeStore((s) => s.agentModeActive[chatId] ?? s.agentModeDefault)
   const tools = useAgentToolSupport()
   const docCount = useRAGStore((s) => s.documents[chatId]?.length ?? 0)
   const docsOn = useRAGStore((s) => s.ragEnabled[chatId] ?? false)

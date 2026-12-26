@@ -31,6 +31,10 @@ interface AgentModeState {
   // setWorkspace() whenever a folder-kind workspace is saved.
   lastFolder: string | undefined
 
+  // On by default: every chat without a choice of its own starts with Agent on. A chat you switch off
+  // keeps its own `false`, which is never overwritten.
+  agentModeDefault: boolean
+
   // Settings
   sandboxLevel: SandboxLevel
   tutorialCompleted: boolean
@@ -39,6 +43,9 @@ interface AgentModeState {
   // Actions
   toggleAgentMode: (conversationId: string) => void
   setAgentModeActive: (conversationId: string, active: boolean) => void
+  setAgentModeDefault: (on: boolean) => void
+  /** Turn Agent on for the chats that have no choice yet. */
+  seedAgentMode: (conversationIds: string[]) => void
   setWorkspace: (conversationId: string, workspace: AgentWorkspace) => void
   pinWorkspaceSlug: (conversationId: string, slug: string) => void
   clearWorkspace: (conversationId: string) => void
@@ -56,6 +63,7 @@ export const useAgentModeStore = create<AgentModeState>()(
       workspaces: {},
       workspaceSlugs: {},
       lastFolder: undefined,
+      agentModeDefault: true,
       sandboxLevel: 'restricted',
       tutorialCompleted: false,
       newChatHintDismissed: false,
@@ -64,7 +72,7 @@ export const useAgentModeStore = create<AgentModeState>()(
         set((state) => ({
           agentModeActive: {
             ...state.agentModeActive,
-            [conversationId]: !state.agentModeActive[conversationId],
+            [conversationId]: !(state.agentModeActive[conversationId] ?? state.agentModeDefault),
           },
         })),
 
@@ -75,6 +83,18 @@ export const useAgentModeStore = create<AgentModeState>()(
             [conversationId]: active,
           },
         })),
+
+      setAgentModeDefault: (on) => set({ agentModeDefault: on }),
+
+      seedAgentMode: (ids) =>
+        set((state) => {
+          if (!state.agentModeDefault) return state
+          const fresh = ids.filter((id) => id && state.agentModeActive[id] === undefined)
+          if (!fresh.length) return state
+          const next = { ...state.agentModeActive }
+          for (const id of fresh) next[id] = true
+          return { agentModeActive: next }
+        }),
 
       // A phone has no folder to pick, so a folder workspace is never stored
       // there (and `lastFolder` with it). The sandbox is the only ground.
@@ -121,7 +141,7 @@ export const useAgentModeStore = create<AgentModeState>()(
       setNewChatHintDismissed: (dismissed) => set({ newChatHintDismissed: dismissed }),
 
       isActive: (conversationId) => {
-        return get().agentModeActive[conversationId] ?? false
+        return get().agentModeActive[conversationId] ?? get().agentModeDefault
       },
     }),
     {

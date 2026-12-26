@@ -11,6 +11,7 @@
  * Run: npx vitest run src/mobile/screens/chat/__tests__/stop-discards-late-pieces.dom.test.ts
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { useAgentModeStore } from '../../../../stores/agentModeStore'
 import { act, renderHook } from '@testing-library/react'
 
 vi.mock('../../../../api/cloud/supabase', () => ({ getAccessToken: async () => 'session-token-abc' }))
@@ -71,6 +72,7 @@ beforeEach(() => {
   __resetModelSlotForTests()
   __resetRunLanesForTests()
   useChatSendPending.setState({ pending: {} })
+  useAgentModeStore.setState({ agentModeDefault: false, agentModeActive: {} })
   useChatStore.setState({ conversations: [], activeConversationId: null })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
   useModelStore.setState({ models: [], activeModel: MODEL })

@@ -14,7 +14,7 @@ import { useSettingsStore } from '../../../stores/settingsStore'
 
 beforeEach(() => {
   cleanup()
-  useAgentModeStore.setState({ workspaces: {}, agentModeActive: {} })
+  useAgentModeStore.setState({ agentModeDefault: false, workspaces: {}, agentModeActive: {} })
   useSettingsStore.getState().updateSettings({ defaultWorkspace: null })
   useModelStore.setState({ activeModel: 'qwen2.5:7b' })
 })

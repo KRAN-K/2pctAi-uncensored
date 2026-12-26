@@ -26,7 +26,7 @@ function chatWith(messages: { role: 'user' | 'assistant'; content: string; greet
 beforeEach(() => {
   cleanup()
   useChatStore.setState({ conversations: [], activeConversationId: null })
-  useAgentModeStore.setState({ workspaces: {}, agentModeActive: {}, newChatHintDismissed: true })
+  useAgentModeStore.setState({ agentModeDefault: false, workspaces: {}, agentModeActive: {}, newChatHintDismissed: true })
   useModelStore.setState({ activeModel: 'qwen2.5:7b' })
 })
 

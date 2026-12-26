@@ -171,7 +171,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
   const inventoryLoaded = useModelStore((s) => s.inventoryLoaded)
   const generating = useGenerationStore((s) => s.generating)
   const activeConversationId = useChatStore((s) => s.activeConversationId)
-  const agentOn = useAgentModeStore((s) => (chatId ? (s.agentModeActive[chatId] ?? false) : false))
+  const agentOn = useAgentModeStore((s) => (chatId ? (s.agentModeActive[chatId] ?? s.agentModeDefault) : false))
   const retrievalError = useRAGStore((s) => s.retrievalError)
   const notices = useChatNoticeStore((s) => s.notices)
   const queued = useIsQueuedForLocalLane(chatId)

@@ -1248,6 +1248,20 @@ function afterHydration(): void {
   const persisted = (partialize ? partialize({ ...state }) : { ...state }) as ChatState
   void chatStorage.setItem(name, { state: persisted, version })
 }
+// Agent is on for every chat that has no choice of its own (agentModeStore.agentModeDefault). The
+// readers all look the chat up by id, so each chat gets its entry as it appears.  The phone's blank chat ('new')
+// reads the default itself, so it needs no entry.
+function seedAgentDefault(): void {
+  const agent = useAgentModeStore.getState()
+  if (!agent.agentModeDefault) return
+  const ids = useChatStore.getState().conversations.map((c) => c.id)
+  // No chats, nothing to write: a wiped phone must still look empty to the restore check.
+  if (ids.length) agent.seedAgentMode(ids)
+}
+useChatStore.subscribe(seedAgentDefault)
+useAgentModeStore.persist.onFinishHydration(seedAgentDefault)
+seedAgentDefault()
+
 if (useChatStore.persist.hasHydrated()) afterHydration()
 else useChatStore.persist.onFinishHydration(afterHydration)
 

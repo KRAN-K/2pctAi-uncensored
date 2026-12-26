@@ -50,7 +50,7 @@ function chatWith(model: string, messages: Message[]) {
 beforeEach(() => {
   useChatStore.setState({ conversations: [], activeConversationId: null })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS }, personas: [...BUILT_IN_PERSONAS] })
-  useAgentModeStore.setState({ agentModeActive: {} })
+  useAgentModeStore.setState({ agentModeDefault: false, agentModeActive: {} })
 })
 afterEach(cleanup)
 

@@ -285,6 +285,7 @@ describe('modelStore', () => {
 describe('agentModeStore', () => {
   beforeEach(() => {
     useAgentModeStore.setState({
+      agentModeDefault: false,
       agentModeActive: {},
       sandboxLevel: 'restricted',
       tutorialCompleted: false,
@@ -315,8 +316,22 @@ describe('agentModeStore', () => {
   })
 
   describe('isActive', () => {
-    it('returns false for unknown conversation', () => {
+    it('follows the default for an unknown conversation (Agent is on unless switched off)', () => {
+      useAgentModeStore.getState().setAgentModeDefault(true)
+      expect(useAgentModeStore.getState().isActive('unknown-id')).toBe(true)
+      useAgentModeStore.getState().toggleAgentMode('unknown-id')
       expect(useAgentModeStore.getState().isActive('unknown-id')).toBe(false)
+      useAgentModeStore.getState().setAgentModeDefault(false)
+      expect(useAgentModeStore.getState().isActive('other-id')).toBe(false)
+    })
+
+    it('seeding turns Agent on for chats with no choice and never overrides a chat switched off', () => {
+      const a = useAgentModeStore.getState()
+      a.setAgentModeDefault(true)
+      a.setAgentModeActive('off-chat', false)
+      a.seedAgentMode(['off-chat', 'fresh-chat'])
+      expect(useAgentModeStore.getState().agentModeActive['off-chat']).toBe(false)
+      expect(useAgentModeStore.getState().agentModeActive['fresh-chat']).toBe(true)
     })
 
     it('returns true after toggling on', () => {
