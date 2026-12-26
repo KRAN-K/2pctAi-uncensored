@@ -124,8 +124,11 @@ const SESSION_KEYWORDS: string[] = ['früheren chat', 'frueheren chat', 'anderen
 /** The user's GitHub repos and builds, through the Pi: only on a message that names them. */
 const GITHUB_KEYWORDS: string[] = ['github', 'repo', 'commit', 'push to', 'pull request', 'apk', 'workflow', 'build the app', 'make the extension', 'branch']
 
+/** The Pi picture maker (lib/image-tool.ts): only on a message that asks for a picture. */
+const MAKE_PICTURE_KEYWORDS: string[] = ['picture', 'draw me', 'generate an image', 'make an image', 'create an image', 'image of', 'render a', 'illustration', 'bild von', 'zeichne']
+
 /** The C59 tools that ride along only on their own words (see GATE_KEYWORDS). */
-const ON_DEMAND_TOOLS = new Set(['memory', 'session_search', 'skill_view', 'skill_save', 'github'])
+const ON_DEMAND_TOOLS = new Set(['memory', 'session_search', 'skill_view', 'skill_save', 'github', 'image'])
 
 /**
  * W76: a turn about a picture on the disk. The router offers image_read on
@@ -144,6 +147,7 @@ const GATE_KEYWORDS: Record<string, readonly string[]> = {
   memory: MEMORY_KEYWORDS,
   session_search: SESSION_KEYWORDS,
   github: GITHUB_KEYWORDS,
+  image: MAKE_PICTURE_KEYWORDS,
   skill_view: [],
   skill_save: [],
   image_generate: MEDIA_KEYWORDS,
@@ -199,6 +203,10 @@ const TOOL_GROUPS: ToolGroup[] = [
   {
     keywords: GITHUB_KEYWORDS,
     tools: ['github'],
+  },
+  {
+    keywords: MAKE_PICTURE_KEYWORDS,
+    tools: ['image'],
   },
   {
     // C59 A8: the user points at an earlier chat.

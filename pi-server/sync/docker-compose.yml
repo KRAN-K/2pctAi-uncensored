@@ -9,6 +9,7 @@ services:
       - "8650:8650"
     depends_on:
       - voice
+      - perchance
     env_file: .env
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -31,3 +32,10 @@ services:
       VOICE_MODELS: /models
     volumes:
       - /srv/data/voice:/models
+
+  # Picture maker for the chat's image tool (Perchance). Only the sync server reaches it.
+  perchance:
+    build: ../perchance
+    container_name: perchance
+    restart: always
+    shm_size: "512mb"

@@ -77,6 +77,7 @@ import { blockMessageFor, checkPromptSafety } from '../../lib/render/safety'
 import { dropSecretLines, secretAccessOf, secretRefusal } from '../../lib/secret-paths'
 import { MEMORY_TOOL_DEF, runMemoryTool } from '../../lib/memory-tool'
 import { GITHUB_TOOL, GITHUB_TOOL_DEF, runGithubTool } from '../../lib/github-tool'
+import { IMAGE_TOOL, IMAGE_TOOL_DEF, runImageTool } from '../../lib/image-tool'
 import { SKILL_SAVE_DEF, SKILL_VIEW_DEF, runSkillSave, runSkillView, type SkillPort } from '../../lib/skill-tools'
 import { SESSION_SEARCH_DEF, searchSessions } from '../../lib/session-search'
 import { pushRunNotice } from '../../lib/run-notices'
@@ -619,6 +620,7 @@ const BUILTIN_TOOLS: MCPToolDefinition[] = [
   // C59 A6–A8: memory, skills, earlier chats (defined next to their runners).
   MEMORY_TOOL_DEF,
   GITHUB_TOOL_DEF,
+  IMAGE_TOOL_DEF,
   SKILL_VIEW_DEF,
   SKILL_SAVE_DEF,
   SESSION_SEARCH_DEF,
@@ -2762,6 +2764,7 @@ const EXECUTOR_MAP: Record<
 > = {
   todo_write: executeTodoWrite,
   web_search: executeWebSearch,
+  [IMAGE_TOOL]: async (args) => missingArgs('image', args, 'prompt') ?? runImageTool(args as Record<string, unknown>),
   [GITHUB_TOOL]: async (args) => missingArgs('github', args, 'action') ?? runGithubTool(args as Record<string, unknown>),
   web_fetch: executeWebFetch,
   web_research: executeWebResearch,

@@ -67,6 +67,7 @@ registerBuiltinTools(registry)
 /** Jede Pflichtangabe vom Typ string, mit einem Wert, der durchginge. */
 const PFLICHT: Record<string, Record<string, string>> = {
   github: { action: 'list_repos' },
+  image: { prompt: 'a fox' },
   web_search: { query: 'lu experiment' },
   web_research: { query: 'lu experiment' },
   browser_open: { url: 'https://example.com/a' },

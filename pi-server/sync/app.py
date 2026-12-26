@@ -14,6 +14,7 @@ from auth import User, verify_token
 import auth
 import gateway
 import github
+import images
 import legal
 import repos
 import sessions
@@ -38,6 +39,7 @@ app.add_middleware(
 
 app.include_router(gateway.router)
 app.include_router(github.router)
+app.include_router(images.router)
 app.include_router(repos.router)
 app.include_router(web.router)
 app.include_router(routes.router)
