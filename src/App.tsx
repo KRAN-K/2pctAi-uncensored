@@ -82,6 +82,12 @@ function App() {
       }
     }
 
+    // Every configured MCP server (Apktool Studio, GitHub, …) connects at
+    // boot, on every platform — `connectedServers` is not persisted, so
+    // without this a server showed as off after every launch until the user
+    // reconnected it by hand in Settings (lib/mcp-auto-connect.ts).
+    void import('./lib/mcp-auto-connect').then(({ startMcpAutoConnect }) => startMcpAutoConnect())
+
     // Probe local Whisper (STT) once at boot and push the result into the voice
     // store so the mic button reflects real availability. initWhisperCheck() was
     // previously never called anywhere → isSpeechRecognitionSupported() stayed
