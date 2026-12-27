@@ -32,3 +32,18 @@ describe('der Agent-Schalter', () => {
     expect(useAgentModeStore.getState().workspaces[conv]).toBeUndefined()
   })
 })
+
+describe('der Agent-Schalter mitten im Chat', () => {
+  it('schaltet auch in einem Chat mit Nachrichten sofort um, ohne neuen Chat', () => {
+    const conv = useChatStore.getState().createConversation('qwen2.5:7b', '')
+    useChatStore.getState().addMessage(conv, { id: 'm1', role: 'user', content: 'hi', timestamp: 1 } as never)
+    render(<AgentModeToggle />)
+    const before = useChatStore.getState().conversations.length
+    fireEvent.click(screen.getByRole('button', { name: 'Agent' }))
+    expect(useAgentModeStore.getState().agentModeActive[conv]).toBe(true)
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(useChatStore.getState().conversations.length).toBe(before)
+    fireEvent.click(screen.getByRole('button', { name: 'Agent' }))
+    expect(useAgentModeStore.getState().agentModeActive[conv]).toBe(false)
+  })
+})

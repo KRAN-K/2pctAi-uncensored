@@ -40,7 +40,7 @@ describe('A60: Agent in a new chat that opens with a greeting', () => {
     expect(useAgentModeStore.getState().agentModeActive[id]).toBe(true)
   })
 
-  it('NEGATIVE CONTROL: a chat with a real turn still moves Agent to a new chat', () => {
+  it('a chat with a real turn switches Agent on in the same chat, with no new chat', () => {
     const id = chatWith([
       { role: 'assistant', content: 'Hello, traveller.', greetings: ['Hello, traveller.'] },
       { role: 'user', content: 'hi' },
@@ -48,8 +48,8 @@ describe('A60: Agent in a new chat that opens with a greeting', () => {
     render(<AgentModeToggle />)
     fireEvent.click(screen.getByRole('button', { name: 'Agent' }))
     const { conversations, activeConversationId } = useChatStore.getState()
-    expect(conversations).toHaveLength(2)
-    expect(activeConversationId).not.toBe(id)
-    expect(useAgentModeStore.getState().agentModeActive[activeConversationId!]).toBe(true)
+    expect(conversations).toHaveLength(1)
+    expect(activeConversationId).toBe(id)
+    expect(useAgentModeStore.getState().agentModeActive[id]).toBe(true)
   })
 })
