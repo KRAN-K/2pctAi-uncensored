@@ -6,7 +6,7 @@
  * 6), the search, the list, and the fixed action "New chat".
  */
 import { useContext, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { Ellipsis, Folder, Pin, Plus, Search, Star } from 'lucide-react'
+import { Ellipsis, Folder, Pencil, Pin, Plus, Search, Star, Trash2 } from 'lucide-react'
 import type { Conversation } from '../../../types/chat'
 import { conversationModel } from '../../../lib/conversation-model'
 import { useChatStore } from '../../../stores/chatStore'
@@ -119,6 +119,33 @@ export default function ChatsPage() {
   const [githubOpen, setGithubOpen] = useState(false)
   const [openProjectId, setOpenProjectId] = useState<string | null>(null)
   const projects = useProjectStore((s) => s.projects)
+  const createProject = () => {
+    void nav.prompt({ title: S.newProjectTitle, confirmLabel: S.save, field: { label: S.newProjectField }, testid: 'new-project' }).then((name) => {
+      if (name === null) return
+      const clean = name.trim()
+      if (!clean) return
+      useProjectStore.getState().addProject(clean)
+      setProjectsOpen(true)
+      toast(S.projectCreated, { testid: 'project-created' })
+    })
+  }
+  const renameProject = (id: string, current: string) => {
+    void nav.prompt({ title: S.renameProjectTitle, confirmLabel: S.save, field: { label: S.renameProjectField, initial: current }, testid: 'rename-project' }).then((name) => {
+      if (name === null) return
+      const clean = name.trim()
+      if (!clean) return
+      useProjectStore.getState().renameProject(id, clean)
+      toast(S.projectRenamed, { testid: 'project-renamed' })
+    })
+  }
+  const deleteProject = (id: string) => {
+    void nav.confirm({ title: S.deleteProjectTitle, text: S.deleteProjectText, confirmLabel: S.deleteProjectConfirm, tone: 'danger', testid: 'delete-project' }).then((yes) => {
+      if (!yes) return
+      useProjectStore.getState().deleteProject(id)
+      if (openProjectId === id) setOpenProjectId(null)
+      toast(S.projectDeleted, { testid: 'project-deleted' })
+    })
+  }
   const page = useContext(PageContext)
   const place = page?.place ?? 'top'
   useEffect(() => {
@@ -416,6 +443,7 @@ export default function ChatsPage() {
       {segment === 'phone' && hydrated ? (
         <div className="m-chat-fold">
           <Fold title={S.projectsTitle} icon={Folder} meta={S.projectCount(projects.length)} open={projectsOpen} onToggle={setProjectsOpen} testid="m-chats-projects-fold">
+            <Button variant="quiet" icon={Plus} compact onPress={createProject} testid="m-chats-new-project">{S.newProject}</Button>
             {projects.length === 0 ? (
               <p className="m-chat-account-sub" data-testid="m-chats-projects-empty">{S.noProjects}</p>
             ) : (
@@ -438,6 +466,8 @@ export default function ChatsPage() {
                       </div>
                       <IconButton icon={Star} label={p.favorite ? 'Remove project favorite' : 'Favorite project'} onPress={() => useProjectStore.getState().toggleFavorite(p.id)} testid="m-chats-project-favorite" />
                       <IconButton icon={Pin} label={p.pinned ? 'Unpin project' : 'Pin project to top'} onPress={() => useProjectStore.getState().togglePin(p.id)} testid="m-chats-project-pin" />
+                      <IconButton icon={Pencil} label="Rename project" onPress={() => renameProject(p.id, p.name)} testid="m-chats-project-rename" />
+                      <IconButton icon={Trash2} label="Delete project" onPress={() => deleteProject(p.id)} testid="m-chats-project-delete" />
                       </div>
                       {open ? (
                         <div className="m-chat-sub" data-testid="m-chats-project-chats">
