@@ -7,10 +7,11 @@
  * its reason and the two limits are not shown (lib/phone-sub-agents.ts).
  * Terminal, Desktop, Image and Video have no tools on a phone and are not listed.
  */
-import { Database } from 'lucide-react'
+import { Database, Plug } from 'lucide-react'
 import { DEFAULT_SETTINGS } from '../../../lib/constants'
 import { SUB_AGENTS_NEED_CLOUD } from '../../../lib/phone-sub-agents'
 import { useAgentModeStore } from '../../../stores/agentModeStore'
+import { useMCPStore } from '../../../stores/mcpStore'
 import { usePermissionStore } from '../../../stores/permissionStore'
 import { useSettingsStore } from '../../../stores/settingsStore'
 import { nav } from '../../nav'
@@ -33,6 +34,8 @@ export default function AgentPermissionsPage() {
   const steps = useSettingsStore((s) => s.settings.subAgentMaxIterations ?? 0)
   const introSeen = useAgentModeStore((s) => s.tutorialCompleted)
   const subAgents = useSubAgentsOffered()
+  const mcpTotal = useMCPStore((s) => s.servers.length)
+  const mcpConnected = useMCPStore((s) => s.connectedServers.length)
 
   const reset = async () => {
     const yes = await nav.confirm({ title: S.resetTitle, text: S.resetText, confirmLabel: S.resetConfirm, tone: 'danger', testid: 'permissions-reset' })
@@ -52,6 +55,7 @@ export default function AgentPermissionsPage() {
       <p className="m-ag-text">{T.permissions.explain}</p>
       <ListGroup>
         <Row title={S.memoryRow} subtitle={S.memoryRowSub} icon={Database} onPress={() => nav.push('/settings/memory')} testid="m-agent-memory" el="E8.1" />
+        <Row title={S.mcpRow} subtitle={S.mcpRowSub(mcpConnected, mcpTotal)} icon={Plug} onPress={() => nav.push('/settings/mcp-servers')} testid="m-agent-mcp" el="E8.1" />
       </ListGroup>
 
       {subAgents ? (

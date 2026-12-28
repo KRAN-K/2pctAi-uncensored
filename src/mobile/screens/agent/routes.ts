@@ -19,4 +19,6 @@ import { defineRoutes } from '../../nav/define'
 export const AGENT_ROUTES = defineRoutes({
   // E10.5: the form of one step of a workflow, a page of its own under its workflow.
   '/settings/workflows/:id/step/:stepId': { code: 'E10', title: 'Step', kind: 'page', tab: 'settings', screen: 'agent-workflow-step', owner: 'agent' },
+  // MCP Servers: the list, reached from the Agent page (E8).
+  '/settings/mcp-servers': { code: 'E8', title: 'MCP Servers', kind: 'page', tab: 'settings', screen: 'settings-mcp-servers', owner: 'agent' },
 })

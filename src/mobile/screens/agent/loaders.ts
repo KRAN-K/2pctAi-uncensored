@@ -17,6 +17,7 @@ import type { AGENT_SHEETS } from './sheets'
 
 export const AGENT_ROUTE_LOADERS: Record<keyof typeof AGENT_ROUTES, ScreenLoader> = {
   '/settings/workflows/:id/step/:stepId': () => import('./WorkflowStepPage'),
+  '/settings/mcp-servers': () => import('./McpServersPage'),
 }
 
 export const AGENT_SHEET_LOADERS: Record<keyof typeof AGENT_SHEETS, ScreenLoader> = {
@@ -24,4 +25,5 @@ export const AGENT_SHEET_LOADERS: Record<keyof typeof AGENT_SHEETS, ScreenLoader
   'agent-memory-conflict': () => import('./MemoryConflictSheet'),
   'agent-memory-export': () => import('./MemoryExportSheet'),
   'agent-add-step': () => import('./AddStepSheet'),
+  'agent-mcp-form': () => import('./McpServerFormSheet'),
 }

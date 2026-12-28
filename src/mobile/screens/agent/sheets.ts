@@ -21,4 +21,5 @@ export const AGENT_SHEETS = defineSheets({
   'agent-memory-conflict': { code: 'E7', title: 'Which version?', owner: 'agent' },
   'agent-memory-export': { code: 'E7', title: 'Export memories', owner: 'agent' },
   'agent-add-step': { code: 'E10', title: 'Add step', owner: 'agent' },
+  'agent-mcp-form': { code: 'E8', title: 'MCP Server', owner: 'agent' },
 })
