@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect } from 'vitest'
-import { planPush, planPull, pickSettings, chunkItems, SYNCED_SETTINGS, type SyncItem, type SyncMemory, type LocalSnapshot } from '../engine'
+import { planPush, planPull, pickSettings, cleanSecrets, chunkItems, SYNCED_SETTINGS, type SyncItem, type SyncMemory, type LocalSnapshot } from '../engine'
 
 const chat = (id: string, updatedAt: number, extra: object = {}) => ({ id, title: id, messages: [], mode: 'lu', updatedAt, createdAt: 1, ...extra }) as any
 const project = (id: string, updatedAt: number) => ({ id, name: id, kind: 'normal', folder: '', pinned: false, createdAt: 1, updatedAt }) as any
@@ -99,6 +99,29 @@ describe('side-bar and model choices (prefs)', () => {
     expect(plan.prefsPatch).toEqual({ defaultPiModel: 'x', notes: { b: 'ok' } })
     expect(plan.prefsUpdatedAt).toBe(80)
     expect(planPull(remote, snap(), mem({ prefsUpdatedAt: 90 })).prefsPatch).toBeNull()
+  })
+})
+
+describe('cloud provider API keys (secrets)', () => {
+  const secrets = { fixed: { anthropic: { name: 'Anthropic', baseUrl: 'https://api.anthropic.com', apiKey: 'sk-ant-1', enabled: true } }, entries: { xkiro: { name: 'xKiro', baseUrl: 'https://api.xkiro.com/v1', apiKey: 'xk-1', enabled: true } } }
+  it('sends them once, then only when they change', () => {
+    const first = planPush(snap({ secrets }), mem({ settingsHash: '{}' }), 50)
+    expect(first.items.find((i) => i.kind === 'secrets')?.updated_at).toBe(50)
+    const again = planPush(snap({ secrets }), mem({ settingsHash: '{}', secretsHash: first.secretsHash, secretsUpdatedAt: 50 }), 60)
+    expect(again.items).toEqual([])
+    const changed = planPush(snap({ secrets: { ...secrets, entries: { xkiro: { ...secrets.entries.xkiro, apiKey: 'xk-2' } } } }), mem({ settingsHash: '{}', secretsHash: first.secretsHash, secretsUpdatedAt: 50 }), 70)
+    expect(changed.items.map((i) => i.kind)).toEqual(['secrets'])
+  })
+  it('takes newer ones from the server and ignores junk shapes', () => {
+    const remote: SyncItem[] = [{ kind: 'secrets', id: 'secrets', updated_at: 80, deleted: false, data: { fixed: { 'openai-x': { name: 'X', baseUrl: 'https://x.example/v1', apiKey: 'k' } }, entries: { bad: { baseUrl: 'not-a-url' } } } }]
+    const plan = planPull(remote, snap(), mem({ secretsUpdatedAt: 50 }))
+    expect(plan.secretsPatch).toEqual({ fixed: { 'openai-x': { name: 'X', baseUrl: 'https://x.example/v1', apiKey: 'k', enabled: true } }, entries: {} })
+    expect(plan.secretsUpdatedAt).toBe(80)
+    expect(planPull(remote, snap(), mem({ secretsUpdatedAt: 90 })).secretsPatch).toBeNull()
+  })
+  it('drops anything without a real http(s) address', () => {
+    expect(cleanSecrets({ fixed: { x: { name: 'X', apiKey: 'k' } } })).toEqual({ fixed: {}, entries: {} })
+    expect(cleanSecrets('not an object')).toEqual({ fixed: {}, entries: {} })
   })
 })
 

@@ -2,8 +2,9 @@
  * X1 Sign in and sync. Route /settings/sync, page, strand 5 (Account, cloud, settings).
  *
  * Sign in with Google in the browser (the server's sign-in page, no Google code
- * in the app), then chats, projects and a few settings stay the same on every
- * signed-in device. Secrets never leave the phone.
+ * in the app), then chats, projects, a few settings, and cloud provider API
+ * keys stay the same on every signed-in device (Doug, 2026-12-28). The main
+ * local backend on each device (2%Ai Engine, Ollama, LM Studio) stays its own.
  */
 import { useRef, useState } from 'react'
 import { LogIn, LogOut, RefreshCw } from 'lucide-react'

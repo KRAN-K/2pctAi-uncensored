@@ -668,7 +668,7 @@ export const SETTINGS_STRINGS = {
 
   sync: {
     title: 'Sign in and sync',
-    intro: 'Sign in with Google to keep your chats, projects and a few settings the same on all your devices. Passwords, API keys and tokens never leave this phone. Only approved accounts can sign in.',
+    intro: 'Sign in with Google to keep your chats, projects, a few settings, and your cloud provider API keys the same on all your devices. Only approved accounts can sign in. Each device keeps its own main local backend.',
     groupAccount: 'Account',
     signIn: 'Sign in with Google',
     signInSub: 'Opens your browser',

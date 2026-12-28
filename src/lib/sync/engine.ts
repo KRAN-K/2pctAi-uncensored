@@ -1,14 +1,16 @@
-// 2%Ai sync engine: chats, projects and a short list of settings, kept equal
-// between devices through the sync server on the Pi (pi-server/sync).
+// 2%Ai sync engine: chats, projects, a short list of settings, and (Doug,
+// 2026-12-28) cloud provider API keys, kept equal between devices through the
+// sync server on the Pi (pi-server/sync).
 //
 // The merge rule is the server's: per item, the newest edit wins. Deleting
 // something leaves a marker (a tombstone) so the other devices delete it too.
-// Secrets never leave the device: only the settings named in SYNCED_SETTINGS
-// are sent, and the server refuses anything with a secret-looking key name.
+// Outside the dedicated 'secrets' kind below, secrets never leave the device:
+// only the settings named in SYNCED_SETTINGS are sent, and the server refuses
+// anything else with a secret-looking key name.
 import type { Conversation } from '../../types/chat'
 import type { Project } from '../../stores/projectStore'
 
-export type SyncKind = 'chat' | 'project' | 'settings' | 'prefs'
+export type SyncKind = 'chat' | 'project' | 'settings' | 'prefs' | 'secrets'
 
 export interface SyncItem {
   kind: SyncKind
@@ -28,6 +30,56 @@ export const SYNCED_SETTINGS = [
 
 export const SETTINGS_ID = 'settings'
 export const PREFS_ID = 'prefs'
+export const SECRETS_ID = 'secrets'
+
+/** One cloud backend worth carrying between devices: its display name,
+ *  address and API key. Only CLOUD backends travel this way (isLocal ones —
+ *  Ollama, LM Studio, the bundled 2%Ai Engine — stay per-device on purpose,
+ *  since their address is only meaningful on the machine that runs them). */
+export interface SyncedBackend {
+  name: string
+  baseUrl: string
+  apiKey: string
+  enabled: boolean
+}
+
+/** The whole cloud-provider picture that travels as one item: the fixed
+ *  slots (keyed by provider id, e.g. "anthropic", or an extra fixed slot's
+ *  "openai-<slug>"), and the additional OpenAI-compatible entries (GitHub
+ *  #173, keyed by entryId). */
+export interface SyncedSecrets {
+  fixed: Record<string, SyncedBackend>
+  entries: Record<string, SyncedBackend>
+}
+
+function cleanBackend(raw: unknown): SyncedBackend | null {
+  if (!raw || typeof raw !== 'object') return null
+  const r = raw as Partial<SyncedBackend>
+  if (typeof r.baseUrl !== 'string' || !/^https?:\/\//i.test(r.baseUrl)) return null
+  return {
+    name: typeof r.name === 'string' && r.name.trim() ? r.name.trim().slice(0, 80) : r.baseUrl,
+    baseUrl: r.baseUrl,
+    apiKey: typeof r.apiKey === 'string' ? r.apiKey : '',
+    enabled: r.enabled !== false,
+  }
+}
+
+function cleanBackendMap(raw: unknown): Record<string, SyncedBackend> {
+  const out: Record<string, SyncedBackend> = {}
+  if (!raw || typeof raw !== 'object') return out
+  for (const [id, v] of Object.entries(raw as Record<string, unknown>)) {
+    const clean = cleanBackend(v)
+    if (clean) out[id] = clean
+  }
+  return out
+}
+
+/** Only what is expected, with the right shapes, from whatever arrived. */
+export function cleanSecrets(raw: unknown): SyncedSecrets {
+  if (!raw || typeof raw !== 'object') return { fixed: {}, entries: {} }
+  const r = raw as Partial<SyncedSecrets>
+  return { fixed: cleanBackendMap(r.fixed), entries: cleanBackendMap(r.entries) }
+}
 
 /** The side-bar and model choices that travel as one item: project notes, your model descriptions,
  *  the default model, and which parts each side bar shows. Widths and open/closed stay per device. */
@@ -98,6 +150,7 @@ export interface LocalSnapshot {
   projects: Project[]
   settings: Record<string, unknown>
   prefs?: Partial<Prefs>
+  secrets?: SyncedSecrets
 }
 
 export interface SyncMemory {
@@ -107,6 +160,8 @@ export interface SyncMemory {
   settingsUpdatedAt: number
   prefsHash?: string | null
   prefsUpdatedAt?: number
+  secretsHash?: string | null
+  secretsUpdatedAt?: number
 }
 
 /** What has to go up: edits, new things, deletions and changed settings. */
@@ -114,7 +169,7 @@ export function planPush(
   snap: LocalSnapshot,
   mem: SyncMemory,
   now: number,
-): { items: SyncItem[]; skippedTooBig: string[]; settingsHash: string; settingsUpdatedAt: number; prefsHash: string | null; prefsUpdatedAt: number } {
+): { items: SyncItem[]; skippedTooBig: string[]; settingsHash: string; settingsUpdatedAt: number; prefsHash: string | null; prefsUpdatedAt: number; secretsHash: string | null; secretsUpdatedAt: number } {
   const items: SyncItem[] = []
   const skippedTooBig: string[] = []
   const present = new Set<string>()
@@ -158,7 +213,18 @@ export function planPush(
       items.push({ kind: 'prefs', id: PREFS_ID, updated_at: now, deleted: false, data: clean })
     }
   }
-  return { items, skippedTooBig, settingsHash: hash, settingsUpdatedAt, prefsHash, prefsUpdatedAt }
+  let secretsHash: string | null = mem.secretsHash ?? null
+  let secretsUpdatedAt = mem.secretsUpdatedAt ?? 0
+  if (snap.secrets) {
+    const clean = cleanSecrets(snap.secrets)
+    const sh = stableStringify(clean)
+    if (sh !== secretsHash) {
+      secretsHash = sh
+      secretsUpdatedAt = now
+      items.push({ kind: 'secrets', id: SECRETS_ID, updated_at: now, deleted: false, data: clean })
+    }
+  }
+  return { items, skippedTooBig, settingsHash: hash, settingsUpdatedAt, prefsHash, prefsUpdatedAt, secretsHash, secretsUpdatedAt }
 }
 
 export interface PullResult {
@@ -173,6 +239,8 @@ export interface PullResult {
   settingsUpdatedAt: number | null
   prefsPatch: Partial<Prefs> | null
   prefsUpdatedAt: number | null
+  secretsPatch: SyncedSecrets | null
+  secretsUpdatedAt: number | null
 }
 
 /** True when `theirs` has the same first messages as `mine` and more after them. */
@@ -189,6 +257,7 @@ export function planPull(remote: SyncItem[], snap: LocalSnapshot, mem: SyncMemor
   const res: PullResult = {
     upsertChats: [], deleteChatIds: [], upsertProjects: [], deleteProjectIds: [],
     settingsPatch: null, synced: {}, dropSynced: [], settingsUpdatedAt: null, prefsPatch: null, prefsUpdatedAt: null,
+    secretsPatch: null, secretsUpdatedAt: null,
   }
   const chats = new Map(snap.chats.map((c) => [c.id, c]))
   const projects = new Map(snap.projects.map((p) => [p.id, p]))
@@ -233,6 +302,9 @@ export function planPull(remote: SyncItem[], snap: LocalSnapshot, mem: SyncMemor
     } else if (it.kind === 'settings' && !it.deleted && it.updated_at > mem.settingsUpdatedAt) {
       res.settingsPatch = pickSettings((it.data ?? {}) as Record<string, unknown>)
       res.settingsUpdatedAt = it.updated_at
+    } else if (it.kind === 'secrets' && !it.deleted && it.updated_at > (mem.secretsUpdatedAt ?? 0)) {
+      res.secretsPatch = cleanSecrets(it.data)
+      res.secretsUpdatedAt = it.updated_at
     }
   }
   return res

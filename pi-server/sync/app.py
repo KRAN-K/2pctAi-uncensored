@@ -1,4 +1,5 @@
-"""2%Ai sync server: chats, projects and settings for the approved accounts.
+"""2%Ai sync server: chats, projects, settings and provider API keys for the
+approved accounts.
 
 Routes live under /v1 so a reverse proxy can publish them at a path such as
 https://2pct.app/sync/ (strip the prefix). Ollama is NOT behind this server.
@@ -20,7 +21,7 @@ import repos
 import sessions
 import routes
 import web
-from store import KINDS, MAX_ID_LEN, MAX_ITEM_BYTES, MAX_ITEMS_PER_PUSH, Store, find_secret_key
+from store import KINDS, MAX_ID_LEN, MAX_ITEM_BYTES, MAX_ITEMS_PER_PUSH, SECRET_CARRYING_KIND, Store, find_secret_key
 
 import json
 
@@ -120,10 +121,11 @@ def push(body: PushBody, user: User = Depends(verify_token)) -> dict:
             if len(json.dumps(it.data, separators=(",", ":"))) > MAX_ITEM_BYTES:
                 rejected.append({**ref, "reason": "too_big"})
                 continue
-            hit = find_secret_key(it.data)
-            if hit:
-                rejected.append({**ref, "reason": "secret_key_name:" + hit})
-                continue
+            if it.kind != SECRET_CARRYING_KIND:
+                hit = find_secret_key(it.data)
+                if hit:
+                    rejected.append({**ref, "reason": "secret_key_name:" + hit})
+                    continue
         good.append({"kind": it.kind, "id": it.id, "updated_at": it.updated_at, "deleted": it.deleted, "data": it.data})
     result = store().push(user.sub, user.email, good, QUOTA_MB * 1024 * 1024)
     result["rejected"] = rejected + result["rejected"]

@@ -14,9 +14,10 @@ const btn =
   'flex-1 text-[0.65rem] flex items-center justify-center gap-1.5 px-2 py-1.5 rounded border border-gray-200 dark:border-white/10 text-gray-600 dark:text-gray-300 hover:border-gray-400 dark:hover:border-white/20 transition-colors disabled:opacity-50'
 
 /**
- * Sign in with Google and keep chats, projects and a few settings the same on
- * every device (desktop, phone, website chat). Passwords and API keys never
- * leave the device.
+ * Sign in with Google and keep chats, projects, a few settings, and cloud
+ * provider API keys the same on every device (desktop, phone, website chat;
+ * Doug, 2026-12-28). The main local backend on each device (2%Ai Engine,
+ * Ollama, LM Studio) stays its own.
  */
 export function SyncSettings() {
   const { token, email, enabled, lastSyncAt, lastError, serverUrl } = useSyncStore()
@@ -73,8 +74,9 @@ export function SyncSettings() {
   return (
     <div className="space-y-2">
       <div className="text-[0.6rem] text-gray-500 dark:text-gray-500 leading-relaxed">
-        Sign in with Google to keep your chats, projects and a few settings the same on all your devices. Passwords,
-        API keys and tokens never leave this device. Only approved accounts can sign in.
+        Sign in with Google to keep your chats, projects, a few settings, and your cloud provider API keys (like
+        xKiro) the same on all your devices. Only approved accounts can sign in. The main local backend on each
+        device (2%Ai Engine, Ollama, LM Studio) stays its own, device by device.
       </div>
 
       {signedIn ? (

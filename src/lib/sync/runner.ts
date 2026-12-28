@@ -4,13 +4,18 @@ import { useProjectStore, type Project } from '../../stores/projectStore'
 import { usePanelStore } from '../../stores/panelStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { useSyncStore } from '../../stores/syncStore'
-import { chunkItems, createApi, cleanPrefs, pickSettings, planPull, planPush, SETTINGS_ID, stableStringify, type SyncApi, type SyncMemory } from './engine'
+import { useProviderStore } from '../../stores/providerStore'
+import { chunkItems, createApi, cleanPrefs, cleanSecrets, pickSettings, planPull, planPush, SETTINGS_ID, stableStringify, type SyncApi, type SyncMemory } from './engine'
 
 let running = false
 
 const memory = (): SyncMemory => {
   const s = useSyncStore.getState()
-  return { synced: s.synced, settingsHash: s.settingsHash, settingsUpdatedAt: s.settingsUpdatedAt, prefsHash: s.prefsHash, prefsUpdatedAt: s.prefsUpdatedAt }
+  return {
+    synced: s.synced, settingsHash: s.settingsHash, settingsUpdatedAt: s.settingsUpdatedAt,
+    prefsHash: s.prefsHash, prefsUpdatedAt: s.prefsUpdatedAt,
+    secretsHash: s.secretsHash, secretsUpdatedAt: s.secretsUpdatedAt,
+  }
 }
 const snapshot = () => ({
   chats: useChatStore.getState().conversations,
@@ -20,6 +25,7 @@ const snapshot = () => ({
     const p = usePanelStore.getState()
     return { notes: p.notes, modelNotes: p.modelNotes, defaultPiModel: p.defaultPiModel, left: p.left, right: p.right }
   })(),
+  secrets: useProviderStore.getState().syncableSecrets(),
 })
 
 /** One round. `getToken` returns a fresh Google ID token. */
@@ -59,6 +65,7 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
           right: { ...p.right, ...(patch.right ?? {}) } as typeof p.right,
         }))
       }
+      if (plan.secretsPatch) useProviderStore.getState().applySyncedSecrets(plan.secretsPatch)
       const cur = useSyncStore.getState()
       const synced = { ...cur.synced, ...plan.synced }
       for (const k of plan.dropSynced) delete synced[k]
@@ -71,7 +78,12 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
       const agreedPrefs = plan.prefsUpdatedAt !== null
         ? { prefsUpdatedAt: plan.prefsUpdatedAt, prefsHash: stableStringify(cleanPrefs(snapshot().prefs)) }
         : {}
-      useSyncStore.getState().set({ synced, ...agreed, ...agreedPrefs })
+      // Same for the synced provider secrets: taken ones count as agreed, or
+      // the two devices would keep pushing the same keys back and forth.
+      const agreedSecrets = plan.secretsUpdatedAt !== null
+        ? { secretsUpdatedAt: plan.secretsUpdatedAt, secretsHash: stableStringify(cleanSecrets(snapshot().secrets)) }
+        : {}
+      useSyncStore.getState().set({ synced, ...agreed, ...agreedPrefs, ...agreedSecrets })
       pulled += page.items.length
       cursor = page.cursor
       if (!page.more) break
@@ -86,7 +98,7 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
         const item = chunk.find((i) => i.kind === a.kind && i.id === a.id)!
         const key = `${a.kind}:${a.id}`
         if (item.deleted) delete synced[key]
-        else if (a.kind !== 'settings') synced[key] = item.updated_at
+        else if (a.kind !== 'settings' && a.kind !== 'secrets') synced[key] = item.updated_at
         pushed++
       }
       // A conflict means the server holds a newer one; the next pull takes it.
@@ -98,6 +110,7 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
       synced, cursor,
       settingsHash: push.settingsHash, settingsUpdatedAt: push.settingsUpdatedAt,
       prefsHash: push.prefsHash, prefsUpdatedAt: push.prefsUpdatedAt,
+      secretsHash: push.secretsHash, secretsUpdatedAt: push.secretsUpdatedAt,
       lastSyncAt: Date.now(), lastError: '',
     })
     return { pulled, pushed }

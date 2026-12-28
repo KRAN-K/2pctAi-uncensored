@@ -18,6 +18,7 @@ import { honourUserDisable } from '../lib/provider-visibility'
 import { secretGet, secretSet, secretDelete, secretParkGet, secretParkSet, secretParkDelete, setOllamaBase } from '../api/backend'
 import { isOpenAIEntryId, OPENAI_ENTRY_PREFIX } from '../api/providers/model-name'
 import { CLOUD_BASE } from '../api/cloud/config'
+import type { SyncedBackend, SyncedSecrets } from '../lib/sync/engine'
 
 // ── API Key storage ────────────────────────────────────────────
 // Two-tier (H5):
@@ -372,6 +373,23 @@ interface ProviderState {
    * existing localStorage key into the vault. No-op / fallback elsewhere.
    * Call once at app startup, before the first provider client is built. */
   hydrateProviderKeys: () => Promise<void>
+  /**
+   * Doug, 2026-12-28: what travels to the sync server when signed in with
+   * Google, so an added backend like xKiro shows up on every device. Deliberately
+   * narrow: the shared `openai` slot (the main chat backend, usually the local
+   * 2%Ai Engine) is left out on purpose — pulling it on another device would
+   * silently swap out THAT device's own primary backend, which nothing here
+   * asked for. Only genuinely additional, already-cloud backends travel: the
+   * `anthropic` slot when it has a key, extra fixed slots (`openai-<slug>`)
+   * that are not local, and the additional OpenAI-compatible entries (GitHub
+   * #173) that are not local.
+   */
+  syncableSecrets: () => SyncedSecrets
+  /** Applies a pulled secrets snapshot: upserts the fixed cloud slots and the
+   * additional entries by their SAME id, so two devices converge on one
+   * backend instead of each growing its own copy. Never touches the `openai`
+   * slot, for the same reason `syncableSecrets` leaves it out. */
+  applySyncedSecrets: (patch: SyncedSecrets) => void
 }
 
 // ── Zustand Store ──────────────────────────────────────────────
@@ -723,6 +741,59 @@ export const useProviderStore = create<ProviderState>()(
           ) as Record<ProviderId, ProviderConfig>,
         }))
         clearProviderCache()
+      },
+
+      syncableSecrets: () => {
+        const { providers, openaiEntries } = get()
+        const fixed: Record<string, SyncedBackend> = {}
+        const anthropic = providers.anthropic
+        if (anthropic && deobfuscate(anthropic.apiKey)) {
+          fixed.anthropic = { name: anthropic.name, baseUrl: anthropic.baseUrl, apiKey: deobfuscate(anthropic.apiKey), enabled: anthropic.enabled }
+        }
+        for (const [id, p] of Object.entries(providers)) {
+          if (!isCompatProviderId(id)) continue
+          if (p.isLocal || !p.baseUrl) continue
+          fixed[id] = { name: p.name, baseUrl: p.baseUrl, apiKey: deobfuscate(p.apiKey), enabled: p.enabled }
+        }
+        const entries: Record<string, SyncedBackend> = {}
+        for (const e of openaiEntries) {
+          if (!e.entryId || e.isLocal || !e.baseUrl) continue
+          entries[e.entryId] = { name: e.name, baseUrl: e.baseUrl, apiKey: deobfuscate(e.apiKey), enabled: e.enabled }
+        }
+        return { fixed, entries }
+      },
+
+      applySyncedSecrets: (patch) => {
+        for (const [id, backend] of Object.entries(patch.fixed)) {
+          if (id === 'anthropic') {
+            const before = get().providers.anthropic
+            set((s) => ({ providers: { ...s.providers, anthropic: { ...s.providers.anthropic, name: backend.name, baseUrl: backend.baseUrl, enabled: before ? before.enabled : backend.enabled } } }))
+            get().setProviderApiKey('anthropic', backend.apiKey)
+            continue
+          }
+          if (!isCompatProviderId(id)) continue
+          const slug = id.slice('openai-'.length)
+          const existing = get().providers[id]
+          const got = get().addCompatProvider({ slug, name: backend.name, baseUrl: backend.baseUrl, isLocal: false })
+          if (!got) continue
+          get().setProviderConfig(got, { enabled: existing ? existing.enabled : backend.enabled })
+          get().setProviderApiKey(got, backend.apiKey)
+        }
+        for (const [entryId, backend] of Object.entries(patch.entries)) {
+          const existing = get().openaiEntries.find((e) => e.entryId === entryId)
+          if (existing) {
+            get().updateOpenAIEntry(entryId, { name: backend.name, baseUrl: backend.baseUrl, isLocal: false })
+          } else {
+            set((s) => ({
+              openaiEntries: [
+                ...s.openaiEntries,
+                { id: 'openai', entryId, name: backend.name, baseUrl: backend.baseUrl, isLocal: false, enabled: backend.enabled, apiKey: '' },
+              ],
+            }))
+            clearProviderCache()
+          }
+          get().setOpenAIEntryApiKey(entryId, backend.apiKey)
+        }
       },
     }),
     {

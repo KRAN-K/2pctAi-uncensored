@@ -78,6 +78,15 @@ def test_secret_looking_key_names_are_refused(client, key):
     assert r["rejected"][0]["reason"].startswith("secret_key_name")
 
 
+@pytest.mark.parametrize("key", ["apiKey", "github_token", "password", "client_secret", "Authorization", "privateKey"])
+def test_secret_looking_key_names_are_allowed_in_the_secrets_kind(client, key):
+    r = client.post("/v1/push", json={"items": [item("s", 1, {"name": "xKiro", "nested": {key: "v"}}, kind="secrets")]}).json()
+    assert r["accepted"] == [{"kind": "secrets", "id": "s"}]
+    assert r["rejected"] == []
+    pulled = client.get("/v1/pull?since=0").json()
+    assert pulled["items"][0]["data"]["nested"][key] == "v"
+
+
 def test_bad_kind_missing_data_and_too_many_items(client):
     r = client.post("/v1/push", json={"items": [item("a", 1, kind="photo"), {"kind": "chat", "id": "b", "updated_at": 1, "data": None}]}).json()
     assert {x["reason"] for x in r["rejected"]} == {"bad_kind", "no_data"}

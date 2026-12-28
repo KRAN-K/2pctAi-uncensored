@@ -17,13 +17,20 @@ import time
 from typing import Any, Optional
 
 SESSION_PREFIX = "2pct_s_"
-KINDS = {"chat", "project", "settings", "prefs"}
+KINDS = {"chat", "project", "settings", "prefs", "secrets"}
 MAX_ITEM_BYTES = 5 * 1024 * 1024
 MAX_ITEMS_PER_PUSH = 200
 MAX_ID_LEN = 200
 
-# Key NAMES that mean a secret. The app never syncs these; the server refuses
-# them as a second lock, so a bug in one app cannot upload a token.
+# Doug asked (2026-12-28) for provider API keys to sync across his own
+# devices through his own Google account. "secrets" is the one kind built on
+# purpose to carry them. Every other kind (chat, project, settings, prefs)
+# keeps the guard below in full: a bug there still cannot upload a token.
+SECRET_CARRYING_KIND = "secrets"
+
+# Key NAMES that mean a secret. The app never syncs these in any OTHER kind;
+# the server refuses them there as a second lock, so a bug in one app cannot
+# upload a token outside the one kind meant to carry them.
 _SECRET_KEY = re.compile(r"(token|secret|passw|passcode|api[_-]?key|private[_-]?key|authorization|credential)", re.I)
 
 
