@@ -162,7 +162,7 @@ describe('the Agent toggle shows it', () => {
     const rows = await loadCatalogue()
     const button = agentButtonFor(rows[0].name)
     expect(button.disabled).toBe(false)
-    expect(button.title).toMatch(/Agent Mode is (on|off)/)
+    expect(button.title).toBe('Agent Mode is always on')
   })
 
   it('asks with the row from the server rather than deriving from the name', () => {

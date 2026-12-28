@@ -51,14 +51,15 @@ export function AgentModeToggle() {
     ? canUseTools({ name: activeModel, supportsTools: serverTools })
     : false
 
-  // Agent can be switched on or off at any point in a chat or project. Each run builds its own system
-  // prompt and carries the earlier messages as they are, so nothing has to start from a new chat.
+  // Agent is always on now — the per-chat off switch is gone (Doug asked for
+  // "the agent always on", 2026-12-28). It still starts active in every chat
+  // or project with no restart needed; what changed is there's no longer a
+  // way to turn it back off once it's running. A click on an already-active,
+  // compatible chat does nothing — nothing left to toggle to.
   const handleToggle = () => {
-    if (!isCompatible) return
+    if (!isCompatible || isActive) return
     toggleAgentMode(activeConversationId)
-    if (!isActive) {
-      useChatNoticeStore.getState().dismiss('agent-for-local-files')
-    }
+    useChatNoticeStore.getState().dismiss('agent-for-local-files')
   }
 
   return (
@@ -71,9 +72,7 @@ export function AgentModeToggle() {
         title={
           !isCompatible
             ? 'This model is not agent-compatible'
-            : isActive
-              ? 'Agent Mode is on. Click to turn off'
-              : 'Agent Mode is off. Click to turn on'
+            : 'Agent Mode is always on'
         }
         className={
           `flex items-center gap-1 px-2 py-0.5 rounded border transition-colors ${TOOLBAR_LABEL_TEXT} ` +

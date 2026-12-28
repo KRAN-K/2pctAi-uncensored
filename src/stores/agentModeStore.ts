@@ -32,7 +32,11 @@ interface AgentModeState {
   lastFolder: string | undefined
 
   // On by default: every chat without a choice of its own starts with Agent on. A chat you switch off
-  // keeps its own `false`, which is never overwritten.
+  // keeps its own `false`, which is never overwritten. This still holds for AgentToolGuard
+  // (ComposerStatus.tsx), which sets it `false` by itself the moment a chat's model can't use tools —
+  // a real, necessary off, not a user's. What changed (Doug, 2026-12-28, "I want the agent always
+  // on") is only the user-facing controls: the desktop button and the mobile switch no longer offer a
+  // way for a person to click Agent off themselves — see AgentModeToggle.tsx and ChatOptionsSheet.tsx.
   agentModeDefault: boolean
 
   // Settings

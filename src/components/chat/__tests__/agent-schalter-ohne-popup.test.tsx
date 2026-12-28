@@ -34,7 +34,7 @@ describe('der Agent-Schalter', () => {
 })
 
 describe('der Agent-Schalter mitten im Chat', () => {
-  it('schaltet auch in einem Chat mit Nachrichten sofort um, ohne neuen Chat', () => {
+  it('schaltet auch in einem Chat mit Nachrichten sofort um, ohne neuen Chat — und bleibt an', () => {
     const conv = useChatStore.getState().createConversation('qwen2.5:7b', '')
     useChatStore.getState().addMessage(conv, { id: 'm1', role: 'user', content: 'hi', timestamp: 1 } as never)
     render(<AgentModeToggle />)
@@ -43,7 +43,8 @@ describe('der Agent-Schalter mitten im Chat', () => {
     expect(useAgentModeStore.getState().agentModeActive[conv]).toBe(true)
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(useChatStore.getState().conversations.length).toBe(before)
+    // Agent is always on now — a second click has nothing left to turn off.
     fireEvent.click(screen.getByRole('button', { name: 'Agent' }))
-    expect(useAgentModeStore.getState().agentModeActive[conv]).toBe(false)
+    expect(useAgentModeStore.getState().agentModeActive[conv]).toBe(true)
   })
 })
