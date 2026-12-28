@@ -68,19 +68,21 @@ jobs:
         run: |
           mkdir out
           cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk out/unsigned-input.apk
+          VERSION="$(node -p "require('./package.json').version")"
+          echo "APK_NAME=2pctAi-v${VERSION}-debug.apk" >> "$GITHUB_ENV"
           # Sign by hand with the kept debug key, so every build carries the
           # same signature no matter what Gradle did on its own.
           APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
           "$APKSIGNER" sign --ks ~/.android/debug.keystore --ks-pass pass:android \
             --key-pass pass:android --ks-key-alias androiddebugkey \
-            --out out/2pctAi-debug.apk out/unsigned-input.apk
-          "$APKSIGNER" verify --print-certs out/2pctAi-debug.apk | grep -i "SHA-256" | head -1
+            --out "out/${APK_NAME}" out/unsigned-input.apk
+          "$APKSIGNER" verify --print-certs "out/${APK_NAME}" | grep -i "SHA-256" | head -1
           rm out/unsigned-input.apk
           ls -la out
       - uses: actions/upload-artifact@v4
         with:
           name: 2pctAi-android-apk
-          path: out/2pctAi-debug.apk
+          path: out/${{ env.APK_NAME }}
       - name: Publish as the rolling android-latest release
         # The app's "Check for Android update" reads this release.
         if: github.ref == 'refs/heads/my-build'
@@ -89,7 +91,13 @@ jobs:
         run: |
           gh release view android-latest >/dev/null 2>&1 || \
             gh release create android-latest --prerelease --title "Android latest" --notes "build: ${GITHUB_SHA}"
-          gh release upload android-latest out/2pctAi-debug.apk --clobber
+          # Clear out any previous versioned APK asset so old versions don't
+          # pile up on the release (the filename changes every version bump).
+          for a in $(gh release view android-latest --json assets -q '.assets[].name'); do
+            [ "$a" = "${APK_NAME}" ] && continue
+            gh release delete-asset android-latest "$a" -y || true
+          done
+          gh release upload android-latest "out/${APK_NAME}" --clobber
           gh release edit android-latest --prerelease --notes "build: ${GITHUB_SHA}"
 # build 1797215054
 # Rebuild trigger: include the latest mobile Chats recent-projects UI.
