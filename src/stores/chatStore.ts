@@ -11,6 +11,7 @@ import { FILE_ONLY_TEXT } from '../lib/chat-files'
 import { holdBackup, releaseBackup } from '../lib/backup-hold'
 import { coalescedJSONStorage } from '../lib/coalescedStorage'
 import { isMobile } from '../lib/device-kind'
+import { currentOrigin } from '../lib/chat-origin'
 import { plainChatTitle } from '../lib/chat-title'
 import { migrateBlockInPlace } from '../api/agents/block-helpers'
 import { markStaleWorkflowProgressStoppedOnBlock, extractWorkflowNameFromProgressMessage } from '../lib/workflow-progress-view'
@@ -565,6 +566,7 @@ export const useChatStore = create<ChatState>()(
           mode: mode || 'lu',
           createdAt: Date.now(),
           updatedAt: Date.now(),
+          origin: currentOrigin(),
           // Per the owner's request: persona starts OFF by default on every
           // new conversation. The user has to flip it on explicitly via
           // the Plugins dropdown toggle. Without this, a globally

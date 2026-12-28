@@ -26,7 +26,7 @@ export const LEFT_SECTIONS: ReadonlyArray<{ id: LeftSection; label: string; hint
 export const RIGHT_WIDTH_MIN = 220
 export const RIGHT_WIDTH_MAX = 520
 
-export type FoldBlock = 'projects' | 'chats' | 'github'
+export type FoldBlock = 'projects' | 'chats' | 'github' | 'unsynced'
 
 interface PanelState {
   rightOpen: boolean
@@ -64,7 +64,7 @@ export const usePanelStore = create<PanelState>()(
       right: { chat: true, tasks: true, notes: true, projectChats: true },
       left: { projects: true, toolbox: true, tips: true },
       notes: {},
-      folded: { projects: false, chats: false, github: true },
+      folded: { projects: false, chats: false, github: true, unsynced: false },
       githubChecked: [],
       toggleGithubChecked: (name) => set((s) => ({ githubChecked: s.githubChecked.includes(name) ? s.githubChecked.filter((n) => n !== name) : [...s.githubChecked, name] })),
       toggleFold: (id) => set((s) => ({ folded: { ...s.folded, [id]: !s.folded[id] } })),

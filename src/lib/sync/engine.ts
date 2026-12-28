@@ -70,6 +70,13 @@ export const MAX_ITEM_CHARS = 4_500_000
 
 export const keyOf = (kind: SyncKind, id: string) => `${kind}:${id}`
 
+/** True when this chat or project has edits the server has not seen yet
+ *  (never pushed, or changed since the last push). A 'remote' chat is never
+ *  counted: planPush never sends those, so they can never catch up. */
+export function isUnsynced(kind: 'chat' | 'project', id: string, updatedAt: number, mem: Pick<SyncMemory, 'synced'>): boolean {
+  return mem.synced[keyOf(kind, id)] !== updatedAt
+}
+
 export function pickSettings(settings: Record<string, unknown>): Record<string, unknown> {
   const out: Record<string, unknown> = {}
   for (const k of SYNCED_SETTINGS) if (settings[k] !== undefined) out[k] = settings[k]

@@ -355,7 +355,15 @@ export interface Conversation {
   importedFrom?: { fingerprint: string; version: number }
   createdAt: number
   updatedAt: number
+  /** Which app made this chat: 'phone' (the Android app), 'desktop' (the
+   *  Tauri app) or 'web' (2pct.app in a browser). Set once at creation and
+   *  never changed, so it travels with the chat through sync and shows which
+   *  surface a chat started on. Absent on chats made before this field
+   *  existed. */
+  origin?: ChatOrigin
 }
+
+export type ChatOrigin = 'phone' | 'desktop' | 'web'
 
 /** The sum of every model call one answer made. `calls` counts the calls
  *  that reported numbers. `billing` is LU Cloud's own word for the request:

@@ -6,13 +6,17 @@
  * 6), the search, the list, and the fixed action "New chat".
  */
 import { useContext, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
-import { Ellipsis, Folder, Pencil, Pin, Plus, Search, Star, Trash2 } from 'lucide-react'
+import { CloudUpload, Ellipsis, Folder, Pencil, Pin, Plus, Search, Star, Trash2 } from 'lucide-react'
 import type { Conversation } from '../../../types/chat'
 import { conversationModel } from '../../../lib/conversation-model'
+import { ORIGIN_LABEL } from '../../../lib/chat-origin'
+import { isUnsynced } from '../../../lib/sync/engine'
+import { syncNow } from '../../../lib/sync/auto'
 import { useChatStore } from '../../../stores/chatStore'
 import { useGenerationStore } from '../../../stores/generationStore'
 import { useModelStore } from '../../../stores/modelStore'
 import { useProjectStore, sortProjects } from '../../../stores/projectStore'
+import { useSyncStore } from '../../../stores/syncStore'
 import { PageContext } from '../../nav/context'
 import { AccountSync } from './parts/AccountSync'
 import { GithubFold } from './parts/GithubFold'
@@ -78,6 +82,7 @@ function ChatRow(props: { chat: Conversation; answering: boolean; model: string;
               {chat.pinned ? <Pin size={12} aria-label="Pinned" /> : null}
               {chat.favorite ? <Star size={12} aria-label="Favorite" /> : null}
               {answering ? <span className="m-chat-row-live">{S.answering}</span> : null}
+              {chat.origin ? <span data-testid="m-chats-item-origin">{ORIGIN_LABEL[chat.origin]}</span> : null}
               {model ? <span>{model}</span> : null}
               <span>{relativeTime(chat.updatedAt, now)}</span>
             </span>
@@ -117,8 +122,29 @@ export default function ChatsPage() {
   const [projectsOpen, setProjectsOpen] = useState(false)
   const [recentProjectsOpen, setRecentProjectsOpen] = useState(false)
   const [githubOpen, setGithubOpen] = useState(false)
+  const [unsyncedOpen, setUnsyncedOpen] = useState(false)
+  const [syncing, setSyncing] = useState(false)
+  const [syncMsg, setSyncMsg] = useState('')
   const [openProjectId, setOpenProjectId] = useState<string | null>(null)
   const projects = useProjectStore((s) => s.projects)
+  const syncToken = useSyncStore((s) => s.token)
+  const synced = useSyncStore((s) => s.synced)
+  const unsyncedChats = useMemo(
+    () => (syncToken ? conversations.filter((c) => c.mode !== 'remote' && isUnsynced('chat', c.id, c.updatedAt, { synced })) : []),
+    [syncToken, conversations, synced],
+  )
+  const unsyncedProjects = useMemo(
+    () => (syncToken ? projects.filter((p) => isUnsynced('project', p.id, p.updatedAt, { synced })) : []),
+    [syncToken, projects, synced],
+  )
+  const pushNow = () => {
+    setSyncing(true)
+    setSyncMsg('')
+    void syncNow().then((r) => {
+      setSyncing(false)
+      if (r) setSyncMsg(S.unsyncedSynced(r.pushed))
+    })
+  }
   const createProject = () => {
     void nav.prompt({ title: S.newProjectTitle, confirmLabel: S.save, field: { label: S.newProjectField }, testid: 'new-project' }).then((name) => {
       if (name === null) return
@@ -155,6 +181,7 @@ export default function ChatsPage() {
       setProjectsOpen(false)
       setRecentProjectsOpen(false)
       setGithubOpen(false)
+      setUnsyncedOpen(false)
       setOpenProjectId(null)
     }
     fold()
@@ -484,6 +511,34 @@ export default function ChatsPage() {
                   )
                 })}
               </ListGroup>
+            )}
+          </Fold>
+        </div>
+      ) : null}
+      {segment === 'phone' && hydrated && syncToken ? (
+        <div className="m-chat-fold">
+          <Fold title={S.unsyncedTitle} icon={CloudUpload} meta={`${unsyncedChats.length + unsyncedProjects.length}`} open={unsyncedOpen} onToggle={setUnsyncedOpen} testid="m-chats-unsynced-fold">
+            {unsyncedChats.length === 0 && unsyncedProjects.length === 0 ? (
+              <p className="m-chat-account-sub" data-testid="m-chats-unsynced-empty">{S.unsyncedNone}</p>
+            ) : (
+              <>
+                <Button variant="quiet" icon={CloudUpload} compact busy={syncing} onPress={pushNow} testid="m-chats-unsynced-sync">{syncing ? S.unsyncedSyncing : S.unsyncedSyncNow}</Button>
+                {syncMsg ? <p className="m-chat-account-sub" data-testid="m-chats-unsynced-msg">{syncMsg}</p> : null}
+                {unsyncedProjects.length > 0 ? (
+                  <ListGroup label={S.projectsTitle} flat>
+                    {sortProjects(unsyncedProjects).map((p) => (
+                      <Row key={p.id} icon={Folder} title={p.name} chevron={false} testid="m-chats-unsynced-project" />
+                    ))}
+                  </ListGroup>
+                ) : null}
+                {unsyncedChats.length > 0 ? (
+                  <ListGroup label={S.foldTitle} flat>
+                    {unsyncedChats.map((chat) => (
+                      <ChatRow key={chat.id} chat={chat} answering={!!generating[chat.id]} model={chatModelLabel(models, conversationModel(chat))} now={now} />
+                    ))}
+                  </ListGroup>
+                ) : null}
+              </>
             )}
           </Fold>
         </div>

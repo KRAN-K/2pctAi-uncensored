@@ -22,6 +22,7 @@ import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { openNewCodeSession } from '../../lib/code-session'
 import { SidebarProjects } from './SidebarProjects'
 import { SidebarGithub } from './SidebarGithub'
+import { SidebarUnsynced } from './SidebarUnsynced'
 import { SidebarTip } from './SidebarTip'
 import { SidebarToolbox } from './SidebarToolbox'
 import { useProjectStore } from '../../stores/projectStore'
@@ -975,6 +976,7 @@ export function Sidebar() {
 
           {/* Projects, toolbox and tips scroll on their own up here, so the chat list below always keeps room. */}
           <div className="shrink-0 max-h-[45%] overflow-y-auto scrollbar-thin" data-testid="sidebar-upper">
+            {!isRemoteMode && <SidebarUnsynced />}
             {!isRemoteMode && <SidebarGithub />}
             {!isRemoteMode && leftShow.projects && <SidebarProjects />}
             {!isRemoteMode && leftShow.toolbox && <SidebarToolbox />}

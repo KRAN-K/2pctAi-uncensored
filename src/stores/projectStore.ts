@@ -1,6 +1,7 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { safeJSONStorage } from '../lib/storage-quota'
+import { currentOrigin } from '../lib/chat-origin'
 
 /**
  * Projects for the left sidebar (2%Ai fork).
@@ -27,7 +28,13 @@ export interface Project {
   createdAt: number
   /** Last edit. Sync uses it: the newest edit of a project wins. */
   updatedAt: number
+  /** Which app made this project: 'phone', 'desktop' or 'web'. Set once at
+   *  creation, travels with the project through sync. Absent on projects
+   *  made before this field existed. */
+  origin?: ProjectOrigin
 }
+
+export type ProjectOrigin = 'phone' | 'desktop' | 'web'
 
 interface ProjectState {
   projects: Project[]
@@ -69,7 +76,7 @@ export const useProjectStore = create<ProjectState>()(
         const id = newId()
         const clean = name.trim() || 'New project'
         set((s) => ({
-          projects: [...s.projects, { id, name: clean, kind, folder, pinned: false, createdAt: Date.now(), updatedAt: Date.now() }],
+          projects: [...s.projects, { id, name: clean, kind, folder, pinned: false, createdAt: Date.now(), updatedAt: Date.now(), origin: currentOrigin() }],
         }))
         return id
       },
