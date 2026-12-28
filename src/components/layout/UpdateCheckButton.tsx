@@ -3,6 +3,7 @@ import { useUpdateStore } from '../../stores/updateStore'
 import { isTauri, openExternal } from '../../api/backend'
 import { isAndroid } from '../../lib/device-kind'
 import { isHostedWeb } from '../../lib/hosted-web'
+import { isNarrowViewport, useUIStore } from '../../stores/uiStore'
 import { ANDROID_TAG, compareBuilds, currentBuildId, fetchAndroidRelease, fetchLatestBuild } from '../../lib/android-update'
 
 type PhoneCheck = { state: 'idle' | 'checking' | 'current' | 'newer' | 'failed'; apkUrl: string }
@@ -53,6 +54,12 @@ export function UpdateCheckButton() {
 
   const phone = usePhoneCheck()
   const hasUpdate = phone.kind ? phone.check.state === 'newer' : updateAvailable && !!latestVersion
+  // The website runs the same desktop header on a phone's narrow screen (no
+  // mobile shell there), and the long phone copy ("New build: tap to
+  // reload") ran into the logo next to it. Below the same width that already
+  // hides the desktop label (md), drop it here too — the colour and the
+  // version swap still say there's an update, same as the desktop button.
+  const narrow = isNarrowViewport(useUIStore((s) => s.viewportWidth))
 
   const colour = hasUpdate
     ? 'text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/10'
@@ -97,7 +104,7 @@ export function UpdateCheckButton() {
       title={title}
       className={`flex items-center gap-1 rounded-md px-2 py-1 t-micro font-medium whitespace-nowrap transition-colors disabled:opacity-70 ${colour}`}
     >
-      <span className={phone.kind ? '' : 'hidden md:inline'}>{phoneText ?? (isChecking ? 'Checking…' : 'Check for updates')}</span>
+      <span className={phone.kind ? (narrow ? 'hidden' : '') : 'hidden md:inline'}>{phoneText ?? (isChecking ? 'Checking…' : 'Check for updates')}</span>
       <span>
         v{currentVersion}
         {hasUpdate ? ` → v${latestVersion}` : ''}
