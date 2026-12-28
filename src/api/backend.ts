@@ -13,6 +13,7 @@ import { shouldLogRepeat } from "../lib/probe-backoff";
 import { chatFirstReplyMs, FIRST_REPLY_TIMEOUT } from "../lib/chat-reply-timeout";
 import { useSettingsStore } from "../stores/settingsStore";
 import { isIOS, isAndroid, isMobile, isMacOS } from "../lib/device-kind";
+import { webRelayAvailable, webRelayFetch } from "./web-relay";
 
 // Hosts whose proxy failure has already been logged, host -> timestamp. Keeps
 // a dead local backend from filling the console with the same line forever.
@@ -110,6 +111,10 @@ export async function localFetch(
     headers?: Record<string, string>;
     signal?: AbortSignal;
     timeoutMs?: number;
+    /** May this call fall back to the Pi relay (web-relay.ts) if a direct
+     *  browser fetch fails? Only true for a public cloud host — never a LAN
+     *  backend, which the relay's own SSRF guard would refuse anyway. */
+    webRelay?: boolean;
   }
 ): Promise<Response> {
   if (!isTauri()) {
@@ -135,6 +140,25 @@ export async function localFetch(
         body: options?.body,
         signal,
       });
+    } catch (err) {
+      // A provider outside the browser's CORS comfort zone (most of them —
+      // they expect a server to call them, not a tab) dies here with a bare
+      // TypeError. The signed-in Pi can still reach it (web-relay.ts).
+      if (signal?.aborted) throw err;
+      if (options?.webRelay && webRelayAvailable()) {
+        try {
+          return await webRelayFetch(url, {
+            method: options?.method,
+            body: options?.body,
+            headers: options?.headers,
+            signal,
+          });
+        } catch (relayErr) {
+          if (signal?.aborted) throw relayErr;
+          log.warn('[localFetch] Web relay failed', { err: String(relayErr) });
+        }
+      }
+      throw err;
     } finally {
       if (abortTimer) clearTimeout(abortTimer);
     }
@@ -263,7 +287,14 @@ export async function localFetch(
  */
 export async function localFetchStream(
   url: string,
-  options?: { method?: string; body?: string; headers?: Record<string, string>; signal?: AbortSignal }
+  options?: {
+    method?: string;
+    body?: string;
+    headers?: Record<string, string>;
+    signal?: AbortSignal;
+    /** Same meaning as localFetch's `webRelay` — a public cloud host only. */
+    webRelay?: boolean;
+  }
 ): Promise<Response> {
   const method = options?.method || "GET";
   const body = options?.body;
@@ -300,6 +331,16 @@ export async function localFetchStream(
     const direct = await tryDirect();
     if (direct) return direct;
     if (!isTauri()) {
+      // A public cloud host that just refused a direct browser fetch (no
+      // CORS headers for us) may still answer the signed-in Pi relay.
+      if (options?.webRelay && webRelayAvailable()) {
+        try {
+          return await webRelayFetch(url, { method, headers: extraHeaders, body, signal: options?.signal });
+        } catch (relayErr) {
+          if (options?.signal?.aborted) throw relayErr;
+          log.warn('[localFetchStream] Web relay failed', { err: String(relayErr) });
+        }
+      }
       // No proxy to fall back to in plain browser dev mode. The wording is not
       // decoration: this body is the only thing a provider gets to read, and
       // `isLocalTransportFailure` needs the address in the text before it may

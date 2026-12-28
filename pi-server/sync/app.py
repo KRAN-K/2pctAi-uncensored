@@ -1,5 +1,6 @@
 """2%Ai sync server: chats, projects, settings and provider API keys for the
-approved accounts.
+approved accounts. Also relays the website's own cloud-provider calls past
+providers that refuse browser requests directly (relay.py).
 
 Routes live under /v1 so a reverse proxy can publish them at a path such as
 https://2pct.app/sync/ (strip the prefix). Ollama is NOT behind this server.
@@ -17,6 +18,7 @@ import gateway
 import github
 import images
 import legal
+import relay
 import repos
 import sessions
 import routes
@@ -44,6 +46,7 @@ app.include_router(images.router)
 app.include_router(repos.router)
 app.include_router(web.router)
 app.include_router(routes.router)
+app.include_router(relay.router)
 app.include_router(legal.router)
 app.include_router(sessions.router)
 

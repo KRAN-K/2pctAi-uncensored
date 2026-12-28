@@ -166,6 +166,7 @@ type ChatFetcher = (
     headers?: Record<string, string>
     body?: string
     signal?: AbortSignal
+    webRelay?: boolean
   },
 ) => Promise<Response>
 
@@ -1006,6 +1007,7 @@ export class OpenAIProvider implements ProviderClient {
         headers: this.headers,
         body: JSON.stringify(body),
         signal,
+        webRelay: !this.isLanBackend,
       }),
       { signal },
     )
@@ -1586,6 +1588,7 @@ export class OpenAIProvider implements ProviderClient {
     const fetcher = this.useLocalProxy ? localFetch : fetch
     const res = await fetcher(`${this.baseUrl}/models`, {
       headers: this.headers,
+      webRelay: !this.isLanBackend,
     })
 
     if (!res.ok) {
@@ -1704,6 +1707,7 @@ export class OpenAIProvider implements ProviderClient {
       const fetcher = this.useLocalProxy ? localFetch : fetch
       const res = await fetcher(`${this.baseUrl}/models`, {
         headers: this.headers,
+        webRelay: !this.isLanBackend,
       })
       return res.ok
     } catch {
