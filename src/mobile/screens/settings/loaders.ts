@@ -17,6 +17,7 @@ import type { SETTINGS_SHEETS } from './sheets'
 
 export const SETTINGS_ROUTE_LOADERS: Record<keyof typeof SETTINGS_ROUTES, ScreenLoader> = {
   '/settings/sync': () => import('./SyncPage'),
+  '/settings/toolbox': () => import('./ToolboxPage'),
 }
 
 export const SETTINGS_SHEET_LOADERS: Record<keyof typeof SETTINGS_SHEETS, ScreenLoader> = {

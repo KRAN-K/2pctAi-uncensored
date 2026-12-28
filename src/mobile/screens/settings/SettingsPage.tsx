@@ -25,7 +25,10 @@ import { Download,
   UserRound,
   Volume2,
   Workflow,
+  Wrench,
 } from 'lucide-react'
+import { useToolboxStore } from '../../../stores/toolboxStore'
+import { BUILT_IN_TOOLS } from '../../../lib/toolbox'
 import { useSettingsStore } from '../../../stores/settingsStore'
 import { useVoiceStore } from '../../../stores/voiceStore'
 import { nav } from '../../nav'
@@ -54,6 +57,9 @@ export default function SettingsPage() {
   const remoteStatus = useRemoteClientStore((s) => s.status)
   const syncEmail = useSyncStore((s) => (s.token ? s.email : ''))
   const policy = storePolicy()
+  const toolboxUrls = useToolboxStore((s) => s.urls)
+  const toolboxCustom = useToolboxStore((s) => s.custom)
+  const toolboxCount = BUILT_IN_TOOLS.filter((t) => toolboxUrls[t.id]).length + toolboxCustom.length
 
   const update = useShownUpdate()
   return (
@@ -77,6 +83,7 @@ export default function SettingsPage() {
         <Row icon={Bot} title={T.agent} onPress={() => nav.push('/settings/agent')} testid="m-settings-agent" el="E1.7" />
         <Row icon={Globe} title={T.search} onPress={() => nav.push('/settings/search')} testid="m-settings-search" el="E1.8" />
         <Row icon={Workflow} title={T.workflows} onPress={() => nav.push('/settings/workflows')} testid="m-settings-workflows" el="E1.9" />
+        <Row icon={Wrench} title={T.toolbox} value={T.toolboxSub(toolboxCount)} onPress={() => nav.push('/settings/toolbox')} testid="m-settings-toolbox" />
       </ListGroup>
 
       <ListGroup title={T.groupModels}>

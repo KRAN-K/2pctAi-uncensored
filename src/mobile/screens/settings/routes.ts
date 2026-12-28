@@ -18,4 +18,5 @@ import { defineRoutes } from '../../nav/define'
 
 export const SETTINGS_ROUTES = defineRoutes({
   '/settings/sync': { code: 'X1', title: 'Sign in and sync', kind: 'page', tab: 'settings', screen: 'settings-sync', owner: 'settings' },
+  '/settings/toolbox': { code: 'X2', title: 'Toolbox', kind: 'page', tab: 'settings', screen: 'settings-toolbox', owner: 'settings' },
 })
