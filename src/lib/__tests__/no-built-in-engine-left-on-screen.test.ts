@@ -75,8 +75,9 @@ const EXEMPT = [
  */
 const RUST_EXEMPT_LINES = [
   // The legacy provider-id matcher. These strings arrive from configs and
-  // callers written before 2.6.8, so the old spelling is input, not output.
-  '"builtin" | "lu engine" | "built-in engine" | "built in engine" =>',
+  // callers written before 2.6.8 (plus "2%ai engine", the current name, added
+  // 2026-12-29), so the old spelling is input, not output.
+  '"builtin" | "lu engine" | "built-in engine" | "built in engine" | "2%ai engine" =>',
 ]
 
 function sourceFiles(dir: string, ext: RegExp): string[] {

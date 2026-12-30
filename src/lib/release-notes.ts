@@ -1118,7 +1118,26 @@ const NOTE_3114: ReleaseNote = {
   ],
 }
 
+// 3.1.17: hide a provider without losing its key, a Free & uncensored group in Add Provider.
+const NOTE_3117: ReleaseNote = {
+  ...NOTE_3114,
+  version: '3.1.17',
+  headline: 'Hide a provider without losing its key, and a Free & uncensored group in Add Provider.',
+  lines: [
+    {
+      title: 'Hide a provider, Settings, AI Backends.',
+      detail: 'Takes it off the list and out of the chat model picker, but keeps its key and address. A Hidden section below brings it back with nothing to re-enter.',
+    },
+    {
+      title: 'A Free & uncensored group, Add Provider.',
+      detail: 'AI Horde (free, no account), OpenRouter (free account, free Venice Uncensored model) and UncensoredLabs (free trial credit, a few free abliterated models), each with a note on what it costs.',
+    },
+    ...NOTE_3114.lines,
+  ],
+}
+
 export const RELEASE_NOTES: ReleaseNote[] = [
+  NOTE_3117,
   NOTE_3114,
   NOTE_3112,
   NOTE_319,

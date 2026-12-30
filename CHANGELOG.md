@@ -2,6 +2,22 @@
 
 All notable changes to Locally Uncensored are documented here.
 
+## [3.1.17] - 2026-12-30
+
+### Added
+- **Hide a provider** (Settings, AI Backends) without losing its key or
+  address. A Hide button takes it off the list and out of the chat model
+  picker; a "Hidden" section below brings it back with nothing to re-enter.
+- **A "Free & uncensored" group** at the top of Add Provider: AI Horde (free,
+  no account needed), OpenRouter (free account, points at the free Venice
+  Uncensored model), and UncensoredLabs (free trial credit, a few free
+  abliterated models), each with a short note on what it costs.
+
+### Fixed
+- The app's own built-in engine ("2%Ai Engine") would have failed to find its
+  model folder after the rename from "LU Engine" — caught before release,
+  fixed on Windows and Linux.
+
 ## [3.1.14] - 2026-12-16
 
 LU Cloud keeps its open models: seventeen video models and eight image
