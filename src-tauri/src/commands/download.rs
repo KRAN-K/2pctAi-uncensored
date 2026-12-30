@@ -3323,7 +3323,10 @@ pub fn download_progress(state: State<'_, AppState>) -> Result<serde_json::Value
 #[allow(clippy::match_like_matches_macro)]
 pub(crate) fn is_builtin_provider(provider_lower: &str) -> bool {
     match provider_lower {
-        "builtin" | "lu engine" | "built-in engine" | "built in engine" => true,
+        // "2%ai engine" (lowercased LU_ENGINE_NAME, src/lib/engine-name.ts)
+        // is the current display name; the rest are earlier names this still
+        // has to recognise in saved configs and old UI strings.
+        "builtin" | "lu engine" | "built-in engine" | "built in engine" | "2%ai engine" => true,
         _ => false,
     }
 }
