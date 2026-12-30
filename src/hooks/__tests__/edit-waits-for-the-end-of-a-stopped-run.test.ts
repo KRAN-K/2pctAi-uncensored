@@ -27,6 +27,7 @@ vi.mock('../useMemory', () => ({
 import { useChat } from '../useChat'
 import { useAgentChat } from '../useAgentChat'
 import { useChatStore } from '../../stores/chatStore'
+import { useAgentModeStore } from '../../stores/agentModeStore'
 import { useGenerationStore } from '../../stores/generationStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useProviderStore } from '../../stores/providerStore'
@@ -61,6 +62,7 @@ const reply = (convId: string) =>
 beforeEach(() => {
   __resetRunStopsForTests()
   useChatStore.setState({ conversations: [], activeConversationId: null })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
   useReplyWriteStore.setState({ open: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })

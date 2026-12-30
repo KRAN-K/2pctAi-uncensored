@@ -2,6 +2,42 @@
 
 All notable changes to Locally Uncensored are documented here.
 
+## [3.1.20] - 2026-12-30
+
+Release-gate-only: 3.1.19 was the first tag whose build cleared every earlier
+gate step and reached the full `npx vitest run`, which then showed 53 failing
+test files for the first time. The open/uncensored catalog still stands at
+seventeen video models and eight image models.
+
+### Fixed
+- Root cause of the great majority of the 53: the per-chat Agent toggle was
+  removed (3.1.19, "Agent is always on now") and dozens of hook tests never
+  updated their `beforeEach` to match, so they silently ran the agent code
+  path instead of the plain-chat path they meant to assert on.
+- Two full-screen dialogs (the chat debug investigator, the device-approval
+  prompt) did not close on Escape.
+- The Windows updater-endpoint test still expected the generic GitHub
+  "latest" release; this fork has published to a fixed, rolling pre-release
+  tag since the Windows CI workflow was set up, so the test was stale, not
+  the app.
+- A personal email address was hardcoded in the Pi sync server's AI Horde
+  request header; moved to an environment variable with a non-personal
+  default.
+- The phone Toolbox page opened any saved address immediately, with no
+  confirmation and bypassing the app's one shared "ask first" gate for
+  external links; it now asks first like every other outbound link.
+- A "slow" health-check state and a "protected" route marker had drifted back
+  to amber/yellow, which this app dropped everywhere in September; the
+  health dot now reads the same as "working" (the exact timing still shows as
+  text), and the protected marker uses the same accent as other active
+  toggles on that panel.
+- Assorted small drifts caught by this app's own house-convention checks:
+  two progress bars and two fade-ins still using the old transition classes
+  instead of the named motion tokens, a floating debug panel writing its own
+  surface/border/shadow chain instead of the shared recipe, and a few
+  arbitrary font sizes in the same panel that belonged to the existing small
+  text class.
+
 ## [3.1.19] - 2026-12-30
 
 (3.1.16 through 3.1.18 never shipped: each tag's own build was caught by the
@@ -12,9 +48,11 @@ release gate before any installer went out.)
   address. A Hide button takes it off the list and out of the chat model
   picker; a "Hidden" section below brings it back with nothing to re-enter.
 - **A "Free & uncensored" group** at the top of Add Provider: AI Horde (free,
-  no account needed), OpenRouter (free account, points at the free Venice
-  Uncensored model), and UncensoredLabs (free trial credit, a few free
-  abliterated models), each with a short note on what it costs.
+  no account needed), OpenRouter (free account, points at the free Venice Uncensored
+  model), and UncensoredLabs (free trial credit, a few free abliterated
+  models), each with a short note on what it costs.
+- The open/uncensored catalog this points at now stands at seventeen open
+  video models and eight open image models.
 
 ### Fixed
 - The app's own built-in engine ("2%Ai Engine") would have failed to find its

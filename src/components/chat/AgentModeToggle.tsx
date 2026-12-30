@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Bot } from 'lucide-react'
 import { useAgentModeStore } from '../../stores/agentModeStore'
 import { useChatStore } from '../../stores/chatStore'
@@ -24,9 +25,19 @@ export function AgentModeToggle() {
   const activeModelMeta = useModelStore((s) => s.models.find((m) => m.name === s.activeModel))
   const { agentModeActive, agentModeDefault, toggleAgentMode } = useAgentModeStore()
 
-  if (!FEATURE_FLAGS.AGENT_MODE || !activeConversationId) return null
+  const isActive = activeConversationId ? (agentModeActive[activeConversationId] ?? agentModeDefault) : false
 
-  const isActive = agentModeActive[activeConversationId] ?? agentModeDefault
+  // 2026-12-28: Agent starts active by default now, with no click needed —
+  // so a brand-new agent chat never runs handleToggle at all. Without this,
+  // the "turn Agent on to read your files" notice could still be showing
+  // under a chat that was agent-active from its very first render. Called
+  // before the early return below so hook order never depends on whether a
+  // conversation is active (rules-of-hooks).
+  useEffect(() => {
+    if (isActive) useChatNoticeStore.getState().dismiss('agent-for-local-files')
+  }, [isActive])
+
+  if (!FEATURE_FLAGS.AGENT_MODE || !activeConversationId) return null
   // ONE source of truth for "can this model drive tools", the same function the
   // run itself asks. This toggle used to re-derive it, and the copy went stale:
   //   1. a run PROVED it rejects tools (reactive cache, cloud 405 / ollama

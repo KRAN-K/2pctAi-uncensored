@@ -56,7 +56,7 @@ beforeEach(() => {
   useChatSendPending.setState({ pending: {} })
   useRAGStore.setState({ documents: {}, chunks: [], ragEnabled: {}, pausedIndex: {}, lastRetrievedChunks: [], retrievalError: null, isIndexing: false, indexingProgress: null })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
-  useAgentModeStore.setState({ agentModeActive: {}, workspaces: {}, workspaceSlugs: {} })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false, workspaces: {}, workspaceSlugs: {} })
   useModelStore.setState({ models: [], activeModel: MODEL })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
   useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))

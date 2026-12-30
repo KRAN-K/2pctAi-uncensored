@@ -368,8 +368,13 @@ describe('die Tauri-Konfiguration eines Handy-Baus', () => {
     }
 
   it('der Rechner behaelt seinen Updater', () => {
+    // 3.1.19: dieser Fork veroeffentlicht `latest.json` nicht unter der
+    // generischen GitHub-"latest"-Release, sondern unter einem festen,
+    // rollierenden Pre-Release-Tag (.github/workflows/2pct-windows.yml),
+    // damit jede neue Windows-Build-Datei den Updater bedient, ohne dass ein
+    // vollstaendiges, versioniertes GitHub-Release dafuer noetig ist.
     const endpoints = JSON.stringify((base as { plugins: { updater: Json } }).plugins.updater)
-    expect(endpoints).toContain('/releases/latest/download/latest.json')
+    expect(endpoints).toContain('/releases/download/windows-my-build-latest/latest.json')
   })
 
   it.each(['ios', 'android'] as const)('%s: ohne den Updater des Rechners und ohne den langen Namen', (platform) => {

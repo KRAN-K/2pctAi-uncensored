@@ -26,6 +26,7 @@ vi.mock('../useMemory', () => ({
 
 import { useChat } from '../useChat'
 import { useChatStore } from '../../stores/chatStore'
+import { useAgentModeStore } from '../../stores/agentModeStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useProviderStore } from '../../stores/providerStore'
 import { useSettingsStore } from '../../stores/settingsStore'
@@ -54,6 +55,7 @@ async function sendAndRead(convId: string) {
 beforeEach(() => {
   session.token = 'session-token-abc'
   useChatStore.setState({ conversations: [], activeConversationId: null })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })
   useProviderStore.setState((s) => ({ providers: { ...s.providers, 'lu-cloud': { ...s.providers['lu-cloud'], enabled: true } } }))
 })

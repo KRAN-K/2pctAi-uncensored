@@ -131,6 +131,13 @@ export const ALLOWED = [
   { rule: 'server-path', files: /^src\/.*__tests__\/[\w.-]+\.tsx?$/, text: /['"]apps\/web[\w./-]*['"]|web\('lib\/billing/, why: 'A parity test that reads the web checkout by path (skipped without LU_WEB_REPO).' },
   { rule: 'server-constant', files: /^src\/lib\/(create\/__tests__\/web-parity|render\/__tests__\/(katalog-paritaet-web|sota-models))\.test\.ts$/, text: /^(?!\s*(\/\/|\*|\/\*))/, why: 'A parity test that reads the web price table by its names. Code lines only.' },
   { rule: 'money', files: /^src-tauri\/src\/commands\/computer\/desk\/sensitive\.rs$/, text: /"Pay \$12\.00"/, why: 'A made up label of a button in some shop, as test data for the rule that a click on it needs the user. Not a price of ours.' },
+  // 3.1.19: the free-model catalog (Add Provider's "Free & uncensored" group,
+  // and the Pi's own sync of it) names Venice's own model slug and
+  // OpenRouter's own id for it, and UncensoredLabs' own published trial
+  // credit — all already shown to the user in the app, none of it ours to
+  // hide, and the slug has to be exact or the actual API call breaks.
+  { rule: 'vendor', files: /^(pi-server\/sync\/(routes\.py|tests\/test_routes\.py)|src\/api\/providers\/types\.ts|src\/components\/models\/__tests__\/RoutesPanel\.dom\.test\.tsx|src\/lib\/sync\/__tests__\/routes\.test\.ts)$/, text: /venice/i, why: 'The free/uncensored catalog\'s own model slug and route id, already shown to the user in Add Provider.' },
+  { rule: 'money', files: /^(pi-server\/sync\/routes\.py|src\/api\/providers\/types\.ts)$/, text: /\$0\.10/, why: 'UncensoredLabs\' own published free-trial-credit amount, already shown to the user in Add Provider.' },
 ]
 
 const BINARY = /\.(png|jpe?g|webp|gif|ico|icns|bmp|woff2?|ttf|otf|mp3|wav|ogg|mp4|webm|pdf|zip|gz|bundle|onnx|bin|gguf|safetensors|dll|exe|dylib|so|node)$/i

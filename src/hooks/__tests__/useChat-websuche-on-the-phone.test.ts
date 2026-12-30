@@ -75,7 +75,7 @@ beforeEach(() => {
   useAgentTaskStore.setState({ byConv: {} })
   useAgentLoopStore.setState({ loops: {} })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
-  useAgentModeStore.setState({ agentModeActive: {}, workspaces: {}, workspaceSlugs: {} })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false, workspaces: {}, workspaceSlugs: {} })
   useTodoStore.setState({ byConversation: {}, updatedAt: {} })
   useToolAuditStore.setState({ entries: {} })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' } })

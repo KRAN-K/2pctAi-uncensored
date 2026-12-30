@@ -41,6 +41,7 @@ import { useModelStore } from '../../stores/modelStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { useProviderStore } from '../../stores/providerStore'
 import { useGenerationStore } from '../../stores/generationStore'
+import { useAgentModeStore } from '../../stores/agentModeStore'
 import { DEFAULT_SETTINGS } from '../../lib/constants'
 
 const MODEL = 'lu-cloud::zai-org/GLM-5.3'
@@ -77,6 +78,7 @@ function seed(): string {
 
 beforeEach(() => {
   useChatStore.setState({ conversations: [], activeConversationId: null })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
   useModelStore.setState({ models: [], activeModel: MODEL })
   useSettingsStore.setState({

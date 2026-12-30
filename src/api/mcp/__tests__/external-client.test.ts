@@ -428,11 +428,15 @@ describe('a server that dies on its own', () => {
 
 describe('the settings panel is what acts on that', () => {
   it('unregisters the dead server\'s tools and turns its light off', async () => {
+    // The connect/disconnect logic (and this onExit handler) moved out of
+    // the settings panel component and into lib/mcp-connect.ts, shared with
+    // the auto-connect boot step (lib/mcp-auto-connect.ts) — see the comment
+    // at the top of MCPServerSettings.tsx's own imports.
     const { readFileSync } = await import('node:fs')
     const { resolve, dirname } = await import('node:path')
     const { fileURLToPath } = await import('node:url')
     const panel = readFileSync(
-      resolve(dirname(fileURLToPath(import.meta.url)), '../../../components/settings/MCPServerSettings.tsx'),
+      resolve(dirname(fileURLToPath(import.meta.url)), '../../../lib/mcp-connect.ts'),
       'utf8',
     )
     expect(panel).toContain('const onExit = (id: string) => {')

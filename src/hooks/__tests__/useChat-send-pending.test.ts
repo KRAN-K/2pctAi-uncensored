@@ -37,6 +37,7 @@ vi.mock('../../lib/context-compaction', async (original) => ({
 
 import { useChat, useChatSendPending } from '../useChat'
 import { useChatStore } from '../../stores/chatStore'
+import { useAgentModeStore } from '../../stores/agentModeStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { useProviderStore } from '../../stores/providerStore'
@@ -60,6 +61,7 @@ beforeEach(() => {
   __resetRunLanesForTests()
   useChatSendPending.setState({ pending: {} })
   useChatStore.setState({ conversations: [], activeConversationId: null })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
   useModelStore.setState({ models: [], activeModel: MODEL })
   useSettingsStore.setState({ settings: { ...DEFAULT_SETTINGS, appMode: 'local', cavemanMode: 'off' } })

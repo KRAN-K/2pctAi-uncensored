@@ -47,6 +47,10 @@ AIHORDE_BASE = "https://aihorde.net/api/v2"
 AIHORDE_ANON_KEY = "0000000000"
 AIHORDE_POLL_SECONDS = 3
 AIHORDE_MAX_WAIT_SECONDS = 600
+# AI Horde's own etiquette asks every client to identify itself with a real
+# contact in Client-Agent. Set AIHORDE_CONTACT on the Pi's own environment to
+# put a real address in outgoing requests; the repo itself names no one.
+AIHORDE_CONTACT = os.environ.get("AIHORDE_CONTACT", "2pctai@2pct.app")
 
 _lock = threading.Lock()
 _installing: dict = {}  # id -> "pulling" | error sentence
@@ -429,7 +433,7 @@ async def _aihorde_generate(client: httpx.AsyncClient, model: str, messages: lis
         body["models"] = [model]
     headers = {
         "apikey": key or AIHORDE_ANON_KEY,
-        "Client-Agent": "2percentAi-pi:1.0.0:dougwhite2u@gmail.com",
+        "Client-Agent": f"2percentAi-pi:1.0.0:{AIHORDE_CONTACT}",
         "Content-Type": "application/json",
     }
     r = await client.post(f"{AIHORDE_BASE}/generate/text/async", json=body, headers=headers,

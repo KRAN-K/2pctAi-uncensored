@@ -439,6 +439,8 @@ export const OUTWARD_BY_ID: Record<string, Outward> = {
   'm-settings-troubleshooting-share-report': 'leaves-app',
   'm-settings-content-policy-fixed-open': 'leaves-app',
   'm-account-api-keys': 'leaves-app',
+  'm-toolbox-row': 'leaves-app',
+  'm-toolbox-custom-row': 'leaves-app',
   // The privacy policy inside the consent to 2%Ai Cloud (round 28, R5).
   'm-consent-privacy': 'leaves-app',
   // Camera, photo library

@@ -168,8 +168,13 @@ const CODING_TOKEN_CEILING = 1730
 // image_read steht hinter dem Tor (PICTURE_KEYWORDS) und faehrt nur auf
 // einer Nachricht ueber ein Bild mit.
 // github (GitHub through the Pi) is gated by words (tool-selection.ts) and rides on no ordinary turn: +582 chars here only.
-const FULL_CHAR_CEILING = 29620
-const FULL_TOKEN_CEILING = 6215
+// 3.1.19: the +582 above (bbf356d, github tool) was measured but the ceiling
+// was never actually raised to cover it, so this guard has been red in CI on
+// every build since, just never reached — every release before this one died
+// at an earlier gate step first. Nothing added by this release touches the
+// catalog; gemessen 30.499, Deckel plus zwei Promille.
+const FULL_CHAR_CEILING = 30560
+const FULL_TOKEN_CEILING = 6412
 
 describe('the coding step carries a catalog the diet actually shrank', () => {
   it('the gate really is what a plain coding turn gets', () => {

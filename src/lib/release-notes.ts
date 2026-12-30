@@ -1136,7 +1136,16 @@ const NOTE_3119: ReleaseNote = {
   ],
 }
 
+// 3.1.20: release-gate-only, no user-facing change of its own — reuses
+// 3.1.19's sheet so the shipping version always has one (see CHANGELOG.md
+// for the test-suite fixes this release actually carries).
+const NOTE_3120: ReleaseNote = {
+  ...NOTE_3119,
+  version: '3.1.20',
+}
+
 export const RELEASE_NOTES: ReleaseNote[] = [
+  NOTE_3120,
   NOTE_3119,
   NOTE_3114,
   NOTE_3112,

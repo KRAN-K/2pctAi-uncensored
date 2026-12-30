@@ -5,6 +5,8 @@ import { getProviderForModel } from '../../api/providers'
 import { useChatStore } from '../../stores/chatStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useGenerationStore } from '../../stores/generationStore'
+import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
+import { HINWEIS_TEXT } from '../../lib/hinweis'
 
 type Check = { name: string; status: 'pass' | 'warn' | 'fail'; detail: string }
 type Report = {
@@ -39,6 +41,8 @@ export function ChatDebugInvestigator() {
   const conversation = useChatStore((s) => s.conversations.find((c) => c.id === s.activeConversationId) ?? null)
   const activeRun = useGenerationStore((s) => conversation ? s.runs[conversation.id] : undefined)
   const messages = conversation?.messages ?? []
+
+  useDismissOnEscape(open, () => setOpen(false))
 
   const reportText = useMemo(() => report ? JSON.stringify(report, null, 2) : '', [report])
 
@@ -181,7 +185,7 @@ export function ChatDebugInvestigator() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="chat-debug-title"
-            className="w-full max-w-xl max-h-[85vh] overflow-hidden rounded-xl border border-gray-200 dark:border-white/10 bg-white dark:bg-lu-panel shadow-2xl flex flex-col"
+            className="w-full max-w-xl max-h-[85vh] overflow-hidden rounded-xl lu-elevated flex flex-col"
             onClick={(event) => event.stopPropagation()}
           >
             <header className="flex items-center justify-between px-4 py-3 border-b border-gray-200 dark:border-white/10">
@@ -189,7 +193,7 @@ export function ChatDebugInvestigator() {
                 <Bug size={16} className="text-red-500" />
                 <div>
                   <h2 id="chat-debug-title" className="text-sm font-semibold">Chat Debug Investigator</h2>
-                  <p className="text-[0.65rem] text-gray-500">Run checks and create a shareable support report.</p>
+                  <p className="t-micro text-gray-500">Run checks and create a shareable support report.</p>
                 </div>
               </div>
               <button onClick={() => setOpen(false)} aria-label="Close debug investigator" className="p-1.5 rounded hover:bg-gray-100 dark:hover:bg-white/10"><X size={15} /></button>
@@ -213,15 +217,15 @@ export function ChatDebugInvestigator() {
                   <div className="space-y-2">
                     {report.checks.map((check) => (
                       <div key={check.name} className="flex gap-2 rounded-md border border-gray-200 dark:border-white/[0.07] p-2.5">
-                        {check.status === 'pass' ? <CheckCircle2 size={14} className="text-green-500 shrink-0 mt-0.5" /> : <CircleAlert size={14} className={check.status === 'fail' ? 'text-red-500 shrink-0 mt-0.5' : 'text-amber-500 shrink-0 mt-0.5'} />}
+                        {check.status === 'pass' ? <CheckCircle2 size={14} className="text-green-500 shrink-0 mt-0.5" /> : <CircleAlert size={14} className={check.status === 'fail' ? 'text-red-500 shrink-0 mt-0.5' : `${HINWEIS_TEXT.ruhig} shrink-0 mt-0.5`} />}
                         <div className="min-w-0">
                           <div className="text-xs font-semibold">{statusLabel(check.status)} · {check.name}</div>
-                          <div className="text-[0.68rem] text-gray-500 dark:text-gray-400 break-words">{check.detail}</div>
+                          <div className="t-micro text-gray-500 dark:text-gray-400 break-words">{check.detail}</div>
                         </div>
                       </div>
                     ))}
                   </div>
-                  <div className="text-[0.65rem] text-gray-500">Report created {new Date(report.generatedAt).toLocaleString()} · {report.chat.messageCount} chat messages counted (content excluded).</div>
+                  <div className="t-micro text-gray-500">Report created {new Date(report.generatedAt).toLocaleString()} · {report.chat.messageCount} chat messages counted (content excluded).</div>
                   <div className="flex gap-2">
                     <button onClick={() => void copyReport()} className="flex-1 rounded-md bg-gray-100 dark:bg-white/[0.08] py-2 text-xs font-medium flex items-center justify-center gap-2">
                       <Clipboard size={13} /> {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : 'Copy report'}

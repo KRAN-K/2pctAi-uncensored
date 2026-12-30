@@ -147,7 +147,10 @@ describe('the exceptions', () => {
 
   it('stay few', () => {
     // A new exception is a decision. This number moves with it.
-    expect(ALLOWED).toHaveLength(14)
+    // 3.1.19: +2 for the free/uncensored model catalog — a competitor's own
+    // model slug and route id, and a vendor's published trial credit — all
+    // already shown to the user in Add Provider.
+    expect(ALLOWED).toHaveLength(16)
     expect(HELD).toHaveLength(1)
   })
 })

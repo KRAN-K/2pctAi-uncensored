@@ -47,6 +47,7 @@ vi.mock('../useMemory', () => ({
 import { useChat } from '../useChat'
 import { useAgentChat } from '../useAgentChat'
 import { useChatStore } from '../../stores/chatStore'
+import { useAgentModeStore } from '../../stores/agentModeStore'
 import { useRAGStore } from '../../stores/ragStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useSettingsStore } from '../../stores/settingsStore'
@@ -129,6 +130,7 @@ const behindQuestion = (body: { messages: Wire[] } | null, question = 'What is t
 beforeEach(() => {
   retrieveContext.mockReset()
   useChatStore.setState({ conversations: [], activeConversationId: null })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   useRAGStore.setState({ documents: {}, chunks: [], ragEnabled: {}, retrievalError: null })
   useSettingsStore.setState({
     settings: { ...DEFAULT_SETTINGS, appMode: 'cloud', cavemanMode: 'off' },

@@ -38,6 +38,7 @@ vi.mock('../../api/builtin-ensure', () => ({
 
 import { useChat, __activeChatRunConvIdsForTests } from '../useChat'
 import { useChatStore } from '../../stores/chatStore'
+import { useAgentModeStore } from '../../stores/agentModeStore'
 import { useModelStore } from '../../stores/modelStore'
 import { useSettingsStore } from '../../stores/settingsStore'
 import { useProviderStore } from '../../stores/providerStore'
@@ -75,6 +76,7 @@ function seedGroup(): string {
 beforeEach(() => {
   __resetRunLanesForTests()
   useChatStore.setState({ conversations: [], activeConversationId: null })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
   useModelStore.setState({ models: [], activeModel: GROUP_MODEL_1 })
   useSettingsStore.setState({

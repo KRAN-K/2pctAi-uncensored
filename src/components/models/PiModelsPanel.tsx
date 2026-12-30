@@ -135,7 +135,7 @@ export function PiModelsPanel() {
                   data-testid="pi-model-health"
                   data-state={hc.checking === `pi:${m.name}` ? 'checking' : hc.health[`pi:${m.name}`]?.state ?? 'unknown'}
                   title={hc.health[`pi:${m.name}`] ? healthText(hc.health[`pi:${m.name}`]) : 'Not checked on this device yet.'}
-                  className={`mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle ${hc.checking === `pi:${m.name}` ? 'animate-pulse bg-gray-400' : hc.health[`pi:${m.name}`]?.state === 'ok' ? 'bg-green-500' : hc.health[`pi:${m.name}`]?.state === 'slow' ? 'bg-amber-400' : hc.health[`pi:${m.name}`]?.state === 'fail' ? 'bg-red-500' : 'bg-gray-600'}`}
+                  className={`mr-1.5 inline-block h-2.5 w-2.5 rounded-full align-middle ${hc.checking === `pi:${m.name}` ? 'animate-pulse bg-gray-400' : hc.health[`pi:${m.name}`]?.state === 'ok' || hc.health[`pi:${m.name}`]?.state === 'slow' ? 'bg-green-500' : hc.health[`pi:${m.name}`]?.state === 'fail' ? 'bg-red-500' : 'bg-gray-600'}`}
                 />
                 <span className="font-mono truncate">{displayModelName(m.name)}</span>
                 {isDefault && <span className="ml-2 rounded bg-green-500/25 px-1 text-green-300" data-testid="pi-default-chip">Default</span>}
@@ -145,7 +145,7 @@ export function PiModelsPanel() {
                 </span>
                 {hc.checking === `pi:${m.name}` && (
                   <div className="py-1" data-testid="pi-model-progress">
-                    <div className="h-1.5 w-full overflow-hidden rounded bg-white/10"><div className="h-full rounded bg-violet-400 transition-all duration-1000" style={{ width: `${Math.min(100, (hc.elapsed * 1000 / LIMIT_MS) * 100)}%` }} /></div>
+                    <div className="h-1.5 w-full overflow-hidden rounded bg-white/10"><div className="h-full rounded bg-violet-400 transition-[width] duration-[var(--motion-slow)]" style={{ width: `${Math.min(100, (hc.elapsed * 1000 / LIMIT_MS) * 100)}%` }} /></div>
                     <div className="pt-0.5 text-violet-300">Checking… {hc.elapsed} s so far. Gives up at {LIMIT_MS / 1000} s. A model that was not loaded takes longer the first time.</div>
                   </div>
                 )}
@@ -196,9 +196,9 @@ export function PiModelsPanel() {
                     data-state={kept ? 'kept' : state ? 'warm' : 'off'}
                     aria-pressed={kept}
                     title={kept ? 'Kept in memory. Click to let it go.' : state ? 'In memory for now, but it will unload when idle. Click to keep it.' : 'Load it into memory now and keep it there'}
-                    className={`t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border disabled:opacity-60 ${kept ? 'border-green-500 bg-green-500/20 font-medium' : state ? 'border-amber-400/60' : 'border-gray-200 dark:border-white/10'}`}
+                    className={`t-micro flex items-center justify-center gap-1 px-2 py-1 rounded border disabled:opacity-60 ${kept ? 'border-green-500 bg-green-500/20 font-medium' : state ? 'border-green-500/40' : 'border-gray-200 dark:border-white/10'}`}
                   >
-                    <Zap size={10} className={kept ? 'text-green-500' : state ? 'text-amber-400' : ''} fill={kept ? 'currentColor' : 'none'} /> {loading === m.name ? 'Working…' : kept ? 'Kept loaded' : state ? 'Loaded' : 'Keep loaded'}
+                    <Zap size={10} className={kept ? 'text-green-500' : state ? 'text-green-500/70' : ''} fill={kept ? 'currentColor' : 'none'} /> {loading === m.name ? 'Working…' : kept ? 'Kept loaded' : state ? 'Loaded' : 'Keep loaded'}
                   </button>
                 )
               })()}

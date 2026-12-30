@@ -912,18 +912,21 @@ export function ProviderSettings() {
                   </button>
                 </div>
               ))}
-              {hiddenEntries.map((entry) => (
-                <div key={entry.entryId} className="flex items-center gap-2">
-                  <span className="flex-1 t-micro text-gray-500 truncate">{entry.name}</span>
-                  <button
-                    onClick={() => updateOpenAIEntry(entry.entryId as string, { hiddenByUser: false })}
-                    className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/8 t-micro text-gray-300 hover:text-gray-100 hover:bg-white/8 transition-colors"
-                  >
-                    <Eye size={10} />
-                    Unhide
-                  </button>
-                </div>
-              ))}
+              {hiddenEntries.map((entry) => {
+                const label = entry.name
+                return (
+                  <div key={entry.entryId} className="flex items-center gap-2">
+                    <span className="flex-1 t-micro text-gray-500 truncate">{label}</span>
+                    <button
+                      onClick={() => updateOpenAIEntry(entry.entryId as string, { hiddenByUser: false })}
+                      className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/8 t-micro text-gray-300 hover:text-gray-100 hover:bg-white/8 transition-colors"
+                    >
+                      <Eye size={10} />
+                      Unhide
+                    </button>
+                  </div>
+                )
+              })}
             </div>
           )}
         </div>

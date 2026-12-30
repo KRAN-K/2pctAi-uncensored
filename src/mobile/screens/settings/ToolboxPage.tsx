@@ -13,9 +13,9 @@ import { toolRegistry } from '../../../api/mcp'
 import { BUILT_IN_TOOLS } from '../../../lib/toolbox'
 import { useToolboxStore } from '../../../stores/toolboxStore'
 import { nav } from '../../nav'
-import { openExternal } from '../../platform'
+import { askAndOpenLink } from '../../ui/Markdown'
 import { SETTINGS_STRINGS } from '../../strings/settings'
-import { Button, Field, ListGroup, Notice, Page, Row, toast } from '../../ui'
+import { Button, Field, ListGroup, Notice, Page, Row } from '../../ui'
 import { Block, Hint } from './parts/layout'
 
 const S = SETTINGS_STRINGS.toolbox
@@ -41,9 +41,10 @@ export default function ToolboxPage() {
   const [updateNote, setUpdateNote] = useState('')
   const [hasUpdate, setHasUpdate] = useState(false)
 
-  const go = (url: string) => {
-    void openExternal(url).then((r) => { if (!r.opened) toast(S.openFailed, { tone: 'error', testid: 'toolbox-open-failed' }) })
-  }
+  // The one door for links (gates.test.ts): a Pi, a server, any address the
+  // user typed in himself, so this asks first the same way a link found in
+  // an answer does.
+  const go = (url: string) => { void askAndOpenLink(url) }
 
   const startEdit = (id: string, current: string) => {
     setEditingId(id)
@@ -114,13 +115,14 @@ export default function ToolboxPage() {
               subtitle={url ?? t.about}
               value={url ? undefined : S.addressNotSet}
               onPress={() => (url ? go(url) : startEdit(t.id, ''))}
+              testid="m-toolbox-row"
+              el="E1.9"
+              risk={url ? 'leaves-app' : undefined}
               trailing={
                 <Button variant="link" compact onPress={() => startEdit(t.id, url ?? '')} testid={`m-toolbox-edit-${t.id}`} label={S.changeAddress}>
                   {S.changeAddress}
                 </Button>
               }
-              testid="m-toolbox-row"
-              el="E1.9"
             />
           )
         })}
@@ -152,12 +154,13 @@ export default function ToolboxPage() {
             title={t.name}
             subtitle={t.url}
             onPress={() => go(t.url)}
+            testid="m-toolbox-custom-row"
+            risk="leaves-app"
             trailing={
               <Button variant="link" compact icon={Trash2} onPress={() => void remove(t.id, t.name)} testid={`m-toolbox-remove-${t.id}`} label={S.remove}>
                 {S.remove}
               </Button>
             }
-            testid="m-toolbox-custom-row"
           />
         ))}
       </ListGroup>

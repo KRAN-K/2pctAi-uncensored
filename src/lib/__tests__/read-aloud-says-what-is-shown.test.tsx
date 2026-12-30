@@ -88,7 +88,7 @@ describe('auto-read of a finished answer', () => {
   beforeEach(() => {
     heard.length = 0
     registerAutoSpeak((text) => { heard.push(text) })
-    useAgentModeStore.setState({ agentModeActive: {} })
+    useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   })
 
   const store = (message: Message) =>

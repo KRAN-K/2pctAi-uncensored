@@ -6,6 +6,7 @@ import { prefixModelName } from '../../api/providers/model-name'
 import { homeAiSlot } from '../../lib/sync/home-ai'
 import { useServerDefault } from '../../hooks/useServerDefault'
 import { LIMIT_MS, checkRoute, healthText, loadHealth, rememberHealth, type Health } from '../../lib/model-health'
+import { HINWEIS_TEXT } from '../../lib/hinweis'
 import {
   HOSTED_ROUTE_PRESETS, STATE_TEXT, addRoute, clearRouteKey, installRoute, listRoutes, moved, patchRoute, removeRoute, setRouteKey, setRouteOrder,
   type RouteEntry,
@@ -112,13 +113,13 @@ export function RoutesPanel() {
                   data-testid="route-health"
                   data-state={checking === r.id ? 'checking' : health[r.id]?.state ?? 'unknown'}
                   title={checking === r.id ? 'Checking…' : health[r.id] ? healthText(health[r.id]) : 'Not checked on this device yet.'}
-                  className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${checking === r.id ? 'animate-pulse bg-gray-400' : health[r.id]?.state === 'ok' ? 'bg-green-500' : health[r.id]?.state === 'slow' ? 'bg-amber-400' : health[r.id]?.state === 'fail' ? 'bg-red-500' : 'bg-gray-600'}`}
+                  className={`inline-block h-2.5 w-2.5 shrink-0 rounded-full ${checking === r.id ? 'animate-pulse bg-gray-400' : health[r.id]?.state === 'ok' || health[r.id]?.state === 'slow' ? 'bg-green-500' : health[r.id]?.state === 'fail' ? 'bg-red-500' : 'bg-gray-600'}`}
                 />
                 {r.name}
               </div>
               {checking === r.id && (
                 <div className="py-1" data-testid="route-progress">
-                  <div className="h-1.5 w-full overflow-hidden rounded bg-white/10"><div className="h-full rounded bg-violet-400 transition-all duration-1000" style={{ width: `${Math.min(100, (elapsed * 1000 / LIMIT_MS) * 100)}%` }} /></div>
+                  <div className="h-1.5 w-full overflow-hidden rounded bg-white/10"><div className="h-full rounded bg-violet-400 transition-[width] duration-[var(--motion-slow)]" style={{ width: `${Math.min(100, (elapsed * 1000 / LIMIT_MS) * 100)}%` }} /></div>
                   <div className="pt-0.5 t-micro text-violet-300">Checking… {elapsed} s so far. Gives up at {LIMIT_MS / 1000} s. A model that was not loaded takes longer the first time.</div>
                 </div>
               )}
@@ -173,7 +174,7 @@ export function RoutesPanel() {
               aria-pressed={!!r.protected}
               data-testid="route-protect"
               title={r.protected ? 'Protected. Click to unlock.' : 'Click to protect from removal.'}
-              className={`p-1 ${r.protected ? 'text-amber-300' : 'text-gray-500 hover:text-white'}`}
+              className={`p-1 ${r.protected ? 'text-violet-400' : 'text-gray-500 hover:text-white'}`}
             >{r.protected ? <Lock size={11} /> : <LockOpen size={11} />}</button>
             <button
               onClick={() => target && !r.protected && window.confirm(`Remove "${r.name}" from the list?`) && void act(() => removeRoute(target, r.id))}
@@ -221,13 +222,12 @@ export function RoutesPanel() {
       </div>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 pb-2 t-micro text-gray-400" data-testid="health-legend">
         <span className="text-gray-500">Works on this device?</span>
-        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" />Works, quick</span>
-        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-amber-400" />Works, slow</span>
+        <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-green-500" />Works</span>
         <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-red-500" />Did not work</span>
         <span className="flex items-center gap-1"><span className="inline-block h-2.5 w-2.5 rounded-full bg-gray-600" />Not checked</span>
       </div>
       <p className="t-micro text-gray-500 pb-2">Auto follows the list and skips hosted routes unless you confirm their free plan. At 90% of the daily budget, or when the host is out, the next route takes over.</p>
-      {routes && !freeOnlySupported && <p className="t-micro text-amber-400">Update the Pi gateway to enable free-only Auto. The older gateway may use paid routes.</p>}
+      {routes && !freeOnlySupported && <p className={`t-micro ${HINWEIS_TEXT.ruhig}`}>Update the Pi gateway to enable free-only Auto. The older gateway may use paid routes.</p>}
       {error && <p className="t-micro text-red-400 pb-2" data-testid="routes-error">{error}</p>}
       <div className="flex items-center justify-between pt-1 pb-1">
         <h4 className="t-control font-medium text-gray-200 flex items-center gap-1.5"><Key size={12} />Hosted models (need an API key)</h4>

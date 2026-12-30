@@ -43,10 +43,14 @@ const ALLOWED: readonly Allowed[] = [
         'No prompt yet', 'No question yet', 'No result yet.', 'No steps yet.', 'No title yet', 'No tool chosen yet', 'No workflows yet.', 'Not looked at yet', 'Not synced yet',
         'Nothing changed yet.', 'Nothing sent yet.', 'There are no memories to delete yet.', 'There is not enough in this chat to compact yet.', 'There is nothing to export yet.',
         'This chat has no messages yet',
+        // 3.1.19: the MCP servers list, same empty-state convention.
+        'None added yet', 'No MCP servers yet. Add one below.',
       ],
       'mobile/strings/chat.ts': [
         'None yet', 'No files in this chat yet.', 'No messages yet', 'No model on this phone reads images yet. Get one from the catalogue', 'No model on this phone yet', 'No model yet.',
         'Nothing heard yet', 'There is nothing to export yet.', 'This chat has no messages yet.',
+        // 3.1.19: the Projects list, same empty-state convention.
+        'No projects here yet.', 'Not yet synced',
       ],
       'mobile/strings/create.ts': [
         'No characters yet', 'No clip in your gallery yet.', 'No clips yet.', 'No image in your gallery yet.', 'No images yet.', 'No prompts yet', 'No saved characters yet',

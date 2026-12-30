@@ -63,7 +63,7 @@ beforeEach(() => {
   __resetRunStopsForTests()
   useChatStore.setState({ conversations: [], activeConversationId: null })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
-  useAgentModeStore.setState({ agentModeActive: {} })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false })
   useAgentTaskStore.setState({ byConv: {} })
   useAgentLoopStore.setState({ loops: {} })
   useModelStore.setState({ models: [], activeModel: A })

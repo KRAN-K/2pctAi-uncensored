@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { usePopoverPlatz } from '../../hooks/usePopoverPlatz'
 import { motion, AnimatePresence } from 'framer-motion'
+import { MOTION_S } from '../ui/motion'
 import { useChat } from '../../hooks/useChat'
 import { useChatStore } from '../../stores/chatStore'
 import { useModelStore } from '../../stores/modelStore'
@@ -365,7 +366,7 @@ export function ChatView() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.15 }}
+                transition={{ duration: MOTION_S.base }}
               >
                 <RemoteEntry />
               </motion.div>
@@ -433,7 +434,7 @@ export function ChatView() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0, y: -20 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: MOTION_S.base }}
               >
                 {/* The lines the composer raises (a file that is too large,
                     too many attachments) have to be readable before the first

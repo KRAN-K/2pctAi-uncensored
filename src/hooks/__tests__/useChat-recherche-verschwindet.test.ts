@@ -88,7 +88,7 @@ beforeEach(() => {
   useAgentTaskStore.setState({ byConv: {} })
   useAgentLoopStore.setState({ loops: {} })
   useGenerationStore.setState({ generating: {}, aborters: {}, runs: {} })
-  useAgentModeStore.setState({ agentModeActive: {}, workspaces: {}, workspaceSlugs: {} })
+  useAgentModeStore.setState({ agentModeActive: {}, agentModeDefault: false, workspaces: {}, workspaceSlugs: {} })
   useModel(OLLAMA_MODEL, 'ollama')
   vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL, init?: RequestInit) => {
     const url = String(input)

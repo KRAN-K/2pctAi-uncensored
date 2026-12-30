@@ -1,8 +1,12 @@
 import { useDeviceApprovals, answerApproval } from '../../lib/device-helper'
+import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 
 /** The box that asks before the chat changes anything on this computer. Shown wherever you are in the app. */
 export function DeviceApprovalDialog() {
   const first = useDeviceApprovals((s) => s.queue[0])
+  // Escape means "no" here, same as the button: a silent close would leave
+  // the change neither approved nor denied.
+  useDismissOnEscape(!!first, () => { if (first) answerApproval(first.id, false) })
   if (!first) return null
   return (
     <div className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/50 p-4" role="dialog" aria-modal="true" data-testid="device-approval">

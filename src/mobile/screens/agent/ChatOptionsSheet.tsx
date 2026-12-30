@@ -172,7 +172,7 @@ function FirstPage({ chatKey: key }: { chatKey: string }) {
   const window = ctx.sendWindow > 0 ? ctx.sendWindow : ctx.contextWindow
 
   // Agent has no manual "off" anymore (Doug, 2026-12-28: "I want the agent
-  // always on") — only AgentToolGuard (ComposerStatus.tsx) still turns it
+  // always on"); only AgentToolGuard (ComposerStatus.tsx) still turns it
   // off, on its own, the moment a chat's model can't use tools. A person
   // flipping the switch can only ever turn it back on.
   const setAgent = (on: boolean) => {
