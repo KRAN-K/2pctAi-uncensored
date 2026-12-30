@@ -4,7 +4,7 @@ import { isTauri, openExternal } from '../../api/backend'
 import { isAndroid } from '../../lib/device-kind'
 import { isHostedWeb } from '../../lib/hosted-web'
 import { isNarrowViewport, useUIStore } from '../../stores/uiStore'
-import { ANDROID_TAG, compareBuilds, currentBuildId, fetchAndroidRelease, fetchLatestBuild } from '../../lib/android-update'
+import { compareBuilds, currentBuildId, fetchAndroidRelease, fetchLatestBuild } from '../../lib/android-update'
 
 type PhoneCheck = { state: 'idle' | 'checking' | 'current' | 'newer' | 'failed'; apkUrl: string }
 
@@ -33,7 +33,7 @@ function usePhoneCheck(): { kind: 'android' | 'web' | null; check: PhoneCheck; r
       setCheck({ state: 'failed', apkUrl: '' })
     }
   }
-  useEffect(() => { if (kind) void run() }, [kind]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (kind) void run() }, [kind]) // eslint-disable-line react-hooks/exhaustive-deps, react-hooks/set-state-in-effect -- run() is the one-shot kickoff for this check, not state sync; its first setCheck fires before any await, which is what the rule is reading as "synchronous".
   return { kind, check, run }
 }
 

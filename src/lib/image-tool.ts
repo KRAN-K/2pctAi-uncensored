@@ -46,7 +46,7 @@ export async function runImageTool(args: Record<string, unknown>, fetchFn: typeo
     }
     const url = (JSON.parse(text) as { url?: string }).url
     if (!url) return 'Error: the Pi sent no picture.'
-    return `Picture made. Put this exact line in your answer:\n![${prompt.slice(0, 80).replace(/[\[\]\n]/g, ' ')}](${url})`
+    return `Picture made. Put this exact line in your answer:\n![${prompt.slice(0, 80).replace(/[[\]\n]/g, ' ')}](${url})`
   } catch {
     return 'Error: the Pi did not answer.'
   }
