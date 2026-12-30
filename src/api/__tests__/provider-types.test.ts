@@ -73,9 +73,26 @@ describe('PROVIDER_PRESETS', () => {
   })
 
   it('each preset has valid providerId', () => {
+    // aihorde (2026-12-29): its own async submit/poll provider class, not an
+    // openai-compat preset, so it belongs in this list same as ollama/anthropic.
     for (const p of PROVIDER_PRESETS) {
-      expect(['ollama', 'openai', 'anthropic']).toContain(p.providerId)
+      expect(['ollama', 'openai', 'anthropic', 'aihorde']).toContain(p.providerId)
     }
+  })
+
+  it('has a Free & uncensored group: AI Horde, OpenRouter and UncensoredLabs, each with a vetted note', () => {
+    // Doug, 2026-12-29: so Add Provider can surface these together instead of
+    // making him hunt the full Local/Cloud lists for a free uncensored model.
+    for (const id of ['aihorde', 'openrouter', 'uncensoredlabs']) {
+      const preset = PROVIDER_PRESETS.find(p => p.id === id)
+      expect(preset, `Missing preset: ${id}`).toBeDefined()
+      expect(preset!.freeUncensoredNote, `${id} should have a freeUncensoredNote`).toBeTruthy()
+    }
+  })
+
+  it('only presets actually vetted for a free uncensored model carry the note', () => {
+    const noted = PROVIDER_PRESETS.filter(p => p.freeUncensoredNote).map(p => p.id).sort()
+    expect(noted).toEqual(['aihorde', 'openrouter', 'uncensoredlabs'])
   })
 
   it('local backends use unique ports (mostly)', () => {

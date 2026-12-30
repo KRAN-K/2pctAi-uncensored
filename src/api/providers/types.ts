@@ -107,6 +107,11 @@ export interface ProviderPreset {
   isLocal: boolean
   placeholder?: string  // API key placeholder hint
   managed?: boolean     // App-managed lifecycle (built-in engine). See ProviderConfig.managed.
+  // Doug, 2026-12-29: a one-line pointer to a free (or free-trial) uncensored
+  // or abliterated model on this preset, shown in its own "Free & uncensored"
+  // group in Add Provider so one isn't buried in the full Local/Cloud lists.
+  // Set only on presets actually vetted for this — never guessed from a name.
+  freeUncensoredNote?: string
 }
 
 export const PROVIDER_PRESETS: ProviderPreset[] = [
@@ -139,7 +144,13 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
   { id: 'magnitude', name: 'Magnitude', providerId: 'openai', baseUrl: 'http://127.0.0.1:10100/inference/v1', isLocal: true },
 
   // ── Cloud providers (API key required) ───────────────────
-  { id: 'openrouter', name: 'OpenRouter', providerId: 'openai', baseUrl: 'https://openrouter.ai/api/v1', isLocal: false, placeholder: 'sk-or-...' },
+  { id: 'openrouter', name: 'OpenRouter', providerId: 'openai', baseUrl: 'https://openrouter.ai/api/v1', isLocal: false, placeholder: 'sk-or-...', freeUncensoredNote: "Free account, no card. Set the model to cognitivecomputations/dolphin-mistral-24b-venice-edition:free" },
+  // UncensoredLabs (uncensoredlabs.dev): OpenAI-compatible, abliterated
+  // models. New accounts get a one-time $0.10 credit, no card; several
+  // `:free` abliterated models besides that, but the vendor itself calls its
+  // $0 tier temporary and anti-abuse-gated, so this is a trial, not a
+  // standing free tier.
+  { id: 'uncensoredlabs', name: 'UncensoredLabs', providerId: 'openai', baseUrl: 'https://uncensoredlabs.dev/v1', isLocal: false, placeholder: 'API key', freeUncensoredNote: 'Free trial credit, no card (the $0 tier is temporary per the vendor). Try qwen4-35b-a3b-abliterated:free' },
   { id: 'groq', name: 'Groq', providerId: 'openai', baseUrl: 'https://api.groq.com/openai/v1', isLocal: false, placeholder: 'gsk_...' },
   { id: 'together', name: 'Together', providerId: 'openai', baseUrl: 'https://api.together.xyz/v1', isLocal: false, placeholder: 'tok_...' },
   { id: 'deepseek', name: 'DeepSeek', providerId: 'openai', baseUrl: 'https://api.deepseek.com/v1', isLocal: false, placeholder: 'sk-...' },
@@ -154,7 +165,7 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
   // AI Horde (aihorde.net): a crowdsourced, kudos-based text-gen API. Its own
   // async submit/poll wire format, not OpenAI-compatible, hence its own
   // provider class (ai-horde-provider.ts) rather than an openai-compat entry.
-  { id: 'aihorde', name: 'AI Horde', providerId: 'aihorde', baseUrl: 'https://aihorde.net/api/v2', isLocal: false, placeholder: 'API key (or leave blank for anonymous)' },
+  { id: 'aihorde', name: 'AI Horde', providerId: 'aihorde', baseUrl: 'https://aihorde.net/api/v2', isLocal: false, placeholder: 'API key (or leave blank for anonymous)', freeUncensoredNote: 'Free, no account needed - leave the key blank. Crowdsourced, so a reply can take a minute or more.' },
 ]
 
 // ── Model ──────────────────────────────────────────────────────

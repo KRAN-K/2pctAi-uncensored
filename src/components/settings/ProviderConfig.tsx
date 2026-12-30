@@ -595,7 +595,12 @@ export function ProviderSettings() {
     setStartingLmStudioServer(false)
   }
 
-  // Group presets for the "Add provider" dropdown
+  // Group presets for the "Add provider" dropdown. The "Free & uncensored"
+  // group (Doug, 2026-12-29) surfaces only presets vetted for a free (or
+  // free-trial) uncensored/abliterated model, so he isn't hunting through the
+  // full Local/Cloud lists for one; those same presets still also appear in
+  // Local/Cloud below, unchanged.
+  const freePresets = PROVIDER_PRESETS.filter(p => p.freeUncensoredNote)
   const localPresets = PROVIDER_PRESETS.filter(p => p.isLocal)
   const cloudPresets = PROVIDER_PRESETS.filter(p => !p.isLocal)
 
@@ -1038,6 +1043,36 @@ export function ProviderSettings() {
             mit 5,02:1. */}
         {dropdownOpen && (
           <div ref={dropdownRef} style={dropdown.style} className={`absolute z-50 w-full lu-elevated rounded-lg overflow-y-auto scrollbar-thin ${dropdown.nachOben ? 'bottom-full mb-1' : 'top-full mt-1'}`}>
+            {/* Free & uncensored group (Doug, 2026-12-29): same presets as
+                below, picked out because each has a vetted free-or-trial
+                uncensored/abliterated model. Clicking one is the same
+                selectPreset() flow as any other preset. */}
+            {freePresets.length > 0 && (
+              <>
+                <div className="px-2.5 py-1 text-[0.5rem] uppercase tracking-wider text-gray-600 font-semibold">Free &amp; uncensored</div>
+                {freePresets.map(preset => {
+                  const isActive = (enabledProviderIds.includes(preset.providerId) &&
+                    (preset.providerId !== 'openai' || providers.openai.name === preset.name)) ||
+                    (preset.providerId === 'openai' && openaiEntries.some((e) => e.enabled && sameEndpoint(e.baseUrl, preset.baseUrl)))
+                  return (
+                    <button
+                      key={`free-${preset.id}`}
+                      onClick={() => selectPreset(preset)}
+                      className={`w-full text-left px-2.5 py-1.5 text-[0.65rem] transition-colors ${
+                        isActive ? 'bg-white/10 text-white' : 'text-gray-300 hover:bg-white/5'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="font-medium">{preset.name}</span>
+                        {isActive && <span className="text-[0.5rem] text-green-700 dark:text-green-400">Active</span>}
+                      </div>
+                      <span className="block text-[0.55rem] text-gray-500 leading-relaxed">{preset.freeUncensoredNote}</span>
+                    </button>
+                  )
+                })}
+              </>
+            )}
+
             {/* Local group */}
             <div className="px-2.5 py-1 text-[0.5rem] uppercase tracking-wider text-gray-600 font-semibold">Local</div>
             {localPresets.map(preset => {
