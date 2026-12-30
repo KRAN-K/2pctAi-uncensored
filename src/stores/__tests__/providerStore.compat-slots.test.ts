@@ -76,7 +76,7 @@ describe('providerStore: extra OpenAI-compatible slots', () => {
     expect(useStore.getState().addCompatProvider({ ...GROQ, slug: '***' })).toBeNull()
     expect(useStore.getState().addCompatProvider({ ...GROQ, baseUrl: 'javascript:alert(1)' })).toBeNull()
     expect(useStore.getState().addCompatProvider({ ...GROQ, baseUrl: 'file:///etc/passwd' })).toBeNull()
-    expect(Object.keys(useStore.getState().providers).sort()).toEqual(['anthropic', 'lu-cloud', 'ollama', 'openai'])
+    expect(Object.keys(useStore.getState().providers).sort()).toEqual(['aihorde', 'anthropic', 'lu-cloud', 'ollama', 'openai'])
   })
 
   it('cannot be switched on before it exists, and not without an address', async () => {

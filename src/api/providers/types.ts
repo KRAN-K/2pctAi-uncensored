@@ -21,7 +21,7 @@ export { isCompatProviderId, compatProviderId, speaksOpenAIProtocol } from './co
  * name the four fixed slots; the extra ones are an index signature, so every
  * such table needs a spoken rule for them next to it.
  */
-export type FixedProviderId = 'ollama' | 'openai' | 'anthropic' | 'lu-cloud'
+export type FixedProviderId = 'ollama' | 'openai' | 'anthropic' | 'lu-cloud' | 'aihorde'
 export type ProviderId = FixedProviderId | CompatProviderId
 
 export interface ProviderConfig {
@@ -142,6 +142,11 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
 
   // Anthropic (own API format)
   { id: 'anthropic', name: 'Anthropic', providerId: 'anthropic', baseUrl: 'https://api.anthropic.com', isLocal: false, placeholder: 'sk-ant-...' },
+
+  // AI Horde (aihorde.net): a crowdsourced, kudos-based text-gen API. Its own
+  // async submit/poll wire format, not OpenAI-compatible, hence its own
+  // provider class (ai-horde-provider.ts) rather than an openai-compat entry.
+  { id: 'aihorde', name: 'AI Horde', providerId: 'aihorde', baseUrl: 'https://aihorde.net/api/v2', isLocal: false, placeholder: 'API key (or leave blank for anonymous)' },
 ]
 
 // ── Model ──────────────────────────────────────────────────────

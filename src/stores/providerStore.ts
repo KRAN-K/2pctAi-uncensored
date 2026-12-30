@@ -153,6 +153,17 @@ const DEFAULT_PROVIDERS: Record<FixedProviderId, ProviderConfig> = {
     apiKey: '',
     isLocal: false,
   },
+  // AI Horde (aihorde.net): crowdsourced text generation, own async wire
+  // format (ai-horde-provider.ts). apiKey empty = anonymous access (slow,
+  // low queue priority); a free account key gets a better queue position.
+  aihorde: {
+    id: 'aihorde',
+    name: 'AI Horde',
+    enabled: false,
+    baseUrl: 'https://aihorde.net/api/v2',
+    apiKey: '',
+    isLocal: false,
+  },
 }
 
 /**

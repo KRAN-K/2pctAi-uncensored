@@ -10,6 +10,7 @@ import { OllamaProvider } from './ollama-provider'
 import { OpenAIProvider } from './openai-provider'
 import { AnthropicProvider } from './anthropic-provider'
 import { LuCloudProvider } from './lu-cloud-provider'
+import { AiHordeProvider } from './ai-horde-provider'
 import { CompatSlotProvider } from './compat-slot-provider'
 import { isCompatProviderId } from './compat-id'
 import { useProviderStore } from '../../stores/providerStore'
@@ -38,6 +39,8 @@ function createClient(config: ProviderConfig): ProviderClient {
       return new AnthropicProvider(config)
     case 'lu-cloud':
       return new LuCloudProvider(config)
+    case 'aihorde':
+      return new AiHordeProvider(config)
     default:
       throw new Error(`Unknown provider: ${config.id}`)
   }

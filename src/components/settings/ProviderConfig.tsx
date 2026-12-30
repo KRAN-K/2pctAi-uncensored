@@ -77,8 +77,10 @@ export function providerSlotView(id: ProviderId, config: ProviderConfig): SlotVi
       ? PROVIDER_PRESETS.find(p => p.id === 'ollama')!
       : id === 'anthropic'
         ? PROVIDER_PRESETS.find(p => p.id === 'anthropic')!
-        : PROVIDER_PRESETS.find(p => p.providerId === 'openai' && (p.name === config.name || p.baseUrl === config.baseUrl)) ||
-          PROVIDER_PRESETS.find(p => p.id === 'custom-openai')!
+        : id === 'aihorde'
+          ? PROVIDER_PRESETS.find(p => p.id === 'aihorde')!
+          : PROVIDER_PRESETS.find(p => p.providerId === 'openai' && (p.name === config.name || p.baseUrl === config.baseUrl)) ||
+            PROVIDER_PRESETS.find(p => p.id === 'custom-openai')!
   if (config.managed) {
     // A13, Windows counter-check 2026-09-02: "nothing to configure" was true
     // and useless. The engine starts its walk at 8127 and moves to the next
@@ -394,7 +396,7 @@ export function ProviderSettings() {
   // card is shown so the loss is a choice made with eyes open instead of a
   // 401 the next time the backend returns.
   async function wouldLoseApiKeyOnRestart(preset: typeof PROVIDER_PRESETS[0]): Promise<boolean> {
-    if (preset.providerId === 'ollama' || preset.providerId === 'anthropic') return false
+    if (preset.providerId === 'ollama' || preset.providerId === 'anthropic' || preset.providerId === 'aihorde') return false
     // GitHub #173: a backend that gets its own entry takes nothing from the slot.
     if (placeBackend(providers.openai, openaiEntries, preset).kind !== 'slot') return false
     const incoming = { name: preset.name, baseUrl: preset.baseUrl, isLocal: preset.isLocal, managed: preset.managed }
@@ -450,6 +452,8 @@ export function ProviderSettings() {
       setProviderConfig('ollama', { enabled: true, baseUrl: presetAddress(preset) })
     } else if (preset.providerId === 'anthropic') {
       setProviderConfig('anthropic', { enabled: true, name: preset.name, baseUrl: preset.baseUrl, isLocal: false })
+    } else if (preset.providerId === 'aihorde') {
+      setProviderConfig('aihorde', { enabled: true, name: preset.name, baseUrl: preset.baseUrl, isLocal: false })
     } else {
       // Every OpenAI-protocol backend shares the one `openai` slot, so adding
       // one pushes out whatever was in it. That used to happen in silence:
