@@ -37,6 +37,17 @@ OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://host.docker.internal:11434").r
 THRESHOLD = 0.9
 OPENROUTER = "https://openrouter.ai/api/v1"
 
+# AI Horde (aihorde.net): a crowdsourced, kudos-based text-gen API. Its wire
+# format is a submit/poll job queue, nothing like the chat.completions shape
+# every other route here forwards verbatim, so it gets its own "kind" and its
+# own handling in chat() below, rather than going through the generic
+# reverse-proxy branch. See the app's AiHordeProvider (same idea, client-side)
+# for the reference this was built against.
+AIHORDE_BASE = "https://aihorde.net/api/v2"
+AIHORDE_ANON_KEY = "0000000000"
+AIHORDE_POLL_SECONDS = 3
+AIHORDE_MAX_WAIT_SECONDS = 600
+
 _lock = threading.Lock()
 _installing: dict = {}  # id -> "pulling" | error sentence
 _client_factory: Callable[[], httpx.AsyncClient] = lambda: httpx.AsyncClient(timeout=httpx.Timeout(600, connect=10))
@@ -48,6 +59,13 @@ def _pi(id: str, name: str, model: str, note: str = "") -> dict:
 
 def _hosted(id: str, name: str, base: str, model: str, limit: Optional[int], note: str = "") -> dict:
     return {"id": id, "name": name, "kind": "hosted", "model": model, "base_url": base, "limit": limit, "enabled": True, "note": note}
+
+
+def _aihorde(id: str, name: str, model: str = "", limit: Optional[int] = None, note: str = "") -> dict:
+    """model="" lets any online AI Horde worker take the request. Needs no
+    key (falls back to the shared anonymous one); a key set via PUT
+    /v1/routes/{id}/key is this household's own, for a better queue spot."""
+    return {"id": id, "name": name, "kind": "aihorde", "model": model, "base_url": "", "limit": limit, "enabled": True, "note": note}
 
 
 # The starting list. Hosted free models change often: use Test (or just chat) to see whether one still answers.
@@ -66,6 +84,7 @@ DEFAULTS = [
     _pi("r1-14b", "DeepSeek R1 abliterated 14B", "huihui_ai/deepseek-r1-abliterated:14b", "Thinks first, slower"),
     _pi("qwen25-7b", "Qwen2.5 Instruct abliterated 7B", "richardyoung/qwen2.5-7b-instruct-abliterated"),
     _pi("qwen3-8b-ry", "Qwen3 abliterated 8B (second build)", "richardyoung/qwen3-8b-abliterated"),
+    _aihorde("aihorde", "AI Horde (crowdsourced, free)", note="Free and needs no key, but a crowdsourced worker can take a minute or more"),
 ]
 
 
@@ -182,6 +201,8 @@ def _usable(e: dict, u: dict, keys: dict, installed: Optional[set]) -> bool:
         return False
     if e["kind"] == "hosted":
         return bool(e.get("free_only")) and bool(keys.get(e["id"])) and bool(e.get("base_url"))
+    if e["kind"] == "aihorde":
+        return True  # anonymous access always works; a key just gets a better queue spot
     return installed is None or e["model"] in installed or e["model"].removesuffix(":latest") in installed
 
 
@@ -318,7 +339,7 @@ class KeyBody(BaseModel):
 def set_key(id: str, body: KeyBody, user: User = Depends(verify_token)) -> dict:
     _need(user)
     e = _find(load_entries(), id)
-    if e["kind"] != "hosted":
+    if e["kind"] not in ("hosted", "aihorde"):
         raise HTTPException(400, "Pi models need no key")
     key = body.key.strip()
     if not key or len(key) > 400 or any(ch.isspace() for ch in key):
@@ -380,6 +401,62 @@ def wants_route(model: str) -> bool:
     return model == "auto" or model.startswith("route:")
 
 
+def _aihorde_prompt(messages: list) -> str:
+    """AI Horde takes one flat prompt, not a role-tagged message array."""
+    lines = []
+    for m in messages:
+        if not isinstance(m, dict) or not isinstance(m.get("content"), str):
+            continue
+        role, content = m.get("role"), m["content"]
+        if role in ("system", "developer"):
+            lines.append(content)
+        elif role == "user":
+            lines.append(f"User: {content}")
+        elif role == "assistant":
+            lines.append(f"Assistant: {content}")
+    lines.append("Assistant:")
+    return "\n\n".join(lines)
+
+
+async def _aihorde_generate(client: httpx.AsyncClient, model: str, messages: list, key: str) -> str:
+    """Submit to AI Horde and poll until done. Raises HTTPException on any
+    failure (rejected submission, faulted job, or timed-out wait)."""
+    body: dict = {
+        "prompt": _aihorde_prompt(messages),
+        "params": {"max_length": 200, "max_context_length": 2048, "temperature": 0.7},
+    }
+    if model:
+        body["models"] = [model]
+    headers = {
+        "apikey": key or AIHORDE_ANON_KEY,
+        "Client-Agent": "2percentAi-pi:1.0.0:dougwhite2u@gmail.com",
+        "Content-Type": "application/json",
+    }
+    r = await client.post(f"{AIHORDE_BASE}/generate/text/async", json=body, headers=headers,
+                          timeout=httpx.Timeout(30, connect=10))
+    data = r.json() if r.content else {}
+    job_id = data.get("id")
+    if not job_id:
+        raise HTTPException(502, data.get("message") or f"AI Horde rejected the request ({r.status_code})")
+
+    started = time.monotonic()
+    while True:
+        await asyncio.sleep(AIHORDE_POLL_SECONDS)
+        sr = await client.get(f"{AIHORDE_BASE}/generate/text/status/{job_id}", timeout=httpx.Timeout(30, connect=10))
+        if sr.status_code != 200:
+            raise HTTPException(502, f"AI Horde status check failed ({sr.status_code})")
+        sdata = sr.json()
+        if sdata.get("faulted"):
+            raise HTTPException(502, "AI Horde could not complete this request")
+        if sdata.get("done"):
+            gens = sdata.get("generations") or []
+            if not gens:
+                raise HTTPException(502, "AI Horde returned no usable result")
+            return gens[0].get("text") or ""
+        if time.monotonic() - started > AIHORDE_MAX_WAIT_SECONDS:
+            raise HTTPException(504, f"AI Horde: no worker finished this within {AIHORDE_MAX_WAIT_SECONDS // 60} minutes")
+
+
 Prepare = Callable[[dict], Awaitable[dict]]
 
 
@@ -438,6 +515,28 @@ async def chat(user: User, body: dict, prepare_pi: Prepare):
         send.pop("repo_context", None)
         if "messages" in send:
             send["messages"] = handoff_messages(send["messages"])
+
+        if e["kind"] == "aihorde":
+            # Its own submit/poll flow, not the generic reverse-proxy below:
+            # there is no single upstream HTTP response to forward.
+            _count(e["id"])
+            client = _client_factory()
+            try:
+                text = await _aihorde_generate(client, e["model"], send.get("messages", []), keys.get(e["id"], ""))
+            except HTTPException:
+                tried.append(e["id"])
+                if single:
+                    raise
+                continue
+            finally:
+                await client.aclose()
+            resp = {
+                "id": f"aihorde-{e['id']}",
+                "object": "chat.completion",
+                "choices": [{"index": 0, "message": {"role": "assistant", "content": text}, "finish_reason": "stop"}],
+            }
+            return JSONResponse(resp, status_code=200, headers={"X-Route": e["id"]})
+
         send["model"] = e["model"]
         if e["kind"] == "pi":
             send = await prepare_pi(send)
