@@ -56,6 +56,14 @@ export interface ProviderConfig {
   // back (Nebenbefund 1, R9 re-measure 2026-08-30). Undefined = a slot nobody
   // has touched here; it stays out of the list as before.
   disabledByUser?: boolean
+  // Set by the Hide button in Settings, AI Backends (Doug, 2026-12-29): the
+  // provider's config (key, address, enabled state) is untouched, it just
+  // stops showing in the normal list and stops contributing models to the
+  // chat picker (getEnabledProviders filters it out), so it's one Unhide away
+  // with nothing to re-enter. Independent of `enabled`/`disabledByUser` — a
+  // hidden provider can still be enabled underneath. Undefined = shown as
+  // usual.
+  hiddenByUser?: boolean
   // The backend this slot pushed out when Add Provider handed it to somebody
   // else. Only the `openai` slot can carry one: it is the single slot every
   // OpenAI-protocol backend shares, so adding Jan there used to make the

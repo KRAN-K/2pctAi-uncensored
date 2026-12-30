@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { usePopoverPlatz } from '../../hooks/usePopoverPlatz'
 import { Wifi, WifiOff, Loader2, Eye, EyeOff, ChevronDown, Plus, Power, Play, Trash2, X, AlertTriangle } from 'lucide-react'
 import { useProviderStore, deobfuscate } from '../../stores/providerStore'
-import { providerRowIds, isReturnableRow } from '../../lib/provider-visibility'
+import { providerRowIds, hiddenProviderRowIds, isReturnableRow } from '../../lib/provider-visibility'
 import {
   slotTakeoverUpdate,
   slotHandbackUpdate,
@@ -142,6 +142,7 @@ export function ProviderSettings() {
   // A slot id, or `entry:<id>` for an additional OpenAI-compatible entry
   // (GitHub #173), so one row at a time is open across both lists.
   const [expandedProvider, setExpandedProvider] = useState<string | null>(null)
+  const [hiddenOpen, setHiddenOpen] = useState(false)
   // R13D Nebenfund 1: 2%Ai Engine can fall out of the `openai` slot entirely
   // (see lib/builtin-engine-presence.ts for the read and the root cause).
   // Dismissal is session-only, not persisted: a restart re-checks the slot
@@ -254,6 +255,11 @@ export function ProviderSettings() {
   // only control that could bring the provider back (Nebenbefund 1, R9
   // re-measure). A switched-off row stays, greyed, with Enable on it.
   const rowIds = providerRowIds(providers) as ProviderId[]
+  // Set aside with the Hide button: out of the list above and out of the
+  // openaiEntries.map below, listed here instead with nothing but Unhide.
+  const hiddenSlotIds = hiddenProviderRowIds(providers) as ProviderId[]
+  const hiddenEntries = openaiEntries.filter((e) => e.hiddenByUser === true)
+  const visibleEntries = openaiEntries.filter((e) => e.hiddenByUser !== true)
   // The backend Add Provider pushed out of the shared `openai` slot, if any.
   // It keeps a card instead of disappearing (Nebenbefund 3, R10 re-measure).
   const standby = standbyOccupant(providers.openai)
@@ -786,6 +792,14 @@ export function ProviderSettings() {
                   >
                     Disable
                   </button>
+                  <button
+                    onClick={() => setProviderConfig(id, { hiddenByUser: true })}
+                    title={`Hide ${view.label} without losing its key or address`}
+                    className="flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/8 text-[0.6rem] text-gray-400 hover:text-gray-200 hover:bg-white/8 transition-colors"
+                  >
+                    <EyeOff size={10} />
+                    Hide
+                  </button>
                   {/* Remove, for a backend the user put into the shared local
                       slot on top of another one. The slot goes back to what it
                       held before, which is the only thing "remove" can mean
@@ -852,7 +866,7 @@ export function ProviderSettings() {
 
       {/* GitHub #173: the additional OpenAI-compatible backends, each with its
           own address, key and model list, next to the slot instead of in it. */}
-      {openaiEntries.map((entry) => (
+      {visibleEntries.map((entry) => (
         <OpenAIEntryRow
           key={entry.entryId}
           entry={entry}
@@ -863,6 +877,52 @@ export function ProviderSettings() {
           }}
         />
       ))}
+
+      {/* Hide (Doug, 2026-12-29): a provider set aside here keeps its key,
+          address and enabled state untouched underneath; Unhide is the only
+          control on the row, and puts it straight back on the list above. */}
+      {(hiddenSlotIds.length > 0 || hiddenEntries.length > 0) && (
+        <div className="rounded-lg border border-white/8 bg-white/[0.01] overflow-hidden">
+          <button
+            onClick={() => setHiddenOpen(!hiddenOpen)}
+            className="w-full flex items-center gap-2 px-2 py-1.5"
+          >
+            <EyeOff size={10} className="text-gray-500 shrink-0" />
+            <span className="flex-1 text-left t-micro text-gray-500 font-medium">
+              Hidden ({hiddenSlotIds.length + hiddenEntries.length})
+            </span>
+            <ChevronDown size={10} className={`text-gray-500 transition-transform shrink-0 ${hiddenOpen ? 'rotate-180' : ''}`} />
+          </button>
+          {hiddenOpen && (
+            <div className="px-2 pb-1.5 space-y-1 border-t border-white/[0.04] pt-1.5">
+              {hiddenSlotIds.map((id) => (
+                <div key={id} className="flex items-center gap-2">
+                  <span className="flex-1 t-micro text-gray-500 truncate">{providers[id].name}</span>
+                  <button
+                    onClick={() => setProviderConfig(id, { hiddenByUser: false })}
+                    className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/8 t-micro text-gray-300 hover:text-gray-100 hover:bg-white/8 transition-colors"
+                  >
+                    <Eye size={10} />
+                    Unhide
+                  </button>
+                </div>
+              ))}
+              {hiddenEntries.map((entry) => (
+                <div key={entry.entryId} className="flex items-center gap-2">
+                  <span className="flex-1 t-micro text-gray-500 truncate">{entry.name}</span>
+                  <button
+                    onClick={() => updateOpenAIEntry(entry.entryId as string, { hiddenByUser: false })}
+                    className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/8 t-micro text-gray-300 hover:text-gray-100 hover:bg-white/8 transition-colors"
+                  >
+                    <Eye size={10} />
+                    Unhide
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* The backend that is no longer in the shared local slot. It used to
           vanish without a word, and the way back (Add Provider, Built-in
@@ -1323,6 +1383,14 @@ function OpenAIEntryRow({ entry, expanded, onToggleExpanded }: {
     window.dispatchEvent(new Event('lu-models-refresh'))
   }
 
+  // Hide keeps everything (key, address, enabled state) and just takes the
+  // row off this list and out of the model picker; Unhide (in the Hidden
+  // section below) puts it straight back with nothing to re-enter.
+  const hide = () => {
+    updateOpenAIEntry(entryId, { hiddenByUser: true })
+    window.dispatchEvent(new Event('lu-models-refresh'))
+  }
+
   if (!entry.enabled) {
     return (
       <div data-testid="openai-entry-row" data-entry={entryId} className="rounded-lg border border-white/8 bg-white/[0.01] overflow-hidden">
@@ -1347,6 +1415,14 @@ function OpenAIEntryRow({ entry, expanded, onToggleExpanded }: {
           >
             <Trash2 size={10} />
             {armed ? 'Click again to remove' : 'Remove'}
+          </button>
+          <button
+            onClick={hide}
+            title={`Hide ${entry.name} without losing its key or address`}
+            className="shrink-0 flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/8 t-micro text-gray-500 hover:text-gray-300 hover:border-white/15 transition-colors"
+          >
+            <EyeOff size={10} />
+            Hide
           </button>
           <button
             onClick={toggle}
@@ -1449,6 +1525,14 @@ function OpenAIEntryRow({ entry, expanded, onToggleExpanded }: {
             >
               <Trash2 size={10} />
               {armed ? 'Click again to remove' : 'Remove'}
+            </button>
+            <button
+              onClick={hide}
+              title={`Hide ${entry.name} without losing its key or address`}
+              className="flex items-center gap-1 px-2 py-0.5 rounded bg-white/5 border border-white/8 t-micro text-gray-500 hover:text-gray-300 hover:border-white/15 transition-colors"
+            >
+              <EyeOff size={10} />
+              Hide
             </button>
             <Statusfeld status={status} />
           </div>

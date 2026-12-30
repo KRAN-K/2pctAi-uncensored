@@ -21,6 +21,10 @@ export interface ProviderVisibilityConfig {
   enabled: boolean
   /** Set by the card's own Disable button, cleared by Enable. */
   disabledByUser?: boolean
+  /** Set by the card's own Hide button, cleared by Unhide. Independent of
+   *  enabled/disabledByUser: a hidden row stays out of the list and the model
+   *  picker even if it is still switched on underneath. */
+  hiddenByUser?: boolean
 }
 
 /** Providers whose models never show in local mode, and are the only ones that
@@ -36,9 +40,18 @@ export function providerRowIds<T extends ProviderVisibilityConfig>(
 ): string[] {
   return Object.keys(providers).filter((id) => {
     const p = providers[id]
-    if (!p) return false
+    if (!p || p.hiddenByUser === true) return false
     return p.enabled || p.disabledByUser === true
   })
+}
+
+/** The rows a Hide button has set aside: out of the main list, each with
+ *  nothing but an Unhide button, so the way back needs no re-entering a key
+ *  or address. */
+export function hiddenProviderRowIds<T extends ProviderVisibilityConfig>(
+  providers: Record<string, T | undefined>,
+): string[] {
+  return Object.keys(providers).filter((id) => providers[id]?.hiddenByUser === true)
 }
 
 /** True for a row that is present but switched off, i.e. the Enable row. */
@@ -84,7 +97,7 @@ export function noChatBackendEnabled<T extends ProviderVisibilityConfig>(
 ): boolean {
   return !Object.keys(providers).some((id) => {
     const p = providers[id]
-    if (!p?.enabled) return false
+    if (!p?.enabled || p.hiddenByUser === true) return false
     const isCloudOnly = CLOUD_ONLY_IDS.includes(id)
     return appMode === 'cloud' ? isCloudOnly : !isCloudOnly
   })

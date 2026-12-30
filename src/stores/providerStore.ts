@@ -349,7 +349,7 @@ interface ProviderState {
 
   /** Adds an entry and returns its id. Enabled right away. */
   addOpenAIEntry: (input: { name: string; baseUrl: string; isLocal: boolean }) => string
-  updateOpenAIEntry: (entryId: string, updates: Partial<Pick<ProviderConfig, 'name' | 'baseUrl' | 'isLocal' | 'enabled' | 'disabledByUser'>>) => void
+  updateOpenAIEntry: (entryId: string, updates: Partial<Pick<ProviderConfig, 'name' | 'baseUrl' | 'isLocal' | 'enabled' | 'disabledByUser' | 'hiddenByUser'>>) => void
   setOpenAIEntryApiKey: (entryId: string, key: string) => void
   getOpenAIEntryApiKey: (entryId: string) => string
   removeOpenAIEntry: (entryId: string) => void
@@ -593,7 +593,7 @@ export const useProviderStore = create<ProviderState>()(
         // GitHub #173: the additional OpenAI-compatible entries list next to
         // the slots, each as its own provider with its own model list.
         return [...Object.values(providers), ...get().openaiEntries]
-          .filter((p) => p.enabled)
+          .filter((p) => p.enabled && !p.hiddenByUser)
           .map((p) => ({
             ...p,
             apiKey: deobfuscate(p.apiKey), // deobfuscate for use
