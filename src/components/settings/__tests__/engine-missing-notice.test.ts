@@ -53,6 +53,7 @@ function baseline(openai: ProviderConfig, engineOptedOut = false) {
       openai,
       anthropic: aus('anthropic', 'Anthropic', 'https://api.anthropic.com'),
       'lu-cloud': aus('lu-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
+      aihorde: aus('aihorde', 'AI Horde', 'https://aihorde.net/api/v2'),
     },
     // Opus review: a stale opt-out from an earlier test in this file (or a
     // stale value the persisted singleton store carried in from elsewhere)

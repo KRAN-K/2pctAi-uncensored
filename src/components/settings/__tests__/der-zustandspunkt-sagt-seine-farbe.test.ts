@@ -66,6 +66,7 @@ beforeEach(() => {
       openai: aus('openai', '2%Ai Engine', 'http://127.0.0.1:8127/v1'),
       anthropic: aus('anthropic', 'Anthropic', 'https://api.anthropic.com'),
       'lu-cloud': aus('lu-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
+      aihorde: aus('aihorde', 'AI Horde', 'https://aihorde.net/api/v2'),
     },
   })
 })

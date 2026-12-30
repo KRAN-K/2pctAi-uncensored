@@ -21,7 +21,6 @@ describe('home screen shortcut', () => {
 
 describe('the website build is installable', () => {
   it('writes a standalone manifest under the base path and adds the tags once', async () => {
-    // @ts-expect-error plain .mjs build script, no types
     const { manifestFor, patchIndex } = await import('../../../scripts/aibeta-pwa.mjs')
     const m = manifestFor('/Ai/')
     expect(m.display).toBe('standalone')

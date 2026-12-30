@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react'
 import { PanelRightClose, PanelRightOpen } from 'lucide-react'
 import { useDismissOnEscape } from '../../hooks/useDismissOnEscape'
 import { useUIStore, isNarrowViewport } from '../../stores/uiStore'
@@ -93,7 +94,7 @@ function ProjectChats() {
   )
 }
 
-const VIEWS: Record<RightSection, () => JSX.Element> = { chat: ChatDetails, tasks: Tasks, notes: Notes, projectChats: ProjectChats }
+const VIEWS: Record<RightSection, () => ReactElement> = { chat: ChatDetails, tasks: Tasks, notes: Notes, projectChats: ProjectChats }
 const ORDER: RightSection[] = ['chat', 'tasks', 'notes', 'projectChats']
 
 /** The right side bar. Collapsed it is a thin button on the edge; Settings, Side bars, picks the parts. */

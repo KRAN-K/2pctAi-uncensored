@@ -15,7 +15,7 @@ export async function fetchPiOverview(serverUrl: string, token: string, f: typeo
     fetchPiModels(serverUrl, token, f).catch(() => [] as PiModel[]),
     piVoiceAvailable({ serverUrl, token }, f),
     f(`${base}/v1/ai/pi-status`, { headers: { Authorization: `Bearer ${token}` } })
-      .then((r) => (r.ok ? (r.json() as Promise<{ disk_total?: number; disk_free?: number }>) : {}))
+      .then((r) => (r.ok ? (r.json() as Promise<{ disk_total?: number; disk_free?: number }>) : ({} as { disk_total?: number; disk_free?: number })))
       .catch(() => ({} as { disk_total?: number; disk_free?: number })),
   ])
   return { models, voice, diskTotal: Number(disk.disk_total ?? 0), diskFree: Number(disk.disk_free ?? 0) }

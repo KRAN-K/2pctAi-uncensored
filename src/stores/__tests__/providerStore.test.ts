@@ -47,6 +47,14 @@ const DEFAULT_PROVIDERS = {
     apiKey: '',
     isLocal: false,
   },
+  aihorde: {
+    id: 'aihorde' as const,
+    name: 'AI Horde',
+    enabled: false,
+    baseUrl: 'https://aihorde.net/api/v2',
+    apiKey: '',
+    isLocal: false,
+  },
 }
 
 // ═══════════════════════════════════════════════════════════════
@@ -62,13 +70,14 @@ describe('providerStore', () => {
   // ── Initial state ──────────────────────────────────────────
 
   describe('initial state', () => {
-    it('has four default providers', () => {
+    it('has five default providers', () => {
       const providers = useProviderStore.getState().providers
-      expect(Object.keys(providers)).toHaveLength(4)
+      expect(Object.keys(providers)).toHaveLength(5)
       expect(providers['lu-cloud']).toBeDefined()
       expect(providers.ollama).toBeDefined()
       expect(providers.openai).toBeDefined()
       expect(providers.anthropic).toBeDefined()
+      expect(providers.aihorde).toBeDefined()
     })
 
     it('only ollama is enabled by default', () => {

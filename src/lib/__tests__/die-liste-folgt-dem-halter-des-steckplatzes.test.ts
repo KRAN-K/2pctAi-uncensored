@@ -37,6 +37,7 @@ function alle(openai: ProviderConfig): Record<ProviderId, ProviderConfig> {
     openai,
     anthropic: slot({ id: 'anthropic', name: 'Anthropic', enabled: false, isLocal: false, managed: undefined }),
     'lu-cloud': slot({ id: 'lu-cloud', name: 'LU Cloud', enabled: false, isLocal: false, managed: undefined }),
+    aihorde: slot({ id: 'aihorde', name: 'AI Horde', baseUrl: 'https://aihorde.net/api/v2', enabled: false, isLocal: false, managed: undefined }),
   }
 }
 

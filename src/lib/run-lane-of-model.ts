@@ -105,6 +105,8 @@ const LANE_BY_PROVIDER: Record<ProviderId, (f: LaneFacts) => RunLane> = {
   // Die eigene Wolke und Anthropic haben gar keinen lokalen Fall.
   'lu-cloud': () => 'cloud',
   anthropic: () => 'cloud',
+  // AI Horde ist ein entfernter, crowdgesourcter Dienst, nie lokal.
+  aihorde: () => 'cloud',
   // Der mehrfach belegte Slot: eigener Motor, LM Studio, oder fremde API.
   openai: (f) => (f.openaiSlotIsLocal ? 'local' : 'cloud'),
   // Ollama kann auf einer fremden Maschine stehen. Dann ist es deren VRAM,

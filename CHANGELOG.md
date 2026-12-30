@@ -2,9 +2,9 @@
 
 All notable changes to Locally Uncensored are documented here.
 
-## [3.1.18] - 2026-12-30
+## [3.1.19] - 2026-12-30
 
-(3.1.16 and 3.1.17 never shipped: both tags' own builds were caught by the
+(3.1.16 through 3.1.18 never shipped: each tag's own build was caught by the
 release gate before any installer went out.)
 
 ### Added
@@ -20,9 +20,12 @@ release gate before any installer went out.)
 - The app's own built-in engine ("2%Ai Engine") would have failed to find its
   model folder after the rename from "LU Engine" — caught before release,
   fixed on Windows and Linux.
-- Release-gate-only: a Clippy lint, an ESLint error and a known parse5
-  security advisory were blocking every release build; fixed or (for parse5)
-  resolved with a non-breaking dependency bump.
+- Release-gate-only, found one layer at a time as each one cleared the last:
+  a Clippy lint, an ESLint error, a known parse5 security advisory (fixed
+  with a non-breaking dependency bump), a batch of stale type-check errors
+  (mostly test fixtures never updated for the AI Horde provider), and three
+  Rust advisories (D-Bus crate issues, a yanked `field-offset`) cleared the
+  same way.
 
 ## [3.1.14] - 2026-12-16
 

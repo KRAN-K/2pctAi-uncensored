@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-const { fetchPiModels, fetchLoadedModels } = vi.hoisted(() => ({ fetchPiModels: vi.fn(), fetchLoadedModels: vi.fn(async () => []) }))
+const { fetchPiModels, fetchLoadedModels } = vi.hoisted(() => ({ fetchPiModels: vi.fn(), fetchLoadedModels: vi.fn(async (): Promise<{ name: string; kept: boolean }[]> => []) }))
 vi.mock('../../../lib/sync/pi-models', async (orig) => ({ ...(await orig<typeof import('../../../lib/sync/pi-models')>()), fetchPiModels, fetchLoadedModels }))
 import { useSyncStore } from '../../../stores/syncStore'
 import { PiModelsPanel } from '../PiModelsPanel'

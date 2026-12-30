@@ -1118,10 +1118,10 @@ const NOTE_3114: ReleaseNote = {
   ],
 }
 
-// 3.1.18: hide a provider without losing its key, a Free & uncensored group in Add Provider.
-const NOTE_3118: ReleaseNote = {
+// 3.1.19: hide a provider without losing its key, a Free & uncensored group in Add Provider.
+const NOTE_3119: ReleaseNote = {
   ...NOTE_3114,
-  version: '3.1.18',
+  version: '3.1.19',
   headline: 'Hide a provider without losing its key, and a Free & uncensored group in Add Provider.',
   lines: [
     {
@@ -1137,7 +1137,7 @@ const NOTE_3118: ReleaseNote = {
 }
 
 export const RELEASE_NOTES: ReleaseNote[] = [
-  NOTE_3118,
+  NOTE_3119,
   NOTE_3114,
   NOTE_3112,
   NOTE_319,

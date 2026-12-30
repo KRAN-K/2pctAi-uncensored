@@ -69,6 +69,7 @@ function baseline(ollamaEnabled: boolean) {
       openai: slot('openai', 'LM Studio', 'http://localhost:1234/v1', { enabled: true, isLocal: true, managed: false }),
       anthropic: slot('anthropic', 'Anthropic', 'https://api.anthropic.com'),
       'lu-cloud': slot('lu-cloud', 'LU Cloud', 'https://lu-labs.ai/api/inference/v1'),
+      aihorde: slot('aihorde', 'AI Horde', 'https://aihorde.net/api/v2'),
     },
     openaiEntries: [],
     engineOptedOut: true,
