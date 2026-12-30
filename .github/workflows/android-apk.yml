@@ -69,7 +69,10 @@ jobs:
           mkdir out
           cp src-tauri/gen/android/app/build/outputs/apk/universal/debug/*.apk out/unsigned-input.apk
           VERSION="$(node -p "require('./package.json').version")"
-          echo "APK_NAME=2pctAi-v${VERSION}-debug.apk" >> "$GITHUB_ENV"
+          # GITHUB_ENV only takes effect in a LATER step, not this one — a
+          # plain shell var carries it through the rest of this script too.
+          APK_NAME="2pctAi-v${VERSION}-debug.apk"
+          echo "APK_NAME=${APK_NAME}" >> "$GITHUB_ENV"
           # Sign by hand with the kept debug key, so every build carries the
           # same signature no matter what Gradle did on its own.
           APKSIGNER="$ANDROID_HOME/build-tools/36.0.0/apksigner"
