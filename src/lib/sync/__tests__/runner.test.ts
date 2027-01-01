@@ -88,4 +88,14 @@ describe('syncOnce', () => {
     await expect(syncOnce(tok, api)).rejects.toThrow('502')
     expect(useSyncStore.getState().lastError).toContain('502')
   })
+
+  it('names a chat too big to sync instead of dropping it silently', async () => {
+    const { api, items } = fakeServer()
+    const huge = { ...chat('big', 5), messages: [{ id: 'm', role: 'user', content: 'x'.repeat(5_000_000) }] }
+    useChatStore.setState({ conversations: [huge] })
+    await syncOnce(tok, api)
+    expect(items.has('chat:big')).toBe(false)
+    expect(useSyncStore.getState().lastError).toContain('big')
+    expect(useSyncStore.getState().lastError).toContain('too big to sync')
+  })
 })

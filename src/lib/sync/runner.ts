@@ -106,12 +106,29 @@ export async function syncOnce(getToken: () => Promise<string>, api?: SyncApi): 
       // pull as items we already hold, which is harmless.
       void res.conflicts
     }
+    // A chat or project too big to send (usually a chat with large attached
+    // images) used to be dropped here with no trace: it never left this
+    // device, never got smaller, and sat in "Not yet synced" forever with
+    // nothing on screen explaining why. Name it instead, so it's at least
+    // visible (Doug, 2027-01-01).
+    const titleFor = (key: string): string => {
+      const [kind, ...rest] = key.split(':')
+      const id = rest.join(':')
+      if (kind === 'chat') return snapshot().chats.find((c) => c.id === id)?.title ?? 'a chat'
+      if (kind === 'project') return snapshot().projects.find((p) => p.id === id)?.name ?? 'a project'
+      return key
+    }
+    const tooBigNote = push.skippedTooBig.length
+      ? push.skippedTooBig.length === 1
+        ? `"${titleFor(push.skippedTooBig[0])}" is too big to sync (likely large attached images) and was skipped.`
+        : `${push.skippedTooBig.length} items are too big to sync (likely large attached images) and were skipped.`
+      : ''
     useSyncStore.getState().set({
       synced, cursor,
       settingsHash: push.settingsHash, settingsUpdatedAt: push.settingsUpdatedAt,
       prefsHash: push.prefsHash, prefsUpdatedAt: push.prefsUpdatedAt,
       secretsHash: push.secretsHash, secretsUpdatedAt: push.secretsUpdatedAt,
-      lastSyncAt: Date.now(), lastError: '',
+      lastSyncAt: Date.now(), lastError: tooBigNote,
     })
     return { pulled, pushed }
   } catch (e) {
