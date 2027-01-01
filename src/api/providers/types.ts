@@ -151,6 +151,11 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
   // $0 tier temporary and anti-abuse-gated, so this is a trial, not a
   // standing free tier.
   { id: 'uncensoredlabs', name: 'UncensoredLabs', providerId: 'openai', baseUrl: 'https://uncensoredlabs.dev/v1', isLocal: false, placeholder: 'API key', freeUncensoredNote: 'Free trial credit, no card (the $0 tier is temporary per the vendor). Try qwen4-35b-a3b-abliterated:free' },
+  // AI/ML API (aimlapi.com): OpenAI-compatible proxy fronting many hosted
+  // models, including a handful of "uncensored"/abliterated finetunes under
+  // its own `aimlapi/...` namespace. No free tier, so it does not carry a
+  // freeUncensoredNote / belong in the "Free & uncensored" group above.
+  { id: 'aimlapi', name: 'AI/ML API', providerId: 'openai', baseUrl: 'https://api.aimlapi.com/v1', isLocal: false, placeholder: 'API key' },
   { id: 'groq', name: 'Groq', providerId: 'openai', baseUrl: 'https://api.groq.com/openai/v1', isLocal: false, placeholder: 'gsk_...' },
   { id: 'together', name: 'Together', providerId: 'openai', baseUrl: 'https://api.together.xyz/v1', isLocal: false, placeholder: 'tok_...' },
   { id: 'deepseek', name: 'DeepSeek', providerId: 'openai', baseUrl: 'https://api.deepseek.com/v1', isLocal: false, placeholder: 'sk-...' },
