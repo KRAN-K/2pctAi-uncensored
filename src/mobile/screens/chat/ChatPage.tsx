@@ -30,6 +30,7 @@ import { useIsQueuedForLocalLane, useLocalLaneQueuePosition } from '../../../lib
 import { useAgentModeStore } from '../../../stores/agentModeStore'
 import { useChatNoticeStore } from '../../../stores/chatNoticeStore'
 import { useChatStore } from '../../../stores/chatStore'
+import { useProjectStore } from '../../../stores/projectStore'
 import { useGenerationStore } from '../../../stores/generationStore'
 import { useModelStore } from '../../../stores/modelStore'
 import { useRAGStore } from '../../../stores/ragStore'
@@ -171,6 +172,10 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
   const inventoryLoaded = useModelStore((s) => s.inventoryLoaded)
   const generating = useGenerationStore((s) => s.generating)
   const activeConversationId = useChatStore((s) => s.activeConversationId)
+  // Shown under the chat's own title (Page's subtitle), so which project a chat
+  // belongs to is visible without leaving the chat and checking the list, and
+  // stays on screen while away and back (Doug, 2027-01-01).
+  const projectName = useProjectStore((s) => (conversation?.projectId ? s.projects.find((p) => p.id === conversation.projectId)?.name : undefined))
   const agentOn = useAgentModeStore((s) => (chatId ? (s.agentModeActive[chatId] ?? s.agentModeDefault) : false))
   const retrievalError = useRAGStore((s) => s.retrievalError)
   const notices = useChatNoticeStore((s) => s.notices)
@@ -987,6 +992,7 @@ function ChatScreen({ chatId, conversation }: { chatId: string | null; conversat
   return (
     <Page
       title={conversation ? chatTitleShown(conversation) : S.chat.newTitle}
+      subtitle={projectName}
       screen="chat"
       flush
       needsNetwork={needsNet}
