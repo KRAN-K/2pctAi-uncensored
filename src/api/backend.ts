@@ -1359,6 +1359,7 @@ const CSP_DIRECT_HOSTS = new Set([
   'api.mistral.ai',
   'api.minimax.io',
   'api.anthropic.com',
+  'api.aimlapi.com',
   'ollama.com',
   'huggingface.co',
   'civitai.com',

@@ -31,6 +31,7 @@ describe('CSP connect-src cloud provider hosts (GH #71)', () => {
     'https://api.mistral.ai',
     'https://api.minimax.io',
     'https://api.anthropic.com',
+    'https://api.aimlapi.com',
   ])('connect-src whitelists %s', (host) => {
     expect(connectSrc).toContain(host)
   })
