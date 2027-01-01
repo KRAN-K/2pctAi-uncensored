@@ -11,18 +11,26 @@ vi.stubEnv('VITE_LU_BUILD_ID', 'aaaaaaa1111')
 import { AndroidUpdate } from '../AndroidUpdate'
 import { parseAndroidRelease, compareBuilds } from '../../../lib/android-update'
 
+// The real asset name the workflow publishes has the version baked in
+// (2pctAi-v3.1.20-debug.apk), not the plain "2pctAi-debug.apk".
 const rel = (sha: string) => ({
   body: `build: ${sha}`,
   published_at: '2026-12-13T00:00:00Z',
-  assets: [{ name: '2pctAi-debug.apk', browser_download_url: 'https://github.com/KRAN-K/2pctAi-uncensored/releases/download/android-latest/2pctAi-debug.apk' }],
+  assets: [{ name: '2pctAi-v3.1.20-debug.apk', browser_download_url: 'https://github.com/KRAN-K/2pctAi-uncensored/releases/download/android-latest/2pctAi-v3.1.20-debug.apk' }],
 })
 
 describe('android update helpers', () => {
   it('reads the build and apk link, and refuses anything else', () => {
     expect(parseAndroidRelease(rel('bbbbbbb2222'))?.build).toBe('bbbbbbb2222')
     expect(parseAndroidRelease({ body: 'nothing', assets: [] })).toBeNull()
-    expect(parseAndroidRelease({ body: 'build: abcdef1', assets: [{ name: '2pctAi-debug.apk', browser_download_url: 'http://evil.example/x.apk' }] })).toBeNull()
+    expect(parseAndroidRelease({ body: 'build: abcdef1', assets: [{ name: '2pctAi-v3.1.20-debug.apk', browser_download_url: 'http://evil.example/x.apk' }] })).toBeNull()
     expect(parseAndroidRelease(null)).toBeNull()
+  })
+  it('also matches the older, version-less asset name', () => {
+    expect(parseAndroidRelease({
+      body: 'build: ccccccc3333',
+      assets: [{ name: '2pctAi-debug.apk', browser_download_url: 'https://github.com/KRAN-K/2pctAi-uncensored/releases/download/android-latest/2pctAi-debug.apk' }],
+    })?.apkUrl).toMatch(/2pctAi-debug\.apk$/)
   })
   it('compares builds by commit prefix', () => {
     expect(compareBuilds('abc1234', 'abc1234ffff')).toBe('current')
@@ -46,7 +54,7 @@ describe('AndroidUpdate', () => {
     fireEvent.click(screen.getByText('Check for Android update'))
     await waitFor(() => expect(screen.getByRole('status').textContent).toMatch(/newer Android build/))
     fireEvent.click(screen.getByText('Update Android app'))
-    expect(openExternal).toHaveBeenCalledWith(expect.stringMatching(/2pctAi-debug\.apk$/))
+    expect(openExternal).toHaveBeenCalledWith(expect.stringMatching(/2pctAi-v3\.1\.20-debug\.apk$/))
   })
   it('reports GitHub being unreachable', async () => {
     vi.stubGlobal('fetch', vi.fn(async () => { throw new Error('offline') }))

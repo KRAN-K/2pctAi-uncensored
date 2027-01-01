@@ -11,7 +11,13 @@
 
 export const ANDROID_REPO = 'KRAN-K/2pctAi-uncensored'
 export const ANDROID_TAG = 'android-latest'
-const APK_NAME = '2pctAi-debug.apk'
+// The workflow names the asset with the app's version baked in
+// (2pctAi-v3.1.20-debug.apk), which changes on every version bump. Matching
+// that literally (the old, version-less "2pctAi-debug.apk") meant no asset
+// ever matched once the workflow started versioning the name: the app
+// always reported "you have the newest build" no matter what was actually
+// published (Doug, 2027-01-01). Match the shape instead of one exact name.
+const APK_NAME_RE = /^2pctAi(-v[\w.]+)?-debug\.apk$/
 
 /** The commit this build was made from. Empty on builds that were not made by the workflow. */
 export function currentBuildId(): string {
@@ -34,7 +40,7 @@ export function parseAndroidRelease(raw: unknown): AndroidRelease | null {
   const m = /build:\s*([0-9a-f]{7,40})/i.exec(body)
   if (!m) return null
   const assets = Array.isArray(r.assets) ? r.assets : []
-  const apk = assets.find((a) => a && typeof a === 'object' && (a as { name?: unknown }).name === APK_NAME) as
+  const apk = assets.find((a) => a && typeof a === 'object' && APK_NAME_RE.test(String((a as { name?: unknown }).name ?? ''))) as
     | { browser_download_url?: unknown } | undefined
   const url = apk && typeof apk.browser_download_url === 'string' ? apk.browser_download_url : ''
   if (!/^https:\/\/github\.com\//.test(url)) return null

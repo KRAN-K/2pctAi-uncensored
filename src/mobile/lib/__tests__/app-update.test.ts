@@ -11,10 +11,11 @@ vi.mock('../../../api/backend', () => ({ backendCall: call }))
 
 import { __resetAppUpdateForTests, checkDue, checkForUpdate, isNewerBuild, readRelease, shownUpdate, updateHintOffered, UPDATE_EVERY_MS, useAppUpdate } from '../app-update'
 
-const url = 'https://github.com/KRAN-K/2pctAi-uncensored/releases/download/android-latest/2pctAi-debug.apk'
+// The real asset name the workflow publishes has the version baked in.
+const url = 'https://github.com/KRAN-K/2pctAi-uncensored/releases/download/android-latest/2pctAi-v3.1.20-debug.apk'
 const digest = `sha256:${'a'.repeat(64)}`
 const COMMIT = '3e02eb5aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa'
-const release = (over: Record<string, unknown> = {}) => ({ tag: 'android-latest', body: `build: ${COMMIT}`, assets: [{ name: '2pctAi-debug.apk', digest, url }], ...over })
+const release = (over: Record<string, unknown> = {}) => ({ tag: 'android-latest', body: `build: ${COMMIT}`, assets: [{ name: '2pctAi-v3.1.20-debug.apk', digest, url }], ...over })
 
 beforeEach(() => {
   call.mockReset()
@@ -44,8 +45,12 @@ describe('the answer of GitHub', () => {
     expect(readRelease(null)).toBeNull()
   })
   it('an APK at any other address is refused', () => {
-    expect(readRelease(release({ assets: [{ name: '2pctAi-debug.apk', digest, url: 'https://example.com/2pctAi-debug.apk' }] }))).toBeNull()
-    expect(readRelease(release({ assets: [{ name: '2pctAi-debug.apk', digest, url: url.replace('KRAN-K', 'Someone') }] }))).toBeNull()
+    expect(readRelease(release({ assets: [{ name: '2pctAi-v3.1.20-debug.apk', digest, url: 'https://example.com/2pctAi-v3.1.20-debug.apk' }] }))).toBeNull()
+    expect(readRelease(release({ assets: [{ name: '2pctAi-v3.1.20-debug.apk', digest, url: url.replace('KRAN-K', 'Someone') }] }))).toBeNull()
+  })
+  it('also matches the older, version-less asset name', () => {
+    const oldUrl = 'https://github.com/KRAN-K/2pctAi-uncensored/releases/download/android-latest/2pctAi-debug.apk'
+    expect(readRelease(release({ assets: [{ name: '2pctAi-debug.apk', digest, url: oldUrl }] }))?.url).toBe(oldUrl)
   })
 })
 
