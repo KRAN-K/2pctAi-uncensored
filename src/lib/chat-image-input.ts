@@ -22,8 +22,12 @@ export function tooLargeImageText(size: number, limit: number = maxImageFileByte
   return `This image is ${mb(size)} MB, and images up to ${mb(limit)} MB can be attached. Save a smaller copy, for example as JPEG, and attach that.`
 }
 export const MAX_IMAGE_PIXELS = 32 * 1024 * 1024
-export const MAX_IMAGE_EDGE = 2048
-export const MAX_IMAGE_BYTES = 512 * 1024
+/** 2026-12-31: Doug asked for the attached-image cap to come off almost
+ *  entirely — screenshots were coming out blurry from the old 2048px /
+ *  512 KB targets. Raised well past anything a real screenshot or photo
+ *  needs; MAX_IMAGE_PIXELS above still guards decode from a pixel bomb. */
+export const MAX_IMAGE_EDGE = 4096
+export const MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
 /** How far into the file the header scan reads. Phone JPEGs carry EXIF, XMP,
  * ICC and MPF segments of up to 64 KiB each before the frame header, so a
