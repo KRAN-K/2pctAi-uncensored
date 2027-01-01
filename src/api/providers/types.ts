@@ -112,6 +112,10 @@ export interface ProviderPreset {
   // group in Add Provider so one isn't buried in the full Local/Cloud lists.
   // Set only on presets actually vetted for this — never guessed from a name.
   freeUncensoredNote?: string
+  // Doug, 2027-01-01: where this vendor's own dashboard issues an API key,
+  // for the "Get an API key" link next to the key field. Only on cloud
+  // presets that actually need a key; never guessed from a name.
+  keyUrl?: string
 }
 
 export const PROVIDER_PRESETS: ProviderPreset[] = [
@@ -144,28 +148,28 @@ export const PROVIDER_PRESETS: ProviderPreset[] = [
   { id: 'magnitude', name: 'Magnitude', providerId: 'openai', baseUrl: 'http://127.0.0.1:10100/inference/v1', isLocal: true },
 
   // ── Cloud providers (API key required) ───────────────────
-  { id: 'openrouter', name: 'OpenRouter', providerId: 'openai', baseUrl: 'https://openrouter.ai/api/v1', isLocal: false, placeholder: 'sk-or-...', freeUncensoredNote: "Free account, no card. Set the model to cognitivecomputations/dolphin-mistral-24b-venice-edition:free" },
+  { id: 'openrouter', name: 'OpenRouter', providerId: 'openai', baseUrl: 'https://openrouter.ai/api/v1', isLocal: false, placeholder: 'sk-or-...', keyUrl: 'https://openrouter.ai/keys', freeUncensoredNote: "Free account, no card. Set the model to cognitivecomputations/dolphin-mistral-24b-venice-edition:free" },
   // UncensoredLabs (uncensoredlabs.dev): OpenAI-compatible, abliterated
   // models. New accounts get a one-time $0.10 credit, no card; several
   // `:free` abliterated models besides that, but the vendor itself calls its
   // $0 tier temporary and anti-abuse-gated, so this is a trial, not a
   // standing free tier.
-  { id: 'uncensoredlabs', name: 'UncensoredLabs', providerId: 'openai', baseUrl: 'https://uncensoredlabs.dev/v1', isLocal: false, placeholder: 'API key', freeUncensoredNote: 'Free trial credit, no card (the $0 tier is temporary per the vendor). Try qwen4-35b-a3b-abliterated:free' },
+  { id: 'uncensoredlabs', name: 'UncensoredLabs', providerId: 'openai', baseUrl: 'https://uncensoredlabs.dev/v1', isLocal: false, placeholder: 'API key', keyUrl: 'https://uncensoredlabs.dev', freeUncensoredNote: 'Free trial credit, no card (the $0 tier is temporary per the vendor). Try qwen4-35b-a3b-abliterated:free' },
   // AI/ML API (aimlapi.com): OpenAI-compatible proxy fronting many hosted
   // models, including a handful of "uncensored"/abliterated finetunes under
   // its own `aimlapi/...` namespace. No free tier, so it does not carry a
   // freeUncensoredNote / belong in the "Free & uncensored" group above.
-  { id: 'aimlapi', name: 'AI/ML API', providerId: 'openai', baseUrl: 'https://api.aimlapi.com/v1', isLocal: false, placeholder: 'API key' },
-  { id: 'groq', name: 'Groq', providerId: 'openai', baseUrl: 'https://api.groq.com/openai/v1', isLocal: false, placeholder: 'gsk_...' },
-  { id: 'together', name: 'Together', providerId: 'openai', baseUrl: 'https://api.together.xyz/v1', isLocal: false, placeholder: 'tok_...' },
-  { id: 'deepseek', name: 'DeepSeek', providerId: 'openai', baseUrl: 'https://api.deepseek.com/v1', isLocal: false, placeholder: 'sk-...' },
-  { id: 'mistral', name: 'Mistral', providerId: 'openai', baseUrl: 'https://api.mistral.ai/v1', isLocal: false, placeholder: 'sk-...' },
-  { id: 'minimax', name: 'MiniMax', providerId: 'openai', baseUrl: 'https://api.minimax.io/v1', isLocal: false, placeholder: 'API key' },
-  { id: 'openai', name: 'OpenAI', providerId: 'openai', baseUrl: 'https://api.openai.com/v1', isLocal: false, placeholder: 'sk-...' },
+  { id: 'aimlapi', name: 'AI/ML API', providerId: 'openai', baseUrl: 'https://api.aimlapi.com/v1', isLocal: false, placeholder: 'API key', keyUrl: 'https://aimlapi.com/app/keys' },
+  { id: 'groq', name: 'Groq', providerId: 'openai', baseUrl: 'https://api.groq.com/openai/v1', isLocal: false, placeholder: 'gsk_...', keyUrl: 'https://console.groq.com/keys' },
+  { id: 'together', name: 'Together', providerId: 'openai', baseUrl: 'https://api.together.xyz/v1', isLocal: false, placeholder: 'tok_...', keyUrl: 'https://api.together.ai/settings/api-keys' },
+  { id: 'deepseek', name: 'DeepSeek', providerId: 'openai', baseUrl: 'https://api.deepseek.com/v1', isLocal: false, placeholder: 'sk-...', keyUrl: 'https://platform.deepseek.com/api_keys' },
+  { id: 'mistral', name: 'Mistral', providerId: 'openai', baseUrl: 'https://api.mistral.ai/v1', isLocal: false, placeholder: 'sk-...', keyUrl: 'https://console.mistral.ai/api-keys' },
+  { id: 'minimax', name: 'MiniMax', providerId: 'openai', baseUrl: 'https://api.minimax.io/v1', isLocal: false, placeholder: 'API key', keyUrl: 'https://platform.minimax.io/user-center/basic-information/interface-key' },
+  { id: 'openai', name: 'OpenAI', providerId: 'openai', baseUrl: 'https://api.openai.com/v1', isLocal: false, placeholder: 'sk-...', keyUrl: 'https://platform.openai.com/api-keys' },
   { id: 'custom-openai', name: 'Custom (OpenAI-compat)', providerId: 'openai', baseUrl: '', isLocal: false },
 
   // Anthropic (own API format)
-  { id: 'anthropic', name: 'Anthropic', providerId: 'anthropic', baseUrl: 'https://api.anthropic.com', isLocal: false, placeholder: 'sk-ant-...' },
+  { id: 'anthropic', name: 'Anthropic', providerId: 'anthropic', baseUrl: 'https://api.anthropic.com', isLocal: false, placeholder: 'sk-ant-...', keyUrl: 'https://console.anthropic.com/settings/keys' },
 
   // AI Horde (aihorde.net): a crowdsourced, kudos-based text-gen API. Its own
   // async submit/poll wire format, not OpenAI-compatible, hence its own

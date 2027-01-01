@@ -21,7 +21,7 @@ import { MAX_EXTRA_MODEL_IDS, endpointKey, parseExtraModelIds } from '../../lib/
 import { PROVIDER_PRESETS } from '../../api/providers/types'
 import { Modal } from '../ui/Modal'
 import { ModalActions, ModalButton } from '../ui/ModalActions'
-import { backendCall } from '../../api/backend'
+import { backendCall, openExternal } from '../../api/backend'
 import { diagnoseBuiltinEngine, readBuiltinSlotStatus } from '../../api/builtin-ensure'
 import { useBuiltinEngineStatus } from '../../hooks/useBuiltinEngineStatus'
 import { reachVerdict, liveSlotStatus, type SlotStatus } from '../../lib/builtin-slot-status'
@@ -45,6 +45,8 @@ export interface SlotView {
   /** False when the credential is not something the user types here. */
   needsKey: boolean
   placeholder?: string
+  /** Where this vendor issues a key, for the "Get an API key" link. */
+  keyUrl?: string
   /** Shown in place of the fields the app owns. */
   note?: string
 }
@@ -103,6 +105,7 @@ export function providerSlotView(id: ProviderId, config: ProviderConfig): SlotVi
     endpointEditable: true,
     needsKey: !config.isLocal,
     placeholder: preset.placeholder,
+    keyUrl: preset.keyUrl,
   }
 }
 
@@ -774,6 +777,14 @@ export function ProviderSettings() {
                         {isKeyVisible ? <EyeOff size={10} /> : <Eye size={10} />}
                       </button>
                     </div>
+                    {view.keyUrl && (
+                      <button
+                        onClick={() => { void openExternal(view.keyUrl!) }}
+                        className="mt-0.5 text-[0.6rem] text-purple-500 hover:text-purple-400 transition-colors"
+                      >
+                        Get an API key
+                      </button>
+                    )}
                   </div>
                 )}
 
@@ -1355,6 +1366,12 @@ function OpenAIEntryRow({ entry, expanded, onToggleExpanded }: {
   const entryId = entry.entryId as string
   // The backend's own name, what the slot rows call `view.label`.
   const label = entry.name
+  // Same match applyPreset() used to place this entry in the first place
+  // (name/baseUrl set from the preset when added); an edited name or
+  // address just means no link, same as the slot rows' "Custom" fallback.
+  const entryKeyUrl = PROVIDER_PRESETS.find(
+    (p) => p.providerId === 'openai' && (p.name === entry.name || p.baseUrl === entry.baseUrl),
+  )?.keyUrl
   const updateOpenAIEntry = useProviderStore((s) => s.updateOpenAIEntry)
   const removeOpenAIEntry = useProviderStore((s) => s.removeOpenAIEntry)
   const setOpenAIEntryApiKey = useProviderStore((s) => s.setOpenAIEntryApiKey)
@@ -1535,6 +1552,14 @@ function OpenAIEntryRow({ entry, expanded, onToggleExpanded }: {
                 {keyVisible ? <EyeOff size={10} /> : <Eye size={10} />}
               </button>
             </div>
+            {entryKeyUrl && (
+              <button
+                onClick={() => { void openExternal(entryKeyUrl) }}
+                className="mt-0.5 t-micro text-purple-500 hover:text-purple-400 transition-colors"
+              >
+                Get an API key
+              </button>
+            )}
           </div>
           <ExtraModelIdsField baseUrl={entry.baseUrl} fieldId={`extra-model-ids-${entryId}`} />
           <div className="flex items-center gap-2 flex-wrap">
